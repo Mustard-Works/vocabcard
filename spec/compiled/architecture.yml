@@ -135,7 +135,7 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
@@ -144,16 +144,26 @@ nodes:
     Wiktextract JSONL pass (gzip/bzip2/plain decided by the first bytes, never the
     suffix) into a locked, batched SQLite index: one `senses` row per gloss-bearing
     sense keyed (word, source_edition, pos, etymology_number, sense_index) with no
-    NULL key column, `words` holding every casefolded single-token key, and exactly
-    one `kaikki` `sources` row carrying edition, dump date, CC-BY-SA-4.0 licence,
-    attribution, origin, the input's sha256 and bytes, and canonical params_json.
-    It takes an exclusive non-blocking flock on <out>.lock, builds into a mkstemp
-    partial beside --out, commits every --batch rows, preflights free space at 2x
-    input + 256 MiB, and publishes with os.replace only on success; a failure deletes
-    only its own partial and never touches a previous index. tests/test_fetch_word.py
-    covers build cases 1-10, 13 and 15 plus the PRAGMA, summary and hard-redirect
-    rules, every input written inline into tmp_path. Supplement readers, --exclude-words
-    and --download belong to later slices.
+    NULL key column, `words` holding every casefolded single-token key, `examples`
+    unique on (source, external_id, word), and one `sources` row per input carrying
+    version, licence, attribution, origin, sha256, bytes and canonical params_json.
+    After the dump pass the `words` table is populated, then each optional supplement
+    is streamed consulting it rather than a Python set: Tatoeba (`--tatoeba`, a .tar.bz2
+    export or id-lang-text .tsv, English sentences only) and OEWN (`--oewn`, .jsonl[.gz]
+    streamed, or a whole .json loaded only after the size check; anything over 256
+    MiB is refused as a usage error, 1 GiB under --allow-large-oewn), each requiring
+    its --tatoeba-version/--oewn-version label. Association is exact-token only: casefolded
+    maximal str.isalnum() runs, membership against a single-token key, no substring,
+    stemming or phrase match; a sentence outside --min-example-words..--max-example-words
+    or carrying an --exclude-words token is dropped, and the denylist path and sha256
+    are recorded in params_json. External ids are the Tatoeba sentence id and <synset>:<ordinal>,
+    and the OEWN attribution names both Open English WordNet and Princeton WordNet.
+    The build takes an exclusive non-blocking flock on <out>.lock, writes a mkstemp
+    partial beside --out, preflights free space at 2x input + 256 MiB, and publishes
+    with os.replace only on success; a failure deletes only its own partial. tests/test_fetch_word.py
+    covers cases 1-15 plus the PRAGMA, summary, hard-redirect and supplement-identity
+    rules, every input written inline into tmp_path; the fetch-side halves of cases
+    6, 9 and 15 and --download belong to later slices.
   inputs: []
   outputs: []
   edges:
@@ -164,6 +174,6 @@ nodes:
   provenance:
     last_slice: OPR.0.2.0.3
   review:
-    reviewed_at: '2026-12-31T07:54:51+00:00'
-    reviewed_by: audit:OPR.0.2.0.2
+    reviewed_at: '2026-12-31T08:12:30+00:00'
+    reviewed_by: audit:OPR.0.2.0.3
     summary: patched description

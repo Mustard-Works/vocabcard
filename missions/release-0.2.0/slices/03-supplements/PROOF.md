@@ -131,6 +131,7 @@ fields (`Files with copyright information: 297 / 297`, `Files with license infor
 
 No C1 artifact yet. This round's evidence is the runs recorded above; the slice's `qa` artifact
 is the audit's, written with `hyper_spec.py proof` when the slice is judged.
+- proof/03-qa.md - qa PASS: Independent real-dump build under the host runner reproduced the amended item 4 row for row (Plant->plant, Plants->plants not plant, planted->neither, phrase key 0 rows); 87 full-suite and 9 slice tests rc 0; reuse 297/297 both fields; ledger lexical_index reconciled.
 
 ## Residue / caveats
 
