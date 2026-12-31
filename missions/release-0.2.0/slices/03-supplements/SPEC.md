@@ -10,7 +10,7 @@ intent: "Add the two optional example sources to index_kaikki.py: a token-exact 
 depends_on: [OPR.0.2.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audit_failed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -69,10 +69,37 @@ US6
 - [ ] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits 0 (cases 11, 12, 14 and the two-supplement build).
 - [ ] A build with the dump alone exits 0 and leaves `SELECT count(*) FROM examples` at 0.
 - [ ] A build with both supplements shows two `sources` rows whose `attribution` strings are non-empty, and the OEWN one names both `Open English WordNet` and `Princeton WordNet`.
-- [ ] `Plants` associates with `plant` and `planted` does not; a phrase key has no supplement row; the proof pastes the query output.
+- [ ] `Plant` associates with `plant`; `Plants` associates with `plants` and not `plant` (a plural is not the singular); `planted` associates with neither (a different inflection is not a match); a phrase key has no supplement row; the proof pastes the query output.
 - [ ] `--tatoeba` without `--tatoeba-version` exits 2 and names the flag.
 - [ ] A sentence containing a denylisted token is absent from `examples`, and the denylist `sha256` appears in `params_json`.
 - [ ] Peak RSS for each supplement is recorded in the proof, with the input it was measured on.
+
+## Replan (R-26, 2026-12-31)
+
+Proof contract item 4 was reworded because it was unsatisfiable as written, whatever the build did;
+it was not a build defect, and mission §5.7's identical sentence is reworded with it so the mission
+and this slice cannot disagree. The audit ran `33a3ece..4896792` and ruled mini-requirements 1–8,
+all six task boxes, the negative space and proof items 1, 2, 3, 5, 6 and 7 met, failing the slice on
+this item alone — loop record `~/.hacf/vocabcard-hacf/loops/hacf-loop-03-supplements.md` (verdict
+FAIL, Iteration 2 of 5, `33a3ece..4896792`) and audit row `qitem-20261231080554-cd2049f3`.
+
+*Item 4* asked that `Plants` associate with `plant` and that `planted` not. The rule this slice must
+implement is exact-token membership on the casefolded key, with no stemming (mini-requirement 3,
+mission §5.7, ADR-0016), so `Plants` casefolds to `plants` and every sentence token is compared to
+the key itself. An independent build yields `Plant`→`plant`, `Plants`→`plants` (not `plant`),
+`planted`→neither. The item now states exactly those three outcomes and keeps the rest of its
+intent — a plural is not the singular, a different inflection is not a match, a phrase key receives
+no supplement row, and the query output is pasted.
+
+The mission's §5.4 usage line is not this slice's wording, but it carried a stale form:
+`english-wordnet-2026.zip`, which R-14 and mini-requirement 6 never accepted (`.jsonl[.gz]` streamed;
+a whole-document `.json` only behind the 256 MiB check). The `.zip` form is dropped there so the
+mission's CLI line and this slice's mini-requirement 6 agree.
+
+Nothing else changes: no product file, mini-requirement, task item or other proof item, and no
+builder re-run. The real-archive observed keys remain owed — no real Tatoeba or OEWN archive exists
+on this machine, and neither the proof nor this note claims one was read. Mission trade-off log:
+**R-26**.
 
 ## Source material
 

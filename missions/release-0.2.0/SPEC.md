@@ -187,7 +187,7 @@ python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
     --input <path.jsonl[.gz|.bz2]> --edition <simple|full> --dump-date <YYYY-MM-DD> --out <cache.sqlite> \
     [--words <wordlist.txt>] \
     [--tatoeba <sentences_CC0.tar.bz2|.tsv> --tatoeba-version <label>] \
-    [--oewn <english-wordnet-2026.zip|.json|.jsonl[.gz]> --oewn-version <label>] \
+    [--oewn <.json|.jsonl[.gz]> --oewn-version <label>] \
     [--min-example-words 4] [--max-example-words 15] [--batch 5000] \
     [--exclude-words <denylist.txt>] [--skip-bad-lines] [--allow-large-oewn] \
     [--progress-every 1000000]
@@ -287,7 +287,7 @@ A sentence is associated with word key `w` if and only if all three hold:
 2. Tokenising the sentence yields a token equal to `w`, where a token is a **maximal run of `str.isalnum()` characters**, and each token is compared after `str.casefold()`.
 3. The sentence's whitespace-token count is within the example-length bounds and it contains no denylisted token.
 
-No substring match, no stemming, no inflection table, no punctuation stripping beyond tokenisation. `Plants` associates with `plant` (casefold); `planted` does not. A multi-token entry (`kick the bucket`, `pos: phrase`) never receives a supplement sentence and falls through to `needs_agent_draft`; that limit is deliberate, recorded here, and carried to v0.3.0. The Tatoeba `external_id` must be a decimal integer string at build time (a non-numeric one is a bad line under the R-11 rules); OEWN's `external_id` is `<synset id>:<example ordinal>` so several examples of one synset can coexist.
+No substring match, no stemming, no inflection table, no punctuation stripping beyond tokenisation. `Plant` associates with `plant`; `Plants` associates with `plants` and not `plant` — casefolding is not stemming, so a plural is not the singular; `planted` associates with neither. A multi-token entry (`kick the bucket`, `pos: phrase`) never receives a supplement sentence and falls through to `needs_agent_draft`; that limit is deliberate, recorded here, and carried to v0.3.0. The Tatoeba `external_id` must be a decimal integer string at build time (a non-numeric one is a bad line under the R-11 rules); OEWN's `external_id` is `<synset id>:<example ordinal>` so several examples of one synset can coexist.
 
 **Why this rule and not a smarter one.** Any inflection- or semantics-aware match is a linguistic model, which is v0.3.0's ranking scope. An exact token is the only association v0.2.0 can defend: a sentence either contains the word or it does not, and the claim "this sentence illustrates this word" is then verifiable by a reader.
 
@@ -389,12 +389,19 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | R-23 | Low | **Date guard:** a real calendar date within `2000-01-01 … today (UTC)`, echoed in the summary and bound to the dump digest by the audit proof. Stronger upstream binding is impossible (the extraction carries no date) and is accepted. | resolve | §5.4, case 8 |
 | R-24 | Low | **Progress, summary and preflight:** `--progress-every`, one final summary line with counts, elapsed, peak RSS and index digest, plus a free-space preflight that prints both numbers. | resolve | §5.4 |
 | R-25 | High | **Replan: reword proof contract items 4 and 6 of `OPR.0.2.0.1` so both are re-runnable.** Item 4 — "`git check-ignore --no-index -q /tmp/vocabcard-elsewhere.sqlite` exits 1" — was unsatisfiable: git refuses a path outside the worktree with exit 128 and never consults the ignore rules for it, so the non-over-match is proved in-repo by `README.md` exiting 1 against `.cache/index.sqlite` exiting 0, with the 128 behaviour stated. Item 6 was a pre-commit assertion (`git diff --name-only` prints an empty list once the build is committed); it becomes the fixed range `git diff --name-only f1e0c1b..6f9adc9`, which names the three product files plus this slice's six framework bookkeeping writes and nothing else. No product file, mini-requirement or other proof item changes; the audit judged the build otherwise conformant. | resolve (replan) | §5.13, seed deviations; slice `OPR.0.2.0.1` `## Replan (R-25)`; loop `hacf-loop-01-preconditions.md` |
+| R-26 | High | **Replan: reword proof contract item 4 of `OPR.0.2.0.3` — and §5.7's identical sentence — to the outcome the exact-token rule actually produces, and drop the stale `.zip` from §5.4.** Item 4 — "`Plants` associates with `plant` and `planted` does not" — was unsatisfiable: `casefold("Plants")` is `plants`, not `plant`, and the rule is exact-token membership with no stemming (R-02, ADR-0016), so an independent build associates `Plant` with `plant`, `Plants` with `plants`, and `planted` with neither. §5.7 carried the same sentence and is reworded with it, so mission and slice cannot disagree. Separately, §5.4's usage line offered `english-wordnet-2026.zip`, a form R-14 and the slice's mini-requirement 6 never accepted (`.jsonl[.gz]` streamed, whole-document `.json` behind the 256 MiB check); the `.zip` is dropped. No product file, mini-requirement, task item or other proof item changes; the audit judged the build otherwise conformant. | resolve (replan) | §5.4, §5.7, seed deviations; slice `OPR.0.2.0.3` `## Replan (R-26)`; loop `hacf-loop-03-supplements.md` |
 
 **Seed deviations (replan R-25, 2026-12-31).**
 
 | Row | Slice | Seed field | From | To | Why |
 |---|---|---|---|---|---|
 | R-25 | OPR.0.2.0.1 | `## Proof contract` items 4 and 6 | item 4: an out-of-repo path exits 1; item 6: `git diff --name-only` (pre-commit) names exactly the three product files | item 4: in-repo negative control `README.md` exits 1, with the out-of-repo exit 128 stated; item 6: `git diff --name-only f1e0c1b..6f9adc9` names the three product files plus the six prescribed bookkeeping writes | Both seeds were unsatisfiable as written — git exits 128 for any path outside the worktree, and the pre-commit diff is empty after the commit; only an unfinished slice's seed changed |
+
+**Seed deviations (replan R-26, 2026-12-31).**
+
+| Row | Slice | Seed field | From | To | Why |
+|---|---|---|---|---|---|
+| R-26 | OPR.0.2.0.3 | `## Proof contract` item 4 | "`Plants` associates with `plant` and `planted` does not" | "`Plant` associates with `plant`; `Plants` associates with `plants` and not `plant`; `planted` associates with neither", the rest of the item unchanged | The seed was unsatisfiable as written — `casefold("Plants")` is `plants`, not `plant`, under exact-token membership with no stemming, and the code behaves exactly that way (independent build); only an unfinished slice's seed changed, and §5.4's stale `.zip` form is dropped in the same replan |
 
 **Carry-forwards recorded, not deferred silently:** multi-edition indices (R-08), build resume (R-11), phrase-word examples and inflection matching (R-02), pinning upstream archive digests in the download table, and a suitability ranker (R-13) — each names a later version, and v0.3.0 is the named owner of the first four.
 
@@ -418,6 +425,8 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 3. **`SPEC.md` §5.4** — `index_kaikki.py` gains `--download`, and the "no network" negative constraint is narrowed to "the build path opens no socket".
 4. **`SPEC.md` §5.3 / `DATA_ATTRIBUTION.md`** — kaikki.org is recorded as CC-BY-SA 4.0 by provenance, the person's exception, with the row id.
 5. **`SPEC.md` §8** — the v0.2.0 metric is split: provenance completeness (enforced) and the licence-cleared end-to-end check (enforced through `VOCABCARD_PROOF=1`).
+6. **Slice `03-supplements` / `SPEC.md` §5.7 (D3, audit of `OPR.0.2.0.3`)** — the Tatoeba reader keeps only `eng` lines; one sentence naming that language filter is owed to the text. The code is correct; the slice does not say so.
+7. **`SPEC.md` §5.7 and R-14 (D7, observation, audit of `OPR.0.2.0.3`)** — the 256 MiB guard also fires on the streaming `.jsonl[.gz]` path, though R-14 bounds only the whole-document `.json` path. Harmless; state the wider firing the next time the bound is edited.
 
 ## 6. Negative Constraints
 
