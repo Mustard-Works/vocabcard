@@ -10,7 +10,7 @@ intent: "Declare every linted path's licence and copyright, and state the attrib
 depends_on: [OPR.0.1.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: audit_failed
+hacf_status: executed
 node_id: reuse_licensing
 parent: vocabcard
 hacf_touches: [LICENSE, LICENSES/, REUSE.toml, DATA_ATTRIBUTION.md]
@@ -62,12 +62,12 @@ US1
 
 ## Proof contract
 
-- [ ] The licence gate is `uvx --from 'reuse[charset-normalizer]' reuse lint` at the repository root, and it passes when the SUMMARY reads `Bad licenses: 0`, `Deprecated licenses: 0`, `Licenses without file extension: 0`, `Missing licenses: 0`, `Read errors: 0`, `Invalid SPDX License Expressions: 0`, `Files with copyright information` and `Files with license information` each equal the linted file count (236 / 236 at the build under audit, `fadb60c`), and its only non-zero line is `Unused licenses:` naming texts drawn from the allow-list `CC-BY-4.0`, `CC0-1.0`, `CC-BY-SA-4.0` — the three reserved for OEWN, Tatoeba and deck data that no v0.1.0 file may consume; reuse 6.3.0 exits 1 on an unused text, so that exit 1 is the expected outcome. Any other unused licence text, any other failing criterion, or any file missing either SPDX field fails the gate. The proof records reuse **6.3.0** and the exact command.
-- [ ] Every `[[annotations]]` block in `REUSE.toml` has both SPDX fields; `reuse lint` shows zero unlicensed and zero ambiguous.
-- [ ] `LICENSES/` holds five texts; `LICENSE` is MIT.
-- [ ] `REUSE.toml` names `.agents/schemas/openrig/**` Apache-2.0 with `Copyright 2026 Mike Schwarz`.
-- [ ] `DATA_ATTRIBUTION.md` lists Wiktionary (CC-BY-SA 4.0), OEWN (CC BY 4.0, plus Princeton WordNet), Tatoeba (CC0 1.0), each with URL and read date, and states the dumps are never committed.
-- [ ] The reserved `examples/**` block is CC-BY-SA 4.0 and holds no file in v0.1.0.
+- [x] The licence gate is `uvx --from 'reuse[charset-normalizer]' reuse lint` at the repository root, and it passes when the SUMMARY reads `Bad licenses: 0`, `Deprecated licenses: 0`, `Licenses without file extension: 0`, `Missing licenses: 0`, `Read errors: 0`, `Invalid SPDX License Expressions: 0`, `Files with copyright information` and `Files with license information` each equal the linted file count (236 / 236 at the build under audit, `fadb60c`), and its only non-zero line is `Unused licenses:` naming texts drawn from the allow-list `CC-BY-4.0`, `CC0-1.0`, `CC-BY-SA-4.0` — the three reserved for OEWN, Tatoeba and deck data that no v0.1.0 file may consume; reuse 6.3.0 exits 1 on an unused text, so that exit 1 is the expected outcome. Any other unused licence text, any other failing criterion, or any file missing either SPDX field fails the gate. The proof records reuse **6.3.0** and the exact command.
+- [x] Every `[[annotations]]` block in `REUSE.toml` has both SPDX fields; `reuse lint` shows zero unlicensed and zero ambiguous.
+- [x] `LICENSES/` holds five texts; `LICENSE` is MIT.
+- [x] `REUSE.toml` names `.agents/schemas/openrig/**` Apache-2.0 with `Copyright 2026 Mike Schwarz`.
+- [x] `DATA_ATTRIBUTION.md` lists Wiktionary (CC-BY-SA 4.0), OEWN (CC BY 4.0, plus Princeton WordNet), Tatoeba (CC0 1.0), each with URL and read date, and states the dumps are never committed.
+- [x] The reserved `examples/**` block is CC-BY-SA 4.0 and holds no file in v0.1.0.
 
 ## Replan (R-21, 2026-12-31)
 
