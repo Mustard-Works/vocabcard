@@ -2,7 +2,7 @@
 id: OPR.0.1.0.3
 slice: 03-plugin-manifests
 mission: release-0.1.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Make the repository load as a Claude Code plugin, gated by the strict m
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: plugin_manifests
 parent: vocabcard
 hacf_touches: [".claude-plugin/marketplace.json", plugins/vocabcard/.claude-plugin/plugin.json]

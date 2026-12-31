@@ -74,6 +74,7 @@ python3 .agents/scripts/hypergraph_updater.py --from-diff 5588258 --apply --slic
 
 No C1 artifact yet. This round's evidence is the validator run recorded above; the slice's `qa`
 artifact is the audit's, written with `hyper_spec.py proof` when the slice is judged.
+- proof/01-qa.md - qa PASS: claude 2.1.358 plugin validate --strict exits 0 on both manifests (ICON_MISSING is a plugin-directory warning the tool says does not change the result); json.tool, uv sync --locked, ruff check and ruff format --check exit 0; reuse exits 1 by contract with only the three allow-listed unused texts and 239/239 files carrying both SPDX fields.
 
 ## Residue / caveats
 
