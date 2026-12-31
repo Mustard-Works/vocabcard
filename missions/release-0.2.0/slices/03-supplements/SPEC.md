@@ -10,7 +10,7 @@ intent: "Add the two optional example sources to index_kaikki.py: a token-exact 
 depends_on: [OPR.0.2.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -47,12 +47,12 @@ US6
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Add the `examples` table and the `words`-first build order; wire the two new flags and the version requirement.
-- [ ] Implement the tokeniser and the association rule once, and use it for matching and for the denylist.
-- [ ] Write the Tatoeba reader (tar.bz2 and .tsv), streaming and bounded.
-- [ ] Write the OEWN reader (.jsonl[.gz] streaming, .json size guard) and the `<synset>:<ordinal>` id form.
-- [ ] Write the per-source `sources` row and its `params_json` contribution, including the OEWN two-party attribution.
-- [ ] Write cases 11, 12 and 14 in `tests/test_fetch_word.py`, plus the two-supplement build assertion.
+- [x] Add the `examples` table and the `words`-first build order; wire the two new flags and the version requirement.
+- [x] Implement the tokeniser and the association rule once, and use it for matching and for the denylist.
+- [x] Write the Tatoeba reader (tar.bz2 and .tsv), streaming and bounded.
+- [x] Write the OEWN reader (.jsonl[.gz] streaming, .json size guard) and the `<synset>:<ordinal>` id form.
+- [x] Write the per-source `sources` row and its `params_json` contribution, including the OEWN two-party attribution.
+- [x] Write cases 11, 12 and 14 in `tests/test_fetch_word.py`, plus the two-supplement build assertion.
 
 ## 4. The Negative Space (Constraints)
 

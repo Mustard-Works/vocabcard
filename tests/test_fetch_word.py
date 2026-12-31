@@ -3,8 +3,10 @@
 Every case writes its own dump in ``tmp_path`` and runs the builder as a
 process, asserting exit codes, stream contents and the published SQLite rows.
 Case numbers are mission SPEC 5.8's. The fetch-side halves of cases 6, 9 and 15
-need ``fetch_word.py`` and arrive with slice ``OPR.0.2.0.5``; case 15's example
-sets need the supplement readers and arrive with slice ``OPR.0.2.0.3``.
+need ``fetch_word.py`` and arrive with slice ``OPR.0.2.0.5``. Cases 11, 12 and
+14 and the supplement identity rows arrive with slice ``OPR.0.2.0.3``; their
+fixtures are synthetic because no real Tatoeba or OEWN archive is on this
+machine, so the real archives' key layout is owed to the proof.
 """
 
 from __future__ import annotations
@@ -14,11 +16,13 @@ import datetime
 import fcntl
 import gzip
 import hashlib
+import io
 import json
 import os
 import sqlite3
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 from typing import Any
 
@@ -99,6 +103,41 @@ def table_rows(db: Path, table: str, order: str) -> list[dict[str, Any]]:
 def partial_files(directory: Path) -> list[str]:
     """Return the names of any partial database left in a directory."""
     return sorted(item.name for item in directory.iterdir() if item.name.endswith(".partial"))
+
+
+def write_tatoeba(path: Path, lines: list[tuple[str, str, str]]) -> Path:
+    """Write one tab-separated Tatoeba sentence file."""
+    path.write_text(
+        "".join(f"{sentence_id}\t{language}\t{text}\n" for sentence_id, language, text in lines),
+        encoding="utf-8",
+    )
+    return path
+
+
+def write_tatoeba_archive(path: Path, lines: list[tuple[str, str, str]]) -> Path:
+    """Write a bzip2 tar holding one ``sentences.csv`` member, as Tatoeba ships it."""
+    payload = "".join(
+        f"{sentence_id}\t{language}\t{text}\n" for sentence_id, language, text in lines
+    ).encode("utf-8")
+    with tarfile.open(path, "w:bz2") as archive:
+        info = tarfile.TarInfo("sentences_CC0/sentences.csv")
+        info.size = len(payload)
+        archive.addfile(info, io.BytesIO(payload))
+    return path
+
+
+def write_oewn_jsonl(path: Path, records: list[dict[str, Any]]) -> Path:
+    """Write one synset record per line, as the OEWN JSONL export does."""
+    path.write_text("".join(json.dumps(record) + "\n" for record in records), encoding="utf-8")
+    return path
+
+
+def oewn_example_rows(db: Path) -> list[tuple[Any, ...]]:
+    """Return every OEWN example row in insertion order."""
+    return query(
+        db,
+        "SELECT word, external_id, text FROM examples WHERE source = 'oewn' ORDER BY id",
+    )
 
 
 def test_build_case_01_three_entries_index_casefolded_keys_in_order(tmp_path: Path) -> None:
@@ -502,3 +541,300 @@ def test_build_skips_hard_redirect_markers_but_fails_on_other_wordless_lines(
     assert failed.returncode == 1
     assert f"{damaged}:2: no word" in failed.stderr
     assert not damaged_out.exists()
+
+
+def test_supplement_case_11_exact_token_association(tmp_path: Path) -> None:
+    """Case 11: only the exact casefolded token associates, never a stem or a phrase key."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry("plant", "noun", [sense("A living organism.")]),
+            entry("kick the bucket", "phrase", [sense("To die.")]),
+        ],
+    )
+    tatoeba = write_tatoeba(
+        tmp_path / "sentences.tsv",
+        [
+            ("1", "eng", "Plant trees in the garden."),
+            ("2", "eng", "They planted trees yesterday."),
+            ("3", "eng", "Plants need light and water."),
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(
+        source, out, "--tatoeba", str(tatoeba), "--tatoeba-version", "tatoeba-2026-01"
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert query(out, "SELECT word, source, external_id, text FROM examples ORDER BY id") == [
+        ("plant", "tatoeba", "1", "Plant trees in the garden.")
+    ]
+    # ``planted`` and the plural ``plants`` are different tokens; no stemming is
+    # allowed, so neither associates with ``plant`` (mission 5.7).
+    assert query(out, "SELECT COUNT(*) FROM examples WHERE text LIKE '%planted%'") == [(0,)]
+    assert query(out, "SELECT COUNT(*) FROM examples WHERE text LIKE 'Plants%'") == [(0,)]
+    # A multi-token phrase is not in ``words``, so it can never receive a sentence.
+    assert query(out, "SELECT COUNT(*) FROM words WHERE key = 'kick the bucket'") == [(0,)]
+    assert query(out, "SELECT COUNT(*) FROM examples WHERE word = 'kick the bucket'") == [(0,)]
+    assert "examples[tatoeba]=1" in result.stderr
+
+
+def test_supplement_tatoeba_tar_bz2_streams_like_tsv(tmp_path: Path) -> None:
+    """The bzip2 tar export is read from its ``sentences.csv`` member."""
+    lines = [
+        ("1", "eng", "Plant trees in the garden."),
+        ("2", "fra", "Plante des arbres."),
+    ]
+    tsv = write_tatoeba(tmp_path / "sentences.tsv", lines)
+    archive = write_tatoeba_archive(tmp_path / "sentences_CC0.tar.bz2", lines)
+
+    tsv_out = tmp_path / "tsv.sqlite"
+    archive_out = tmp_path / "archive.sqlite"
+    dump = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    for source, out in ((tsv, tsv_out), (archive, archive_out)):
+        result = run_builder(
+            dump, out, "--tatoeba", str(source), "--tatoeba-version", "tatoeba-2026-01"
+        )
+        assert result.returncode == 0, result.stderr
+
+    assert table_rows(tsv_out, "examples", "id") == table_rows(archive_out, "examples", "id")
+    assert len(table_rows(archive_out, "examples", "id")) == 1
+
+
+def test_supplement_case_12_exclude_words_denylist(tmp_path: Path) -> None:
+    """Case 12: a denylisted or too-short sentence is not indexed, and the denylist is recorded."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    denylist = tmp_path / "deny.txt"
+    denylist.write_text("damn\n", encoding="utf-8")
+    tatoeba = write_tatoeba(
+        tmp_path / "sentences.tsv",
+        [
+            ("1", "eng", "Plant that damn tree today."),
+            ("2", "eng", "Plant a tree."),
+            ("3", "eng", "Plant the tree in spring."),
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(
+        source,
+        out,
+        "--tatoeba",
+        str(tatoeba),
+        "--tatoeba-version",
+        "tatoeba-2026-01",
+        "--exclude-words",
+        str(denylist),
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert query(out, "SELECT external_id FROM examples ORDER BY id") == [("3",)]
+    params = json.loads(
+        query(out, "SELECT params_json FROM sources WHERE source = 'tatoeba'")[0][0]
+    )
+    assert params["exclude_words"] == str(denylist)
+    assert params["exclude_words_sha256"] == hashlib.sha256(denylist.read_bytes()).hexdigest()
+
+
+def test_supplement_case_14_version_labels_are_required(tmp_path: Path) -> None:
+    """Case 14: either supplement without its version label exits 2 naming the flag."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    tatoeba = write_tatoeba(tmp_path / "sentences.tsv", [("1", "eng", "Plant a tree today.")])
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl", [{"id": "oewn-1-n", "examples": [{"text": "A plant grows."}]}]
+    )
+
+    out = tmp_path / "tatoeba.sqlite"
+    result = run_builder(source, out, "--tatoeba", str(tatoeba))
+    assert result.returncode == 2
+    assert "--tatoeba-version" in result.stderr
+    assert not out.exists()
+
+    out = tmp_path / "oewn.sqlite"
+    result = run_builder(source, out, "--oewn", str(oewn))
+    assert result.returncode == 2
+    assert "--oewn-version" in result.stderr
+    assert not out.exists()
+
+
+def test_oewn_jsonl_streams_and_numbers_each_example(tmp_path: Path) -> None:
+    """OEWN's ``<synset>:<ordinal>`` id keeps several examples of one synset apart."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl",
+        [
+            {
+                "id": "oewn-0001-n",
+                "examples": [
+                    {"text": "The plant grows in soil."},
+                    {"text": "Plant cells divide quickly."},
+                ],
+            },
+            {"id": "oewn-0002-n", "examples": []},
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [
+        ("plant", "oewn-0001-n:0", "The plant grows in soil."),
+        ("plant", "oewn-0001-n:1", "Plant cells divide quickly."),
+    ]
+    source_row = query(
+        out, "SELECT version, license, attribution FROM sources WHERE source = 'oewn'"
+    )[0]
+    assert source_row[0] == "2026"
+    assert source_row[1] == "CC-BY-4.0"
+    assert "Open English WordNet" in source_row[2]
+    assert "Princeton WordNet" in source_row[2]
+    assert "examples[oewn]=2" in result.stderr
+
+
+def test_oewn_json_document_is_read_after_the_size_check(tmp_path: Path) -> None:
+    """A whole ``.json`` array is accepted, and ``--allow-large-oewn`` is recorded."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    document = json.dumps(
+        [{"id": "oewn-0001-n", "examples": [{"text": "The plant grows quickly."}]}]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(document, encoding="utf-8")
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(
+        source,
+        out,
+        "--oewn",
+        str(oewn),
+        "--oewn-version",
+        "2026",
+        "--allow-large-oewn",
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [("plant", "oewn-0001-n:0", "The plant grows quickly.")]
+    params = json.loads(query(out, "SELECT params_json FROM sources WHERE source = 'oewn'")[0][0])
+    assert params["allow_large_oewn"] is True
+
+
+def test_supplement_skip_bad_lines_counts_a_non_numeric_tatoeba_id(tmp_path: Path) -> None:
+    """A non-numeric Tatoeba id is a bad line: default exit 1, skipped with the flag."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    tatoeba = write_tatoeba(
+        tmp_path / "sentences.tsv",
+        [("abc", "eng", "Plant trees in the garden.")],
+    )
+    strict = tmp_path / "strict.sqlite"
+    result = run_builder(
+        source, strict, "--tatoeba", str(tatoeba), "--tatoeba-version", "tatoeba-2026-01"
+    )
+    assert result.returncode == 1
+    assert "non-numeric sentence id" in result.stderr
+    assert not strict.exists()
+
+    out = tmp_path / "index.sqlite"
+    result = run_builder(
+        source,
+        out,
+        "--tatoeba",
+        str(tatoeba),
+        "--tatoeba-version",
+        "tatoeba-2026-01",
+        "--skip-bad-lines",
+    )
+    assert result.returncode == 0, result.stderr
+    assert "skipped_lines=1" in result.stderr
+    assert query(out, "SELECT COUNT(*) FROM examples") == [(0,)]
+    params = json.loads(
+        query(out, "SELECT params_json FROM sources WHERE source = 'tatoeba'")[0][0]
+    )
+    assert params["skipped_lines"] == 1
+
+
+def test_supplement_both_sources_write_identity_rows(tmp_path: Path) -> None:
+    """A build with both supplements writes one identity row each and keeps their examples."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry("plant", "noun", [sense("A living organism.")]),
+            entry("water", "noun", [sense("A clear liquid.")]),
+        ],
+    )
+    tatoeba = write_tatoeba(tmp_path / "sentences.tsv", [("1", "eng", "Plant the seeds today.")])
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl",
+        [{"id": "oewn-0009-n", "examples": [{"text": "Water flows downhill quickly."}]}],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(
+        source,
+        out,
+        "--tatoeba",
+        str(tatoeba),
+        "--tatoeba-version",
+        "tatoeba-2026-01",
+        "--oewn",
+        str(oewn),
+        "--oewn-version",
+        "2026",
+    )
+
+    assert result.returncode == 0, result.stderr
+    sources = {
+        row[0]: row
+        for row in query(
+            out, "SELECT source, version, license, attribution, origin, sha256, bytes FROM sources"
+        )
+    }
+    assert set(sources) == {"kaikki", "tatoeba", "oewn"}
+    for source_name, version, license, path in (
+        ("tatoeba", "tatoeba-2026-01", "CC0-1.0", tatoeba),
+        ("oewn", "2026", "CC-BY-4.0", oewn),
+    ):
+        _, stored_version, stored_license, attribution, origin, digest, size = sources[source_name]
+        assert (stored_version, stored_license) == (version, license)
+        assert (origin, digest, size) == (
+            str(path),
+            hashlib.sha256(path.read_bytes()).hexdigest(),
+            path.stat().st_size,
+        )
+        assert attribution != ""
+    assert "Open English WordNet" in sources["oewn"][3]
+    assert "Princeton WordNet" in sources["oewn"][3]
+    assert query(out, "SELECT word, source FROM examples ORDER BY word") == [
+        ("plant", "tatoeba"),
+        ("water", "oewn"),
+    ]
+    assert "examples[tatoeba]=1" in result.stderr
+    assert "examples[oewn]=1" in result.stderr
+
+
+def test_supplement_absent_leaves_the_examples_table_empty(tmp_path: Path) -> None:
+    """A dump-only build exits 0, writes one source row and indexes no example."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out)
+
+    assert result.returncode == 0, result.stderr
+    assert "examples[tatoeba]=0" in result.stderr
+    assert "examples[oewn]=0" in result.stderr
+    assert query(out, "SELECT COUNT(*) FROM examples") == [(0,)]
+    assert query(out, "SELECT source FROM sources") == [("kaikki",)]

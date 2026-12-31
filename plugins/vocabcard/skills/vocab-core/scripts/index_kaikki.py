@@ -4,15 +4,20 @@ Usage::
 
     python3 index_kaikki.py --input <dump.jsonl[.gz|.bz2]> --edition <simple|full>
         --dump-date <YYYY-MM-DD> --out <index.sqlite> [--words <wordlist.txt>]
+        [--tatoeba <sentences.tar.bz2|.tsv> --tatoeba-version <label>]
+        [--oewn <export.jsonl[.gz]|.json> --oewn-version <label>]
         [--min-example-words 4] [--max-example-words 15] [--batch 5000]
+        [--exclude-words <denylist.txt>] [--allow-large-oewn]
         [--skip-bad-lines] [--progress-every 1000000]
 
 One streamed pass over the input yields one ``senses`` row per gloss-bearing
-sense and one ``words`` row per single-token lookup key. The index is built in
-a unique partial file beside ``--out``, committed in batches, and published
-with ``os.replace`` while an exclusive lock is held. Compression is sniffed
-from the first bytes, never from the suffix. Exit codes: 0 built, 1 an input,
-parse, lock or database failure, 2 a usage error.
+sense and one ``words`` row per single-token lookup key. Each optional
+supplement is then streamed after ``words`` is populated, so association is
+tested against the database rather than a Python set of every word. The index
+is built in a unique partial file beside ``--out``, committed in batches, and
+published with ``os.replace`` while an exclusive lock is held. Compression is
+sniffed from the first bytes, never from the suffix. Exit codes: 0 built, 1 an
+input, parse, lock or database failure, 2 a usage error.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ import resource
 import shutil
 import sqlite3
 import sys
+import tarfile
 import tempfile
 import time
 from collections.abc import Iterator, Sequence
@@ -43,11 +49,27 @@ from typing import Any, BinaryIO
 KAIKKI_LICENSE = "CC-BY-SA-4.0"
 KAIKKI_ATTRIBUTION = "Wiktionary contributors (CC BY-SA 4.0), extracted by kaikki.org"
 
+# The two supplement licences are recorded in DATA_ATTRIBUTION.md and were part
+# of the mission's licence answers; the OEWN string names both parties the
+# file's obligation requires (R-06), and nothing here infers either from a path.
+TATOEBA_LICENSE = "CC0-1.0"
+TATOEBA_ATTRIBUTION = "Tatoeba contributors (CC0 1.0, courtesy credit)"
+OEWN_LICENSE = "CC-BY-4.0"
+OEWN_ATTRIBUTION = (
+    "Open English WordNet team and Princeton WordNet"
+    " (CC BY 4.0; Princeton WordNet data under the WordNet License)"
+)
+
 EDITION_LABELS = {"simple": "simple-enwiktionary", "full": "enwiktionary"}
 INDEX_USER_VERSION = 1
 MIB = 1024 * 1024
 MIN_DUMP_DATE = datetime.date(2000, 1, 1)
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
+DECIMAL_PATTERN = re.compile(r"[0-9]+")
+OEWN_JSON_LIMIT = 256 * MIB
+OEWN_ALLOWED_LIMIT = 1024 * MIB
+TATOEBA_MEMBER_SUFFIXES = (".csv", ".tsv")
+TATOEBA_LANGUAGE = "eng"
 
 SCHEMA_SQL = """
 CREATE TABLE sources (
@@ -108,6 +130,10 @@ class BuildError(Exception):
     """A failure that ends the build with exit code 1 and one stderr line."""
 
 
+class UsageError(Exception):
+    """A failure that ends the run with exit code 2 and one stderr line."""
+
+
 def emit(message: str) -> None:
     """Write one diagnostic line to stderr under the script's name."""
     sys.stderr.write(f"index_kaikki.py: {message}\n")
@@ -137,6 +163,21 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dump-date", required=True, help="the dump's date, YYYY-MM-DD")
     parser.add_argument("--out", required=True, help="index database to publish")
     parser.add_argument("--words", help="word list; keep only senses whose key is listed")
+    parser.add_argument("--tatoeba", help="Tatoeba CC0 sentences: a .tar.bz2 export or a .tsv file")
+    parser.add_argument("--tatoeba-version", help="the required version label for --tatoeba (R-17)")
+    parser.add_argument(
+        "--oewn", help="Open English WordNet export: .jsonl[.gz] or a whole .json document"
+    )
+    parser.add_argument("--oewn-version", help="the required version label for --oewn (R-17)")
+    parser.add_argument(
+        "--exclude-words",
+        help="denylist file; a supplement sentence carrying one of its tokens is not indexed",
+    )
+    parser.add_argument(
+        "--allow-large-oewn",
+        action="store_true",
+        help="accept an OEWN .json document over 256 MiB, up to 1 GiB (R-14)",
+    )
     parser.add_argument("--min-example-words", type=int, default=4, help="example lower bound")
     parser.add_argument("--max-example-words", type=int, default=15, help="example upper bound")
     parser.add_argument("--batch", type=positive_int, default=5000, help="rows per transaction")
@@ -163,6 +204,14 @@ def resolve_dump_date(text: str, parser: argparse.ArgumentParser) -> str:
             f"--dump-date {text} is outside {MIN_DUMP_DATE.isoformat()}..{today.isoformat()}"
         )
     return value.isoformat()
+
+
+def validate_supplement_labels(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
+    """End the run as a usage error when a supplement arrives without its label."""
+    if args.tatoeba is not None and args.tatoeba_version is None:
+        parser.error("--tatoeba requires --tatoeba-version")
+    if args.oewn is not None and args.oewn_version is None:
+        parser.error("--oewn requires --oewn-version")
 
 
 def sha256_file(path: Path) -> str:
@@ -208,6 +257,75 @@ def load_word_filter(words: str | None) -> tuple[set[str] | None, str | None]:
     keys = {line.strip().casefold() for line in text.splitlines()}
     keys.discard("")
     return keys, digest
+
+
+def tokenize(text: str) -> list[str]:
+    """Return the casefolded maximal ``str.isalnum()`` runs of one text.
+
+    Mission section 5.7 defines a token as a maximal run of ``str.isalnum()``
+    characters compared after ``str.casefold()``. This is the one tokeniser:
+    sentence association, the denylist and both supplement readers use it.
+    """
+    tokens: list[str] = []
+    current: list[str] = []
+    for character in text:
+        if character.isalnum():
+            current.append(character)
+            continue
+        if current:
+            tokens.append("".join(current).casefold())
+            current = []
+    if current:
+        tokens.append("".join(current).casefold())
+    return tokens
+
+
+def sentence_tokens(
+    text: str, denylist: frozenset[str], min_words: int, max_words: int
+) -> list[str] | None:
+    """Return a sentence's tokens when it is indexable, else ``None``.
+
+    A supplement sentence is indexable only when its whitespace-token count is
+    within the example bounds and it contains no denylisted token (R-02, R-13).
+    """
+    if not min_words <= len(text.split()) <= max_words:
+        return None
+    tokens = tokenize(text)
+    if denylist.intersection(tokens):
+        return None
+    return tokens
+
+
+def load_denylist(denylist: str | None) -> tuple[frozenset[str], str | None]:
+    """Return the casefolded denylist tokens and the file's SHA-256."""
+    if denylist is None:
+        return frozenset(), None
+    path = Path(denylist)
+    try:
+        digest = sha256_file(path)
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise BuildError(f"{denylist}: {exc.strerror or exc}") from exc
+    tokens = {line.strip().casefold() for line in text.splitlines()}
+    tokens.discard("")
+    return frozenset(tokens), digest
+
+
+class WordIndex:
+    """Membership test against the ``words`` table, without holding every key."""
+
+    def __init__(self, connection: sqlite3.Connection) -> None:
+        """Hold the connection and a cursor for the membership query."""
+        self._cursor = connection.cursor()
+
+    def __contains__(self, key: str) -> bool:
+        """Return whether the build's ``words`` table carries one key."""
+        row = self._cursor.execute("SELECT 1 FROM words WHERE key = ?", (key,)).fetchone()
+        return row is not None
+
+    def close(self) -> None:
+        """Close the membership cursor."""
+        self._cursor.close()
 
 
 def integer_or_none(value: Any) -> int | None:
@@ -384,6 +502,39 @@ class IndexWriter:
         self._pending.clear()
 
 
+class ExampleWriter:
+    """Insert supplement example rows in ``--batch``-sized transactions."""
+
+    def __init__(self, connection: sqlite3.Connection, batch: int) -> None:
+        """Hold the connection and the transaction size."""
+        self._connection = connection
+        self._batch = batch
+        self._pending: list[tuple[str, str, str, str, str]] = []
+
+    def add(self, word: str, source: str, external_id: str, text: str, license: str) -> None:
+        """Queue one example row and commit when the batch is full."""
+        self._pending.append((word, source, external_id, text, license))
+        if len(self._pending) >= self._batch:
+            self.flush()
+
+    def flush(self) -> None:
+        """Commit every pending example row in one transaction."""
+        if not self._pending:
+            return
+        self._connection.execute("BEGIN IMMEDIATE")
+        try:
+            self._connection.executemany(
+                "INSERT OR IGNORE INTO examples (word, source, external_id, text, license)"
+                " VALUES (?, ?, ?, ?, ?)",
+                self._pending,
+            )
+        except sqlite3.Error:
+            self._connection.execute("ROLLBACK")
+            raise
+        self._connection.execute("COMMIT")
+        self._pending.clear()
+
+
 def create_schema(connection: sqlite3.Connection) -> None:
     """Create the v1 tables and pin the pragmas the index contract names."""
     connection.execute(f"PRAGMA user_version = {INDEX_USER_VERSION}")
@@ -396,17 +547,23 @@ def build_params(
     args: argparse.Namespace,
     edition_label: str,
     filter_digest: str | None,
+    denylist_digest: str | None,
     skipped_lines: int,
 ) -> str:
     """Return the canonical JSON of the resolved build parameters."""
     params = {
+        "allow_large_oewn": bool(args.allow_large_oewn),
         "batch": args.batch,
         "edition": edition_label,
+        "exclude_words": args.exclude_words,
+        "exclude_words_sha256": denylist_digest,
         "filter_sha256": filter_digest,
         "max_example_words": args.max_example_words,
         "min_example_words": args.min_example_words,
+        "oewn_version": args.oewn_version,
         "skip_bad_lines": bool(args.skip_bad_lines),
         "skipped_lines": skipped_lines,
+        "tatoeba_version": args.tatoeba_version,
         "user_version": INDEX_USER_VERSION,
     }
     return json.dumps(params, sort_keys=True)
@@ -437,6 +594,259 @@ def stream_pass(
             emit(f"progress lines={lineno} senses={counts['senses']}")
     writer.flush()
     return counts
+
+
+def open_gzip_or_plain(path: Path) -> BinaryIO:
+    """Open a file for binary reading, decompressing gzip by content."""
+    if sniff_compression(path) == "gzip":
+        return gzip.open(path, "rb")
+    return path.open("rb")
+
+
+def _iter_tatoeba_lines(
+    handle: BinaryIO, label: str, skip_bad_lines: bool
+) -> Iterator[tuple[int, str, str] | None]:
+    """Yield the English sentences of one tab-separated Tatoeba stream."""
+    for lineno, raw in enumerate(handle, 1):
+        fields: list[str] = []
+        reason: str | None = None
+        try:
+            line = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            reason = f"not UTF-8 ({exc.reason})"
+        else:
+            fields = line.rstrip("\r\n").split("\t", 2)
+            if len(fields) != 3:
+                reason = "not id<TAB>lang<TAB>text"
+            elif not DECIMAL_PATTERN.fullmatch(fields[0]):
+                reason = "non-numeric sentence id"
+        if reason is not None:
+            if not skip_bad_lines:
+                raise BuildError(f"{label}:{lineno}: {reason}")
+            yield None
+            continue
+        sentence_id, language, text = fields
+        if language != TATOEBA_LANGUAGE:
+            continue
+        yield lineno, sentence_id, text
+
+
+def iter_tatoeba_sentences(
+    path: Path, label: str, skip_bad_lines: bool
+) -> Iterator[tuple[int, str, str] | None]:
+    """Yield English sentences from a Tatoeba ``.tar.bz2`` export or ``.tsv`` file.
+
+    The CC0 export is a bzip2 tar holding ``sentences.csv``; each line is
+    ``id<TAB>lang<TAB>text``. A plain ``.tsv`` file with the same layout is read
+    directly, and compression is sniffed from the first bytes. A line that is
+    not three tab-separated fields, or whose id is not decimal, is a bad line
+    under R-11. A sentence in another language is skipped, because the index
+    holds English word keys.
+    """
+    try:
+        with path.open("rb") as probe:
+            head = probe.read(3)
+    except OSError as exc:
+        raise BuildError(f"{label}: {exc.strerror or exc}") from exc
+    if head == b"BZh":
+        try:
+            archive = tarfile.open(path, mode="r|bz2")
+        except (tarfile.TarError, OSError) as exc:
+            raise BuildError(f"{label}: {exc}") from exc
+        found = False
+        try:
+            with archive:
+                for member in archive:
+                    if not member.isfile() or not member.name.endswith(TATOEBA_MEMBER_SUFFIXES):
+                        continue
+                    found = True
+                    handle = archive.extractfile(member)
+                    if handle is None:
+                        continue
+                    with handle:
+                        yield from _iter_tatoeba_lines(
+                            handle, f"{label}:{member.name}", skip_bad_lines
+                        )
+        except tarfile.TarError as exc:
+            raise BuildError(f"{label}: {exc}") from exc
+        if not found:
+            raise BuildError(f"{label}: no sentences.csv or .tsv member")
+        return
+    try:
+        handle = path.open("rb")
+    except OSError as exc:
+        raise BuildError(f"{label}: {exc.strerror or exc}") from exc
+    with handle:
+        yield from _iter_tatoeba_lines(handle, label, skip_bad_lines)
+
+
+def _first_content_byte(path: Path) -> bytes:
+    """Return the first non-whitespace byte of a file, decompressing gzip."""
+    with open_gzip_or_plain(path) as handle:
+        while True:
+            chunk = handle.read(1)
+            if not chunk:
+                return b""
+            if not chunk.isspace():
+                return chunk
+
+
+def oewn_example_rows(record: Any) -> list[tuple[str, int, str]] | None:
+    """Return ``(synset, ordinal, text)`` triples of one OEWN record, or ``None``.
+
+    A synset record is a JSON object carrying a string ``id`` and an optional
+    ``examples`` list. Each example is the WN example object with a ``text``
+    string; a bare string is accepted as the same value. The ordinal is the
+    example's position in the record's own list, so several examples of one
+    synset coexist (R-19).
+    """
+    if not isinstance(record, dict):
+        return None
+    synset = record.get("id")
+    if not isinstance(synset, str) or not synset:
+        return None
+    examples = record.get("examples", [])
+    if examples is None:
+        return []
+    if not isinstance(examples, list):
+        return None
+    rows: list[tuple[str, int, str]] = []
+    for ordinal, example in enumerate(examples):
+        if isinstance(example, str):
+            text = example
+        elif isinstance(example, dict) and isinstance(example.get("text"), str):
+            text = example["text"]
+        else:
+            continue
+        rows.append((synset, ordinal, text))
+    return rows
+
+
+def iter_oewn_examples(
+    path: Path, label: str, allow_large: bool, skip_bad_lines: bool
+) -> Iterator[tuple[str, int, str] | None]:
+    """Yield the examples of one Open English WordNet export.
+
+    A ``.jsonl[.gz]`` stream carries one synset record per line. A whole
+    ``.json`` document (its first non-whitespace byte is ``[``) is loaded only
+    after a size check: over 256 MiB it is refused as a usage error unless
+    ``allow_large`` raises the bound to 1 GiB (R-14). The checked size is the
+    file's bytes as delivered, the same measure ``sources.bytes`` records. A
+    malformed JSONL line is a bad line under R-11.
+    """
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        raise BuildError(f"{label}: {exc.strerror or exc}") from exc
+    limit = OEWN_ALLOWED_LIMIT if allow_large else OEWN_JSON_LIMIT
+    if size > limit:
+        raise UsageError(
+            f"{label}: {size} bytes exceeds the {limit}-byte limit;"
+            " pass --allow-large-oewn to accept it"
+        )
+    if _first_content_byte(path) == b"[":
+        try:
+            with open_gzip_or_plain(path) as handle:
+                document = json.load(handle)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise BuildError(f"{label}: {exc}") from exc
+        if not isinstance(document, list):
+            raise BuildError(f"{label}: not a JSON array of synsets")
+        for position, record in enumerate(document, 1):
+            rows = oewn_example_rows(record)
+            if rows is None:
+                raise BuildError(f"{label}: record {position} is not a synset object")
+            yield from rows
+        return
+    try:
+        handle = open_gzip_or_plain(path)
+    except OSError as exc:
+        raise BuildError(f"{label}: {exc.strerror or exc}") from exc
+    with handle:
+        for lineno, raw in enumerate(handle, 1):
+            reason: str | None = None
+            rows: list[tuple[str, int, str]] | None = None
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                reason = f"not UTF-8 ({exc.reason})"
+            else:
+                try:
+                    record = json.loads(text)
+                except json.JSONDecodeError as exc:
+                    reason = f"not JSON ({exc.msg})"
+                else:
+                    rows = oewn_example_rows(record)
+                    if rows is None:
+                        reason = "not a synset object"
+            if reason is not None:
+                if not skip_bad_lines:
+                    raise BuildError(f"{label}:{lineno}: {reason}")
+                yield None
+                continue
+            yield from rows or []
+
+
+def supplement_identity(path_text: str) -> tuple[str, int]:
+    """Return the SHA-256 and byte length of one supplied supplement file."""
+    path = Path(path_text)
+    if not path.is_file():
+        raise BuildError(f"{path_text}: not a regular file")
+    try:
+        return sha256_file(path), path.stat().st_size
+    except OSError as exc:
+        raise BuildError(f"{path_text}: {exc.strerror or exc}") from exc
+
+
+def ingest_tatoeba(
+    connection: sqlite3.Connection,
+    words: WordIndex,
+    args: argparse.Namespace,
+    denylist: frozenset[str],
+) -> int:
+    """Stream one Tatoeba export into ``examples`` and return skipped lines."""
+    writer = ExampleWriter(connection, args.batch)
+    skipped = 0
+    for item in iter_tatoeba_sentences(Path(args.tatoeba), args.tatoeba, args.skip_bad_lines):
+        if item is None:
+            skipped += 1
+            continue
+        _, sentence_id, text = item
+        tokens = sentence_tokens(text, denylist, args.min_example_words, args.max_example_words)
+        if tokens is None:
+            continue
+        for token in tokens:
+            if token in words:
+                writer.add(token, "tatoeba", sentence_id, text, TATOEBA_LICENSE)
+    writer.flush()
+    return skipped
+
+
+def ingest_oewn(
+    connection: sqlite3.Connection,
+    words: WordIndex,
+    args: argparse.Namespace,
+    denylist: frozenset[str],
+) -> int:
+    """Stream one OEWN export into ``examples`` and return skipped lines."""
+    writer = ExampleWriter(connection, args.batch)
+    skipped = 0
+    for item in iter_oewn_examples(
+        Path(args.oewn), args.oewn, args.allow_large_oewn, args.skip_bad_lines
+    ):
+        if item is None:
+            skipped += 1
+            continue
+        synset, ordinal, text = item
+        tokens = sentence_tokens(text, denylist, args.min_example_words, args.max_example_words)
+        if tokens is None:
+            continue
+        external_id = f"{synset}:{ordinal}"
+        for token in tokens:
+            if token in words:
+                writer.add(token, "oewn", external_id, text, OEWN_LICENSE)
+    writer.flush()
+    return skipped
 
 
 def read_lock_pid(path: Path) -> str:
@@ -510,6 +920,9 @@ def run_build(args: argparse.Namespace) -> None:
         raise BuildError(f"{input_label}: {exc.strerror or exc}") from exc
 
     word_filter, filter_digest = load_word_filter(args.words)
+    denylist, denylist_digest = load_denylist(args.exclude_words)
+    tatoeba_identity = supplement_identity(args.tatoeba) if args.tatoeba is not None else None
+    oewn_identity = supplement_identity(args.oewn) if args.oewn is not None else None
     edition_label = EDITION_LABELS[args.edition]
     if not out.parent.is_dir():
         raise BuildError(f"{out_label}: directory does not exist")
@@ -527,12 +940,22 @@ def run_build(args: argparse.Namespace) -> None:
             counts = stream_pass(
                 connection, args, input_path, input_label, edition_label, word_filter
             )
-            params_json = build_params(args, edition_label, filter_digest, counts["skipped_lines"])
-            connection.execute(
-                "INSERT INTO sources (source, edition, version, license, attribution,"
-                " origin, sha256, bytes, filter, params_json)"
-                " VALUES ('kaikki', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            word_index = WordIndex(connection)
+            try:
+                if args.tatoeba is not None:
+                    counts["skipped_lines"] += ingest_tatoeba(
+                        connection, word_index, args, denylist
+                    )
+                if args.oewn is not None:
+                    counts["skipped_lines"] += ingest_oewn(connection, word_index, args, denylist)
+            finally:
+                word_index.close()
+            params_json = build_params(
+                args, edition_label, filter_digest, denylist_digest, counts["skipped_lines"]
+            )
+            source_rows = [
                 (
+                    "kaikki",
                     edition_label,
                     args.dump_date,
                     KAIKKI_LICENSE,
@@ -542,7 +965,43 @@ def run_build(args: argparse.Namespace) -> None:
                     input_bytes,
                     args.words,
                     params_json,
-                ),
+                )
+            ]
+            if tatoeba_identity is not None:
+                source_rows.append(
+                    (
+                        "tatoeba",
+                        None,
+                        args.tatoeba_version,
+                        TATOEBA_LICENSE,
+                        TATOEBA_ATTRIBUTION,
+                        args.tatoeba,
+                        tatoeba_identity[0],
+                        tatoeba_identity[1],
+                        None,
+                        params_json,
+                    )
+                )
+            if oewn_identity is not None:
+                source_rows.append(
+                    (
+                        "oewn",
+                        None,
+                        args.oewn_version,
+                        OEWN_LICENSE,
+                        OEWN_ATTRIBUTION,
+                        args.oewn,
+                        oewn_identity[0],
+                        oewn_identity[1],
+                        None,
+                        params_json,
+                    )
+                )
+            connection.executemany(
+                "INSERT INTO sources (source, edition, version, license, attribution,"
+                " origin, sha256, bytes, filter, params_json)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                source_rows,
             )
             examples = {
                 source: connection.execute(
@@ -576,11 +1035,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     args.dump_date = resolve_dump_date(args.dump_date, parser)
+    validate_supplement_labels(args, parser)
     try:
         run_build(args)
     except BuildError as exc:
         emit(str(exc))
         return 1
+    except UsageError as exc:
+        emit(str(exc))
+        return 2
     except OSError as exc:
         emit(f"{args.out}: {exc.strerror or exc}")
         return 1
