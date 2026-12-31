@@ -312,6 +312,13 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | R-18 | Low | Re-measure counts at compile and audit; state 185 tracked / 156 `.agents/` / 9 `docs/` / 53 untracked `.claude/` at compile, with the command and date. | resolve | §5.1 |
 | R-19 | Low | One machine test compares the schema's field-name sets and enum lists to a literal copy of the handoff's lists; completeness becomes a gate, not a review. | resolve | §5.5 |
 | R-20 | Low | `cards.maxItems: 1000`, a 1 MiB raw-file cap and a 1000-alias cap in the loader; stated as deliberate product bounds. | resolve | §5.3, §5.4 |
+| R-21 | High | **Replan: amend `OPR.0.1.0.2` proof contract 1 to an allow-list form.** `reuse lint` 6.3.0 exits 1 whenever a text in `LICENSES/` is unused, and the three reserved texts — `CC-BY-4.0`, `CC0-1.0`, `CC-BY-SA-4.0` — can be consumed by no v0.1.0 file (the dumps are never committed; `examples/**` is reserved and empty). The gate becomes: every SUMMARY criterion zero, every linted file carrying both SPDX fields, and `Unused licenses:` drawn only from that three-text allow-list; a *new* unused text still fails. Mini-requirement 1 keeps all five texts (the person reserved CC-BY-SA 4.0; `DATA_ATTRIBUTION.md` asserts OEWN and Tatoeba) and every other proof item is unchanged. | resolve (replan) | §5.11, seed deviations; slice `OPR.0.1.0.2` `## Replan (R-21)`; loop `hacf-loop-02-reuse-licensing.md` |
+
+**Seed deviations (replan R-21, 2026-12-31).**
+
+| Row | Slice | Seed field | From | To | Why |
+|---|---|---|---|---|---|
+| R-21 | OPR.0.1.0.2 | `## Proof contract` item 1 | `reuse lint` exits 0 | exit 1 permitted only when `Unused licenses` names a text from `CC-BY-4.0` / `CC0-1.0` / `CC-BY-SA-4.0`; all other criteria zero | The seed contradicted mini-requirement 1 together with the reserved `examples/**` block; only an unfinished slice's seed changed |
 
 **Person decisions quoted verbatim.**
 
