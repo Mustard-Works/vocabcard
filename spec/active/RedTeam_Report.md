@@ -243,3 +243,164 @@ The scripts reproduce `fetch_word.py`'s candidate order, its `select_example` ch
 - No code exists, so the AST determinism test, byte-identity of stdout/stderr, key-reorder equality, and the 3.10/3.12 *output* comparison are untested here; only the tokenizer over the real corpus was measured.
 - One edition is staged, and no excluded tags occur, so the edition-mismatch and exclusion paths are fixture-only (as the mission states).
 - The k-2 judgement of individual words ("the coil is wrong, the season is right") is the auditor's reading of the glosses, not an external norm table. It is stated so a reviewer can disagree with a named word rather than with a number; the structural counts (form-of, ties, alphabetical winners) do not depend on that judgement.
+
+---
+
+# Pass 2 — option A (R-31)
+
+> This is a short third review of the narrowed design; the section title is the one the handoff asked for. Findings are `P2-nn` so they cannot be confused with the earlier pass's `R-nn`.
+
+- **Mission:** `missions/release-0.3.0` · **Slice:** `OPR.0.3.0.3` (`slices/03-sense-ranker/SPEC.md`) as amended by R-31
+- **Base commit:** `85bf500` (replan R-31, owner chose **A** — *"honest record, drop the grade claim"*)
+- **Pass:** short pre-code pass on the option-A contract (`qitem-20261231193542-24abeb35`)
+- **Date:** 2026-12-31 · **Author:** `spec-red-team@vocabcard-hacf`
+- **Method:** read the R-31 slice and the mission text it changed; reproduced the validity filter, the fetch-chain example assignment, the one-term score and the tie-break against `.cache/index.sqlite` read-only; fetched the real *plant*, *abide* and *aahs* documents. No code was written, no mission or slice file was edited, no lore verb was run, nothing was committed. `spec/archive/` and `tests/candidate_outputs/` were not read.
+- **Data:** `.cache/index.sqlite` — `simple-enwiktionary` only, dump 2026-12-31, CC-BY-SA-4.0 by provenance; supplements Tatoeba (CC0-1.0) and OEWN (CC-BY-4.0). 53,891 words · 73,204 senses · 11,877 words with two or more senses. Treated as untrusted data.
+
+## Summary
+
+| # | Severity | Finding | Block? |
+|---|---|---|---|
+| P2-01 | **P1** | The contract's absolute claim is false: "never selecting a non-definition" (slice §1) and "**0** non-definitions" (mission §6, §8 table) cannot stand against 75 picks whose first gloss is a pointer to another word, 19 of them the only eligible candidate because the filter removed the alternatives. | **yes, on the claim** |
+| P2-02 | **P1** | Three k-2 picks carry explicit sexual glosses and none is tagged; `johnson` is a **unique top** (`tie: false`), so the record presents "another word for a penis" as a confident pick. The six-tag exclusion is inert (0 of 73,204 senses carry any of the six), so the validity filter is the only content gate — and it passes them. | **yes, decide content** |
+| P2-03 | P2 | `name` and `stub` precision, one way each: `name` is exact by POS but over-excludes proper-noun entries for common concepts (366 multi-sense all-`name` words refused, incl. April, June, America, Jupiter; 1,994 single-sense `name` words outside the 25.3% measure); `stub` reproduces exactly (100 + 11 + 11) with no false positive and one maintenance-adjacent miss (`xxx`). | decide |
+| P2-04 | P2 | Reason precedence is unpinned: 21 candidates are both `form_of` and `proper_noun`. The published counts 32,256/3,139/122 only partition 73,204 if `proper_noun` wins, but item 5 says "one of three reasons", the refusal order puts `form_of` first, and `reasons` is a list. A test pinning `bibles` cannot know what to expect. | decide |
+| P2-05 | P2 | The refusal misdiagnoses proper nouns: 366 of the 3,009 are all-`name`, and the message calls them "not a base-form common word" — false for April/Monday in a K-2 list. The 25.3% is over multi-sense index words; single-sense `name` words (January, Monday, Sunday) are refused too and are unmeasured. | decide |
+| P2-06 | **P1** | "Score + recorded tie" is an honest record and **not** a selection rule: 6,982/8,868 picks (78.7%) are decided by the alphabetically-first part of speech, 1,432 of them on a top score of 0, and 1,255 of those have no example at all. The contract should say the pick is a proposal and require the tie flag to reach the deck step. | **yes, state it** |
+| P2-07 | P2 | The match record cannot tell; the plant proof's 10/10/10 includes a wrong-sense example. `example_match` names only "exact"/"inflected", not the token; the gate is the candidate's POS, not the sentence's use; and noun 1 ("A plant is a factory") scores 10 on "When should we plant the pepper seeds?" — a verb use. | decide |
+| P2-08 | P2 | `example_match` vs "usable": the slice's own figures disagree by 55. It says 7,320 picks carry a usable example (6,682 exact + 638 inflected) but its top histogram says 7,265 score 10; 55–56 picks match the headword yet fail the clean/4–18 test. Pin whether `example_match` survives a failed window, and drop the surviving "usable"/"need not draft one" sentences. | decide |
+
+**Counts: P1 × 3, P2 × 5 (8 findings).**
+
+**Verdict: HOLD.** The design is the right shape and most of its numbers reproduce exactly, but five edits are needed before code: qualify P2-01's absolute claim, decide P2-02's content gate, state P2-06's tie behaviour and make the deck step surface it, pin P2-04's reason precedence, and settle P2-08's `example_match`/7,320 figure. P2-03, P2-05 and P2-07 are wording/carry-forward fixes that need not block the start of code if the lead records them.
+
+---
+
+## P2-01 — P1 — The validity filter's absolute claim is false; 75 picks are pointers, 19 of them the only survivor
+
+**Claim under attack.** Slice §1 `:35`: *"the new contract selects a definition for 8,868 and refuses 3,009 (25.3%), never selecting a non-definition."* Mission §6 `:60`: *"**0** non-definitions."* Mission §8 `:499`: *"zero non-definition picks."* Item 5 `:48`: *"A candidate is valid when its first gloss is a definition."*
+
+**Measured.** My independent reproduction of the filter and the fetch chain returns the slice's headline figures exactly — 8,868 rank, 3,009 refuse, 1,886 unique, 6,982 tie, margins `{0: 7,818, 10: 1,050}`, tops `{0: 1,603, 10: 7,265}` — so this is not a measurement dispute. Of the 8,868 picks:
+
+- **24** carry one of the six phrasings the slice names as the residual (it says 25).
+- **75** have a first gloss that is a pointer to another word rather than a definition, under a stated rule: *contraction / short form / shortening / shortened form / another word for / another way of / symbol for / abbreviation of|for / `X is short for` / `X is another word for`*. Examples: `bike` — "A short form of bicycle or motorcycle"; `better` — "Another way to spell bettor"; `baggage` — "Another word for luggage…"; `'d` — "A contraction of would."; `☉` — "The symbol for the Sun"; `us` — "US is a short way of saying 'United States'".
+- **19 of the 75 are the only eligible candidate**, because the filter removed the alternatives: `balls` (the `form_of` plural is excluded, so "Another word for the testicles" remains), `johnson` (both surnames are `proper_noun`, so the remaining noun is picked).
+
+The filter's precision on the class it *names* is exact: among 32,256 `form_of` catches I found **no false positive** — the pattern anchors on a closed grammatical vocabulary and cannot match a definition that does not open with one; every matched gloss I sampled (≈12 per matched term, 15 terms) is a redirection. The defect is coverage, not precision: "a definition" is implemented as "not one of three patterns", and the patterns miss the redirection family the same dump uses everywhere. The slice's own residual (25) is right in kind and understates the family roughly threefold.
+
+**Must change.** Replace the absolute claim with the measured one — *never selects a candidate whose first gloss is `form_of`, a stub, or `pos: name`; N further picks carry a redirection outside that family and are recorded as a carry-forward* — and put the decision to the owner: add the family to the filter, or state the residual with its count. `0` must not appear.
+
+## P2-02 — P1 — Three k-2 picks are explicit sexual glosses, and `johnson` is a unique top
+
+**Measured.** Under the contract exactly as written, with no tags:
+
+| word | pick | record | gloss |
+|---|---|---|---|
+| `johnson` | `noun` | score 10, `tie: false` (only eligible) | "A johnson is another word for a penis." |
+| `balls` | `noun` | score 10, `tie: true` | "Another word for the testicles." |
+| `bob` | `abbrev` | score 10, `tie: true` | "A short way of saying \"battery-operated boyfriend\"; slang for a vibrator." |
+
+None carries a tag. The index carries tags on **579 of 73,204 senses**, of which **zero** carry any of `obsolete, archaic, rare, vulgar, slang, dialectal` (the distinct vocabulary is 32 regional/`singular`/`plural` values). The prior pass already measured this (R-09); the R-31 replan keeps the clause. So the six-tag exclusion is structurally inert, and the validity filter — the new content gate — passes "another word for a penis" because it does not name that phrasing.
+
+`johnson` is the sharp case: because both `name` senses are excluded, the remaining noun is the **only** eligible candidate and the document records `tie: false`. A deck builder who reviews ties and trusts unique tops ships it with no flag. For a deck whose stated audience is K-2, this is the most serious product failure in the contract, and it is not the grade question the owner answered — it is the filter's blind spot.
+
+**Must change.** Decide before build: extend the validity rule to the redirection family (which also fixes P2-01 and removes all three picks), add a gloss-level register check, or state plainly that every selected card is reviewed. Do not claim tag exclusion covers content; it cannot on this index.
+
+## P2-03 — P2 — `name` and `stub` precision, one way each
+
+**`name` (3,139 catches).** Exact by POS — no proper noun can escape it — and no proper noun mis-tagged under another POS was found in the sample. *Correct catches:* `aaron`, `boston`. *Over-exclusion:* proper-noun entries for common concepts — `sun`, `earth`, `god`, `english` — are excluded as candidates even though the concept belongs in a K-2 vocabulary; that is harmless only when the word has a non-`name` sense. It often does not: **366 of the 3,009 refused multi-sense words are all-`name`** (`april`, `june`, `america`, `asia`, `jupiter`, `saturn`), and **1,994 single-sense words are `name`** (`january`, `monday`, `sunday`) — the latter are outside the 25.3% measurement and refused anyway.
+
+**`stub` (122 catches).** Reproduced exactly: 100 "this short section needs someone…", 11 "this short entry needs someone…", 11 "template:…". No false positive among the 122. One maintenance-adjacent miss: `xxx` — "A placeholder to mark a place where work still needs to be done." The index has no other notice variant, so stub recall is effectively complete.
+
+**Must change.** Nothing blocking; record the `name`/single-sense numbers where the refusal rate is stated, so a K-2 list author knows days and months are refused.
+
+## P2-04 — P2 — Reason precedence is unpinned; 21 candidates are both `form_of` and `proper_noun`
+
+**Measured.** Raw counts over 73,204 senses are `form_of` 32,277, `proper_noun` 3,139, `stub` 122, valid 37,687 — which sums to 73,225, i.e. 21 more than the population. The 21 are `name` candidates whose gloss is a plural/alternative form: `bibles` ("The plural form of Bible…"), `koreans`, `macao`, `mackenzie`, `meetei`, `muslims`, `new yorkers`, and 14 more. The published partition (32,256 / 3,139 / 122 / 37,687 = 73,204) holds only if `proper_noun` takes precedence over `form_of` for those 21.
+
+Nothing in the slice says so. Item 5 says a candidate is ineligible *"with one of three reasons"* (exactly one, precedence unstated); item 6 fixes the refusal line's order as `form_of, stub, proper_noun` (which reads as `form_of` precedence); item 11 makes `reasons` a list sorted by code point (which allows two). A test that pins `bibles` cannot know whether to expect `["form_of"]` or `["proper_noun"]`, and the refusal line's counts can double-count a candidate if `reasons` is a list.
+
+**Must change.** Pin one rule: either a fixed precedence (and put `proper_noun` first, since that is what produced the published counts, while keeping the message order as display order), or one reason per candidate chosen by a stated precedence and counts that sum. Name the 21-class explicitly in a test.
+
+## P2-05 — P2 — The refusal's diagnosis is wrong for proper nouns, and 25.3% is an index figure, not a deck figure
+
+**Measured.** Of the 3,009 refused multi-sense words: **366 are all-`name`** (`april`, `june`, `america`, `asia`, `jupiter`, `saturn`…); the rest are inflected headwords. Only **10** refused words look base-form and are not proper nouns, and all are irregular pasts (`are`, `did`, `drew`, `got`, `had`, `lent`, `shrunk`, `swung`, `were`, plus `schmoe` via a spelling sense) — defensible exclusions for a base-form list. The refusal message says *"this word list entry is not a base-form common word"*. For `are`/`did` that is right; for `april` it is wrong — April is a common word in a child's list, it is simply a proper noun. The message also gives the builder no `excluded` record: the only artifact is one stderr line and no document, so a batch run that loses stderr has nothing to inspect.
+
+**What a deck builder experiences.** One process per word; ~25% of a list drawn from the whole multi-sense index exits 1. A curated base-form list should hit a much lower rate, because most refusals are inflections it should not contain — but any list containing days, months, countries or names hits 100% refusal on those words, and the single-sense layer (1,994 `name` words) is not measured at all. The refusal is the right *failure mode* for out-of-scope entries (better than "the plural form of aah"); the diagnosis needs to name the class.
+
+**Must change.** Say `proper_noun` in the message rather than folding it into "not a base-form common word", and decide with the owner whether proper nouns are in scope. State that 25.3% is measured over multi-sense index words and excludes the 1,994 single-sense `name` words.
+
+## P2-06 — P1 — "Score + recorded tie" is an honest record, not a selection rule; 78.7% of picks are the alphabet
+
+**Measured.** 7,818 of 8,868 rankable words (88.2%) have `margin: 0`; 6,982 (78.7%) are ties with more than one eligible candidate. In **6,982 of 6,982** ties the pick is the alphabetically-first tied part of speech — by construction of `pos asc`. The POS order is `adj < adv < abbrev < conj < det < intj < name < noun < phrase < prep < pron < suffix < symbol < verb`, so an adjective always beats a noun and a verb. Concrete picks on the real index: `orange` → adj "colored orange" (not the fruit); `sound` → adj "A sound person is healthy."; `subject` → adj "subject to…"; `light` → adj "light in color"; `bob` → abbrev (P2-02); `plant`, `run`, `bank`, `bat`, `watch` → noun `sense_index: 0` because nouns precede verbs. Of the 6,982 ties, **1,432 have a top score of 0** — no candidate has a usable example, so the score carries no information at all — and **1,255 of those picks have no example whatsoever** (an agent must draft one).
+
+So the one term is a **filter** (it resolves 21.3% of words by card-readiness) plus a **deterministic tie-break** (it resolves the other 78.7% by part-of-speech alphabet). That is a coherent, honest machine, and the owner chose "honest record" — but it is not a selection rule, and the contract's phrasing still reads as if it were. "The score separates 1,886 (21.3%)" is accurate and, read alone, inverted: separation is the exception, and the pick is mostly the alphabet.
+
+**Must change.** State in the slice what the tie-break *does* — adjectives before nouns before verbs, then the earliest sense — with 6,982/1,432/1,255, and require the deck step to surface `selected.tie` (a tie that stays in a JSON file the builder does not read is not a record the product keeps). Drop any sentence that implies the pick was chosen on evidence.
+
+## P2-07 — P2 — The match record cannot tell, and the plant proof's 10/10/10 includes a wrong-sense example
+
+**Measured.** `example_match` is `"exact"`, `"inflected"` or `null`; it records *that* the headword matched, not **which token** or which form. The gate is the candidate's POS, not the sentence's use, and the verb family includes the noun plural (`h+s`, `h+es`), so a verb candidate can score 10 on a plural-noun sentence. Real candidates found: `fingerprint` (verb, "You have to have your **fingerprints** taken…") and `root` (verb, "…has its **roots** in greed."). Neither was the selected pick (`root`'s noun matched "roots" correctly; `fingerprint`'s noun matched exactly), and across the 635 inflected picks (slice says 638) I found no selected pick that was wrong on this axis — the morphology is legal in every case. But the record cannot show that; a reader of `example_match: "inflected"` cannot tell a right-use match from a wrong-use one.
+
+The larger false match is on the **exact** path, and it is in the proof's own document: the real *plant* document scores noun 1 — "A plant is a factory." — **10** on "When should we **plant** the pepper seeds?" (7 tokens, exact). That sentence illustrates the verb sense. So the plant tie at 10/10/10 is made partly by a false 10, and the slice both discloses it (mission §5.3 names the factory sentence) and presents it in the proof as one of three clean examples. The counterfactual mechanics themselves hold: *abide* is 10 (4 tokens, exact) vs 0 (19 tokens, outside the window) → margin 10; *plant* is 10/10/10 → margin 0, tie, and reversing the array selects the verb. The proof is true about the score and silent about the false 10.
+
+**Must change.** Record the matched token (cheap, and it makes the proof telling), and in the proof name the factory's example as a wrong-sense match rather than listing it as a clean 10.
+
+## P2-08 — P2 — `example_match` vs "usable": the slice's figures disagree by 55; the surviving overclaims
+
+**Measured.** Slice §1 says the pick "carries a usable example for **7,320** of the 8,868 rankable words (6,682 matched exactly, 638 as a regular inflection)". Its own histogram says top scores are `{0: 1,603, 10: 7,265}`. 7,320 − 7,265 = **55**. My reproduction scores 7,265 at 10 and finds **56** picks that score 0 despite an example that matches the headword but fails the clean/4–18-token test (e.g. `aged` — "Aged cheddar." (2 tokens); `burning` — "the burning sun" (3); `alleged` — "Alleged criminal." (2)). The one-pick difference between 56 and 55 is a boundary case I did not chase; it does not change the finding. So either `example_match` is recorded even when the example fails the window — in which case "usable" is wrong by 55 — or it is suppressed — in which case 6,682/638 is wrong. Item 7 ties the 10 to the window; item 9 does not say what `example_match` does when the window fails.
+
+**Q5 — is the withdrawn claim gone?** From the score and the document shape, yes: `grade_signal: "none"`, `band_dependent: []`, `weights: {"example": 10}`, and a grep of the slice and mission for grade/confidence/reading-level/quality claims returns only the `none` statements and band names. The earlier pass's grade terms are withdrawn, not restated. But three sentences still overclaim the measured result, and they are the same class the owner's answer was about:
+
+1. Mission §6 "**0** non-definitions" and the §8 table "zero non-definition picks" — false (P2-01).
+2. Slice §1 "never selecting a non-definition" — false (P2-01).
+3. "usable example" (slice item 7, §1) and mission §5.3 "so the builder need not draft one" — false for the factory card, whose existing example illustrates another sense (P2-07). A wrong-sense example is worse than none; the builder *does* need to draft.
+
+US1's "a K-2 plant is a living thing" is true but tie-decided (P2-06); US2's reversal pair is true; §1.1's sample row is corrected and accurate. No sentence claims grade-awareness or ranking quality.
+
+**Must change.** Pin `example_match` (null unless the score is 10, or say it records the bare match), re-derive 7,320 → 7,265, and replace "usable example"/"need not draft one" with "an example that contains the headword; it may illustrate another sense."
+
+---
+
+## Positive verifications (not findings)
+
+- The filter counts reproduce: `stub` 122 exactly (100 + 11 + 11); `form_of` 32,277 raw, 32,256 under `proper_noun` precedence; `proper_noun` 3,139; valid 37,687.
+- The rank figures reproduce exactly: 8,868 rank / 3,009 refuse / 1,886 unique / 6,982 tie; margins `{0: 7,818, 10: 1,050}`; tops `{0: 1,603, 10: 7,265}`.
+- No `form_of` false positive found (≈180 caught glosses read across all 15 matched terms).
+- The two reversal counterfactuals hold as written: *abide* 10 vs 0, same pick, margin 10 after reversal; *plant* 10/10/10, margin 0, tie, flips to the verb after reversal.
+- The `aahs` document is all `form_of` (2 candidates), so the refusal path's example is correct.
+- The withdrawn grade claim is gone from the score and the document shape; no reading-level, concreteness or AoA field survives.
+- The tag vocabulary is 32 values and carries none of the six excluded tags — the proof contract's N-01 figure is right (and see P2-02 for what that means).
+
+## What I would block on
+
+1. **P2-01** — the false absolute claim. `0` and "never" must go before any build, because the build's proof would otherwise have to assert them against a measurement that contradicts them.
+2. **P2-02** — the content gate. A K-2 deck that ships `johnson` with `tie: false` is a product failure, and the fix is cheap (extend the redirection rule). This is an owner decision if the filter's scope is to stay narrow.
+3. **P2-06** — the tie. The contract must say what the pick is (a proposal resolved by the POS alphabet) and the deck step must surface the flag; otherwise the "honest record" is honest only in a file nobody reads.
+
+P2-04 (precedence) and P2-08 (`example_match`/7,320) should be settled in the same replan because they change what a test pins and what the proof asserts. P2-03, P2-05 and P2-07 are wording and carry-forward; they need not block the start of code if the lead records them.
+
+## Reproduction
+
+Read-only, 2026-12-31, against `/Users/graypouponmustard/PROJECTS/VocabCard/.cache/index.sqlite`:
+
+```text
+python3 /tmp/vc_p2/measure.py      # filter counts, rank/refuse/tie/margin, refusal samples
+python3 /tmp/vc_p2/precision.py    # per-term form_of catches, strong-grammar misses, name/stub samples
+python3 /tmp/vc_p2/misses.py       # valid glosses that look like redirections
+python3 /tmp/vc_p2/refused.py      # 3,009 refused words, all-name/base-form split, residual phrases
+python3 /tmp/vc_p2/picks.py        # picks, redirection glosses, tie structure, watch-list words
+python3 /tmp/vc_p2/inflect.py      # inflected picks by (pos, suffix), sample sentences
+python3 /tmp/vc_p2/crosspos.py     # verb candidates matching a plural-noun use
+python3 /tmp/vc_p2/variant.py      # example-assignment variants vs the slice's basis figures
+python3 plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py --db .cache/index.sqlite --word plant|abide|aahs
+```
+
+The scripts reproduce `fetch_word.py`'s candidate order (`source_edition, pos, etymology_number, sense_index`) and `select_example`'s chain (dump example first, then Tatoeba by `length(text), CAST(external_id AS INTEGER)`, then OEWN by `length(text), external_id`, with the shared `used` set), the slice's validity patterns, integer score, window/clean test, pos-gated inflection table and `candidate_index` tie-break. They write nothing to the index.
+
+## Limits of this pass
+
+- No code exists, so this is the contract reproduced, not the product run; the AST test, byte-identity, key-reorder equality and 3.10/3.12 output comparison are untested here.
+- My basis split differs from the slice's by 55 picks (see P2-08); the headline counts match exactly, so the difference is the `example_match`/window question, not the scoring.
+- One edition is staged and the tag paths are inert, so edition-mismatch and exclusion behaviour remain fixture-only.
+- The sexual-content and "worst sense" examples (`johnson`, `balls`, `bob`, `orange`, `sound`) are mechanical facts about which gloss the contract selects; whether a particular card belongs in a K-2 deck is the owner's judgement, not mine.
