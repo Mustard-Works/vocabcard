@@ -10,7 +10,7 @@ intent: "Record in DATA_ATTRIBUTION.md that Brysbaert 2014 concreteness and SUBT
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: reuse_licensing
 parent: vocabcard
 hacf_touches: [DATA_ATTRIBUTION.md]
@@ -45,9 +45,9 @@ none: it changes no product behaviour and ships no code; it is the one-line attr
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Read `DATA_ATTRIBUTION.md` in full and pick the section the paragraph belongs in.
-- [ ] Write the paragraph in the file's existing voice, naming the two dropped signals, the reason, the remaining signal and the decision's provenance.
-- [ ] Confirm no other line in the file changed.
+- [x] Read `DATA_ATTRIBUTION.md` in full and pick the section the paragraph belongs in.
+- [x] Write the paragraph in the file's existing voice, naming the two dropped signals, the reason, the remaining signal and the decision's provenance.
+- [x] Confirm no other line in the file changed.
 
 ## 4. The Negative Space (Constraints)
 
@@ -58,10 +58,10 @@ none: it changes no product behaviour and ships no code; it is the one-line attr
 
 ## Proof contract
 
-- [ ] `git diff --stat DATA_ATTRIBUTION.md` names one file with a small insertion and no deletions, pasted.
-- [ ] The added paragraph is pasted verbatim.
-- [ ] `git status --porcelain` after the change names `DATA_ATTRIBUTION.md` and no other product path in this slice's scope.
-- [ ] The file still renders as the same Markdown structure: its existing `##` headings are unchanged and in the same order (`grep -n '^## '` before and after pasted).
+- [x] `git diff --stat DATA_ATTRIBUTION.md` names one file with a small insertion and no deletions, pasted.
+- [x] The added paragraph is pasted verbatim.
+- [x] `git status --porcelain` after the change names `DATA_ATTRIBUTION.md` and no other product path in this slice's scope.
+- [x] The file still renders as the same Markdown structure: its existing `##` headings are unchanged and in the same order (`grep -n '^## '` before and after pasted).
 
 ## Source material
 

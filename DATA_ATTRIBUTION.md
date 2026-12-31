@@ -48,6 +48,22 @@ decks derived from them are committed, and those decks are `CC-BY-SA-4.0`, never
 - **Obligation:** attribute Wiktionary and its contributors on every derived deck, credit
   kaikki.org's extraction, and license the derived deck `CC-BY-SA-4.0` — never MIT.
 
+## Norm tables (considered and not adopted)
+
+- **Dropped:** Brysbaert 2014 (concreteness norms) and SUBTLEX-US (dominance norms) are dropped
+  from the VocabCard roadmap and out of the accepted signal set, because their licence could not
+  be established.
+- **Check:** **no licence statement was read for either source before the drop.** The reason for
+  the drop is that the licence could not be established, not that a read found it unsuitable.
+- **Remaining signal:** Kuperman 2012 age-of-acquisition (NoRaRe, CC-BY 4.0 by the recorded
+  check) is the single optional norm table. It is opt-in, unbuilt, and not read or shipped by
+  v0.3.0; no table file is committed. That licence is a recorded determination, not a read
+  performed for this file: when the table is built, its licence statement is read first and the
+  data second.
+- **Decision:** the repository owner's standing decision of 2026-12-31, carried to the resolve
+  seat by `orch-lead@vocabcard-hacf`, recorded in `missions/release-0.3.0/SPEC.md` — §1 (owner
+  standing decisions, item 2) and §5.6.
+
 ## What this repository holds
 
 | Material | Where | Licence |
