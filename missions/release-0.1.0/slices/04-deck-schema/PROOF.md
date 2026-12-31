@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/01-qa.md - qa PASS: deck.schema.json parses (oracle rc=0); independent both-direction field/enum comparison equals handoff+§5.3; additionalProperties:false on all 5 objects; 4 invariants + R-02/R-13 in description; D4 pattern exempts null (jsonschema 4.26.0); reuse exit 1 with only 3 allow-listed unused texts, 241/241 SPDX; ruff rc=0
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]

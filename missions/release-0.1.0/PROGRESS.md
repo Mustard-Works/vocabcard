@@ -16,6 +16,6 @@
 | OPR.0.1.0.1 | 01-project-dependencies | audited |  | 2026-12-31T05:55:29+00:00 audited |
 | OPR.0.1.0.2 | 02-reuse-licensing | audited | OPR.0.1.0.1 | 2026-12-31T06:07:58+00:00 audited |
 | OPR.0.1.0.3 | 03-plugin-manifests | audited |  | 2026-12-31T06:11:28+00:00 audited |
-| OPR.0.1.0.4 | 04-deck-schema | executed |  | 2026-12-31T06:12:31+00:00 executed |
+| OPR.0.1.0.4 | 04-deck-schema | audited |  | 2026-12-31T06:14:51+00:00 audited |
 | OPR.0.1.0.5 | 05-deck-validator-and-tests | compiled | OPR.0.1.0.1, OPR.0.1.0.4 | 2026-12-31T05:49:27+00:00 compiled |
 <!-- END HACF GENERATED: slice-table -->
