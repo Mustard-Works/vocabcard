@@ -35,8 +35,10 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.2.0.6) ensure-node created lexical_contract_tests (new, Module) but refused to move tests/test_fetch_word.py: lexical_index already owns it; the updater maps this diff to lexical_index alone and lexical_contract_tests carries no file, which the handoff names for the auditor. anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.2.0.6) The real both-supplement build over the three staged archives reproduced sha256 76fc1823…, 73,204 senses, 8 skipped_no_gloss, examples 203,625/229,512 and OEWN 53/27/1 into .cache/index.sqlite (83,456,000 B, peak_rss=81MiB); the gate ran against it, not a fixture. anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.2.0.6) The gate binds genuineness structurally: every sources row origin must exist and hash to its recorded sha256/bytes, the kaikki dump row must be at least 1 MB, and the index must hold at least 10,000 senses and 1,000 words; a synthetic 20-word fixture index (45,056 B) fails the gate loudly instead of passing. anchors: none
+- 2026-12-31 [record-correction] (agent:hyper-document, slice OPR.0.2.0.3) Slice OPR.0.2.0.3's verdict is fixture-level, not real-archive: its Tatoeba and OEWN readers were proven on synthetic fixtures only, and slice OPR.0.2.0.7 is where conformance to the published archives is proven. A reader must not take 03 alone as 'supplements proven'. anchors: OPR.0.2.0.7
+- 2026-12-31 [record-correction] (agent:hyper-document, slice OPR.0.2.0.6) The real-run gate is a floor, not proof of origin. The audit's attacks show what it stops (a tiny fixture, a doctored or stale sources row, a ground-truth file under tests/) and what it does not: attack E, a fabricated index that copies the real sources rows and the 20 words' sense rows and pads past 10,000 senses / 1,000 words, passes it. The genuine-index claim rests on the build log, the recorded digests and the byte-identical rebuild. anchors: OPR.0.2.0.6
 
 ## Lore capture
 
-- replans: <filled by the lead at mission close>
-- stories: <STORY ids proposed by the scribe, or none>
+- replans: 3
+- stories: STORY-0002, STORY-0003, STORY-0004

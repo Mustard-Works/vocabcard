@@ -66,13 +66,13 @@ US7, US8
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_fetch_word.py` exits 0 with all non-gated cases passing and case 22 reported as a skip with its reason.
-- [ ] `env -u VOCABCARD_INDEX VOCABCARD_PROOF=1 uv run pytest tests/test_fetch_word.py` exits non-zero at case 22, and its own regression test asserts the same.
-- [ ] `VOCABCARD_PROOF=1 VOCABCARD_INDEX=.cache/index.sqlite VOCABCARD_GROUND_TRUTH=<file> uv run pytest tests/test_fetch_word.py` exits 0 against the real index.
-- [ ] The proof records the dump `sha256`, the dump date, the index `sha256`, both commands, peak RSS and the full 20-word JSON output.
-- [ ] At least three ground-truth gloss substrings, hand-read from the dump, are found by the fetch; the proof pastes them beside the emitted text.
-- [ ] `git status --porcelain` shows no dump, archive or index file.
-- [ ] The build summary line from the real run is pasted, with `senses=` and `skipped_no_gloss=` non-zero.
+- [x] `uv run pytest tests/test_fetch_word.py` exits 0 with all non-gated cases passing and case 22 reported as a skip with its reason.
+- [x] `env -u VOCABCARD_INDEX VOCABCARD_PROOF=1 uv run pytest tests/test_fetch_word.py` exits non-zero at case 22, and its own regression test asserts the same.
+- [x] `VOCABCARD_PROOF=1 VOCABCARD_INDEX=.cache/index.sqlite VOCABCARD_GROUND_TRUTH=<file> uv run pytest tests/test_fetch_word.py` exits 0 against the real index.
+- [x] The proof records the dump `sha256`, the dump date, the index `sha256`, both commands, peak RSS and the full 20-word JSON output.
+- [x] At least three ground-truth gloss substrings, hand-read from the dump, are found by the fetch; the proof pastes them beside the emitted text.
+- [x] `git status --porcelain` shows no dump, archive or index file.
+- [x] The build summary line from the real run is pasted, with `senses=` and `skipped_no_gloss=` non-zero.
 
 ## Amendment (R-27, 2026-12-31)
 

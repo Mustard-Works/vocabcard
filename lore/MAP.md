@@ -56,6 +56,9 @@ full list: `hyper_lore.py list --status REJECTED`
 ## Stories
 
 - [STORY-0001](STORIES/STORY-0001-slice-opr-0-1-0-2-s-reuse-gate-was-replanned-from-exit-0-to.md) Slice OPR.0.1.0.2's reuse gate was replanned from exit 0 to an allow-list
+- [STORY-0002](STORIES/STORY-0002-slice-opr-0-2-0-1-s-proof-items-4-and-6-were-replanned-to-be.md) Slice OPR.0.2.0.1's proof items 4 and 6 were replanned to be re-runnable
+- [STORY-0003](STORIES/STORY-0003-slice-opr-0-2-0-3-s-proof-item-4-was-reworded-to-the-exact-t.md) Slice OPR.0.2.0.3's proof item 4 was reworded to the exact-token rule and the stale .zip dropped
+- [STORY-0004](STORIES/STORY-0004-slice-opr-0-2-0-7-classifies-oewn-json-documents-by-content.md) Slice OPR.0.2.0.7 classifies OEWN JSON documents by content
 
 ## Where things live
 
