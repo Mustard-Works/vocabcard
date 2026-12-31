@@ -22,6 +22,7 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.1.0.2) R-21 re-execute at Start 14f6a05: the amended allow-list gate holds unchanged - reuse 6.3.0 exit 1, Unused licenses only CC-BY-4.0, CC-BY-SA-4.0 and CC0-1.0, every other SUMMARY criterion zero, 236/236 files with both SPDX fields; LICENSE, LICENSES/**, REUSE.toml and DATA_ATTRIBUTION.md are byte-identical to fadb60c, so no product file needed a change. anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.1.0.3) On claude 2.1.358, claude plugin validate <plugindir> --strict emits ICON_MISSING as a plugin-directory warning that the tool says does not change the result; the manifest gate still exits 0. The icon is a v1.0.0 deliverable (R-10). anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.1.0.3) The new plugins/** and .claude-plugin/** manifests fall under the existing MIT / 2026 VocabCard contributors REUSE annotations: reuse lint counted 239/239 licensed files after the build, Missing licenses 0, same three reserved unused texts; no REUSE.toml block needed. anchors: none
+- 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.1.0.4) The deck schema is inline (no $defs) so slice 05's R-19 completeness test can compare property sets literally; JSON Schema pattern is ignored on null, so approval_hash type [string,null] + pattern enforces 64-hex only when a string is present. anchors: none
 
 ## Lore capture
 

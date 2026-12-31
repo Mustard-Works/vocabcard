@@ -10,7 +10,7 @@ intent: "Freeze the handoff's deck contract as a strict JSON Schema 2020-12 docu
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_schema
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json]
@@ -44,11 +44,11 @@ US4
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Transcribe the handoff's field and enum lists into the schema.
-- [ ] Add the §5.3 constraints and `additionalProperties: false` to every object.
-- [ ] Write the `description`: compatibility policy, `grid` precedence, POS vocabulary, cross-field invariant names.
-- [ ] Check the field/enum sets against the handoff lists with a one-off script; record its output in the proof.
-- [ ] Confirm the JSON parses and `$schema` is `https://json-schema.org/draft/2020-12/schema`.
+- [x] Transcribe the handoff's field and enum lists into the schema.
+- [x] Add the §5.3 constraints and `additionalProperties: false` to every object.
+- [x] Write the `description`: compatibility policy, `grid` precedence, POS vocabulary, cross-field invariant names.
+- [x] Check the field/enum sets against the handoff lists with a one-off script; record its output in the proof.
+- [x] Confirm the JSON parses and `$schema` is `https://json-schema.org/draft/2020-12/schema`.
 
 ## 4. The Negative Space (Constraints)
 
@@ -60,12 +60,12 @@ US4
 
 ## Proof contract
 
-- [ ] `uv run python -c "import json, pathlib; json.loads(pathlib.Path('plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json').read_text())"` exits 0.
-- [ ] `$schema` is `https://json-schema.org/draft/2020-12/schema`.
-- [ ] Every object has `additionalProperties: false`.
-- [ ] The field-name and enum-member sets equal the handoff's lists; the proof records the comparison output.
-- [ ] The `description` states the compatibility policy, the `grid` precedence, the POS vocabulary and the four validator invariants by name.
-- [ ] `cards` has `minItems: 1` and `maxItems: 1000`; `cards_per_page` is 4–12.
+- [x] `uv run python -c "import json, pathlib; json.loads(pathlib.Path('plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json').read_text())"` exits 0.
+- [x] `$schema` is `https://json-schema.org/draft/2020-12/schema`.
+- [x] Every object has `additionalProperties: false`.
+- [x] The field-name and enum-member sets equal the handoff's lists; the proof records the comparison output.
+- [x] The `description` states the compatibility policy, the `grid` precedence, the POS vocabulary and the four validator invariants by name.
+- [x] `cards` has `minItems: 1` and `maxItems: 1000`; `cards_per_page` is 4–12.
 
 ## Source material
 
