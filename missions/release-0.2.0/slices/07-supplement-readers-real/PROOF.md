@@ -7,15 +7,15 @@
 ## What this proves
 
 Range: `1db8243eefe4a947fff3f984d71b1ecde19de5dd` (Start) to this slice's build commit on
-`feature/v0.2.0` (the sha is named in the handoff, because a commit cannot name itself).
+`feature/v0.2.0` (the sha is named in the handoff). The first build halted (commit `c75fcd8`,
+slice `blocked`) because the staged OEWN archive's documents are not all synset maps; replan
+**R-28** (`441f034`) ruled option A — classify each `.json` document by content, read the synset
+documents, count and report the recognised non-synset ones — and this round implements and proves
+that rule. The halt is kept below as the record of why the rule exists.
 
-**Status: HALTED, not handed to audit.** The Tatoeba half is proven end to end against the
-staged CC0 archive. The OEWN half is implemented and unit-tested against the published shapes,
-but the both-supplement build **cannot exit 0 on the archive as published**: one `.json` member
-is not a synset document, and the slice's own rule for a member the reader cannot read is
-"stops and reports rather than inventing a shape". The build stopped and reported, as written.
-Proof items 2, 4, 5 (OEWN half) and 6 (both-supplement peak RSS) are therefore **not met**, and
-the decision that unblocks them belongs to the lead (options below).
+**Status: built, every proof item met.** The one both-supplement build over the staged archives
+exits 0 with `oewn_documents[synset]=53 oewn_documents[entries]=27 oewn_documents[frames]=1`,
+`examples[tatoeba]=203625` and `examples[oewn]=229512`.
 
 **How the evidence was produced.** Every gate ran through this machine's host runner
 (`/Users/graypouponmustard/.openrig/specs/vocabcard-hacf/bin/hacf-host.py job run --job <name> --
@@ -93,29 +93,22 @@ The same reading makes the 27 `entries-*.json` members a second face of the same
 are accepted by the current code as keyed objects and yield **zero** rows, so they are not read
 as synsets either, just silently.
 
-**Options for the lead** (a scope call; the owner is away and this seat does not make it):
-
-- **A — classify non-synset members by content, count and report them (smallest change).** A
-  `.json` member is a synset document only when its object is non-empty and every key is a synset
-  id; anything else (`frames.json`, the 27 entry maps) is counted in a new reported field rather
-  than read, so nothing is silent and no shape is invented. With that rule the real build reads
-  the 53 synset maps, stores 34,872 examples, and exits 0. It amends mini-requirement 3 and the
-  negative space to name the "not a synset document, counted and reported" outcome, and adds no
-  flag, URL or licence.
-- **B — keep fail-fast and narrow the supplied archive** (a synset-only export, or an operator
-  filtering step). This contradicts the slice's own "the download table is not narrowed" and
-  leaves `--download oewn` fetching an artefact no build consumes, which is the defect this slice
-  exists to close.
-- **C — teach the reader the entry and frame documents.** Entries contribute zero examples
-  (measured) and frames are sentence patterns, not examples; this is scope with no ingest, and it
-  would make entry maps produce lemma-keyed `external_id`s if they ever carried examples.
+**Resolved by replan R-28 (`441f034`): option A adopted.** The three options the halt raised
+(A — classify non-synset documents by content and count/report them; B — keep fail-fast and
+narrow the archive; C — teach the entry and frame shapes) were decided by resolve as A. The
+reader now classifies every keyed `.json` document (zip member or whole document) by content
+alone: a **synset document** is read, a **recognised non-synset document** (entry map, frame
+table) is counted by class in `oewn_documents[…]` and not read, and a document of no recognised
+kind, one that does not parse, or an empty one still fails naming the member. On the staged
+archive that yields `oewn_documents[synset]=53 oewn_documents[entries]=27
+oewn_documents[frames]=1` and the build exits 0.
 
 ## Proof contract, item by item
 
 1. **[x] Digests.** The `shasum -a 256` output pasted above prints both recorded digests
    (`e3d9c1a2…`, `126d2718…`), `rc=0`.
-2. **[ ] One both-supplement build exits 0.** **Not met.** The argv, exactly as run through
-   `job=opr-020-7-realbuild rc=? at=2026-12-31T08:39:20Z` (observed `rc=1`):
+2. **[x] One both-supplement build exits 0.** The argv, exactly as run through
+   `job=opr-020-7-realbuild2` (observed `rc=0`):
 
    ```
    python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
@@ -131,20 +124,15 @@ as synsets either, just silently.
    stderr, both lines, in order:
 
    ```
-   index_kaikki.py: preflight free_bytes=82918731776 required_bytes=277888964
-   index_kaikki.py: .../english-wordnet-2026-json.zip:src/yaml/frames.json: not a JSON object of synsets
+   index_kaikki.py: preflight free_bytes=82788638720 required_bytes=277888964
+   index_kaikki.py: senses=73204 skipped_no_gloss=8 examples[tatoeba]=203625 examples[oewn]=229512 oewn_documents[synset]=53 oewn_documents[entries]=27 oewn_documents[frames]=1 skipped_lines=0 elapsed=6.1s peak_rss=81MiB index_bytes=83456000 sha256=76fc182365e3bfdd62017e4ec6458f42678eb67f2d596cd9644da821ece0b147
    ```
 
-   The Tatoeba half of the same build had already ingested; the failure is the OEWN pass.
-3. **[x] No tab and no `date-added` in Tatoeba text, with `children` rows pasted.** Real
-   Tatoeba-only build, argv as in item 2 without `--oewn`/`--oewn-version`,
-   `job=opr-020-7-tatoeba-real rc=? at=2026-12-31T08:40:09Z`, observed `rc=0`, summary:
-
-   ```
-   index_kaikki.py: senses=73204 skipped_no_gloss=8 examples[tatoeba]=203625 examples[oewn]=0 skipped_lines=0 elapsed=4.0s peak_rss=50MiB index_bytes=50278400 sha256=fa7bf110ffadddd1c4a618869216ab352f275a2b33e28f71d7737523fd8be13a
-   ```
-
-   On `/tmp/opr0207-real.GFMjKLgh/tatoeba-only.sqlite`:
+   Both example counts are non-zero and the three class counts are 53/27/1, as the archive
+   yields. (The pre-R-28 build of this slice exited 1 at
+   `…:src/yaml/frames.json: not a JSON object of synsets`; that halt is recorded above.)
+3. **[x] No tab and no `date-added` in Tatoeba text, with `children` rows pasted.** Queried on the
+   completed both-supplement index, `/tmp/opr0207-real.GFMjKLgh/index.sqlite`:
 
    ```
    SELECT count(*) FROM examples WHERE source = 'tatoeba'
@@ -158,59 +146,70 @@ as synsets either, just silently.
      ('children', '12153690', 'War is bad for children.')
    ```
 
-   The old reader's `children` rows ended in `\t<date>`; these carry the sentence alone.
-4. **[ ] OEWN rows pasted with `<synset>:<ordinal>` ids.** **Not met against the real archive**
-   (no OEWN pass can complete, per item 2). The form is asserted instead by
-   `test_oewn_zip_members_are_read_one_sorted_member_at_a_time` and
-   `test_oewn_keyed_whole_document_expands_one_record_per_synset`, whose real-shape rows are
-   e.g. `("avenged", "03159292-a:0", "an avenged injury that healed")`, and by the 50,040 rows
-   measured above.
-5. **[ ] Two `sources` rows with staged digests.** **Half met, half blocked.** The Tatoeba row,
-   read from the real index:
+   The Tatoeba supplement holds 203,625 rows in the same build. The old reader's `children` rows
+   ended in `\t<date>`; these carry the sentence alone. (The halt round also proved this half
+   alone: `job=opr-020-7-tatoeba-real`, observed `rc=0`.)
+4. **[x] OEWN rows pasted with `<synset>:<ordinal>` ids.** From the same completed index:
 
    ```
-   ('tatoeba', 'tatoeba-2026-12-31', 'e3d9c1a27edafe352f4692ec3c58802b09723aaf7585b952f5e3582c6b15e2a9',
-    7964014, 'CC0-1.0', 'Tatoeba contributors (CC0 1.0, courtesy credit)')
+   SELECT word, external_id, substr(text, 1, 60) FROM examples WHERE source = 'oewn' ORDER BY id LIMIT 5;
+   → ('she', '00001740-a:1', 'she was able to program her computer')
+     ('was', '00001740-a:1', 'she was able to program her computer')
+     ('able', '00001740-a:1', 'she was able to program her computer')
+     ('to', '00001740-a:1', 'she was able to program her computer')
+     ('program', '00001740-a:1', 'she was able to program her computer')
    ```
 
-   equals the staged file's digest and size. No OEWN `sources` row exists because no build
-   completed; the attribution constant still names both `Open English WordNet` and `Princeton
-   WordNet`, asserted unchanged by `test_supplement_both_sources_write_identity_rows`.
-6. **[ ] Bounds, largest member, peak RSS.** **Partly met.** The builds ran under the unchanged
-   bounds (256 MiB per document/whole member; **no** `--allow-large-oewn`); the largest OEWN
-   member measured is 3,502,220 bytes (`src/yaml/adj.all.json`) and the archive is 9,392,609
-   bytes compressed, so neither needs the flag; the Tatoeba supplement pass measured
-   `peak_rss=50MiB`. There is no both-supplement `peak_rss` because that build stopped at the
-   member named above.
-7. **[x] Targeted tests and untouched assertions.** `job=opr-020-7-supptests rc=? at=
-   2026-12-31T08:40:32Z`, observed `rc=0`:
+   `examples[oewn]=229512`; `SELECT count(*) … WHERE external_id NOT GLOB
+   '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[a-z]:[0-9]*'` → 0, and 26,354 distinct synset ids
+   appear. The pasted synset `00001740-a` is a key of `src/yaml/adj.all.json` (verified by
+   reading that member), so the rows come from a synset document — never from an entry map or the
+   frame table, which the reader counts and does not read.
+5. **[x] Two `sources` rows with staged digests.** From the same build:
+
+   ```
+   ('oewn', '2026', 'CC-BY-4.0',
+    '126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597', 9392609,
+    'Open English WordNet team and Princeton WordNet (CC BY 4.0; Princeton WordNet data under the WordNet License)')
+   ('tatoeba', 'tatoeba-2026-12-31', 'CC0-1.0',
+    'e3d9c1a27edafe352f4692ec3c58802b09723aaf7585b952f5e3582c6b15e2a9', 7964014,
+    'Tatoeba contributors (CC0 1.0, courtesy credit)')
+   ```
+
+   Both digests and byte counts equal the staged files, and the OEWN attribution still names both
+   `Open English WordNet` and `Princeton WordNet` (R-06).
+6. **[x] Bounds, largest member, peak RSS.** The build ran under the unchanged bounds (256 MiB per
+   document and per zip member; **no** `--allow-large-oewn`). The largest **synset** member it
+   read is `src/yaml/adj.all.json`, 3,502,220 bytes; the archive is 9,392,609 bytes compressed,
+   so neither needs the flag. The both-supplement pass whose class counts are pasted above
+   measured `peak_rss=81MiB` and `elapsed=6.1s`.
+7. **[x] Targeted tests and untouched assertions.** `job=opr-020-7-f-supptests`, observed `rc=0`:
    `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement" -q` →
-   `20 passed, 28 deselected in 1.56s`. The oracle `job=opr-020-7-oracle rc=? at=
-   2026-12-31T08:40:30Z`, observed `rc=0`: `-k "tatoeba or oewn"` →
-   `15 passed, 33 deselected in 1.29s`. `git diff` over `tests/test_fetch_word.py` leaves
-   `test_supplement_case_11_exact_token_association`, `…case_12…`, `…case_14…` and
-   `test_supplement_both_sources_write_identity_rows` byte-identical (checked by extracting each
-   function's text from `HEAD` and the worktree and comparing).
+   `25 passed, 28 deselected in 1.83s`. The oracle `job=opr-020-7-f-oracle`, observed `rc=0`:
+   `-k "tatoeba or oewn"` → `20 passed, 33 deselected in 1.56s`. Cases 11, 12, 14 and the
+   two-supplement build are byte-identical to Start `1db8243` (each function's text extracted
+   from the commit and the worktree and compared).
 8. **[x] Full file, schema, ruff.** All `rc=0`, observed at the call site:
-   `uv run pytest tests/test_fetch_word.py -q` → `48 passed in 3.84s`
-   (`job=opr-020-7-file at=2026-12-31T08:40:24Z`); `uv run pytest tests/test_schema.py -q` →
-   `63 passed in 0.57s` (`job=opr-020-7-schema`); `uv run ruff check .` → `All checks passed!`
-   (`job=opr-020-7-ruffcheck`); `uv run ruff format --check .` → `108 files already formatted`
-   (`job=opr-020-7-rufffmt`).
+   `uv run pytest tests/test_fetch_word.py -q` → `53 passed in 3.66s`
+   (`job=opr-020-7-f-file2`); `uv run pytest tests/test_schema.py -q` → `63 passed in 0.56s`
+   (`job=opr-020-7-f-schema`); `uv run ruff check .` → `All checks passed!`
+   (`job=opr-020-7-f-ruffcheck2`); `uv run ruff format --check .` →
+   `108 files already formatted` (`job=opr-020-7-f-rufffmt2`).
 9. **[x] No artefact in the tree.** `git status --porcelain` lists only the two product files
-   and the three script-written progress files; no dump, archive, extracted member or index.
+   and the three script-written state files; no dump, archive, extracted member or index.
    The real builds live in `/tmp/opr0207-real.GFMjKLgh/`, outside the repository.
 10. **[x] Unreadable member/line and per-member bound, tested.**
     `test_oewn_zip_member_that_does_not_parse_fails_naming_the_member` asserts exit 1 with the
     member name in stderr; `test_oewn_jsonl_bad_line_names_its_line` asserts exit 1 at
     `…:2: not JSON`; `test_oewn_zip_member_over_the_bound_is_refused` builds a 257 MiB member and
-    asserts exit 2, the member name and the `--allow-large-oewn` hint.
+    asserts exit 2, the member name and the `--allow-large-oewn` hint. The R-28 cases add
+    `test_oewn_zip_unrecognised_member_fails_naming_it` (exit 1 naming `src/yaml/odd.json`) and
+    `test_oewn_whole_document_of_no_recognised_kind_fails_naming_it` (an empty and an
+    unrecognised whole document, both exit 1 naming the input).
 11. **[x] The owed sentence, quoted and discharged.** Quoted and answered under "The observation
     slice 03 owed" above: both archives were read on 2026-12-31, their digests and layouts are
-    recorded, and the Tatoeba defect the note predicted is fixed and proven. The OEWN layout the
-    note expected does not match the archive, which is the halt above — the observation is
-    settled; the reader it motivated is proven for Tatoeba and blocked at the archive's third
-    document kind.
+    recorded, the Tatoeba defect the note predicted is fixed and proven, and the OEWN reader now
+    reads the archive as it is actually published under R-28's content rule.
 
 ## Artifacts
 
@@ -218,21 +217,23 @@ as synsets either, just silently.
 
 ## Residue / caveats
 
-- **The slice's OEWN premise is false and this proof cannot amend it.** The 81 files are three
-  document kinds, not 81 synset maps. Proof items 2, 4, 5 and 6 stay unticked until the lead
-  rules on the options above; a ruling that skips non-synset members by content is the only one
-  seen here that keeps the real archive readable without removing a source, adding a flag or
-  silently dropping data.
-- **Entry maps are accepted but empty under the current code.** `entries-*.json` values are
-  dicts, so the keyed-object reader takes them as synsets and yields zero rows (no
-  `example`/`examples` at any depth). Nothing is stored wrongly, but nothing is reported either;
-  whatever rule the lead picks should name these members explicitly.
+- **The classification is by content, and two format ambiguities remain inherent.** A whole
+  `.json` input written as a single compact line is indistinguishable from a one-record JSONL
+  stream, and the reader treats a line as a record (so a one-line entry map is read as a record
+  and yields nothing, exactly as the replan's "a JSONL line stays a record" says). The documented
+  `.json` **array** of records is read but is not one of the three counted kinds (the counts
+  describe keyed documents), so an array supply reports `oewn_documents[synset]=0`.
 - **The `date-added` predicate in the contract is weaker than the defect.** The fourth column's
-  values are spread across 2019–2024, so `LIKE '%2019-%'` sees only part of the old damage; the
-  tab predicate is the complete one and both return 0.
-- **The ledger is not flagged and `--event executed` is not recorded.** The build stopped before
-  a finished slice exists, so `ensure-node`/`hypergraph_updater.py` (skill steps 4–5) and
-  `--event executed` (step 6) were not run; they run in the fix round that follows the lead's
-  ruling. The slice is recorded `blocked`, and `blocked → executing` is an allowed transition.
+  values are spread across 2019–2024 (fourteen distinct dates on `Children`-initial sentences
+  alone), so `LIKE '%2019-%'` sees only part of the old damage; the tab predicate is the complete
+  one and both return 0 on the completed index.
+- **Entry maps and the frame table are counted, never read** — by R-28's rule, not by a skip.
+  The counts appear in every summary line (`0` for each when no OEWN input is supplied), so no
+  recognised document is dropped silently, and an unrecognised or empty one still fails the
+  build naming it.
 - **Nothing in `tests/fixtures/` changed.** The new cases write their own synthetic archives in
-  `tmp_path`; no real member was promoted, extracted or committed.
+  `tmp_path`; no real member was promoted, extracted or committed. The staged archives stayed
+  outside the repository and nothing was executed from their directories.
+- **The halted round's commit `c75fcd8` stays in the range.** The audit judges
+  `Start..<fix-round commit>`; the halt is part of the trail, and `SPEC.md`'s Replan (R-28)
+  records it. The ledger and `--event executed` run in this round.

@@ -10,7 +10,7 @@ intent: "Make the Tatoeba and OEWN readers read the archives as they are actuall
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: blocked
+hacf_status: executed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -141,7 +141,7 @@ one that does not parse — is a stop-and-report, never a silent skip.
 
 - [x] Extend `_iter_tatoeba_lines` to three-or-four fields, discarding the fourth, and keep the
       bad-line reasons for everything else.
-- [ ] Add content-sniffed zip support to `iter_oewn_examples`: one sorted `src/yaml/*.json` member
+- [x] Add content-sniffed zip support to `iter_oewn_examples`: one sorted `src/yaml/*.json` member
       at a time, each parsed under the per-member bound and classified by content — synset
       documents read, entry maps and frame tables counted and reported, anything else named and
       failed.
@@ -149,14 +149,14 @@ one that does not parse — is a stop-and-report, never a silent skip.
       key, leaving the documented shape's behaviour identical.
 - [x] Name the accepted OEWN containers in one place and assert the download table's `oewn`
       filename is one of them.
-- [ ] Add the cases: a four-column Tatoeba `.tsv` and the four-column archive member; a synthetic
+- [x] Add the cases: a four-column Tatoeba `.tsv` and the four-column archive member; a synthetic
       zip with two `src/yaml/*.json` members; a keyed whole document; a keyed JSONL line; the
       per-member bound refusal; the download/reader container agreement; a zip whose members are a
       synset map, an entry map and a frame table, proving the synset rows are stored, the other two
       counted, and an unrecognised fourth member still fails naming it.
-- [ ] Run the real-archive build and record digests, the summary line, the queries and peak RSS in
+- [x] Run the real-archive build and record digests, the summary line, the queries and peak RSS in
       `PROOF.md`.
-- [ ] Run the gates listed under the proof contract and hand the proof to audit.
+- [x] Run the gates listed under the proof contract and hand the proof to audit.
 
 ## 4. The Negative Space (Constraints)
 
@@ -188,7 +188,7 @@ one that does not parse — is a stop-and-report, never a silent skip.
 
 - [x] `shasum -a 256` over the two staged archives (paths in the table above) prints the two
       recorded digests, pasted with the command's own output.
-- [ ] One builder run over the staged dump with `--tatoeba <staged tar> --tatoeba-version
+- [x] One builder run over the staged dump with `--tatoeba <staged tar> --tatoeba-version
       tatoeba-2026-12-31 --oewn <staged zip> --oewn-version 2026` exits 0, and the pasted summary
       line carries `examples[tatoeba]=N` and `examples[oewn]=M` both non-zero, the three document
       counts `oewn_documents[synset]=53 oewn_documents[entries]=27 oewn_documents[frames]=1` (or the
@@ -196,14 +196,14 @@ one that does not parse — is a stop-and-report, never a silent skip.
       argv is pasted in the proof.
 - [x] `SELECT count(*) FROM examples WHERE source = 'tatoeba' AND (text LIKE '%' || char(9) || '%'
       OR text LIKE '%2019-%')` returns 0, and three `children` rows are pasted showing clean text.
-- [ ] `SELECT word, external_id, substr(text, 1, 60) FROM examples WHERE source = 'oewn' ORDER BY id
+- [x] `SELECT word, external_id, substr(text, 1, 60) FROM examples WHERE source = 'oewn' ORDER BY id
       LIMIT 5` is pasted, `examples[oewn]` is non-zero, every `external_id` matches
       `<synset>:<ordinal>`, and every pasted synset id is one a synset document carries — no row
       comes from an entry map or the frame table.
-- [ ] The two `sources` rows from that same build are pasted and their `sha256`/`bytes` equal the
+- [x] The two `sources` rows from that same build are pasted and their `sha256`/`bytes` equal the
       staged digests and sizes; the OEWN `attribution` still names both `Open English WordNet` and
       `Princeton WordNet`.
-- [ ] The proof states the container bounds it ran under (256 MiB per member/document, no
+- [x] The proof states the container bounds it ran under (256 MiB per member/document, no
       `--allow-large-oewn`), the largest **synset** member it read, and the measured peak RSS for
       the both-supplement pass whose class counts it pasted.
 - [x] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits

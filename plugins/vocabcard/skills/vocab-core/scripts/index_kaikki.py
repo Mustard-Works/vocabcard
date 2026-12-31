@@ -76,6 +76,8 @@ MIB = 1024 * 1024
 MIN_DUMP_DATE = datetime.date(2000, 1, 1)
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECIMAL_PATTERN = re.compile(r"[0-9]+")
+SYNSET_ID_PATTERN = re.compile(r"[0-9]{8}-[a-z]")
+OEWN_ENTRY_POS_PATTERN = re.compile(r"(?:n|v|a|s|r)(?:-[0-9]+)?")
 OEWN_JSON_LIMIT = 256 * MIB
 OEWN_ALLOWED_LIMIT = 1024 * MIB
 OEWN_ZIP_MEMBER_SUFFIX = ".json"
@@ -831,6 +833,43 @@ def oewn_example_rows(record: Any) -> list[tuple[str, int, str]] | None:
     return rows
 
 
+def _is_entry_map_value(value: Any) -> bool:
+    """Return whether one entry-map value is a non-empty POS-keyed sense object."""
+    if not isinstance(value, dict) or not value:
+        return False
+    for pos, senses in value.items():
+        if not isinstance(pos, str) or not OEWN_ENTRY_POS_PATTERN.fullmatch(pos):
+            return False
+        if not isinstance(senses, dict) or not isinstance(senses.get("sense"), list):
+            return False
+    return True
+
+
+def oewn_document_kind(document: Any) -> str | None:
+    """Return the content kind of one parsed OEWN ``.json`` document, or ``None``.
+
+    The kind is decided from the parsed document alone, never from its name or
+    path. A ``synset`` document is a non-empty object whose every top-level key
+    is a synset id and whose every value is an object. An ``entries`` map is a
+    non-empty object whose every value is a non-empty object keyed only by
+    part-of-speech tags and carrying a ``sense`` list. A ``frames`` table is a
+    non-empty object whose every value is a string. Anything else — including a
+    non-object and an empty object — has no recognised kind.
+    """
+    if not isinstance(document, dict) or not document:
+        return None
+    if all(
+        isinstance(key, str) and SYNSET_ID_PATTERN.fullmatch(key) and isinstance(value, dict)
+        for key, value in document.items()
+    ):
+        return "synset"
+    if all(_is_entry_map_value(value) for value in document.values()):
+        return "entries"
+    if all(isinstance(value, str) for value in document.values()):
+        return "frames"
+    return None
+
+
 def oewn_container(filename: str) -> str | None:
     """Return the accepted OEWN container suffix a name names, or ``None``.
 
@@ -844,14 +883,16 @@ def oewn_container(filename: str) -> str | None:
 
 
 def _iter_oewn_zip_members(
-    path: Path, label: str, limit: int
+    path: Path, label: str, limit: int, document_counts: dict[str, int]
 ) -> Iterator[tuple[str, int, str] | None]:
     """Yield the examples of each ``.json`` member of a zipped OEWN export.
 
     Members are read one at a time, sorted by name, so peak memory is one member
     plus its parsed document rather than the whole archive. The bound is applied
-    to the member's uncompressed size. A member that is not a JSON object of
-    synsets fails the build naming the member; nothing is skipped silently.
+    to the member's uncompressed size. Each member is classified by content: a
+    synset document is read, a recognised entry map or frame table is counted in
+    ``document_counts`` and not read, and a member of no recognised kind — or
+    one that does not parse — fails the build naming the member.
     """
     try:
         archive = zipfile.ZipFile(path)
@@ -880,9 +921,15 @@ def _iter_oewn_zip_members(
                         document = json.load(handle)
                 except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                     raise BuildError(f"{label}:{info.filename}: {exc}") from exc
-                rows = oewn_example_rows(document) if isinstance(document, dict) else None
+                kind = oewn_document_kind(document)
+                if kind is None:
+                    raise BuildError(f"{label}:{info.filename}: not a recognised OEWN document")
+                document_counts[kind] += 1
+                if kind != "synset":
+                    continue
+                rows = oewn_example_rows(document)
                 if rows is None:
-                    raise BuildError(f"{label}:{info.filename}: not a JSON object of synsets")
+                    raise BuildError(f"{label}:{info.filename}: malformed synset example list")
                 yield from rows
     except zipfile.BadZipFile as exc:
         raise BuildError(f"{label}: {exc}") from exc
@@ -912,18 +959,27 @@ def _opens_as_a_whole_document(path: Path, first: bytes) -> bool:
 
 
 def iter_oewn_examples(
-    path: Path, label: str, allow_large: bool, skip_bad_lines: bool
+    path: Path,
+    label: str,
+    allow_large: bool,
+    skip_bad_lines: bool,
+    document_counts: dict[str, int],
 ) -> Iterator[tuple[str, int, str] | None]:
     """Yield the examples of one Open English WordNet export.
 
     A zip is detected by content and read one ``.json`` member at a time under
     the per-member bound. A ``.jsonl[.gz]`` stream carries one synset record per
-    line. A whole ``.json`` document (a JSON array, or a keyed object that is
-    not one JSON value per line) is loaded only after a size check: over
-    256 MiB it is refused as a usage error unless ``allow_large`` raises the
-    bound to 1 GiB (R-14). The checked size is the file's bytes as delivered,
-    the same measure ``sources.bytes`` records; a zip is bounded per member
-    instead. A malformed JSONL line is a bad line under R-11.
+    line. A whole ``.json`` document (a JSON array, or an object that is not one
+    JSON value per line) is loaded only after a size check: over 256 MiB it is
+    refused as a usage error unless ``allow_large`` raises the bound to 1 GiB
+    (R-14). The checked size is the file's bytes as delivered, the same measure
+    ``sources.bytes`` records; a zip is bounded per member instead.
+
+    A keyed document is classified by content (``oewn_document_kind``): a synset
+    document is read, a recognised entry map or frame table is counted in
+    ``document_counts`` and not read, and a document of no recognised kind fails
+    the build. A JSONL line stays a record; a malformed one is a bad line under
+    R-11.
     """
     try:
         size = path.stat().st_size
@@ -931,7 +987,7 @@ def iter_oewn_examples(
         raise BuildError(f"{label}: {exc.strerror or exc}") from exc
     limit = OEWN_ALLOWED_LIMIT if allow_large else OEWN_JSON_LIMIT
     if zipfile.is_zipfile(path):
-        yield from _iter_oewn_zip_members(path, label, limit)
+        yield from _iter_oewn_zip_members(path, label, limit, document_counts)
         return
     if size > limit:
         raise UsageError(
@@ -952,9 +1008,15 @@ def iter_oewn_examples(
                     raise BuildError(f"{label}: record {position} is not a synset object")
                 yield from rows
             return
-        rows = oewn_example_rows(document) if isinstance(document, dict) else None
+        kind = oewn_document_kind(document)
+        if kind is None:
+            raise BuildError(f"{label}: not a recognised OEWN document")
+        document_counts[kind] += 1
+        if kind != "synset":
+            return
+        rows = oewn_example_rows(document)
         if rows is None:
-            raise BuildError(f"{label}: not a JSON array or object of synsets")
+            raise BuildError(f"{label}: malformed synset example list")
         yield from rows
         return
     try:
@@ -1026,12 +1088,17 @@ def ingest_oewn(
     words: WordIndex,
     args: argparse.Namespace,
     denylist: frozenset[str],
+    document_counts: dict[str, int],
 ) -> int:
     """Stream one OEWN export into ``examples`` and return skipped lines."""
     writer = ExampleWriter(connection, args.batch)
     skipped = 0
     for item in iter_oewn_examples(
-        Path(args.oewn), args.oewn, args.allow_large_oewn, args.skip_bad_lines
+        Path(args.oewn),
+        args.oewn,
+        args.allow_large_oewn,
+        args.skip_bad_lines,
+        document_counts,
     ):
         if item is None:
             skipped += 1
@@ -1140,13 +1207,16 @@ def run_build(args: argparse.Namespace) -> None:
                 connection, args, input_path, input_label, edition_label, word_filter
             )
             word_index = WordIndex(connection)
+            document_counts = {"synset": 0, "entries": 0, "frames": 0}
             try:
                 if args.tatoeba is not None:
                     counts["skipped_lines"] += ingest_tatoeba(
                         connection, word_index, args, denylist
                     )
                 if args.oewn is not None:
-                    counts["skipped_lines"] += ingest_oewn(connection, word_index, args, denylist)
+                    counts["skipped_lines"] += ingest_oewn(
+                        connection, word_index, args, denylist, document_counts
+                    )
             finally:
                 word_index.close()
             params_json = build_params(
@@ -1217,6 +1287,9 @@ def run_build(args: argparse.Namespace) -> None:
         emit(
             f"senses={counts['senses']} skipped_no_gloss={counts['skipped_no_gloss']}"
             f" examples[tatoeba]={examples['tatoeba']} examples[oewn]={examples['oewn']}"
+            f" oewn_documents[synset]={document_counts['synset']}"
+            f" oewn_documents[entries]={document_counts['entries']}"
+            f" oewn_documents[frames]={document_counts['frames']}"
             f" skipped_lines={counts['skipped_lines']}"
             f" elapsed={time.monotonic() - started:.1f}s peak_rss={peak_rss_mib()}MiB"
             f" index_bytes={out.stat().st_size} sha256={sha256_file(out)}"

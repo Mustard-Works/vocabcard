@@ -44,6 +44,9 @@ SUMMARY_FIELDS = (
     "skipped_no_gloss=",
     "examples[tatoeba]=",
     "examples[oewn]=",
+    "oewn_documents[synset]=",
+    "oewn_documents[entries]=",
+    "oewn_documents[frames]=",
     "skipped_lines=",
     "elapsed=",
     "peak_rss=",
@@ -1028,6 +1031,113 @@ def test_oewn_download_table_names_a_container_the_reader_accepts(tmp_path: Path
 
     assert result.returncode == 0, result.stderr
     assert oewn_example_rows(out) == [("avenged", "03159292-a:0", "an avenged injury healed")]
+
+
+def test_oewn_zip_counts_entry_maps_and_frame_tables(tmp_path: Path) -> None:
+    """A synset member is read while an entry map and the frame table are counted (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    archive = write_oewn_zip(
+        tmp_path / "oewn.zip",
+        {
+            "src/yaml/adj.all.json": {
+                "03159292-a": {"example": ["an avenged injury healed"], "members": ["avenged"]}
+            },
+            "src/yaml/entries-a.json": {
+                "avenged": {"a": {"sense": [{"id": "avenged%3:00:00::", "synset": "03159292-a"}]}}
+            },
+            "src/yaml/frames.json": {"ditransitive": "Somebody ----s somebody something"},
+        },
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [("avenged", "03159292-a:0", "an avenged injury healed")]
+    assert "examples[oewn]=1" in result.stderr
+    assert "oewn_documents[synset]=1" in result.stderr
+    assert "oewn_documents[entries]=1" in result.stderr
+    assert "oewn_documents[frames]=1" in result.stderr
+
+
+def test_oewn_zip_unrecognised_member_fails_naming_it(tmp_path: Path) -> None:
+    """A member of no recognised kind still fails the build rather than being skipped."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    archive = write_oewn_zip(
+        tmp_path / "oewn.zip",
+        {
+            "src/yaml/adj.all.json": {"03159292-a": {"example": ["an avenged injury healed"]}},
+            "src/yaml/entries-a.json": {"avenged": {"a": {"sense": []}}},
+            "src/yaml/frames.json": {"ditransitive": "Somebody ----s somebody something"},
+            "src/yaml/odd.json": {"foo": 1},
+        },
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 1
+    assert f"{archive}:src/yaml/odd.json: not a recognised OEWN document" in result.stderr
+    assert not out.exists()
+
+
+def test_oewn_whole_entry_and_frame_documents_are_counted_not_read(tmp_path: Path) -> None:
+    """A whole ``.json`` entry map or frame table is counted, never read as synsets (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    documents = {
+        "entry": {"avenged": {"a": {"sense": [{"synset": "03159292-a"}]}}},
+        "frame": {"ditransitive": "Somebody ----s somebody something"},
+    }
+    expected = {"entry": "oewn_documents[entries]=1", "frame": "oewn_documents[frames]=1"}
+    for name, document in documents.items():
+        oewn = tmp_path / f"{name}.json"
+        oewn.write_text(json.dumps(document, indent=2), encoding="utf-8")
+        out = tmp_path / f"{name}.sqlite"
+
+        result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+        assert result.returncode == 0, result.stderr
+        assert expected[name] in result.stderr
+        assert "examples[oewn]=0" in result.stderr
+        assert oewn_example_rows(out) == []
+
+
+def test_oewn_whole_document_of_no_recognised_kind_fails_naming_it(tmp_path: Path) -> None:
+    """An empty or unrecognised whole document is a failure, named, not a silent zero (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    for name, text in (("empty", "{\n}\n"), ("odd", json.dumps({"foo": 1}, indent=2))):
+        oewn = tmp_path / f"{name}.json"
+        oewn.write_text(text, encoding="utf-8")
+        out = tmp_path / f"{name}.sqlite"
+
+        result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+        assert result.returncode == 1
+        assert f"{oewn}: not a recognised OEWN document" in result.stderr
+        assert not out.exists()
+
+
+def test_oewn_document_counts_are_reported_without_a_supplement(tmp_path: Path) -> None:
+    """The three document counts are always printed, and are zero without an OEWN input."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out)
+
+    assert result.returncode == 0, result.stderr
+    assert "oewn_documents[synset]=0" in result.stderr
+    assert "oewn_documents[entries]=0" in result.stderr
+    assert "oewn_documents[frames]=0" in result.stderr
 
 
 def test_supplement_skip_bad_lines_counts_a_non_numeric_tatoeba_id(tmp_path: Path) -> None:
