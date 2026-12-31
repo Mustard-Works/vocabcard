@@ -36,7 +36,7 @@ full list: `hyper_lore.py list --status REJECTED`
 
 ## Stories
 
-- (none)
+- [STORY-0001](STORIES/STORY-0001-slice-opr-0-1-0-2-s-reuse-gate-was-replanned-from-exit-0-to.md) Slice OPR.0.1.0.2's reuse gate was replanned from exit 0 to an allow-list
 
 ## Where things live
 

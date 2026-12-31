@@ -1,7 +1,7 @@
 schema: hacf.lore/v1
 id_counters:
   ADR: 14
-  STORY: 0
+  STORY: 1
   CANON: 0
 nodes:
 - id: ADR-0001
@@ -555,3 +555,43 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.1.0
+- id: STORY-0001
+  type: story
+  title: Slice OPR.0.1.0.2's reuse gate was replanned from exit 0 to an allow-list
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0001-slice-opr-0-1-0-2-s-reuse-gate-was-replanned-from-exit-0-to.md
+  content_sha256: 8a16d287d6b7c44f9033c97ad3b7920372162b13570da1779d4de92ff32ef72d
+  anchors:
+    components: []
+    files:
+    - LICENSES/
+    - REUSE.toml
+    - DATA_ATTRIBUTION.md
+    - missions/release-0.1.0/slices/02-reuse-licensing/SPEC.md
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T06:21:37+00:00'
+    source: OPR.0.1.0.2
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T06:21:37+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0.2

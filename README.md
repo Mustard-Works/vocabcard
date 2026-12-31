@@ -33,33 +33,45 @@ available.
   flagged `example_source: agent_draft`.
 
 Wiktionary-derived decks and the PDFs made from them will carry CC-BY-SA 4.0 terms;
-the software is MIT. Third-party licences and data attribution get their own files
-(`THIRD_PARTY.md`, `DATA_ATTRIBUTION.md`) as the dependency set is pinned.
+the software is MIT. Data attribution for each lexical source, and the check behind
+each statement, is recorded in [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md). Third-party
+dependency licences will be recorded in `THIRD_PARTY.md`; that file does not exist yet
+(it is a v1.0.0 deliverable).
 
 ## Status
 
-Early development, nothing published yet. **v0.1.0 is in progress**: the repository
-scaffold, REUSE 3.2/3.3 licensing, the YAML deck schema and its validator are being
-built now. The plugin skills, starter decks and the duplex renderer follow in the
-v0.2.0–v1.0.0 roadmap, which lives in the project's living master plan. Until then
-the deck format and rendering described here are the specification, not shipped
-behaviour.
+Early development, nothing published yet. **v0.1.0 is built**: the repository loads
+as a Claude Code plugin, the REUSE 3.2/3.3 licensing layer is in place, and
+`deck.schema.json` with `validate.py` define and enforce the deck format. The release
+is committed locally only; it is not tagged or pushed.
+
+The plugin skills, starter decks and the duplex renderer follow in the v0.2.0–v1.0.0
+roadmap in
+[docs/handoff/VocabCard_Living_Master_Plan.md](docs/handoff/VocabCard_Living_Master_Plan.md).
+Rendering described here is still the specification, not shipped behaviour.
 
 ## The deck format
 
-Decks are YAML, validated against a JSON schema, with per-card approval hashes and
-provenance metadata. A deck records where every definition and example came from, so
-a card can be traced back to its source instead of trusted on faith.
+Decks are YAML, validated against
+[`deck.schema.json`](plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json),
+with per-card approval hashes and provenance metadata. A deck records where every
+definition and example came from, so a card can be traced back to its source instead
+of trusted on faith.
+
+Validate a deck with:
+
+```sh
+uv run python plugins/vocabcard/skills/vocab-core/scripts/validate.py deck.yaml
+```
+
+It exits 0 on a valid deck, and exits 1 printing one `<json-path>: <message>` line per
+failure.
 
 ## Building
 
-Python 3.10+ with [uv](https://docs.astral.sh/uv/). Rendering additionally needs
-Pillow and Playwright. The `pyproject.toml` and `uv.lock` land with v0.1.0; until
-then there is nothing to install.
-
-```sh
-git clone https://github.com/Mustard-Works/vocabcard.git
-cd vocabcard
+Python 3.10+ with [uv](https://docs.astral.sh/uv/). Dependencies are declared in
+`pyproject.toml` and pinned by the committed `uv.lock`; there are no `requirements*.txt`
+files. Rendering additionally needs Pillow and Playwright, both pinned.
 
 ```sh
 git clone https://github.com/Mustard-Works/vocabcard.git
@@ -67,12 +79,22 @@ cd vocabcard
 uv sync
 ```
 
+Run the gates through the locked environment:
+
+```sh
+uv run pytest tests/test_schema.py
+uv run ruff check .
+uv run ruff format --check .
+```
+
 ## Licence
 
-- Code, schemas, templates and documentation: **MIT**.
-- Bundled fonts: **SIL OFL 1.1**, each with its licence file.
+- Code, schemas, templates and documentation: **MIT** (see `LICENSE`).
+- OpenRig-derived schema templates under `.agents/schemas/openrig/`: **Apache-2.0**.
 - Wiktionary-derived decks and rendered PDFs: **CC-BY-SA 4.0**.
 - WordNet material: **CC-BY 4.0**. Tatoeba sentences: **CC0**.
+- Bundled fonts (from v1.0.0): **SIL OFL 1.1**, each with its licence file.
 
-Licence obligations are tracked with [REUSE](https://reuse.software/); `reuse lint`
-runs over every tracked file.
+`LICENSES/` holds the full text of every licence used. Obligations are tracked with
+[REUSE](https://reuse.software/): `REUSE.toml` annotates each path group, and every
+tracked file carries both an SPDX licence and a copyright line.
