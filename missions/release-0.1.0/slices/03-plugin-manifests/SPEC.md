@@ -10,7 +10,7 @@ intent: "Make the repository load as a Claude Code plugin, gated by the strict m
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: plugin_manifests
 parent: vocabcard
 hacf_touches: [".claude-plugin/marketplace.json", plugins/vocabcard/.claude-plugin/plugin.json]
@@ -43,12 +43,12 @@ US2
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Read `git config user.name`; use it for `author.name` and `owner.name`.
-- [ ] Write `plugins/vocabcard/.claude-plugin/plugin.json`.
-- [ ] Write `.claude-plugin/marketplace.json`.
-- [ ] Run `python3 -m json.tool` on each.
-- [ ] Run `claude plugin validate plugins/vocabcard --strict` and `claude plugin validate .claude-plugin/marketplace.json --strict`.
-- [ ] Record `claude --version` and the exact commands in the proof.
+- [x] Read `git config user.name`; use it for `author.name` and `owner.name`.
+- [x] Write `plugins/vocabcard/.claude-plugin/plugin.json`.
+- [x] Write `.claude-plugin/marketplace.json`.
+- [x] Run `python3 -m json.tool` on each.
+- [x] Run `claude plugin validate plugins/vocabcard --strict` and `claude plugin validate .claude-plugin/marketplace.json --strict`.
+- [x] Record `claude --version` and the exact commands in the proof.
 
 ## 4. The Negative Space (Constraints)
 
@@ -59,12 +59,12 @@ US2
 
 ## Proof contract
 
-- [ ] `python3 -m json.tool plugins/vocabcard/.claude-plugin/plugin.json` exits 0.
-- [ ] `python3 -m json.tool .claude-plugin/marketplace.json` exits 0.
-- [ ] `claude plugin validate plugins/vocabcard --strict` exits 0; proof records `claude --version`.
-- [ ] `claude plugin validate .claude-plugin/marketplace.json --strict` exits 0.
-- [ ] The plugin's name is `vocabcard`, version `0.1.0`, and the marketplace source is `./plugins/vocabcard`.
-- [ ] No `icon` field and no `icon.png` exist.
+- [x] `python3 -m json.tool plugins/vocabcard/.claude-plugin/plugin.json` exits 0.
+- [x] `python3 -m json.tool .claude-plugin/marketplace.json` exits 0.
+- [x] `claude plugin validate plugins/vocabcard --strict` exits 0; proof records `claude --version`.
+- [x] `claude plugin validate .claude-plugin/marketplace.json --strict` exits 0.
+- [x] The plugin's name is `vocabcard`, version `0.1.0`, and the marketplace source is `./plugins/vocabcard`.
+- [x] No `icon` field and no `icon.png` exist.
 
 ## Source material
 

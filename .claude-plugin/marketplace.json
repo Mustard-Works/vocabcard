@@ -1,0 +1,14 @@
+{
+  "name": "vocabcard",
+  "description": "VocabCard: printable two-sided vocabulary flashcards by grade band.",
+  "owner": {
+    "name": "graymustard"
+  },
+  "plugins": [
+    {
+      "name": "vocabcard",
+      "source": "./plugins/vocabcard",
+      "description": "Printable two-sided vocabulary flashcards by grade band."
+    }
+  ]
+}
