@@ -21,8 +21,9 @@ Agents read this file first to see where to pick up, and update it after each ta
 - The kernel added the visual identity outside the pipeline in two commits: `8d4c4c0`
   (original `media/icon.jpg` and `media/banner.jpg`) and `9f83d85` (`README.md` and the
   processed WebP set in `media/`).
-- Commits are local only. This checkout has **no `origin` remote** and the host has no push
-  credential, so every push waits on TJ.
+- Commits are local only. `origin` exists (`https://github.com/Mustard-Works/vocabcard.git`,
+  fetch and push), but pushes fail because the seat has no credential: SSH cannot resolve the
+  user and the login keychain is unreachable from a seat. Every push waits on TJ.
 
 ## Recent Decisions
 - `README.md` belongs to the kernel as of `9f83d85`: its banner, icon, licence and status
@@ -34,10 +35,9 @@ Agents read this file first to see where to pick up, and update it after each ta
 
 ## Next Steps
 - Build v0.1.0 from `docs/handoff/v0.1.0.md`, then run the docs seat over `Base..HEAD` as usual.
-- Check two README claims at the first docs pass, because neither is true of the repository yet:
-  the Status section describes v0.1.0 as covering the scaffold, REUSE licensing and the schema
-  validator, and the licence section points at `THIRD_PARTY.md` and `DATA_ATTRIBUTION.md`,
-  which do not exist ("when they land").
+- The README's Status and licence sections were corrected in `a04da3d`: v0.1.0 now reads as in
+  progress, and `THIRD_PARTY.md` / `DATA_ATTRIBUTION.md` are named as future files rather than
+  linked. Extend this README; do not replace it.
 - No `CHANGELOG.md` exists yet; the first one is created with its first `[Unreleased]` entry.
 
 ## Field Notes (legacy)
