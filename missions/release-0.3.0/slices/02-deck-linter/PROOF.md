@@ -345,6 +345,7 @@ warning: week 2: 5 cards leave 3 empty slot(s) at cards_per_page=4 (page_fill)
 
 None. The C1 artifacts under `proof/` are written by `/hyper-audit` with `hyper_spec.py proof`;
 this file carries the builder's transcripts, which are not C1 artifacts.
+- proof/02-qa.md - qa PASS: Amended item 4 holds on both clauses (short week: rc 0, stdout empty, exactly the one page_fill line; full week: rc 0, both streams empty), lint.digest/load_deck are the owners own code objects, and a sealed deck is silent while one edited character in nine of the ten sealed fields exits 1 hash_mismatch.
 
 ## Residue / caveats
 

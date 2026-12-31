@@ -2,7 +2,7 @@
 id: OPR.0.3.0.2
 slice: 02-deck-linter
 mission: release-0.3.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against the R-30 replan (proof item 4 reworded)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Ask the questions the schema and the validator cannot \u2014 is the pro
 depends_on: [OPR.0.3.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: deck_linter
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/lint.py, tests/test_lint.py]

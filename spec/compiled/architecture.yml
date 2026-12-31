@@ -254,19 +254,35 @@ nodes:
     summary: reviewed; nothing patched
 - id: deck_linter
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/lint.py
   - tests/test_lint.py
-  description: ''
+  description: >-
+    lint.py lints one VocabCard deck for the questions the schema and validate.py
+    cannot ask: every required provenance value filled in, each licence and example_id
+    consistent with the example_source it is paired with, an approved card still hashing
+    to its seal, n values unique and ascending, and each teaching week filling its
+    print sheets. It loads the validator's load_deck and the seal's digest by path
+    rather than reimplementing them, so the 1 MiB cap, duplicate-key refusal and the
+    canonical approval form each have one implementation, and it skips the hash rule
+    for a card the seal cannot canonicalise instead of raising. Every defect is one
+    escaped line in the validator's `<json-path>: <message>` shape, sorted with warnings
+    after errors, and it exits 0 on a clean deck or warnings, 1 on any error, 2 on
+    usage and 3 on warnings under --strict.
   inputs: []
   outputs: []
   edges:
     depends_on:
     - deck_schema
     - approval_hash
+    - deck_validator
     implements: []
     member_of:
     - vocabcard
   provenance:
     last_slice: OPR.0.3.0.2
+  review:
+    reviewed_at: '2026-12-31T18:19:10+00:00'
+    reviewed_by: audit:OPR.0.3.0.2
+    summary: patched description, edges.depends_on, edges.implements, edges.member_of
