@@ -2,7 +2,7 @@
 id: OPR.0.2.0.5
 slice: 05-fetch-lookup
 mission: release-0.2.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Build fetch_word.py: a read-only, deterministic lookup that prints one 
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: word_lookup
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py, tests/test_fetch_word.py]

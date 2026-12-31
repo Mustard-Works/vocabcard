@@ -80,6 +80,8 @@ index_kaikki.py: senses=3 skipped_no_gloss=0 examples[tatoeba]=1 examples[oewn]=
 
 ## Artifacts
 
+- proof/05-qa.md - qa PASS: All ten mini-requirements and seven proof items independently re-run: 102 suite tests and the 39-case oracle rc 0; a four-outcome chain built from my own index (wiktionary->tatoeba-cc0->oewn-2026->needs_agent_draft) with its nine provenance fields validated against deck.schema.json and meaning-checked against the source rows; the ast no-network test proven to bite on module-level and function-level socket imports; the licence gate 304/304 with no MISSING section; the ledger reconciled to the two honest nodes, lexical_contract_tests named owed.
+
 ## Residue / caveats
 
 - **Two guards beyond the four failure classes.** A row whose `glosses_json` holds no

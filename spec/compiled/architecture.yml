@@ -135,7 +135,7 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
@@ -151,19 +151,19 @@ nodes:
     each version-labelled, exact-token only; a sentence outside --min-example-words..--max-example-words
     or carrying an --exclude-words token is dropped, denylist path and sha256 in params_json.
     External ids are the Tatoeba sentence id and <synset>:<ordinal>. The build flocks
-    `<out>.lock`, writes a mkstemp partial beside `--out` and publishes with os.replace
-    on success. `--download <kaikki|tatoeba|oewn>`, the only network path, never builds:
-    three entries ({url, read_from, read_date, license, filename, max_bytes}, all
+    `<out>.lock`, writes a mkstemp partial beside `--out` and publishes with os.replace.
+    `--download <kaikki|tatoeba|oewn>`, the only network path, never builds: three
+    entries ({url, read_from, read_date, license, filename, max_bytes}, both URLs
     https), a null-license one refused (exit 1) before any network, writing nothing;
     the body streams in bounded chunks to a mkstemp partial beside the destination,
     published with os.replace; an existing destination survives unless --force, its
     digest printed anyway; a total timeout, byte ceiling, identifying User-Agent and
     host-pinned redirect handler apply; success prints a sorted JSON line {source,url,path,bytes,sha256};
     --download with a build flag exits 2; urllib is imported only inside download().
-    tests/test_fetch_word.py covers cases 1-15 and 21; case 21 adds a table test,
-    four guard tests and two ast structural tests (urllib only in download(), no socket/http/requests
-    import, URLs only in the table), the fetch-side halves of cases 6, 9, 15 and 21
-    wait on fetch_word.py, OPR.0.2.0.5.
+    tests/test_fetch_word.py covers cases 1-21: 16-20 assert the four failure classes,
+    the `found: false` read and the chain, and 21 adds a table test, four guard tests
+    and two ast structural tests (urllib only in download(); fetch_word.py imports
+    no network module; URLs only in the table).
   inputs: []
   outputs: []
   edges:
@@ -174,48 +174,34 @@ nodes:
   provenance:
     last_slice: OPR.0.2.0.5
   review:
-    reviewed_at: '2026-12-31T08:24:01+00:00'
-    reviewed_by: audit:OPR.0.2.0.4
+    reviewed_at: '2026-12-31T08:35:01+00:00'
+    reviewed_by: audit:OPR.0.2.0.5
     summary: patched description
 - id: word_lookup
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
   description: >-
     The read-only word lookup and its provenance-carrying fallback chain. fetch_word.py
-
-    opens a built index through a `mode=ro` URI, so a mistyped --db creates no file,
-    and
-
-    answers four failure classes with one stderr line each (missing file, not SQLite,
-
-    user_version != 1, no senses table). Candidates come back in document order
-
-    (source_edition, pos, etymology_number, sense_index) — never a ranking — with
-    the
-
-    builder's -1 etymology mapped back to JSON null, and an --edition filter that
-
-    defaults to any. Each sense carries definition provenance (text from glosses_json[0],
-
-    source, dump date, an entry-level percent-encoded Wiktionary URL, licence and
-
-    attribution from the index's kaikki sources row) and one example from the chain
-    dump
-
-    example -> Tatoeba CC0 -> OEWN 2026 -> needs_agent_draft, each outcome naming
-    its own
-
-    source, id, licence and attribution, with a supplement sentence never selected
-    twice
-
-    in one fetch. One document (vocabcard.fetch/v1) is written to stdout with sort_keys
-
-    and one trailing newline; --index-digest adds index.sha256. The module imports
-    no
-
-    network module at all.
+    opens a built index through a `mode=ro` URI after a file-existence check, so a
+    mistyped --db creates no file, and answers four failure classes with one stderr
+    line and exit 1 (missing file, not SQLite, user_version != 1, no senses table);
+    two defensive guards (a gloss-less sense, a missing kaikki sources row) also exit
+    1 rather than emit an empty definition text or an attribution it did not read.
+    Candidates come back in document order (source_edition, pos, etymology_number,
+    sense_index) — never a ranking — bounded by --limit (0 means every candidate)
+    and narrowed by --edition (simple, full, or the default any), with the builder's
+    -1 etymology mapped back to JSON null. Each sense carries definition provenance
+    (text from glosses_json[0], source, dump date, an entry-level percent-encoded
+    Wiktionary URL, licence and attribution from the index's kaikki sources row) and
+    one example from the chain dump example -> Tatoeba CC0 -> OEWN 2026 -> needs_agent_draft,
+    each outcome naming its own source, id, licence and attribution, with modified
+    false and no modifications recorded, and a supplement sentence never selected
+    twice in one fetch. One document (vocabcard.fetch/v1) is written to stdout with
+    sort_keys and one trailing newline, carrying found, the index identity and the
+    index's source rows; --index-digest adds index.sha256. The module imports no network
+    module at all: it percent-encodes its own open URI and entry URL.
   inputs: []
   outputs: []
   edges:
@@ -225,3 +211,7 @@ nodes:
     - vocabcard
   provenance:
     last_slice: OPR.0.2.0.5
+  review:
+    reviewed_at: '2026-12-31T08:35:01+00:00'
+    reviewed_by: audit:OPR.0.2.0.5
+    summary: patched description
