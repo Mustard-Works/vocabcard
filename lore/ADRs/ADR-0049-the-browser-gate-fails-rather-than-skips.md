@@ -1,0 +1,1 @@
+R-15: six of the contract cases need Chromium, and on a runner with no cached browser they skip, so the suite reports 100% with the PDF, the fit gate and the font gate unexercised — the v0.2.0 20-word gate again. v0.4.0 makes browser-backed cases exit non-zero unless VOCABCARD_ALLOW_NO_BROWSER=1 opts out, and the skip report names each skipped case.

@@ -1,0 +1,431 @@
+---
+id: OPR.0.4.0
+mission: release-0.4.0
+stage: wip
+verified: "2026-12-31 against the 15 v0.4.0 findings, the owner's capacity direction and the red team's measurements in Chromium build 1223"
+created: "2026-12-31"
+intent: "Turn an approved deck into a duplex-ready printable sheet: front words in Atkinson Hyperlegible, backs in Source Serif 4 in mirrored cell order for flip-on-long-edge, dashed cut lines, a per-card fit report that gates the print, and a colophon carrying the deck, week and the licences it owes."
+depends_on: []
+hacf_schema: 1
+hacf_type: SuperPRD
+hacf_status: compiled
+node_id: null
+lore_refs: []
+hacf_source: {draft: spec/active/Draft_PRD.md}
+---
+
+# SuperPRD: v0.4.0 — Duplex PDF Renderer, Fit Report & Colophon
+
+## Intent
+
+Turn an approved deck into a duplex-ready printable sheet: front words in Atkinson Hyperlegible, backs in Source Serif 4 in mirrored cell order for flip-on-long-edge, dashed cut lines, a per-card fit report that gates the print, a measured capacity table with a split rule for definition and example text, and a colophon carrying the deck, its title, the week and every credit and licence the sheet owes.
+
+## 1. Introduction & Goals
+
+**Problem.** v0.3.0 gives a deck a seal but no paper. Four things are missing between a linter-clean deck and a classroom:
+
+1. **A sheet.** Nothing turns `deck.yaml` into a PDF. The cards must come out duplex-ready: printed flip-on-long-edge, cut once, and assembled so each definition lands behind its own word.
+2. **A gate before ink.** A definition can be longer than its card. Today that is invisible until the teacher has printed thirty sheets and finds clipped text. The renderer must measure every card and refuse to call the deck printable when one does not fit.
+3. **An obligation on paper.** Wiktionary text is CC-BY-SA 4.0 and the supplement examples carry their own licences. Attribution that exists only in a repository file does not travel with the sheet. The colophon that carries it must be able to print the whole credit set — the design brief measured it at 299.5px against 245.7px of slack (red-team R-02), so the band is redesigned to wrap rather than to ellipsize the deck's own identification.
+4. **A capacity the deck author can see.** The layout's real text capacity is currently guessed. The owner asked for it measured: six rows, definition and example, per band, by rendering and detecting overflow; a split rule with per-field floors so a three-word definition cannot sit beside a two-hundred-character example; and a plain statement that a fixed per-field cap is a different shape from a shared budget and that the fixed-cap question is withheld.
+
+**Solution (v0.4.0).** One script, two templates, one test module and one measured evidence file:
+
+1. `render_duplex.py` loads a deck, lays out the cards on the deck's page size and grid, measures every card and the colophon, applies the split rule, and drives headless Chromium to write a PDF (two pages per sheet), a self-contained HTML, and `fit_report.json`.
+2. `templates/card_sheet.html` and `templates/styles.css` hold the sheet: geometry, the two faces, the cut lines, the colophon and the three themes.
+3. `tests/test_render_duplex.py` proves the parity rule, the page counts and sizes, the fit gate, the dark refusal, the colophon's credit derivation and print fit, the four-face font gate, the self-contained HTML, and the split rule.
+4. `data/capacity.json` is the measured six-row capacity evidence the split rule is set against — evidence, not a ratio.
+
+**Primary inputs and outputs.**
+
+| | |
+|---|---|
+| Input | One approved `deck.yaml`; the bundled faces under `plugins/vocabcard/skills/vocab-core/fonts/`; a locally cached Chromium |
+| Output | `<out>/<deck>.pdf` (2 pages per sheet), `<out>/<deck>.html` (self-contained), `<out>/fit_report.json`, and on request `<out>/preview-card-<n>.png` |
+
+**The value loop.** A deck is built and sealed → `render_duplex.py deck.yaml --out build/` writes the sheet, the HTML and the report → the report's `pass` decides whether the CLI exits 0 → the user prints double-sided, flip on long edge, at 100% scale, and cuts along the dashed lines. The physical print test is the owner's, on the first real sheet (§2).
+
+**Deliberate absence.** v0.4.0 prints. It wraps no skill, builds no starter decks, adds no schema field, and never calls the network — not for data, not for a browser, not for a font. It does not fix a per-field character cap: that shape is withheld pending the owner's word and appears in neither the schema nor the linter (§5.7, §6).
+
+**Owner decisions carried into this draft.** These are not re-opened:
+
+1. **The dark theme is screen-only.** Printed output is **colour and mono** only. A print request for a dark deck **refuses** with one stated reason naming the two print themes; it never silently renders in colour or mono instead. Dark stays supported for the single-card preview and for the HTML the toolchain shows, and the fit report still measures a dark card at page geometry so a preview cannot hide an overflow that print would hit (§5.8, §5.10).
+2. **The v1.0.0 physical print test is a k-2 sheet** — US Letter, 2x2, largest type. The mockup in `docs/handoff/v0.4.0/mockup/` is that exact geometry, so the sheet the owner approves now is the sheet the owner prints later (§5.3).
+3. **Starter decks ship the seed word lists as-is.** The renderer takes whatever cards the deck holds; nothing in it requires an owner-supplied list (§5.8).
+4. **Capacity is measured, and the split is a choice.** The owner's direction of 2026-12-31: render six band/layout rows and detect overflow, so the real definition and example character capacity at each band's font size is evidence rather than assumption; apply a split rule with per-field floors so a degenerate pair is impossible; and keep a fixed per-field cap out of the schema and the linter, as a different shape the owner has not chosen (§5.7, US10).
+5. **Fonts are Atkinson Hyperlegible 1.006** on the fronts and **Source Serif 4 4.004** on the backs, both SIL OFL 1.1, already fetched, verified and installed with their licence texts (§5.1). Python floor 3.10, 3.12 also supported; `uv` with a committed `uv.lock`; every gate through `uv run`.
+
+## 2. Confidence Mandate
+
+**Confidence in this plan: 10 of 10.** All fifteen findings of the v0.4.0 red-team report have a decision in §5.13, grouped into eight trade-offs; the owner's capacity direction is a ninth decision, carried as US10 and slice `03`. The P0 (R-02) is decided by changing the colophon layout to carry the obligation and by gating the colophon like a card — not by deferring the licence question; no owner question is open.
+
+What the 10 does **not** buy, stated so nobody reads it as more:
+
+- **The physical print is the owner's.** Nothing here speaks to scissor tolerance, printer skew or edge clipping; the first real k-2 Letter 2x2 sheet at 100% decides it (§8).
+- **All browser measurements are one build.** The 201px overflow, the colophon capacities and the six-row capacity table are measured in the cached Chromium build 1223 on macOS arm64; a different engine measures different numbers, which is why the report pins the browser and the font digests (§5.6, R-09/R-13).
+- **The split rule is a choice, not a measured ratio, and its cost is measured separately.** The capacity table measures each field *alone*; it does not measure a definition/example combination, so it establishes no ratio. The shared budget is a conservative choice recorded in the report, and before its constants are proposed as settled the slice applies the candidate rule to the real 73,204-sense index and reports how many cards change, how many are refused per band, the length distributions before and after, and — the judgeability number — how many senses cannot fit at full budget under the most favourable split (§5.7).
+- **A fixed per-field cap is withheld.** It is a different shape from a shared budget; the schema and the linter carry no cap and will not until the owner chooses one (§5.7, §6).
+
+Settled and sourced — not reopened: the frozen deck schema and its four invariants; the licence set (code MIT, Wiktionary text CC-BY-SA 4.0, Tatoeba CC0-1.0, OEWN CC-BY-4.0 with two-party attribution); the bundled faces and their OFL texts; the v0.3.0 seal and linter contracts; the mockup's geometry; Python 3.10 floor and 3.12 also supported.
+
+## 3. Scope
+
+### In scope — v0.4.0 only
+
+- `plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py`
+- `plugins/vocabcard/skills/vocab-core/templates/card_sheet.html`
+- `plugins/vocabcard/skills/vocab-core/templates/styles.css`
+- `plugins/vocabcard/skills/vocab-core/data/capacity.json` — the measured six-row capacity evidence (owner direction 4)
+- `tests/test_render_duplex.py`
+- One prose correction to `plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json`: the two `print.grid` description strings (R-07). No field, enum or invariant changes; the compatibility policy is untouched.
+- New ledger nodes for the renderer and its templates (`duplex_renderer`, `render_templates`); the schema correction reviews the existing `deck_schema` node.
+
+The fonts and their licence texts are **already installed** by this stage (§5.1); v0.4.0 consumes them and does not fetch anything.
+
+### Out of scope
+
+- **The 7-skill chain** — v0.5.0. `render_duplex.py` is a script with a CLI and a JSON report.
+- **Starter decks and word lists** — v0.6.0.
+- **CI, README, CHANGELOG, tags** — v1.0.0.
+- **Printing a dark deck.** Refused by design (§5.8); not a limitation to work around.
+- **Any schema field, enum or invariant change.** Only the two prose descriptions named above are corrected.
+- **A fixed per-field character cap** — withheld pending the owner's word; not built into the schema, the linter or the renderer (§5.7).
+- **Any image, logo or decorative asset.** The sheet is type, rules and whitespace.
+- **PDF/A, PDF/X or colour management.** A consumer sheet, not a press job.
+- **A browser, font or data download at build or render time.**
+
+## 4. User Stories (Atomic)
+
+- **US1 — Each definition lands behind its own word.** As a teacher, I want each definition on the back of its own word after a long-edge flip. **Acceptance:** for every grid, the back page's cell at row r, column c holds the front's card at row r, column (C−1−c); the parity is proven as a pure function over all five grids and as a DOM assertion on the rendered HTML. **P0.**
+- **US2 — Print at 100% without rescaling.** As a user, I want every page exactly 612x792pt (Letter) or 595.28x841.89pt (A4), a sheet of 2 pages, and an even total for every deck and grid. **P0.**
+- **US3 — Know an overflow before printing.** As a user, I want `fit_report.json` to record `overflow_px` per card; `pass` is true only when every card is 0; the CLI exits 1 when `pass` is false, after writing both artefacts. **P0.**
+- **US4 — A too-long card is obvious.** As a user, I want an over-long card top-aligned so the loss falls on the tail, clipped at the cut line in the PDF, and named in the report; the sheet is never silently shrunk or rewritten. **P1.**
+- **US5 — The sheet's obligations are met on paper.** As a licence holder, I want the colophon to print the deck title, week(s), the full CC BY-SA 4.0 URL, and exactly the credits the deck's own provenance calls for; a deck with no OEWN example credits no OEWN; and the band must fit the whole credit set without ellipsizing the deck's identification. **P0.**
+- **US6 — A dark deck is never printed by surprise.** As the person, I want a print run on `theme: dark` to exit 2 with one line naming `color` and `mono`, writing the self-contained HTML and nothing else (no PDF, no fit report); `--preview` still renders and measures the card at page geometry. **P0.**
+- **US7 — My theme and type scale are honoured.** As a deck author, I want `print.theme` and `print.type_scale` from the deck to decide the sheet; the band's default scale is not re-imposed. **P1.**
+- **US8 — A silent font fallback is impossible.** As a maintainer, I want the renderer to require the four faces the sheet uses — Atkinson 400 and 700, Source Serif roman and italic — each with status `loaded`, to catch an undeclared family by glyph width, and to exit 1 naming the missing face and its `src`. **P0.**
+- **US9 — Unapproved text never prints.** As a reviewer, I want any card whose `approval_hash` is null to exit 1 naming the first such card; `--preview <n>` is the only path that renders an unapproved card. **P0.**
+- **US10 — Capacity is measured, the split is a stated choice, and the rule's cost is measured.** As a deck author, I want the real definition and example character capacity of each band's layout measured by rendering and overflow detection, a split rule with per-field floors so a three-word definition beside a two-hundred-character example is impossible, and the rule's cost on real cards reported before it is settled. **Acceptance:** a committed six-row table (`k-2` 2x2, `3-5` 2x3, `6-8` 2x4, `9-12` 2x4, `college` 2x5, `gre` 2x6) records, per row, the measured definition capacity and the measured example capacity at that band's font size, each field rendered alone, with the browser build and font digests; the split rule refuses a card below a per-field floor or above the shared budget, naming the field and the rule; the report records the per-field character counts and the applied floors and budget; **before the constants are proposed as settled, the proof applies the candidate rule to the real 73,204-sense index and reports (a) cards changed versus no rule, (b) refusals at each band, (c) the definition and example length distributions before and after, and (d) how many senses cannot fit at full budget under the most favourable split**; the mission states that the table measured each field in isolation and does **not** endorse a definition/example ratio, and that a fixed per-field cap is a different shape withheld pending the owner. **P0.**
+
+## 5. Technical Specifications
+
+### 5.1 Starting point (measured)
+
+- **Base commit:** the red-team inputs were measured at `5dd9a46` on `feature/v0.3.0` (`docs: v0.4.0 Draft PRD, the two OFL fonts, and a k-2 mockup`); v0.3.0 is mid-build and continued to commit while this resolve ran (`e294bb1` at mission creation), so this version touches none of its mission, slices or scripts.
+- **Ledger:** 12 nodes — `vocabcard`, `plugin_manifests`, `deck_schema`, `deck_validator`, `project_dependencies`, `reuse_licensing`, `lexical_index`, `word_lookup`, `lexical_contract_tests`, `approval_hash`, `deck_linter`, `sense_ranker`. `deck_schema` is `needs_review`; the five new v0.4.0 paths are unmapped.
+- **Blast radius, measured:**
+  `python3 .agents/scripts/hyper_ledger.py impact --files plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py,plugins/vocabcard/skills/vocab-core/templates/card_sheet.html,plugins/vocabcard/skills/vocab-core/templates/styles.css,plugins/vocabcard/skills/vocab-core/data/capacity.json,tests/test_render_duplex.py`
+  → `nodes: []`, `blast_radius: []`, `unmapped:` all five. Every v0.4.0 file except the schema is new; `deck.schema.json` maps to `deck_schema`. Code-graph backend is `none`, so this measurement is the authority.
+- **Fonts installed by this stage** under `plugins/vocabcard/skills/vocab-core/fonts/`, each family with its `OFL.txt`: `atkinson-hyperlegible/` Regular, Bold, Italic, BoldItalic — version 1.006, Braille Institute; `source-serif-4/` `SourceSerif4-VF.ttf` and `SourceSerif4-Italic-VF.ttf` — version 4.004, Adobe, variable axes `wght 200–900`, `opsz 8–60`. Digests, upstream URLs and fetch date are in `DATA_ATTRIBUTION.md`; `REUSE.toml` annotates each family `OFL-1.1` and `LICENSES/OFL-1.1.txt` holds the canonical text.
+- **The mockup, measured:** `docs/handoff/v0.4.0/mockup/sheet-k2-letter-2x2.html` renders both faces confirmed loaded, two 816x1056 CSS-px sheets, a 4.25x5.28in cell, and a deliberately long definition measuring **201 px of overflow** in the bottom-left back cell. `sheet-k2-letter-2x2-front.png`, `-back.png` and a 2-page 612x792pt `sheet-k2-letter-2x2.pdf` sit beside it. The mockup is evidence, not product code.
+- **Runtime available:** `playwright` 1.66.1 and `pillow` 12.3.0 are installed in the dev group; Chrome for Testing 148.0.7778.96 (build 1223) is cached under `~/Library/Caches/ms-playwright/`. `playwright` 1.66.1 expects build 1260, so `launch()` with defaults fails (§5.9).
+- **Gate mode:** `interactive`.
+
+### 5.2 File inventory (exactly what v0.4.0 creates or edits)
+
+| Path | Purpose |
+|---|---|
+| `plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py` | Deck to sheet: layout, Chromium, PDF, self-contained HTML, fit report, split rule, preview (§5.3–§5.10) |
+| `plugins/vocabcard/skills/vocab-core/templates/card_sheet.html` | The sheet's DOM: two pages, the cell loop, the colophon |
+| `plugins/vocabcard/skills/vocab-core/templates/styles.css` | Geometry, faces, themes, cut lines, type scale, colophon zones |
+| `plugins/vocabcard/skills/vocab-core/data/capacity.json` | The measured six-row capacity evidence; each field measured alone (US10) |
+| `tests/test_render_duplex.py` | Parity, page geometry, fit gate, split rule, dark refusal, credits, colophon print fit, fonts, HTML |
+| `plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json` | Two `print.grid` description strings corrected (R-07); nothing else |
+
+No other product file. `pyproject.toml` and `uv.lock` are unchanged: every dependency is already there.
+
+### 5.3 Geometry
+
+- **Page.** `letter` 8.5x11in (612x792pt); `a4` 210x297mm (595.28x841.89pt). Portrait, no scaling. `@page { size: <size>; margin: 0 }` and `prefer_css_page_size` on the PDF.
+- **Grid.** `print.grid` is a `2xN` value: **2 columns by N rows**. Columns-first is the reading this version builds: the handoff labels the family "cols x rows", and every useful card is at least 4in wide, which only two columns on portrait paper can give. The deck schema's prose says "R rows by C columns"; the capacity arithmetic (`2x6` = 12 slots) is identical either way, so no invariant changes. The prose is corrected in this version (R-07, slice `04`), not deferred.
+- **Colophon band.** 0.44in at the foot of every page, outside the cut area. It is wider than a plain footer on purpose: the attribution is an obligation, and its text must clear a printer's ~0.25in unprintable bottom margin. The band is measured like a card; an overflowing colophon fails the run (§5.7).
+- **Card area.** Page height minus the band; the grid fills it. Letter 2x2 gives 4.25x5.28in cells.
+- **Cell padding.** **0.18in** on every side, the contract's registration allowance. Content is never placed in the padding.
+- **Cut lines.** One dashed stroke, 0.75pt (1 CSS px at 96 dpi), colour from the theme: between the two columns down the full card area, **and between each pair of rows** at `y = k·H/N` for `k = 1 … N−1` where `H` is the card-area height and `N` the row count — so a 2x2 has one horizontal cut, a 2x6 five — and along the band's top edge. That band rule is the **only** stroke there: the mockup's solid `0.5pt` colophon `border-top` duplicates the dashed `cut-band` at the same y and is dropped (R-10). **Nothing is drawn on the paper edge**: the sheet tiles edge to edge, so the paper edge is the card's outer edge and a perimeter stroke would be a stroke on nothing. The consequence — a printer margin wider than 0.18in clips the outermost sliver of a card — is the physical print test's question (§7).
+- **Blank slots.** `cards_per_page` may be below capacity. Cells fill row-major; unused cells are empty, still bounded by the same cut lines, so geometry never depends on the card count.
+
+### 5.4 The mirroring algorithm
+
+```
+cells per page  = columns * rows          # columns is always 2
+front_cell (r, c) -> card index  r * columns + c
+back_cell  (r, c) -> card index  r * columns + (columns - 1 - c)
+```
+
+- For `columns = 2`: front row `[c1, c2]` becomes back row `[c2, c1]`, for every row, on every grid and both page sizes.
+- **Only the cell's position mirrors.** Card text is never glyph-mirrored: a definition is printed upright, in the cell that a long-edge flip puts behind its word. Page furniture — the colophon, the cut lines, the band rule — is **not** mirrored and is identical on both pages.
+- Worked example, k-2 2x2, cards `plant, river, garden, friend`: front `[plant river / garden friend]`, back `[river plant / friend garden]`. That is the mockup, and it is the geometry of the v1.0.0 print test.
+- A front page is emitted only when the sheet has at least one card; a back page is always emitted for a sheet with a front page, so a sheet is exactly two pages and the total is always even.
+
+### 5.5 Themes, type scale and the stylesheet token table
+
+- **Print themes: `color` and `mono`.**
+  - `color`: warm paper `#FFFDF7`, ink `#1B1B1B`, muted `#6D6459`, cut lines `#B9B1A6`, accent `#24604F` for the wordmark and the licence line.
+  - `mono`: pure `#FFFFFF` paper, `#000000` ink, cut lines `#000000` at 40% (a dashed grey that survives a mono laser), no accent; the wordmark is plain black caps.
+- **`dark` is screen-only.** `--out` on a deck whose `print.theme` is `dark` exits 2 with exactly one stderr line:
+  `render_duplex.py: deck theme "dark" is screen-only; print themes are color and mono; use --preview <n> for a dark card`
+  and writes the self-contained `<deck>.html` in the dark theme and nothing else — no PDF, no fit report (§5.8, R-03). `--preview <n>` renders a dark card normally and the fit report measures it (§5.10).
+- **The type scale**, in points, is a fixed table; `print.type_scale` selects a column and the band's default is what the deck-writing step puts there, not something the renderer re-imposes:
+
+  | scale | word (Atkinson 700) | definition (Source Serif 400) | example (Source Serif italic) |
+  |---|---|---|---|
+  | `extra-large` | 64 | 20 | 15 |
+  | `large` | 52 | 17 | 13 |
+  | `standard` | 44 | 14 | 11 |
+  | `compact-medium` | 36 | 12 | 9.5 |
+  | `compact` | 30 | 10.5 | 8.5 |
+
+  The colophon is 6pt Atkinson in every scale; where the credit zone wraps, the second line is set no larger than the first and the wrapped pair must fit the band above the 0.25in unprintable margin — the print test is the proof (§5.7). Line heights: word 1.0, definition 1.32, example 1.35. Definitions and examples hyphenate (`hyphens: auto` with `lang="en"`), because a flashcard column is narrow and a ragged edge costs lines.
+- **The stylesheet's constants are a token table (R-10).** The mockup carries geometry and type values the contract did not; they are promoted into `styles.css` as named custom properties and listed here so the sheet is derivable from the PRD and the mockup is evidence, not the only source:
+
+  | Token | Value | Where it applies |
+  |---|---|---|
+  | `--cell-pad` | `0.18in` | every cell's inner padding |
+  | `--band-h` | `0.44in` | the colophon band's height |
+  | `--def-gap` | `0.13in` | the gap between a definition and its example |
+  | `--word-tracking` | `-0.02em` | the headword's letter-spacing |
+  | `--front-wrap` | `anywhere` | the headword's `overflow-wrap` |
+  | `--colophon-pad` | `0.02in 0.18in 0` | the colophon's padding |
+  | `--colophon-lh` | `1.15` | the colophon's line-height (the wrapped credit line may tighten to `1.0` to fit) |
+  | `--colophon-align` | `flex-start` | the colophon's cross-axis alignment |
+  | `--hair` | `1px` | the cut stroke (0.75pt at 96 dpi) |
+
+  The horizontal cut-line count for `N` rows is `N−1` at `y = k·H/N` (§5.3); the band's top rule is the one dashed stroke, with no solid duplicate (R-10).
+- **The faces.** Fronts and colophon: Atkinson Hyperlegible (`font-display: block`). Backs: Source Serif 4 with `font-optical-sizing: auto`, so the `opsz` axis tracks the size. Both are local files, never a webfont request. The bundled files are used **unmodified**: no static instance is pinned from the variable faces, no subset is cut for redistribution, and no face is renamed (R-14, §6).
+
+### 5.6 The fit report, the pass gate and the auditable fields
+
+```
+python3 plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py <deck.yaml> --out <dir> \
+    [--preview <n>] [--chromium <path>]
+```
+
+- **What is measured.** For every card, in the rendered page at CSS px (device scale 1), the cell's content box against its contents:
+
+  ```
+  overflow_px = ceil(max(0, scrollHeight - clientHeight, scrollWidth - clientWidth))
+  ```
+
+  Width is included because a single unbreakable token can overrun a narrow cell.
+- **Measured top-aligned, in one state (R-08).** A centred flex container overflows symmetrically and the top half is not part of the scrollable overflow area, so measuring while centred reports half the true overflow (100 vs 201 on the mockup's long card). The renderer applies a **measurement class** to every back cell that top-aligns it before the first measurement, so the first and second passes see the same geometry and `overflow_px` is the true number (201 for the mockup's card). The `overlong` class is then applied to any overflowing cell for the print, which clips the tail at the cut line; it changes no number because the cell was already top-aligned.
+- **Measure, then decide, then print.** The renderer loads the self-contained HTML (§5.9), measures every cell, applies the split rule (§5.7), adds the `overlong` class to any cell that overflows, re-measures, and only then writes the PDF.
+- **`fit_report.json`** — no timestamp, keys sorted, deterministic for one machine and one browser (R-09):
+
+  ```json
+  {
+    "schema": "vocabcard.fit/v1",
+    "deck": "<path as given>",
+    "page_size": "letter",
+    "grid": "2x2",
+    "cards_per_page": 4,
+    "type_scale": "extra-large",
+    "theme": "color",
+    "sheets": 1,
+    "pages": 2,
+    "browser": "<absolute executable path>",
+    "browser_version": "<the resolved build/version string>",
+    "fonts": {"atkinson-regular": "<sha256>", "atkinson-bold": "<sha256>",
+              "source-serif-roman": "<sha256>", "source-serif-italic": "<sha256>"},
+    "split": {"floors": {"definition_words": 0, "example_words": 0},
+              "budget_chars": 0, "applied": true},
+    "cards": [
+      {"n": 1, "sheet": 1, "row": 0, "col": 0, "back_row": 0, "back_col": 1,
+       "overflow_px": 0, "definition_chars": 0, "example_chars": 0,
+       "split_violations": []}
+    ],
+    "max_overflow_px": 0,
+    "colophon_overflow_px": 0,
+    "pass": true
+  }
+  ```
+
+  `cards` is in deck order. `back_row`/`back_col` are where the back prints, so the parity is readable from the report itself. `browser`, `browser_version` and the four font digests make an overflow number auditable across a cache change (R-09); they are already collected for the proof, so recording them costs nothing. `colophon_overflow_px` is the band's own measurement (§5.7); a non-zero value fails the run.
+- **The pass gate.** `pass` is true only when every `overflow_px` is 0, `colophon_overflow_px` is 0, every card's `split_violations` is empty, `pages` is even, and every card appears exactly once. A false `pass` exits 1 **after** the PDF and report are written, so the user can look at the failing sheet; the exit code is what a skill or CI reads.
+- **What it does not do.** It never shrinks type, rewrites text, drops a card or re-flows the grid to make a card fit. A deck that does not fit has a text problem; the renderer reports it and stops.
+- **What the PDF is not.** Byte-identity between two renders is **not claimed**: two renders of one page differ in exactly the two Skia timestamp bytes (no `/ID`, producer `Skia/PDF m148`). "Reproduces the mockup" means page size, page count, cell geometry and `max_overflow_px` — not a byte diff; `--preview` PNGs inherit the same rule (R-09).
+
+### 5.7 Capacity evidence, the split rule, and the withheld cap
+
+The owner's direction of 2026-12-31 asks for three things, each kept distinct:
+
+1. **A six-row capacity table, measured not assumed (US10).** For each band/layout pair — `k-2` 2x2 / `extra-large`, `3-5` 2x3 / `large`, `6-8` 2x4 / `standard`, `9-12` 2x4 / `standard`, `college` 2x5 / `compact-medium`, `gre` 2x6 / `compact` — the renderer measures, by rendering text in that layout at that band's definition and example sizes and detecting overflow, **the character capacity of the definition field alone and of the example field alone**. The result is committed as `data/capacity.json`: one row per band, with `band`, `grid`, `type_scale`, `definition_pt`, `example_pt`, `definition_capacity_chars`, `example_capacity_chars`, `browser`, `browser_version` and the font digests. Every capacity is a measurement in the pinned Chromium build, not a constant. `custom` has no fixed band/layout pair and is measured on demand, not tabled.
+2. **A split rule with per-field floors (US10).** The fit gate refuses a card whose definition or example is below its **per-field floor** (a minimum word count for each field) or whose combined characters exceed the **shared budget** (`definition_chars + example_chars ≤ budget`), naming the field and the rule in `split_violations`. The floors and the budget are **choices** recorded in `fit_report.json` (`split.floors`, `split.budget_chars`), not values the renderer derives from the table at run time. A three-word definition beside a two-hundred-character example is refused both ways: the definition fails its floor, and the pair exceeds the shared budget. The floors and budget are set conservatively against the measured evidence and proven by a test — the exact constants are the slice's build decision, recorded in its proof.
+3. **Two shapes, and one is withheld.** A **fixed per-field cap** ("definition ≤ D characters; example ≤ E characters", each independent) and a **shared budget with floors** ("definition and example draw from one combined bound, each above a floor") are different shapes. v0.4.0 builds the **shared budget with floors** and **withholds the fixed per-field cap**: no cap is added to `deck.schema.json`, no cap is added to `lint.py`, and the renderer applies no per-field maximum. The fixed-cap question waits for the owner's word (§6).
+4. **The rule is judged by its consequences, not by the table (owner + advisor direction, 2026-12-31).** A split rule is a policy, so it is validated by what it does to real cards, not by the capacity table. Before its constants are proposed as settled, the slice's proof applies the candidate rule to the real staged index and reports, over all 73,204 senses: (a) how many cards change versus no rule at all; (b) how many are refused outright at each band; (c) the definition and example length distributions before and after; and (d) most important, **how many senses cannot fit at full budget under the most favourable split** — the words the product simply cannot carry at that band however the budget is spent. (d) is the number that makes the rule judgeable: a rule refusing 2% is a design choice, one refusing 30% is a product problem, and the geometry table does not tell you which you are buying. The candidate constants are not settled until that measurement is reported and the lead has it.
+
+**The table is evidence, and the artefact must say so.** The capacity table measured each field **in isolation**; it did not measure a definition/example combination, so it does not establish a ratio between them. The shared budget is a separate, conservative choice, and neither `capacity.json` nor `fit_report.json` may present the table's two numbers as a measured split. `capacity.json` carries a header stating this, and the slice proof quotes it.
+
+**The colophon is gated too.** The band is measured like a card: `colophon_overflow_px` is the band's content against the 0.44in band, and a non-zero value fails the run. This is what turns the R-02 licence obligation from a hope into a gate: a deck whose title and credit set cannot print is refused, not silently ellipsized.
+
+### 5.8 The CLI, the deck, and what it refuses
+
+- **The deck is authoritative.** `print.page_size`, `grid`, `cards_per_page`, `type_scale` and `theme` are read from the deck. There is no override flag for geometry: a second source of truth for a physical layout is how a sheet and its deck drift apart.
+- **Unapproved text never prints.** A card with `approval_hash: null` exits 1 naming the first such card; `--preview <n>` is the only path that renders one. The renderer does not re-run the linter and does not re-validate the schema: its entry precondition is a deck v0.3.0 already cleared.
+- **The renderer's own preconditions are named refusals (R-11).** Because the renderer is a CLI a user runs by hand and does not re-validate the schema, the four inputs that would otherwise reach layout undefined each exit 1 with one line: `cards` is empty; `grid` does not parse as `2xN`; `cards_per_page` exceeds `2×N`; a card's `example_sentence` is empty. These are layout guard-rails, not a schema re-validation: they exist because an eight-card deck on four slots is an `IndexError` or a silently dropped card, and an empty deck passes the `pages` even test on zero cards.
+- **The seed word lists.** Whatever cards the deck holds are printed in deck order (`n` ascending). Nothing asks for an owner-supplied list, and a deck of any size works.
+- **Exit codes:** 0 printed and `pass` true; 1 a deck, browser, font, fit or split failure, or an overflowing colophon; 2 usage, including the dark print refusal.
+- **Outputs** in `--out`, created if absent: `<deck-stem>.pdf`, `<deck-stem>.html` (self-contained, §5.9), `fit_report.json`, and for a preview `preview-card-<n>.png`.
+- **The dark run writes the HTML and nothing else (R-03).** A `theme: dark` print request exits 2 with the one stderr line and writes `<deck-stem>.html` in the dark theme — no PDF, no fit report. US6, §5.5 and test 6 say this in one sentence, and test 6 asserts the directory contains exactly the HTML file. This resolves the contradiction between §5.8's "the HTML is written for every run" and US-006's "nothing is written": the user still gets something to look at, and no ink is committed.
+
+### 5.9 The browser, the self-contained HTML and the four-face gate
+
+- **Never download.** The renderer resolves Chromium in this order: `--chromium <path>`, `$PLAYWRIGHT_CHROMIUM`, then the cached Playwright build under `~/Library/Caches/ms-playwright` (or `$PLAYWRIGHT_BROWSERS_PATH`). If none is found it exits 1 naming the directory it searched; it never runs `playwright install`.
+- **The build is chosen by integer, not by name (R-13).** The build number is parsed as an integer from `chromium_headless_shell-<n>` / `chromium-<n>`; on a tie between the two prefixes `chromium_headless_shell-*` wins; the chosen path, build and `--version` string are pinned in `fit_report.json`. Lexicographic comparison would let `chromium-999` outrank `chromium-1223`, and an mtime sort would let a cache touch reorder the pick.
+- **Why the explicit path is required here, not merely tidy.** `playwright` 1.66.1 expects browser build 1260; the machine caches build 1223 (Chrome for Testing 148.0.7778.96). `chromium.launch()` with defaults fails outright.
+- **The written HTML is self-contained (R-06).** The renderer writes `<deck-stem>.html` with `styles.css` **inlined** and every `@font-face` `src` rewritten to an absolute `file://` URL resolved at run time, so the file opens from any `--out` and finds its faces. The fit report and the PDF are produced from **that exact written document**, not a temp copy in the plugin tree — otherwise the report describes a document the user does not have. A test opens the written HTML from a `tmp_path` `--out` and asserts the four faces are `loaded` there.
+- **The font gate checks four faces and an undeclared family (R-01).** Before writing anything, the renderer collects `document.fonts` and requires one entry per `(family, weight, style)` the sheet uses — Atkinson 400, Atkinson 700, Source Serif 4 roman, Source Serif 4 italic — each `status === "loaded"`, and exits 1 naming the missing entry and its `src`. It also measures a known string and compares its width to the generic fallback, so a `font-family` token that names no declared family (a typo, an omitted `@font-face` block) is caught even though `document.fonts.check()` returns true for it. A structural test deletes each of the four files in turn and asserts a distinct exit 1.
+
+### 5.10 The single-card preview
+
+```
+python3 …/render_duplex.py <deck.yaml> --out <dir> --preview <n>
+```
+
+- Renders **one card** on a sheet of the deck's page size and grid, in the deck's theme (dark allowed), and writes `preview-card-<n>.png` at device scale 2.
+- The PNG is **the sheet at the card's print cell** (816x1056 at Letter, scale 2), not a crop to the card (R-12).
+- The card occupies **its print cell**, not a free-floating box, and the fit report measures it against that cell's geometry. A dark preview therefore cannot hide an overflow that a colour print would hit.
+- A preview **exits 0 when the PNG is written**, even if the card overflows — the report entry records the overflow, and the preview is the diagnostic path, not the gate (R-12). It writes **no `fit_report.json`**, so it cannot overwrite a print run's report. It does not write a PDF and does not require the card to be approved; it is the one path that renders a null-hash card. Its report entry is the same shape as a print run's.
+- `--preview` with an `n` that is not in the deck exits 1 naming the deck's `n` range.
+
+### 5.11 Test plan (`tests/test_render_duplex.py`)
+
+Cases build their deck inline in `tmp_path`; no fixture deck is read. The renderer is imported by path for the pure geometry, and called as a process where the CLI contract is the point. **Browser-backed cases fail rather than skip when no cached browser exists (R-15):** the suite exits non-zero naming what could not run unless `VOCABCARD_ALLOW_NO_BROWSER=1` is set, and then the skip report names each skipped case. "Skipped, not failed" is the v0.2.0 20-word gate again; this version makes the browser gate the exception.
+
+| # | Case | Expectation |
+|---|---|---|
+| 1 | `back_cell(r, c, columns)` pure function, every grid, every cell | Holds `r*C + (C-1-c)`; for C=2 row `[c1,c2]` maps to `[c2,c1]` |
+| 2 | Deck of 4, 5 and 9 cards at `cards_per_page` 4 | 1, 2 and 3 sheets; pages 2, 4, 6; last sheet's blanks are empty cells |
+| 3 | PDF page count and size, all 5 grids x both page sizes | Every page exactly 612x792pt or 595.28x841.89pt; total even; cut-line count `N−1` |
+| 4 | A definition that overflows | `overflow_px > 0`, `pass: false`, exit 1, PDF and report still written |
+| 5 | A deck that fits | Every `overflow_px` 0, `pass: true`, exit 0 |
+| 6 | `theme: dark` print run | Exit 2, one line naming `color` and `mono`, `set(os.listdir(out)) == {"<deck>.html"}` — no PDF, no report (R-03) |
+| 7 | `theme: dark` with `--preview 2` | Exit 0, PNG written as the sheet at the card's cell, no `fit_report.json` (R-12); an over-long dark card reports `overflow_px > 0` |
+| 8 | Credits and the printed colophon | A deck with only Wiktionary examples credits no OEWN and no Tatoeba; adding one `oewn-2026` and one `tatoeba-cc0` card adds both credits; the deck prints, `pdftotext` shows the title, week, full `https://` URL and every credit, and `colophon_overflow_px` is 0 (R-02, R-04, R-05) |
+| 9 | `approval_hash: null` on a card | Exit 1 naming that card; `--preview` of the same card succeeds |
+| 10 | Font gate | A stylesheet whose font path is broken exits 1 naming the face; deleting each of the four files in turn exits 1; an undeclared family is caught by the width probe; the real path reports all four faces `loaded` (R-01) |
+| 11 | Browser resolution | A bogus `--chromium` path exits 1 with one line and no traceback; integer ordering picks 1223 over 999; `playwright install` is never invoked (structural: no such call in the source) (R-13) |
+| 12 | Report shape | `vocabcard.fit/v1`, sorted keys, no timestamp, `back_row`/`back_col`, `browser`, `browser_version`, four font digests, `split`, `colophon_overflow_px` (R-09) |
+| 13 | Parity wiring | The rendered HTML's back cells carry `data-card` in mirrored order (DOM assertion through the same browser) |
+| 14 | A4 geometry | 595.28x841.89pt pages; the 2x2 cell is 105 x 142.91mm |
+| 15 | Self-contained HTML | The written HTML opens from a `tmp_path` `--out` and its four faces report `loaded` there; the stylesheet is inlined and the font URLs are absolute `file://` (R-06) |
+| 16 | Split rule | A three-word definition beside a two-hundred-character example is refused with `definition_words` and `budget_chars` named; a balanced pair passes; the floors and budget are recorded in the report; no per-field maximum exists (US10) |
+| 17 | Capacity table | `data/capacity.json` parses to six band rows, every capacity an integer measured in the pinned browser, and its header states each field was measured alone, not a ratio (US10) |
+
+### 5.12 Blast radius and execution checklist
+
+1. Add nodes `duplex_renderer` (`scripts/render_duplex.py`, `tests/test_render_duplex.py`, `data/capacity.json`) and `render_templates` (`templates/**`); `member_of: [vocabcard]`; `duplex_renderer.depends_on: [deck_schema, approval_hash]`; `render_templates.depends_on: [deck_schema]`. The schema correction reviews `deck_schema`.
+2. Build `styles.css` from §5.5's token table, then `card_sheet.html`, then `render_duplex.py`.
+3. Reproduce the mockup through the renderer: the k-2 2x2 Letter sheet must match `docs/handoff/v0.4.0/mockup/` at the same geometry, with the same 201 px overflow on the long card (page size, page count, cell geometry and `max_overflow_px`, not a byte diff).
+4. Measure the six-row capacity table and commit `data/capacity.json`; set the split rule's floors and budget conservatively and record them.
+5. Record the browser path, its `--version`, the font digests and the fit report in the slice proof.
+6. Correct the two `print.grid` description strings in `deck.schema.json` (slice `04`); nothing else in the schema changes.
+7. Do not touch `spec/compiled/architecture.yml` by hand; the ledger script is the only writer.
+
+### 5.13 Trade-off log — every finding, decided
+
+| ID | Sev | Group | Decision | Decided by | Where |
+|---|---|---|---|---|---|
+| R-01 | P1 | D2 | **The font gate checks four faces and an undeclared family.** Collect `document.fonts`, require one entry per (family, weight, style) the sheet uses — Atkinson 400, Atkinson 700, Source Serif 4 roman and italic — each `status === "loaded"`, and exit 1 naming the missing entry and its `src`; add a measurement whose width is compared to the generic fallback so an undeclared family is caught. Test 10 deletes each of the four files in turn. | resolve | §5.9, US8, §5.11 |
+| R-02 | **P0** | D1 | **The colophon carries the obligation by layout and the band is gated.** Fixed left/right zones: the left holds the wordmark, the deck title, the band, the week(s) and the count and is never ellipsized; the right holds the full CC BY-SA URL and the credits and wraps to a second line inside the 0.44in band (tightening the wrapped line-height if needed); the band is measured and a non-zero `colophon_overflow_px` fails the run. Test 8 prints a deck with one `oewn-2026` and one `tatoeba-cc0` example and asserts every mandated string is in the extracted PDF text. **No owner question is raised:** the licence fixes *what* must print, the layout change makes it print, and the gate makes it true for every deck. The alternatives the lead named — a second credit panel, or a credits card in the deck — remain available if the lead prefers them, but are not needed to discharge the obligation. | resolve | §5.7, §5.5, US5, §5.11 |
+| R-03 | P1 | D3 | **A dark run writes the self-contained HTML and nothing else.** Exit 2 with the one line; no PDF, no fit report; US6, §5.5 and test 6 amended, and test 6 asserts the directory holds exactly `<deck>.html`. §5.8's "the HTML is written for every run" survives; US-006's "nothing is written" becomes "no PDF and no fit report". | resolve | US6, §5.5, §5.8, §5.11 |
+| R-04 | P1 | D1 | **The deck title prints.** The left zone begins `VOCABCARD · <title> · <band> · <week(s)> · <n> cards`; `SPEC.md:88` and the schema's "printed as given" become true; the title enters the colophon's width and fit budget. | resolve | §5.7, US5, §5.11 |
+| R-05 | P1 | D1 | **The licence line is derived from the deck, and the full URL prints.** The renderer renders `source_policy.license` to its full `https://` URL for the known CC licences and prints any other value verbatim; per-card licence compatibility stays `lint.py`'s invariant (v0.3.0 §5.7), stated where it lives; the scheme-less URL is gone. The renderer does not re-litigate licences — it prints the deck-level claim the linter checked. | resolve | §5.7, §5.8, US5 |
+| R-06 | P1 | D2 | **The written HTML is self-contained and is the measured document.** The renderer inlines `styles.css`, rewrites every `@font-face` `src` to an absolute `file://` URL, writes `<deck>.html` first, and produces the fit report and the PDF from that exact file. Test 15 opens it from a `tmp_path` `--out` and asserts the four faces load. | resolve | §5.9, §5.11 |
+| R-07 | P1 | D5 | **The grid is columns-by-rows, and the schema prose is corrected now.** `print.grid` is `C columns × R rows`; the two `deck.schema.json` description strings are corrected in this version (prose only — no field, enum or invariant; the compatibility policy is untouched) by slice `04`, and the draft's "owed paperwork" step is dropped. | resolve | §5.3, §5.12, slice `04` |
+| R-08 | P2 | D4 | **Measure top-aligned, in one state.** Every back cell is top-aligned by a measurement class before the first measurement, so both passes see the same geometry and `overflow_px` is the true number (201, not 100). §5.6 states the single state; the `overlong` class only clips the tail for print and changes no number. | resolve | §5.6, US3, US4 |
+| R-09 | P2 | D4 | **The report is auditable, not byte-identical.** PDF byte-identity is not claimed; reproduction means page size, page count, cell geometry and `max_overflow_px`; `fit_report.json` gains `browser`, `browser_version` and the four font digests; `--preview` PNGs inherit the rule. | resolve | §5.6, §5.11 |
+| R-10 | P2 | D6 | **The stylesheet's constants are a token table and the band has one stroke.** The missing values become §5.5's token table; the horizontal cut arithmetic for `N` rows is given (`N−1` at `y = k·H/N`); the mockup's solid `0.5pt` colophon border is dropped so the band's top edge carries only the dashed cut line. | resolve | §5.5, §5.3 |
+| R-11 | P2 | D3 | **The renderer's preconditions are named refusals.** Empty `cards`, an unparsable `grid`, `cards_per_page > 2×N`, and an empty `example_sentence` each exit 1 with one line. They are layout guard-rails, not a schema re-validation; the existing null-`approval_hash` refusal stays. | resolve | §5.8, US3 |
+| R-12 | P2 | D3 | **The preview's contract is stated.** It exits 0 when the PNG is written (the report entry records the overflow), writes no `fit_report.json`, and the PNG is the sheet at the card's print cell. | resolve | §5.10, US6 |
+| R-13 | P2 | D4 | **The Chromium build is chosen by integer and pinned.** Parse the build number as an integer, prefer `chromium_headless_shell-*` on a tie, and record the chosen path, build and version in `fit_report.json`. | resolve | §5.9, §5.11 |
+| R-14 | P2 | D7 | **The bundled faces are used unmodified.** No static instance is pinned from the variable faces, no subset is cut for redistribution, and no face is renamed; the renderer embeds only its own unmodified subsets; the OFL owes no text on the sheet, recorded so a builder does not print one. | resolve | §5.5, §6 |
+| R-15 | P2 | D8 | **The browser gate fails rather than skips.** Browser-backed cases exit non-zero when no cached browser exists unless `VOCABCARD_ALLOW_NO_BROWSER=1` opts out, and the skip report names each skipped case. | resolve | §5.11, §8 |
+| OR-1 | **Owner** | D9 | **Capacity is measured and the split is a choice; the fixed cap is withheld.** The owner directed six measured band/layout rows (definition and example capacity, each field alone, by rendering and overflow detection), a split rule with per-field floors and a shared budget so a three-word definition beside a two-hundred-character example is impossible, and a plain statement that a fixed per-field cap is a different shape withheld pending the owner's word. The renderer builds the shared budget with floors; the schema and the linter carry no cap; `capacity.json` states it measured fields in isolation and endorses no ratio. **The rule is validated by its consequences, not the table:** before its constants are settled, the proof applies the candidate rule to the real 73,204-sense index and reports cards changed, per-band refusals, length distributions before and after, and — the judgeability number — how many senses cannot fit at full budget under the most favourable split. | owner + advisor (relayed 2026-12-31) | §5.7, US10, §6, §8, slice `03` |
+
+### 5.14 Owed paperwork and carry-forwards
+
+**Owed paperwork — recorded here, not done by this mission:**
+
+| Item | What is stale | What is owed |
+|---|---|---|
+| `docs/handoff/v0.4.0.md` | It says "Supported grids (cols x rows)" with no note that `cards_per_page` fills row-major and that the schema's prose disagreed until R-07 | Add one line pointing at the corrected schema and §5.3 |
+| `docs/handoff/VocabCard_Living_Master_Plan.md`, `VocabCard_Master_Handoff.md` | Both still describe "Python 3.9+" for the runtime floor | Change to 3.10 (carried from v0.3.0) |
+
+**Carry-forwards — named so the next version inherits them:**
+
+1. **The split rule's constants are a choice, and its cost is measured, not assumed.** The six-row table measures each field alone; it does not measure combinations. The consequence measurement on the real index (cards changed, per-band refusals, length distributions, and senses that cannot fit under the most favourable split) is what makes the rule judgeable. A later version that measures combinations can tighten the budget; until then the fit gate's real overflow measurement is the backstop.
+2. **A fixed per-field cap is withheld.** US10 builds the shared budget with floors only. If the owner later chooses a fixed cap, it is a new decision with its own measurement, and it would be a schema/linter change, not a renderer tweak.
+3. **The capacity table is browser- and font-bound.** Its numbers are measured in build 1223 with the four bundled digests; a cache change or a font version bump re-measures it, which is why the table records both.
+4. **No per-sense example choice.** The renderer prints the example the deck carries; whether that sentence illustrates the selected sense is v0.3.0's recorded limitation, not this version's.
+5. **The colophon's credit set is deck-level.** Every definition is credited to Wiktionary via kaikki.org because every v0.4.0 definition is Wiktionary-derived; author-written definitions (v0.5.0) would need the credit set to follow `definition_source`.
+6. **The physical print is the owner's.** Nothing here speaks to scissor tolerance, printer skew or edge clipping.
+
+## 6. Negative Constraints
+
+- **DO NOT** print a `dark` deck. Refuse with one line naming `color` and `mono`; never substitute. Write the HTML and nothing else.
+- **DO NOT** download a browser, a font or any data at build or render time.
+- **DO NOT** let a font fall back silently: a missing face is an error, not a Times sheet, and an undeclared family is an error too.
+- **DO NOT** shrink type, truncate text, drop a card or re-flow the grid to make a card fit. Report it.
+- **DO NOT** mirror glyphs. Only the cell's position mirrors; text prints upright.
+- **DO NOT** mirror the colophon, the cut lines or the band rule.
+- **DO NOT** draw a cut line on the paper edge, or add a page margin the deck did not ask for.
+- **DO NOT** draw a second stroke on the band's top edge: the dashed cut line is the only one (R-10).
+- **DO NOT** ellipsize the deck's identification to make the credits fit. Reserve the left zone, wrap the right, and fail the run if the whole colophon cannot print (R-02).
+- **DO NOT** add a geometry override flag: the deck is the single source of truth for the sheet.
+- **DO NOT** re-run the schema validator or the linter inside the renderer; its precondition is a cleared deck, and unapproved cards are refused, not re-litigated.
+- **DO NOT** print attribution as boilerplate. Credit what the deck's provenance actually contains, and print the full licence URL.
+- **DO NOT** build a fixed per-field character cap into `deck.schema.json`, `lint.py` or the renderer. The fixed-cap question is withheld pending the owner's word (US10, OR-1).
+- **DO NOT** present `capacity.json` as a measured definition/example ratio, or let `fit_report.json` imply it. The table measured each field in isolation; the shared budget is a separate choice.
+- **DO NOT** treat the fit report as advisory. `pass: false` is exit 1.
+- **DO NOT** instance, subset for redistribution or rename the bundled faces; embed only the renderer's unmodified subsets (R-14).
+- **DO NOT** cite any PROPOSED lore node as a constraint; none is approved.
+
+## 7. Risks & Mitigation
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| A printer's unprintable margin exceeds the 0.18in cell padding. | The outer sliver of an edge card is clipped. | Edge-to-edge tiling is the contract; the owner's physical print decides, and the fix is one constant (cell padding). The colophon band is already sized so the attribution survives a 0.25in margin. |
+| The colophon cannot print the whole credit set for some deck. | The licence obligation is unmet on paper. | The band wraps, the left is reserved, and `colophon_overflow_px` fails the run; test 8 prints the worst case and reads the PDF text. |
+| Registration skew on a duplex flip. | A back sits slightly off its front. | 0.18in padding, centred content, and the flip-on-long-edge rule stated as an algorithm; the owner's print test is the check. |
+| A silent font fallback, or an undeclared family. | The sheet prints in Times and looks plausible. | The four-face status gate plus the width probe (§5.9); test 10 deletes each file and uses an undeclared family. |
+| Chrome's CSS layout differs from the printed page. | The report says it fits; the page clips. | Measurement and PDF share one page box and one browser; the report is measured top-aligned at page geometry, and the mockup's 201 px overflow is reproduced as a PDF of the same size. |
+| The cached browser build changes or disappears. | The renderer cannot start, or measures a different engine. | Integer build ordering, an explicit path, and `browser`/`browser_version` in the report; a missing browser fails the suite (R-15). |
+| The colophon's second line does not fit at 6pt. | The credit set clips or pushes the band. | The wrapped line may tighten its line-height; the band is measured and the test is the proof; if no fit exists the run fails rather than ellipsizing. |
+| The split rule over-refuses a good card. | A legitimate deck is blocked. | The floors and budget are recorded in the report and set conservatively; the overflow measurement, not the split rule, is the ink gate; the constants are a named carry-forward. |
+| A deck's theme is `dark` and the user expects a PDF. | A refused run looks broken. | Exit 2 with one sentence naming the two print themes and the `--preview` route; the run writes the HTML so there is something to look at. |
+| Credits drift from the deck's provenance. | A sheet over-claims or under-claims attribution. | Credits are derived from `example_source` values present on the deck and the licence from `source_policy.license`, tested both ways (case 8). |
+| A very large deck. | Slow render, large PDF. | One sheet per two pages, streamed by page rather than one giant DOM; a 196-card deck is 49 sheets, recorded in the proof. |
+
+## 8. Success Metrics
+
+| Metric | Threshold | Command |
+|---|---|---|
+| Renderer contract suite | 100% pass, inline decks only; browser-backed cases fail rather than skip unless `VOCABCARD_ALLOW_NO_BROWSER=1` | `uv run pytest tests/test_render_duplex.py` |
+| Parity on all grids | Front `[c1,c2]` maps to back `[c2,c1]` on every row | cases 1 and 13 |
+| Page geometry | Exact 612x792pt / 595.28x841.89pt, even totals, `N−1` horizontal cuts | case 3 |
+| Fit gate | `pass: false` exits 1; `pass: true` exits 0 | cases 4 and 5 |
+| Dark refusal | Exit 2, one line, exactly the HTML written | case 6 |
+| Colophon print | Title, week, full `https://` URL and every credit present in `pdftotext`; `colophon_overflow_px` 0 | case 8 |
+| Colophon fit | A deck with one `oewn-2026` and one `tatoeba-cc0` example prints without ellipsizing the identification | case 8, slice `01` proof |
+| Font gate | Four faces `loaded`; each deleted file and an undeclared family exit 1 | case 10 |
+| Self-contained HTML | The written HTML loads its four faces from a `tmp_path` `--out` | case 15 |
+| Split rule | A three-word definition beside a two-hundred-character example is refused; floors and budget recorded | case 16 |
+| Split rule cost, on the real index | Over all 73,204 senses: (a) cards changed vs no rule; (b) refused per band; (c) definition and example length distributions before and after; (d) senses that cannot fit at full budget under the most favourable split — reported before the constants are proposed as settled | slice `03` proof, quoting the read-only index computation |
+| Capacity table | Six rows, every capacity an integer measured in the pinned browser; header states fields were measured alone | case 17, slice `03` proof |
+| Mockup reproduction | The renderer's k-2 2x2 Letter sheet matches the mockup's page size, page count, cell geometry and 201 px overflow | §5.12 step 3, quoted in the slice proof |
+| Physical print | The owner's own k-2 Letter 2x2 sheet — largest type — aligns within scissor tolerance at 100% | owner's print, v1.0.0; never substituted by a digital proof |
+
+## Slices
+
+<!-- BEGIN HACF GENERATED: slices -->
+| id | slice | intent |
+|---|---|---|
+| OPR.0.4.0.1 | slices/01-sheet-templates | Build the sheet DOM and stylesheet: page and cell geometry, N-row cut lines, the four bundled faces, three themes and five type scales, and a two-zone colophon that wraps the credit set instead of ellipsizing the deck identification. |
+| OPR.0.4.0.2 | slices/02-render-engine | Drive the sheet from a deck: resolve a cached Chromium, write a self-contained HTML, gate the four faces, measure every card top-aligned and the colophon, apply the pass gate, and print the duplex PDF and fit report while refusing a dark run, an unapproved card and the named layout preconditions. |
+| OPR.0.4.0.3 | slices/03-capacity-and-split-rule | Measure the real per-band definition and example character capacity into a six-row evidence table, apply a split rule with per-field floors and a shared budget so a degenerate pairing is impossible, and report the rule cost over the real 73,204-sense index including the senses no budget can carry. |
+| OPR.0.4.0.4 | slices/04-schema-grid-prose | Correct the two deck.schema.json print.grid description strings so the contract of record says a RxC grid is C columns by R rows, matching the handoff and the renderer, with no field, enum or invariant change. |
+<!-- END HACF GENERATED: slices -->
+
+## Status
+
+- compiled

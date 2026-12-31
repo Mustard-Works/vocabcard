@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 41
+  ADR: 50
   STORY: 4
   CANON: 0
 nodes:
@@ -1774,3 +1774,369 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.3.0
+- id: ADR-0042
+  type: decision
+  title: The colophon carries the licence obligation by layout and is gated
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0042-the-colophon-carries-the-licence-obligation-by-layout-and-is.md
+  content_sha256: a97cb140118cc91195dc7cbd8b221125cb625e92c57f0d24ed326d35e42780b2
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - render_templates
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
+    - plugins/vocabcard/skills/vocab-core/templates/styles.css
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:23+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:23+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0043
+  type: decision
+  title: The written HTML is self-contained and the font gate checks four faces
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0043-the-written-html-is-self-contained-and-the-font-gate-checks.md
+  content_sha256: fdc1c06d13d0e55df7e34452b51d8e22d3b8e3e8e98e616dee026723be6b1e09
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - render_templates
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    - tests/test_render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:25+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:25+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0044
+  type: decision
+  title: Refusals write what they promise and the dark run writes only the HTML
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0044-refusals-write-what-they-promise-and-the-dark-run-writes-onl.md
+  content_sha256: ca1978350c0c887973c033c04a4b2cc88c5a874158e3ebae2598a21116bd59d9
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    - tests/test_render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:27+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:27+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0045
+  type: decision
+  title: Measure top-aligned and make the fit report auditable rather than byte-identical
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0045-measure-top-aligned-and-make-the-fit-report-auditable-rather.md
+  content_sha256: f3921b6e36951afc950a875b1f3393d7abfeabf04d75e220d81351febc434dae
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    - tests/test_render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:28+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:28+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0046
+  type: decision
+  title: The grid is columns-by-rows and the schema prose is corrected now
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0046-the-grid-is-columns-by-rows-and-the-schema-prose-is-correcte.md
+  content_sha256: e0a5fb059bd5de66869eaefe04beb1efdc08131fcce26f0b7ede98a080410502
+  anchors:
+    components:
+    - deck_schema
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    symbols: []
+  planned:
+    components:
+    - render_templates
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:30+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:30+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0047
+  type: decision
+  title: The stylesheet constants are a token table and the band has one stroke
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0047-the-stylesheet-constants-are-a-token-table-and-the-band-has.md
+  content_sha256: 2a083e7da77c802294b67a0b9a68ae34426edad40d350f83c07fbbfe550667b3
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - render_templates
+    files:
+    - plugins/vocabcard/skills/vocab-core/templates/styles.css
+    - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:32+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:32+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0048
+  type: decision
+  title: The bundled faces are used unmodified and the OFL owes no sheet text
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0048-the-bundled-faces-are-used-unmodified-and-the-ofl-owes-no-sh.md
+  content_sha256: 02a031c0f26c3e7b9211241961669fc60d90a5f2ffced964d1bc0bf117a4fa76
+  anchors:
+    components:
+    - reuse_licensing
+    files:
+    - DATA_ATTRIBUTION.md
+    symbols: []
+  planned:
+    components:
+    - render_templates
+    files:
+    - plugins/vocabcard/skills/vocab-core/templates/styles.css
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:33+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:33+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0049
+  type: decision
+  title: The browser gate fails rather than skips
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0049-the-browser-gate-fails-rather-than-skips.md
+  content_sha256: 32403a6b42f18473ad907148a6a6d7daf95317cb4bb9132d07b2feac4875cef8
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - duplex_renderer
+    files:
+    - tests/test_render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:35+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:35+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0
+- id: ADR-0050
+  type: decision
+  title: Capacity is measured the split rule is a choice and the fixed cap is withheld
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0050-capacity-is-measured-the-split-rule-is-a-choice-and-the-fixe.md
+  content_sha256: 575dd3f3acc7d2238a652668a9e5123bcf54da1ecb2d0835bfffa173d7227295
+  anchors:
+    components:
+    - vocabcard
+    files: []
+    symbols: []
+  planned:
+    components:
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    - plugins/vocabcard/skills/vocab-core/data/capacity.json
+    - tests/test_render_duplex.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T23:58:37+00:00'
+    source: OPR.0.4.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T23:58:37+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0

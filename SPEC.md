@@ -253,4 +253,5 @@ The project models itself on Eta-Partners/tuckcard for structure and workflow pa
 - release-0.1.0 (OPR.0.1.0)
 - release-0.2.0 (OPR.0.2.0)
 - release-0.3.0 (OPR.0.3.0)
+- release-0.4.0 (OPR.0.4.0)
 <!-- END HACF GENERATED: missions-index -->
