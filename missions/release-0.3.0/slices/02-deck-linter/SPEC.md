@@ -10,7 +10,7 @@ intent: "Ask the questions the schema and the validator cannot \u2014 is the pro
 depends_on: [OPR.0.3.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: audit_failed
+hacf_status: executed
 node_id: deck_linter
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/lint.py, tests/test_lint.py]
@@ -71,7 +71,7 @@ US4, US5, US6, US7
 - [x] `uv run pytest tests/test_lint.py` exits 0 with every case named in the output.
 - [x] The cross-module round trip: `approval_hash.py --write` then `lint.py` on one commented deck exits 0, with the transcript pasted.
 - [x] `lint.digest.__code__ is approval_hash.digest.__code__` and `lint.load_deck.__code__ is validate.load_deck.__code__` both assert true; the assertion output is pasted.
-- [ ] Zero false positives on a real-shaped deck, in two clauses; a run that skips either clause, or that shows any output the clause does not name, fails the item. **A — a short week reports only its true warning.** A two-card `deck.yaml` assembled from `fetch_word.py --db .cache/index.sqlite --word plant` (candidates 0 and 1, `--allow-draft`) lints with exit 0, stdout empty, and exactly one stderr line — `warning: week 1: 2 cards leave 2 empty slot(s) at cards_per_page=4 (page_fill)` — with no error and no other warning; the warning is true because two cards occupy two of the four slots a sheet prints. **B — a full week is silent.** A four-card deck (the same two cards, the verb candidate from the same `plant` fetch, and the first candidate of a second fetched word, all in week 1) lints with exit 0, stdout empty and stderr empty. Both commands, both decks and their exact stdout, stderr and exit codes are pasted.
+- [x] Zero false positives on a real-shaped deck, in two clauses; a run that skips either clause, or that shows any output the clause does not name, fails the item. **A — a short week reports only its true warning.** A two-card `deck.yaml` assembled from `fetch_word.py --db .cache/index.sqlite --word plant` (candidates 0 and 1, `--allow-draft`) lints with exit 0, stdout empty, and exactly one stderr line — `warning: week 1: 2 cards leave 2 empty slot(s) at cards_per_page=4 (page_fill)` — with no error and no other warning; the warning is true because two cards occupy two of the four slots a sheet prints. **B — a full week is silent.** A four-card deck (the same two cards, the verb candidate from the same `plant` fetch, and the first candidate of a second fetched word, all in week 1) lints with exit 0, stdout empty and stderr empty. Both commands, both decks and their exact stdout, stderr and exit codes are pasted.
 - [x] One character edited in an approved definition exits 1 with `hash_mismatch` naming the card (transcript pasted).
 - [x] A duplicate YAML key and a deck over the 1 MiB cap each exit 1 with validate's one-line message and no traceback (transcript pasted).
 - [x] Per-week page arithmetic: a two-week deck of 5 and 5 cards at `cards_per_page: 4` draws one warning naming each week and its orphans, and `--strict` exits 3 while an error still exits 1 (transcript pasted).
