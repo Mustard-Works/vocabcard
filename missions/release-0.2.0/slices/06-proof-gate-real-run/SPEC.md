@@ -7,7 +7,7 @@ stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
 intent: "Make the real-data claim enforceable: split the metric, fail rather than skip under the proof profile, and run the suite against a real Simple English index bound to digests and hand-recorded ground truth."
-depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5]
+depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5, OPR.0.2.0.7]
 hacf_schema: 1
 hacf_type: MiniPRD
 hacf_status: compiled
@@ -74,6 +74,15 @@ US7, US8
 - [ ] `git status --porcelain` shows no dump, archive or index file.
 - [ ] The build summary line from the real run is pasted, with `senses=` and `skipped_no_gloss=` non-zero.
 
+## Amendment (R-27, 2026-12-31)
+
+`depends_on` gains `OPR.0.2.0.7`, in the frontmatter and in `## Dependencies`, so the real-run gate
+cannot pass while a supplement reader is known broken on the published archive. The audit of
+`OPR.0.2.0.4` (`qitem-20261231082419-4e3fdd5a`) measured the Tatoeba CC0 export's fourth column and
+OEWN's zipped keyed-object JSON, ruled that no open slice owned supplement-reader conformance, and
+recommended a new slice; this slice is unfinished, so only its seed changed and no requirement,
+task, constraint or proof item does. Mission trade-off log: **R-27**.
+
 ## Source material
 
 - `missions/release-0.2.0/SPEC.md` §5.8, §5.12, §5.13 (R-05, R-01), §8
@@ -93,3 +102,4 @@ N/A — non-visual slice.
 - OPR.0.2.0.2
 - OPR.0.2.0.3
 - OPR.0.2.0.5
+- OPR.0.2.0.7

@@ -187,7 +187,7 @@ python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
     --input <path.jsonl[.gz|.bz2]> --edition <simple|full> --dump-date <YYYY-MM-DD> --out <cache.sqlite> \
     [--words <wordlist.txt>] \
     [--tatoeba <sentences_CC0.tar.bz2|.tsv> --tatoeba-version <label>] \
-    [--oewn <.json|.jsonl[.gz]> --oewn-version <label>] \
+    [--oewn <.json|.jsonl[.gz]|.zip> --oewn-version <label>] \
     [--min-example-words 4] [--max-example-words 15] [--batch 5000] \
     [--exclude-words <denylist.txt>] [--skip-bad-lines] [--allow-large-oewn] \
     [--progress-every 1000000]
@@ -202,7 +202,7 @@ python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
 - **`--dump-date` (R-23):** a real calendar date (exit 2 otherwise) within `2000-01-01 … today (UTC)`. It is the only source of the dump date, because the extraction carries none. The resolved date is echoed in the summary.
 - **`--words`:** keeps only senses whose casefolded word is listed; the path is recorded in `sources.filter` and its `sha256` in `params_json`.
 - **`--exclude-words` (R-13):** a denylist of tokens; a **supplement** sentence containing any listed token (same tokeniser as R-02) is not indexed. The path is recorded in `params_json` with its `sha256`.
-- **`--tatoeba` / `--oewn`: optional and independent (US6).** Supplying a supplement **requires** its `--*-version` label (R-17); omitting it is exit 2, and omitting the supplement entirely is not an error.
+- **`--tatoeba` / `--oewn`: optional and independent (US6).** Supplying a supplement **requires** its `--*-version` label (R-17); omitting it is exit 2, and omitting the supplement entirely is not an error. Containers and columns follow what each source publishes (R-27): a Tatoeba line may carry the export's fourth `date-added` column, which is discarded and never reaches example text; an OEWN `.zip` is read one `src/yaml/*.json` member at a time, sorted by name, and a member's keyed object expands to one record per synset id.
 - **Exit codes:** 0 built; 1 input, parse, lock or database failure; 2 usage error. `--download` has its own codes (§5.9).
 - **`--edition`** maps to `simple-enwiktionary` / `enwiktionary` exactly as the handoff spells them.
 - **Summary (R-24):** one line to stderr at exit, always:
@@ -354,9 +354,10 @@ Measured at compile: `deck_validator`, via the glob artefact in §5.1. Planned n
 - [ ] 4. Slice `03`: supplement readers, `examples` table, matching rule, denylist, version requirement.
 - [ ] 5. Slice `04`: `--download` mode, the three-entry source table read from its pages, and the structural no-network test.
 - [ ] 6. Slice `05`: `fetch_word.py` — read-only open, ordering, chain, attribution, document, exit codes.
-- [ ] 7. Slice `06`: fail-closed profile, ground-truth hook, the real build and the 20-word proof with digests.
-- [ ] 8. Gates: `uv run pytest tests/test_fetch_word.py`, `uv run pytest tests/test_schema.py`, `uv run ruff check .`, `uv run ruff format --check .`, all exit 0; `git status --porcelain` shows no dump, archive or index.
-- [ ] 9. Record the real-data proof: dump `sha256` and date, index `sha256`, command, full JSON, ground truth for ≥3 words, peak RSS.
+- [ ] 7. Slice `07`: Tatoeba's fourth `date-added` column discarded; OEWN's `.zip` container and keyed-object records read one member at a time; both readers proven on the staged archives with their digests (R-27).
+- [ ] 8. Slice `06`: fail-closed profile, ground-truth hook, the real build and the 20-word proof with digests — the gate runs only after `07` passes.
+- [ ] 9. Gates: `uv run pytest tests/test_fetch_word.py`, `uv run pytest tests/test_schema.py`, `uv run ruff check .`, `uv run ruff format --check .`, all exit 0; `git status --porcelain` shows no dump, archive or index.
+- [ ] 10. Record the real-data proof: dump `sha256` and date, index `sha256`, command, full JSON, ground truth for ≥3 words, peak RSS.
 
 ### 5.13 Trade-off log — every Red Team finding, decided
 
@@ -390,6 +391,7 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | R-24 | Low | **Progress, summary and preflight:** `--progress-every`, one final summary line with counts, elapsed, peak RSS and index digest, plus a free-space preflight that prints both numbers. | resolve | §5.4 |
 | R-25 | High | **Replan: reword proof contract items 4 and 6 of `OPR.0.2.0.1` so both are re-runnable.** Item 4 — "`git check-ignore --no-index -q /tmp/vocabcard-elsewhere.sqlite` exits 1" — was unsatisfiable: git refuses a path outside the worktree with exit 128 and never consults the ignore rules for it, so the non-over-match is proved in-repo by `README.md` exiting 1 against `.cache/index.sqlite` exiting 0, with the 128 behaviour stated. Item 6 was a pre-commit assertion (`git diff --name-only` prints an empty list once the build is committed); it becomes the fixed range `git diff --name-only f1e0c1b..6f9adc9`, which names the three product files plus this slice's six framework bookkeeping writes and nothing else. No product file, mini-requirement or other proof item changes; the audit judged the build otherwise conformant. | resolve (replan) | §5.13, seed deviations; slice `OPR.0.2.0.1` `## Replan (R-25)`; loop `hacf-loop-01-preconditions.md` |
 | R-26 | High | **Replan: reword proof contract item 4 of `OPR.0.2.0.3` — and §5.7's identical sentence — to the outcome the exact-token rule actually produces, and drop the stale `.zip` from §5.4.** Item 4 — "`Plants` associates with `plant` and `planted` does not" — was unsatisfiable: `casefold("Plants")` is `plants`, not `plant`, and the rule is exact-token membership with no stemming (R-02, ADR-0016), so an independent build associates `Plant` with `plant`, `Plants` with `plants`, and `planted` with neither. §5.7 carried the same sentence and is reworded with it, so mission and slice cannot disagree. Separately, §5.4's usage line offered `english-wordnet-2026.zip`, a form R-14 and the slice's mini-requirement 6 never accepted (`.jsonl[.gz]` streamed, whole-document `.json` behind the 256 MiB check); the `.zip` is dropped. No product file, mini-requirement, task item or other proof item changes; the audit judged the build otherwise conformant. | resolve (replan) | §5.4, §5.7, seed deviations; slice `OPR.0.2.0.3` `## Replan (R-26)`; loop `hacf-loop-03-supplements.md` |
+| R-27 | High | **Mission amendment: new slice `OPR.0.2.0.7` for real-archive supplement-reader conformance, and `OPR.0.2.0.6` now depends on it.** The audit of `OPR.0.2.0.4` (`qitem-20261231082419-4e3fdd5a`) ruled that no open slice owned supplement-reader conformance — `03` is closed and met as written, `06` owns the kaikki real run only — and recommended a new slice. The measured observation: Tatoeba's CC0 export carries a fourth `date-added` column the reader appends to example text, and OEWN's published JSON is a zip of keyed objects carrying `example` (singular), which the reader cannot open. A finished slice is never changed, so the work is a new slice depending on `02`, `03` and `04`, scoped to those two readers and proven against the staged archives with their digests; §5.4's usage and supplement bullet, §5.12's checklist and §8's metrics are updated with it. The `--download oewn` question is answered by teaching the reader the downloaded container, not by dropping one of the three licence-cleared sources. Slice `03`'s owed real-archive observation is discharged by `07`'s proof; `03` itself is not edited. | resolve (amendment) | §5.4, §5.12, §8, seed deviations; slice `OPR.0.2.0.7`; audit row `qitem-20261231082419-4e3fdd5a` |
 
 **Seed deviations (replan R-25, 2026-12-31).**
 
@@ -402,6 +404,12 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | Row | Slice | Seed field | From | To | Why |
 |---|---|---|---|---|---|
 | R-26 | OPR.0.2.0.3 | `## Proof contract` item 4 | "`Plants` associates with `plant` and `planted` does not" | "`Plant` associates with `plant`; `Plants` associates with `plants` and not `plant`; `planted` associates with neither", the rest of the item unchanged | The seed was unsatisfiable as written — `casefold("Plants")` is `plants`, not `plant`, under exact-token membership with no stemming, and the code behaves exactly that way (independent build); only an unfinished slice's seed changed, and §5.4's stale `.zip` form is dropped in the same replan |
+
+**Seed deviations (mission amendment R-27, 2026-12-31).**
+
+| Row | Slice | Seed field | From | To | Why |
+|---|---|---|---|---|---|
+| R-27 | OPR.0.2.0.6 | `depends_on`, frontmatter and `## Dependencies` | `[OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5]` | `[OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5, OPR.0.2.0.7]` | The real-run proof gate must not pass while a supplement reader is known broken on the published archive, which is what the audit of `OPR.0.2.0.4` asked for; `06` is unfinished, so only its seed changed and no requirement, task, constraint or proof item did |
 
 **Carry-forwards recorded, not deferred silently:** multi-edition indices (R-08), build resume (R-11), phrase-word examples and inflection matching (R-02), pinning upstream archive digests in the download table, and a suitability ranker (R-13) — each names a later version, and v0.3.0 is the named owner of the first four.
 
@@ -481,6 +489,7 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 | Provenance completeness | Each of the four chain outcomes carries source, dump date, URL, licence and attribution (or a null example and `needs_agent_draft`) |
 | 20-word query, k-2 → gre, real index | Every candidate carries the provenance fields; ground truth for ≥3 words matches; index and dump digests recorded by audit |
 | No network in the build path | Structural test passes; the only network reference is inside `download()` |
+| Real supplements read | `--tatoeba` on the staged CC0 export and `--oewn` on the staged 2026 zip both exit 0 in one build; no `examples.text` carries a tab or the `date-added` value; OEWN ids read `<synset>:<ordinal>`; each `sources` row's `sha256` and `bytes` equal the staged files' (R-27) |
 | Download by source | `--download tatoeba` and `--download oewn` print one JSON line with `url`, `bytes` and `sha256`; an unknown source exits 2; a null-licence entry exits 1 and writes nothing |
 | Cache stays out of git | `git check-ignore` accepts `.cache/index.sqlite`; `git ls-files .cache` is empty |
 | Committed data | `git status --porcelain` shows zero dump, archive or index files |
@@ -496,6 +505,7 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 | OPR.0.2.0.4 | slices/04-download | Add the explicit download mode to index_kaikki.py: a source-keyed, HTTPS-only, atomic, non-destructive archive fetch driven by a recorded URL table, with the structural test that proves nothing else opens a socket. |
 | OPR.0.2.0.5 | slices/05-fetch-lookup | Build fetch_word.py: a read-only, deterministic lookup that prints one JSON document with schema-ready definition and example provenance for each candidate sense, or an explicit needs_agent_draft signal. |
 | OPR.0.2.0.6 | slices/06-proof-gate-real-run | Make the real-data claim enforceable: split the metric, fail rather than skip under the proof profile, and run the suite against a real Simple English index bound to digests and hand-recorded ground truth. |
+| OPR.0.2.0.7 | slices/07-supplement-readers-real | Make the Tatoeba and OEWN readers read the archives as they are actually published — the CC0 export's fourth column and OEWN's zipped, keyed-object JSON — proven against the staged real archives with their digests, while the exact-token association rule stays exactly as mission §5.7 fixes it. |
 <!-- END HACF GENERATED: slices -->
 
 ## Status
