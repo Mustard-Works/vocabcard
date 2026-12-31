@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 VocabCard contributors
+# SPDX-License-Identifier: MIT
+#
+# REUSE annotations by path group, as fixed by missions/release-0.1.0/SPEC.md §5.7.
+# reuse applies the LAST matching [[annotations]] block, so a narrower group always
+# follows the broader group it refines.
+#
+# REUSE.toml and LICENSES/ need no annotations; reuse never asks for them.
+
+version = 1
+
+# The repository's own material: product code and tests, the handoff docs, the
+# planning state, and the root files that carry it. README.md, media/ and
+# DATA_ATTRIBUTION.md are project content and therefore sit in this group too.
+[[annotations]]
+path = [
+  ".claude-plugin/**",
+  "plugins/**",
+  "tests/**",
+  "pyproject.toml",
+  "uv.lock",
+  "docs/handoff/**",
+  "SPEC.md",
+  "README.md",
+  "DATA_ATTRIBUTION.md",
+  "LICENSE",
+  "media/**",
+  "lore/**",
+  "lore_hypergraph.yml",
+  "project.yaml",
+  "workspace.yaml",
+  "spec/**",
+  "missions/**",
+]
+SPDX-FileCopyrightText = "2026 VocabCard contributors"
+SPDX-License-Identifier = "MIT"
+
+# The installed HACF toolchain and the bridges it writes at the project root.
+[[annotations]]
+path = [
+  ".agents/**",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "HACF-uninstall.sh",
+  ".agentignore",
+  ".gitignore",
+]
+SPDX-FileCopyrightText = "2026 Thomas Mustard"
+SPDX-License-Identifier = "MIT"
+
+# The OpenRig-derived scope templates keep the licence their own NOTICE declares.
+# This block follows .agents/** on purpose: it must win for these paths.
+[[annotations]]
+path = [".agents/schemas/openrig/**"]
+SPDX-FileCopyrightText = "Copyright 2026 Mike Schwarz"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Reserved for Wiktionary-derived decks. No file lives here in v0.1.0; the block
+# exists so that a future deck cannot inherit the MIT product licence above.
+[[annotations]]
+path = ["plugins/vocabcard/skills/vocab-core/examples/**"]
+SPDX-FileCopyrightText = "2026 VocabCard contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

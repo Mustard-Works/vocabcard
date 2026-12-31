@@ -10,7 +10,7 @@ intent: "Declare every linted path's licence and copyright, and state the attrib
 depends_on: [OPR.0.1.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: reuse_licensing
 parent: vocabcard
 hacf_touches: [LICENSE, LICENSES/, REUSE.toml, DATA_ATTRIBUTION.md]
@@ -44,12 +44,12 @@ US1
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write `LICENSE` and the five `LICENSES/*.txt` texts.
-- [ ] Write `REUSE.toml` with one block per §5.7 path group, copyright in each.
-- [ ] Confirm the `.agents/schemas/openrig/NOTICE` and `.claude/plugins/openrig-core/LICENSE` texts agree on Apache-2.0 before copying.
-- [ ] Write `DATA_ATTRIBUTION.md` from the recorded checks; do not add a claim without a check.
-- [ ] Run `reuse lint`; if it reports a path, add it to the correct group rather than a catch-all.
-- [ ] Record the reuse version and command in the proof.
+- [x] Write `LICENSE` and the five `LICENSES/*.txt` texts.
+- [x] Write `REUSE.toml` with one block per §5.7 path group, copyright in each.
+- [x] Confirm the `.agents/schemas/openrig/NOTICE` and `.claude/plugins/openrig-core/LICENSE` texts agree on Apache-2.0 before copying.
+- [x] Write `DATA_ATTRIBUTION.md` from the recorded checks; do not add a claim without a check.
+- [x] Run `reuse lint`; if it reports a path, add it to the correct group rather than a catch-all.
+- [x] Record the reuse version and command in the proof.
 
 ## 4. The Negative Space (Constraints)
 
