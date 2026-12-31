@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/01-qa.md - qa PASS: The four gates (uv sync --locked, ruff check ., ruff format --check ., 3.10 import) exit 0 under the host lock (job=v010-audit-01 rc=0) on d78037e; the diff is exactly pyproject.toml, uv.lock and .gitignore plus framework progress writes.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
