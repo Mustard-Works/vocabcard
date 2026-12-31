@@ -13,7 +13,7 @@
 <!-- BEGIN HACF GENERATED: slice-table -->
 | id | slice | hacf_status | depends_on | last event |
 |---|---|---|---|---|
-| OPR.0.3.0.1 | 01-approval-hash | executed |  | 2026-12-31T18:00:37+00:00 executed |
+| OPR.0.3.0.1 | 01-approval-hash | audited |  | 2026-12-31T18:04:39+00:00 audited |
 | OPR.0.3.0.2 | 02-deck-linter | compiled | OPR.0.3.0.1 | 2026-12-31T17:53:46+00:00 compiled |
 | OPR.0.3.0.3 | 03-sense-ranker | compiled |  | 2026-12-31T17:53:48+00:00 compiled |
 | OPR.0.3.0.4 | 04-attribution-norm-table-scope | compiled |  | 2026-12-31T17:53:54+00:00 compiled |

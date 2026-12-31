@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/01-qa.md - qa PASS: Ten-field seal verified clause by clause (NFC-only, sorted, compact, UTF-8, 64 hex) over 999d6a1..d189fd4; the written bytes are re-read through validate.load_deck and confirmed before os.replace (fail-closed when driven to disagree), the real plant card seals bb29f650..., frozen artefacts are byte-identical to 999d6a1, and the licence gate reads 347/347.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
