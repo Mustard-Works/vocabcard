@@ -250,5 +250,5 @@ The data path is deliberately offline: pre-parsed kaikki.org Wiktextract JSONL d
 The project models itself on Eta-Partners/tuckcard for structure and workflow parity, and is being built version by version from v0.1.0 (scaffold and schema) to v1.0.0 (CI, release and a verified physical print).
 
 <!-- BEGIN HACF GENERATED: missions-index -->
-- (none)
+- release-0.1.0 (OPR.0.1.0)
 <!-- END HACF GENERATED: missions-index -->

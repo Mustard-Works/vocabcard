@@ -1,6 +1,557 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 0
+  ADR: 14
   STORY: 0
   CANON: 0
-nodes: []
+nodes:
+- id: ADR-0001
+  type: decision
+  title: Pillow is approved under MIT-CMU/HPND for v0.1.0
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0001-pillow-is-approved-under-mit-cmu-hpnd-for-v0-1-0.md
+  content_sha256: 172a2e24e4f3357ab566ef00fc99ddce9a7c1c9b88efa6304eb74a227d11b6ec
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - project_dependencies
+    files:
+    - pyproject.toml
+    - uv.lock
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:49:58+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:49:58+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0002
+  type: decision
+  title: cards_per_page is capped by the grid's capacity
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0002-cards-per-page-is-capped-by-the-grid-s-capacity.md
+  content_sha256: 8b8e439bd38c998e33adb3a4a757b06c5aa39d87fef86e09a3ca3c1ca768dabd
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_schema
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:01+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:01+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0003
+  type: decision
+  title: The agent-draft policy is enforced by the validator
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0003-the-agent-draft-policy-is-enforced-by-the-validator.md
+  content_sha256: 7259a5e7759281a61f8767a84879edb578aa454e7413f2c5ed4ceb319e17f0f1
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:01+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:01+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0004
+  type: decision
+  title: REUSE annotations are licence-accurate path groups
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0004-reuse-annotations-are-licence-accurate-path-groups.md
+  content_sha256: 0935f1d3cca0c08052a2dd93c7df41d0e6f9ce0dcb507de38ae5dacdea917732
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - reuse_licensing
+    files:
+    - LICENSE
+    - LICENSES/
+    - REUSE.toml
+    - DATA_ATTRIBUTION.md
+    - .gitignore
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:04+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:04+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0005
+  type: decision
+  title: Every gate runs through the locked uv environment on the 3.10 floor
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0005-every-gate-runs-through-the-locked-uv-environment-on-the-3-1.md
+  content_sha256: f7a7f5944d99ba5207e6921699e87aa48ac506ed97f0aa6d36d807d4573263c1
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - project_dependencies
+    files:
+    - pyproject.toml
+    - uv.lock
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:04+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:04+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0006
+  type: decision
+  title: Provenance and policy strings are constrained in the schema
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0006-provenance-and-policy-strings-are-constrained-in-the-schema.md
+  content_sha256: 78418cd073bf07c16ffb41ab7d26ef41f660b81e6b2c0b834a9aee44640d9c89
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_schema
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:04+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:04+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0007
+  type: decision
+  title: Card n is unique across the whole deck
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0007-card-n-is-unique-across-the-whole-deck.md
+  content_sha256: 8a3e66f9eeeb1d7864485f312fda49f49dbcb438b0ff27f11062d91eb203de3e
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_schema
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:04+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:04+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0008
+  type: decision
+  title: The validator's error contract is total, one-line and escaped
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0008-the-validator-s-error-contract-is-total-one-line-and-escaped.md
+  content_sha256: a9386d714327eb6361d7a0356689e2c1a951ab6634e3d5fe5749b9064d44ca55
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:06+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:06+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0009
+  type: decision
+  title: v0.1.0 keeps tests/test_schema.py and records the deviation
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0009-v0-1-0-keeps-tests-test-schema-py-and-records-the-deviation.md
+  content_sha256: 1d32271d2505f4aaaabc0f92abd486df0bee489cd0bd5a91920877270a6254a0
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_validator
+    files:
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:07+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:07+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0010
+  type: decision
+  title: Scope is measured against a recorded untracked baseline
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0010-scope-is-measured-against-a-recorded-untracked-baseline.md
+  content_sha256: a8619d351292f895a5f76a6bcf7002276e53d0438f0a6ff8eb12a072f5f9e78b
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - project_dependencies
+    files:
+    - .gitignore
+    - pyproject.toml
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:07+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:07+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0011
+  type: decision
+  title: The deck schema's compatibility policy is additive-optional
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0011-the-deck-schema-s-compatibility-policy-is-additive-optional.md
+  content_sha256: ee00027ca9c1079aaaab14e17db9a1a099616b86cf79c7966cdfe16cd2fb86f3
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_schema
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:07+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:07+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0012
+  type: decision
+  title: Data attribution is checked before it is asserted
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0012-data-attribution-is-checked-before-it-is-asserted.md
+  content_sha256: 2eda86067cb345ea9992ae12de2ec63123740bb007bc4265a6bbf21c758e1d13
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - reuse_licensing
+    files:
+    - DATA_ATTRIBUTION.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:09+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:09+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0013
+  type: decision
+  title: CC-BY-SA 4.0 deck data is the person's exception to the safe list
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0013-cc-by-sa-4-0-deck-data-is-the-person-s-exception-to-the-safe.md
+  content_sha256: 97c7fa218bca5036d53b8b8f66a4ada0f6b1f0489ac47b6f5dd05bb8295a339a
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - reuse_licensing
+    files:
+    - REUSE.toml
+    - DATA_ATTRIBUTION.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:09+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:09+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
+- id: ADR-0014
+  type: decision
+  title: Schema completeness is a machine test, not a review
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0014-schema-completeness-is-a-machine-test-not-a-review.md
+  content_sha256: c932c9fd4ff2caceb21b8075a4c8a71992b382f3542335b9463781c3361127a3
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_validator
+    files:
+    - tests/test_schema.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T05:50:09+00:00'
+    source: OPR.0.1.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T05:50:09+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.1.0
