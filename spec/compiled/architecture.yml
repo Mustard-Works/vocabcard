@@ -135,7 +135,7 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
@@ -172,8 +172,56 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.2.0.4
+    last_slice: OPR.0.2.0.5
   review:
     reviewed_at: '2026-12-31T08:24:01+00:00'
     reviewed_by: audit:OPR.0.2.0.4
     summary: patched description
+- id: word_lookup
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  description: >-
+    The read-only word lookup and its provenance-carrying fallback chain. fetch_word.py
+
+    opens a built index through a `mode=ro` URI, so a mistyped --db creates no file,
+    and
+
+    answers four failure classes with one stderr line each (missing file, not SQLite,
+
+    user_version != 1, no senses table). Candidates come back in document order
+
+    (source_edition, pos, etymology_number, sense_index) — never a ranking — with
+    the
+
+    builder's -1 etymology mapped back to JSON null, and an --edition filter that
+
+    defaults to any. Each sense carries definition provenance (text from glosses_json[0],
+
+    source, dump date, an entry-level percent-encoded Wiktionary URL, licence and
+
+    attribution from the index's kaikki sources row) and one example from the chain
+    dump
+
+    example -> Tatoeba CC0 -> OEWN 2026 -> needs_agent_draft, each outcome naming
+    its own
+
+    source, id, licence and attribution, with a supplement sentence never selected
+    twice
+
+    in one fetch. One document (vocabcard.fetch/v1) is written to stdout with sort_keys
+
+    and one trailing newline; --index-digest adds index.sha256. The module imports
+    no
+
+    network module at all.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.2.0.5

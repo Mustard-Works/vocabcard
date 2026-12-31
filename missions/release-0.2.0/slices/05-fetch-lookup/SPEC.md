@@ -10,7 +10,7 @@ intent: "Build fetch_word.py: a read-only, deterministic lookup that prints one 
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: word_lookup
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py, tests/test_fetch_word.py]
@@ -49,12 +49,12 @@ US3, US4, US5
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the CLI, the read-only URI open and the four failure classes.
-- [ ] Write the candidate query, the document order and the `-1 → null` mapping.
-- [ ] Write the chain with attribution, the no-reuse rule and the length/id ordering.
-- [ ] Write the JSON document assembly, the word echoes and the URL encoder.
-- [ ] Write cases 16–20 in `tests/test_fetch_word.py` and a `found: false` case.
-- [ ] Run the slice's tests and the structural no-network test from slice 04.
+- [x] Write the CLI, the read-only URI open and the four failure classes.
+- [x] Write the candidate query, the document order and the `-1 → null` mapping.
+- [x] Write the chain with attribution, the no-reuse rule and the length/id ordering.
+- [x] Write the JSON document assembly, the word echoes and the URL encoder.
+- [x] Write cases 16–20 in `tests/test_fetch_word.py` and a `found: false` case.
+- [x] Run the slice's tests and the structural no-network test from slice 04.
 
 ## 4. The Negative Space (Constraints)
 
@@ -69,13 +69,13 @@ US3, US4, US5
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_fetch_word.py -k "fetch or chain or failure"` exits 0 (cases 16–20 and the `found: false` case).
-- [ ] A fetch against a synthetic index prints one document that parses as JSON, ends with one newline and has `sort_keys` order; the proof pastes it.
-- [ ] The four failure classes each exit 1 with exactly one stderr line; a typo'd `--db` leaves no file (asserted with `not path.exists()`).
-- [ ] Each of the four chain outcomes is exercised, and each asserted against its licence string.
-- [ ] Two senses with one Tatoeba sentence: the second falls through rather than reusing it.
-- [ ] A word with a space and a slash produces a fully percent-encoded `url`.
-- [ ] The structural no-network test from slice 04 passes against this file.
+- [x] `uv run pytest tests/test_fetch_word.py -k "fetch or chain or failure"` exits 0 (cases 16–20 and the `found: false` case).
+- [x] A fetch against a synthetic index prints one document that parses as JSON, ends with one newline and has `sort_keys` order; the proof pastes it.
+- [x] The four failure classes each exit 1 with exactly one stderr line; a typo'd `--db` leaves no file (asserted with `not path.exists()`).
+- [x] Each of the four chain outcomes is exercised, and each asserted against its licence string.
+- [x] Two senses with one Tatoeba sentence: the second falls through rather than reusing it.
+- [x] A word with a space and a slash produces a fully percent-encoded `url`.
+- [x] The structural no-network test from slice 04 passes against this file.
 
 ## Source material
 

@@ -1,12 +1,13 @@
-"""Contract tests for the kaikki index builder and the index it publishes.
+"""Contract tests for the kaikki index builder, the index it publishes, and the lookup.
 
-Every case writes its own dump in ``tmp_path`` and runs the builder as a
-process, asserting exit codes, stream contents and the published SQLite rows.
-Case numbers are mission SPEC 5.8's. The fetch-side halves of cases 6, 9 and 15
-need ``fetch_word.py`` and arrive with slice ``OPR.0.2.0.5``. Cases 11, 12 and
-14 and the supplement identity rows arrive with slice ``OPR.0.2.0.3``; their
-fixtures are synthetic because no real Tatoeba or OEWN archive is on this
-machine, so the real archives' key layout is owed to the proof.
+Every case writes its own dump in ``tmp_path`` and runs the builder or the lookup
+as a process, asserting exit codes, stream contents and the published SQLite rows.
+Case numbers are mission SPEC 5.8's. The fetch-side cases (16-20, the four
+failure classes of 19 and the ``found: false`` read) arrive with slice
+``OPR.0.2.0.5``, which also makes case 21's fetch-side half a real assertion.
+Cases 11, 12 and 14 and the supplement identity rows arrive with slice
+``OPR.0.2.0.3``; their fixtures are synthetic because no real Tatoeba or OEWN
+archive is on this machine, so the real archives' key layout is owed to the proof.
 """
 
 from __future__ import annotations
@@ -845,6 +846,331 @@ def test_supplement_absent_leaves_the_examples_table_empty(tmp_path: Path) -> No
     assert query(out, "SELECT source FROM sources") == [("kaikki",)]
 
 
+def run_fetch(*arguments: str) -> subprocess.CompletedProcess[str]:
+    """Run the fetch script as a process and return the completed process."""
+    return subprocess.run(
+        [sys.executable, str(FETCH_WORD), *arguments],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def fetch_document(db: Path, word: str, *extra: str) -> dict[str, Any]:
+    """Run one successful fetch and return its parsed document."""
+    result = run_fetch("--word", word, "--db", str(db), *extra)
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
+
+
+def test_fetch_case_16_dump_example_carries_wiktionary_provenance(tmp_path: Path) -> None:
+    """Case 16: the dump's own example is named as Wiktionary with its licence and credit."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry(
+                "plant",
+                "noun",
+                [sense("A living organism.", examples=[{"text": "The plant needs water."}])],
+            )
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+    assert run_builder(source, out).returncode == 0
+
+    document = fetch_document(out, "plant")
+    candidate = document["candidates"][0]
+    example = candidate["example"]
+
+    assert example["source"] == "wiktionary"
+    assert example["id"] is None
+    assert example["text"] == "The plant needs water."
+    assert example["license"] == "CC-BY-SA-4.0"
+    assert example["attribution"]
+    assert example["modified"] is False
+    assert example["modifications"] == ""
+    assert candidate["needs_agent_draft"] is False
+
+    definition = candidate["definition"]
+    assert definition["text"] == "A living organism."
+    assert definition["source"] == "kaikki.org Wiktextract (simple-enwiktionary)"
+    assert definition["dump_date"] == DUMP_DATE
+    assert definition["url"] == "https://en.wiktionary.org/wiki/plant"
+    assert definition["license"] == "CC-BY-SA-4.0"
+    assert definition["attribution"]
+
+
+def test_chain_case_17_tatoeba_orders_by_length_then_numeric_id(tmp_path: Path) -> None:
+    """Case 17: the shortest unused sentence wins, and equal lengths order by numeric id (R-18)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    tatoeba = write_tatoeba(
+        tmp_path / "sentences.tsv",
+        [
+            ("7", "eng", "We plant seeds today."),
+            ("10", "eng", "Plant a red tree."),
+            ("9", "eng", "Plant a big tree."),
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+    assert (
+        run_builder(
+            source, out, "--tatoeba", str(tatoeba), "--tatoeba-version", "tatoeba-2026-01"
+        ).returncode
+        == 0
+    )
+
+    example = fetch_document(out, "plant")["candidates"][0]["example"]
+
+    assert example["id"] == "9"
+    assert example["text"] == "Plant a big tree."
+    assert example["source"] == "tatoeba-cc0"
+    assert example["license"] == "CC0-1.0"
+    attribution = query(out, "SELECT attribution FROM sources WHERE source = 'tatoeba'")[0][0]
+    assert example["attribution"] == attribution
+
+
+def test_chain_case_18_one_sentence_is_never_reused_and_the_chain_falls_through(
+    tmp_path: Path,
+) -> None:
+    """Case 18: two senses, one Tatoeba sentence, no OEWN — the second is left to draft (R-19)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry(
+                "plant",
+                "noun",
+                [
+                    sense("A living organism."),
+                    sense("A factory and its buildings."),
+                ],
+            )
+        ],
+    )
+    tatoeba = write_tatoeba(
+        tmp_path / "sentences.tsv", [("1", "eng", "Plant trees in the garden.")]
+    )
+    out = tmp_path / "index.sqlite"
+    assert (
+        run_builder(
+            source, out, "--tatoeba", str(tatoeba), "--tatoeba-version", "tatoeba-2026-01"
+        ).returncode
+        == 0
+    )
+
+    candidates = fetch_document(out, "plant")["candidates"]
+
+    assert [candidate["sense_index"] for candidate in candidates] == [0, 1]
+    assert candidates[0]["example"]["source"] == "tatoeba-cc0"
+    assert candidates[0]["example"]["id"] == "1"
+    assert candidates[0]["needs_agent_draft"] is False
+    assert candidates[1]["example"] is None
+    assert candidates[1]["needs_agent_draft"] is True
+
+
+def test_chain_oewn_outcome_names_its_own_licence_and_attribution(tmp_path: Path) -> None:
+    """The third step is OEWN, with the licence and the two-party credit OEWN owes (R-06)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl",
+        [{"id": "oewn-0001-n", "examples": [{"text": "The plant grows in soil."}]}],
+    )
+    out = tmp_path / "index.sqlite"
+    assert (
+        run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "oewn-2026").returncode == 0
+    )
+
+    example = fetch_document(out, "plant")["candidates"][0]["example"]
+
+    assert example["source"] == "oewn-2026"
+    assert example["id"] == "oewn-0001-n:0"
+    assert example["text"] == "The plant grows in soil."
+    assert example["license"] == "CC-BY-4.0"
+    assert "Open English WordNet team" in example["attribution"]
+    assert "Princeton WordNet" in example["attribution"]
+
+
+def test_failure_case_19_four_failure_classes_exit_one_with_one_line(tmp_path: Path) -> None:
+    """Case 19: each failure class exits 1 with exactly one stderr line and no stdout (R-12)."""
+    cases: list[tuple[str, Path]] = []
+
+    missing = tmp_path / "typo.sqlite"
+    cases.append(("no such index file", missing))
+
+    junk = tmp_path / "junk.sqlite"
+    junk.write_bytes(b"this is not a SQLite database")
+    cases.append(("not a SQLite database", junk))
+
+    newer = tmp_path / "v99.sqlite"
+    connection = sqlite3.connect(newer)
+    connection.executescript("PRAGMA user_version = 99; CREATE TABLE senses (word TEXT);")
+    connection.commit()
+    connection.close()
+    cases.append(("unsupported index user_version 99", newer))
+
+    bare = tmp_path / "bare.sqlite"
+    connection = sqlite3.connect(bare)
+    connection.executescript("PRAGMA user_version = 1; CREATE TABLE other (id INTEGER);")
+    connection.commit()
+    connection.close()
+    cases.append(("index has no senses table", bare))
+
+    for expected, path in cases:
+        result = run_fetch("--word", "plant", "--db", str(path))
+        assert result.returncode == 1, expected
+        assert result.stdout == ""
+        lines = result.stderr.splitlines()
+        assert len(lines) == 1, (expected, lines)
+        assert expected in lines[0], lines[0]
+
+    # The read-only URI is the point: a typo'd path creates nothing.
+    assert not missing.exists()
+
+
+def test_fetch_case_20_document_shape_defaults_and_encoded_url(tmp_path: Path) -> None:
+    """Case 20: one sorted document, a trailing newline, and an entry URL fully encoded (R-20)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry(
+                "a/b c",
+                "noun",
+                [sense("An entry with a slash.", examples=[{"text": "A slashy sentence."}])],
+            )
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+    assert run_builder(source, out).returncode == 0
+
+    result = run_fetch("--word", "  A/B C  ", "--db", str(out))
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.endswith("\n")
+    assert not result.stdout.endswith("\n\n")
+    document = json.loads(result.stdout)
+    assert result.stdout == json.dumps(document, sort_keys=True, ensure_ascii=False) + "\n"
+    assert sorted(document) == [
+        "candidates",
+        "found",
+        "index",
+        "schema",
+        "sources",
+        "word",
+        "word_key",
+    ]
+    assert document["schema"] == "vocabcard.fetch/v1"
+    assert document["word"] == "A/B C"
+    assert document["word_key"] == "a/b c"
+    assert document["found"] is True
+    assert document["index"] == {
+        "path": str(out),
+        "edition": "simple-enwiktionary",
+        "dump_date": DUMP_DATE,
+    }
+
+    sources = document["sources"]
+    assert [row["source"] for row in sources] == ["kaikki"]
+    assert sorted(sources[0]) == [
+        "attribution",
+        "bytes",
+        "edition",
+        "license",
+        "sha256",
+        "source",
+        "version",
+    ]
+    assert sources[0]["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert sources[0]["bytes"] == source.stat().st_size
+
+    candidate = document["candidates"][0]
+    assert candidate["word"] == "a/b c"
+    assert candidate["word_key"] == "a/b c"
+    assert candidate["word_display"] == "a/b c"
+    assert candidate["edition"] == "simple-enwiktionary"
+    assert candidate["pos"] == "noun"
+    assert candidate["etymology_number"] is None
+    assert candidate["sense_index"] == 0
+    assert candidate["glosses"] == ["An entry with a slash."]
+    assert candidate["tags"] == []
+    assert candidate["definition"]["url"] == "https://en.wiktionary.org/wiki/a%2Fb_c"
+    assert sorted(candidate["definition"]) == [
+        "attribution",
+        "dump_date",
+        "license",
+        "source",
+        "text",
+        "url",
+    ]
+    assert sorted(candidate["example"]) == [
+        "attribution",
+        "id",
+        "license",
+        "modifications",
+        "modified",
+        "source",
+        "text",
+    ]
+    # The deck's nine provenance values copy from here without translation (US3).
+    assert candidate["definition"]["source"]
+    assert candidate["definition"]["dump_date"]
+    assert candidate["definition"]["url"].startswith("https://")
+    assert candidate["definition"]["license"]
+    assert candidate["example"]["source"]
+    assert candidate["example"]["id"] is None
+    assert candidate["example"]["license"]
+    assert candidate["example"]["modified"] is False
+    assert candidate["example"]["modifications"] == ""
+
+
+def test_fetch_case_20_limit_and_edition_filters(tmp_path: Path) -> None:
+    """Case 20 continued: ``--edition`` defaults to any, filters, and ``--limit`` bounds output."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry(
+                "plant",
+                "noun",
+                [sense("A living organism."), sense("A factory and its buildings.")],
+            )
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+    assert run_builder(source, out).returncode == 0
+
+    assert len(fetch_document(out, "plant")["candidates"]) == 2
+    assert len(fetch_document(out, "plant", "--limit", "0")["candidates"]) == 2
+    assert len(fetch_document(out, "plant", "--limit", "1")["candidates"]) == 1
+    assert fetch_document(out, "plant", "--edition", "simple")["found"] is True
+
+    other = fetch_document(out, "plant", "--edition", "full")
+    assert other["found"] is False
+    assert other["candidates"] == []
+    # The index still names the edition it holds, whichever filter was asked for.
+    assert other["index"]["edition"] == "simple-enwiktionary"
+
+
+def test_fetch_absent_word_exits_zero_without_candidates(tmp_path: Path) -> None:
+    """US5: a word the index does not carry is a successful read, not a failure."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    out = tmp_path / "index.sqlite"
+    assert run_builder(source, out).returncode == 0
+
+    result = run_fetch("--word", "Nonexistent", "--db", str(out))
+
+    assert result.returncode == 0, result.stderr
+    assert result.stderr == ""
+    document = json.loads(result.stdout)
+    assert document["found"] is False
+    assert document["candidates"] == []
+    assert document["word"] == "Nonexistent"
+    assert document["word_key"] == "nonexistent"
+
+
 def load_indexer() -> ModuleType:
     """Import index_kaikki.py by path, since it is not an installed package."""
     spec = importlib.util.spec_from_file_location("vocabcard_index_kaikki", BUILDER)
@@ -893,9 +1219,9 @@ def run_downloader(*arguments: str) -> subprocess.CompletedProcess[str]:
 def test_network_case_21_only_download_opens_a_socket() -> None:
     """Case 21 (R-16): `ast` proves the download function is the only network path.
 
-    The fetch-side half of R-16 (``fetch_word.py`` imports no network module)
-    becomes a real assertion when slice ``OPR.0.2.0.5`` lands the file; until
-    then the builder's own surface is the one that exists to check.
+    ``index_kaikki.py`` reaches urllib only inside ``download()``; ``fetch_word.py``
+    imports no network module at all — not ``socket``, ``urllib``, ``http`` or
+    ``requests`` — which is why it encodes its own URI and entry URL.
     """
     builder_tree = ast.parse(BUILDER.read_text(encoding="utf-8"))
     assert not (imported_top_modules(builder_tree) & {"socket", "http", "requests"})
@@ -919,9 +1245,8 @@ def test_network_case_21_only_download_opens_a_socket() -> None:
     assert urllib_uses, "the structural check found no urllib reference at all"
     assert all("download" in enclosing[node] for node in urllib_uses)
 
-    if FETCH_WORD.exists():
-        fetch_tree = ast.parse(FETCH_WORD.read_text(encoding="utf-8"))
-        assert not (imported_top_modules(fetch_tree) & set(NETWORK_MODULES))
+    fetch_tree = ast.parse(FETCH_WORD.read_text(encoding="utf-8"))
+    assert not (imported_top_modules(fetch_tree) & set(NETWORK_MODULES))
 
 
 def test_network_case_21_urls_live_only_in_the_download_table() -> None:
