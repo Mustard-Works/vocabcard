@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 14
+  ADR: 29
   STORY: 1
   CANON: 0
 nodes:
@@ -595,3 +595,585 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.1.0.2
+- id: ADR-0015
+  type: decision
+  title: Kaikki.org's dump is CC-BY-SA 4.0 by provenance, with attribution
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0015-kaikki-org-s-dump-is-cc-by-sa-4-0-by-provenance-with-attribu.md
+  content_sha256: 8bb0d5dcbfacca98597f3f982a02c6921ee0286a7ddb00ba10f89a9de85b00f5
+  anchors:
+    components: []
+    files:
+    - DATA_ATTRIBUTION.md
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0016
+  type: decision
+  title: A supplement sentence is linked to a word by exact casefolded token
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0016-a-supplement-sentence-is-linked-to-a-word-by-exact-casefolde.md
+  content_sha256: 0d4bf991fa420adebd9f000db6bf8ce1825ada81dceb5bdd9852bc5754451e60
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0017
+  type: decision
+  title: Every index input records its sha256 and byte length
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0017-every-index-input-records-its-sha256-and-byte-length.md
+  content_sha256: 2fb85c7c3ff9899560005e5bae70a6d7927667d53ebd2dbe52f7aaeda123b31c
+  anchors:
+    components: []
+    files:
+    - DATA_ATTRIBUTION.md
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0018
+  type: decision
+  title: No nullable column sits in the index's unique key
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0018-no-nullable-column-sits-in-the-index-s-unique-key.md
+  content_sha256: 236e27a82cec0d693b78dd0b7af1f98b83d15b3c4b1f7d28fd31d70d87a09064
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0019
+  type: decision
+  title: The real-data proof is split, fail-closed and digest-bound
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0019-the-real-data-proof-is-split-fail-closed-and-digest-bound.md
+  content_sha256: 0535692d05857028f6c358147ece92347e8fe8736506ceec34917d1d960572a8
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_contract_tests
+    files:
+    - tests/test_fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0020
+  type: decision
+  title: Attribution is a stored per-source string, and OEWN names both parties
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0020-attribution-is-a-stored-per-source-string-and-oewn-names-bot.md
+  content_sha256: f111cb8600c4dd2694d31e82fcfa24253db399d712059b8d0ed2f208d5d0895d
+  anchors:
+    components: []
+    files:
+    - DATA_ATTRIBUTION.md
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:51+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:51+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0021
+  type: decision
+  title: A gloss-less sense is not indexed
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0021-a-gloss-less-sense-is-not-indexed.md
+  content_sha256: 5df4f18e67ff72c701cc0e89daa300a6e8a4c069de58c0e8a5a860b357084df6
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0022
+  type: decision
+  title: One index holds one kaikki edition
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0022-one-index-holds-one-kaikki-edition.md
+  content_sha256: ab2dd8f677e9353ba9c43f3e56cb08923e4ca49e30653f75098c5b2a93956828
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0023
+  type: decision
+  title: A build is single-writer, batched and atomically published
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0023-a-build-is-single-writer-batched-and-atomically-published.md
+  content_sha256: a1444f5828a726103844755434289153d79a406f17cea5d674cd95b4f27e11e3
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0024
+  type: decision
+  title: Malformed input fails the build unless it is skipped explicitly
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0024-malformed-input-fails-the-build-unless-it-is-skipped-explici.md
+  content_sha256: a3ab11ce43fe50404f0c4114b3c9e0abb6ba6595afe165fb6f9f87b088a4068c
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0025
+  type: decision
+  title: The lookup opens the index read-only
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0025-the-lookup-opens-the-index-read-only.md
+  content_sha256: ac11bc5644a23f4dafe1dc49bf46037a989ee2b9b4c1741180b1707eb8653970
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0026
+  type: decision
+  title: Example suitability is deferred; the operator gets a denylist
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0026-example-suitability-is-deferred-the-operator-gets-a-denylist.md
+  content_sha256: f9855ef1323d24f09159ff35b62cf04716701a06b924b8557f17e1b56b77647d
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:52+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0027
+  type: decision
+  title: Determinism is defined column by column, excluding sources.origin
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0027-determinism-is-defined-column-by-column-excluding-sources-or.md
+  content_sha256: f001258beef2b461075f9731343c09f2eddeaa608ca3fa2d7a91675060e5ec07
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:53+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:53+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0028
+  type: decision
+  title: The indexer's only network path is an explicit, URL-supplied download
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0028-the-indexer-s-only-network-path-is-an-explicit-url-supplied.md
+  content_sha256: b75b615faa89bde9edabce07b1332daab98b12048c93256b5380716af31159b6
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:53+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:53+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
+- id: ADR-0029
+  type: decision
+  title: The built index lives in a gitignored .cache/ and is never committed
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0029-the-built-index-lives-in-a-gitignored-cache-and-is-never-com.md
+  content_sha256: 9cb3186bcc3b0330d24dbc66239d3a3453f844f838004dfcde40649d69ae4a05
+  anchors:
+    components:
+    - reuse_licensing
+    files:
+    - .gitignore
+    - DATA_ATTRIBUTION.md
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T07:17:53+00:00'
+    source: OPR.0.2.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T07:17:53+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.2.0
