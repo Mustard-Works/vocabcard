@@ -1,0 +1,770 @@
+{
+ "schema": "hacf.lore-verdicts/v1",
+ "tag": "v0.2.0",
+ "mode": "full",
+ "selector": "symbols",
+ "graph_sha256": "acf1b50937c33ed6b5d187cc882e75e5263db3cc2e280bbc9d1df9efdd4dc0d5",
+ "verdicts": {
+  "ADR-0001": {
+   "value": "approve",
+   "sha": "172a2e24e4f3357ab566ef00fc99ddce9a7c1c9b88efa6304eb74a227d11b6ec",
+   "draft": "It records the person's approval of a licence the safe list does not cover, so no later build or audit re-opens Pillow or ships it unapproved.",
+   "evidence": "01-qa.md:65 (D3) accepts Pillow 12.3.0 under 3.11 and 13.0.0 otherwise, both MIT-CMU; uv.lock:175/:272; pyproject.toml:15 keeps pillow in dev."
+  },
+  "ADR-0002": {
+   "sha": "8b8e439bd38c998e33adb3a4a757b06c5aa39d87fef86e09a3ca3c1ca768dabd",
+   "evidence": "git log on deck.schema.json and validate.py returns only 9d69e80 and 2448623, both v0.1.0, both carrying GRID_CAPACITY; no record says three releases.",
+   "value": "wait",
+   "missing": "False: no release accepted it; schema and validator both shipped in v0.1.0 with the capacity rule. Rewrite to the draft contract only."
+  },
+  "ADR-0003": {
+   "sha": "7259a5e7759281a61f8767a84879edb578aa454e7413f2c5ed4ceb319e17f0f1",
+   "evidence": "validate.py:199-206 enforces the gate and tests/test_schema.py:506-513 proves it; docs/handoff/VocabCard_Master_Handoff.md:21 shows constraint 7 is Tuckcard parity.",
+   "value": "wait",
+   "missing": "Wrong citation: constraint 7 is Tuckcard parity. Cite SPEC US-006 and the section 7 agent-draft risk row instead."
+  },
+  "ADR-0004": {
+   "value": "approve",
+   "sha": "0935f1d3cca0c08052a2dd93c7df41d0e6f9ce0dcb507de38ae5dacdea917732",
+   "draft": "It keeps the licence-and-copyright split that makes the repository publishable and stops a future deck from inheriting the MIT product licence.",
+   "evidence": "REUSE.toml:15/:40/:54/:61 hold the four annotated groups; .agents/schemas/openrig/NOTICE:1-8 declares Apache-2.0; .gitignore:17 ignores .claude/."
+  },
+  "ADR-0005": {
+   "value": "approve",
+   "sha": "f7a7f5944d99ba5207e6921699e87aa48ac506ed97f0aa6d36d807d4573263c1",
+   "draft": "It fixes the environment every project gate runs in, so a green suite proves the lock and the 3.10 floor rather than a stray global install.",
+   "evidence": "05-qa.md:21-22 runs uv run pytest and uv run --python 3.10 pytest at 63 passed; 01-qa.md:36-39 shows the uv sync and ruff gates at exit 0."
+  },
+  "ADR-0006": {
+   "value": "approve",
+   "sha": "78418cd073bf07c16ffb41ab7d26ef41f660b81e6b2c0b834a9aee44640d9c89",
+   "draft": "It binds the printed attribution to schema-checked data, so an unsafe URL or a blank licence cannot reach a deck the later stages accept.",
+   "evidence": "deck.schema.json:172 pattern, :177 https, :83/:182/:196 minLength, :132 part_of_speech; validate.py:207-216 enforces a real calendar date."
+  },
+  "ADR-0007": {
+   "value": "approve",
+   "sha": "8a3e66f9eeeb1d7864485f312fda49f49dbcb438b0ff27f11062d91eb203de3e",
+   "draft": "It fixes a card's identity across the whole deck before any deck exists, so multi-week numbering cannot change later without renumbering approved cards.",
+   "evidence": "validate.py:180-195 keys uniqueness on n across all cards; tests/test_schema.py:394-401 reuses n in week 2 and fails at cards[1].n."
+  },
+  "ADR-0008": {
+   "value": "approve",
+   "sha": "a9386d714327eb6361d7a0356689e2c1a951ab6634e3d5fe5749b9064d44ca55",
+   "draft": "It makes the validator's one-line, escaped, deterministic error contract the stable interface later scripts and human authors rely on.",
+   "evidence": "validate.py:45-79 pins and escapes, :111-138 caps size and aliases, :220-223 sorts; tests/test_schema.py:554-579 covers ESC, oversize and alias flood."
+  },
+  "ADR-0009": {
+   "sha": "1d32271d2505f4aaaabc0f92abd486df0bee489cd0bd5a91920877270a6254a0",
+   "evidence": "tests/test_schema.py and tests/test_fetch_word.py both sit at tests/ root; pyproject.toml:41 testpaths only scopes collection; v0.2.0 never names the migration.",
+   "value": "wait",
+   "missing": "Lapsed: v0.2.0 kept the tests/ layout and added no CI glob. Record the deviation as open for v1.0.0 CI or a person decision."
+  },
+  "ADR-0010": {
+   "value": "approve",
+   "sha": "a8619d351292f895a5f76a6bcf7002276e53d0438f0a6ff8eb12a072f5f9e78b",
+   "draft": "It defines scope and the network claim so every later build is measured against the tree and a baseline, not caches or a stale count.",
+   "evidence": ".gitignore:10-17 holds the eight entries below the HACF block; missions/release-0.1.0/slices/01-project-dependencies/proof/01-qa.md:41 records the baseline."
+  },
+  "ADR-0011": {
+   "value": "approve",
+   "sha": "ee00027ca9c1079aaaab14e17db9a1a099616b86cf79c7966cdfe16cd2fb86f3",
+   "draft": "It keeps user-authored decks readable across schema additions, so a later release can extend the deck without invalidating decks already written.",
+   "evidence": "deck.schema.json:5 states the additive-optional policy and the deferred deck_version; no deck_version property exists anywhere in the schema."
+  },
+  "ADR-0012": {
+   "value": "approve",
+   "sha": "2eda86067cb345ea9992ae12de2ec63123740bb007bc4265a6bbf21c758e1d13",
+   "draft": "It ties every asserted data licence to a dated source read, so the licence-first rule is a check in the record rather than a memory."
+  },
+  "ADR-0013": {
+   "value": "approve",
+   "sha": "97c7fa218bca5036d53b8b8f66a4ada0f6b1f0489ac47b6f5dd05bb8295a339a",
+   "draft": "It records the accepted exception to the safe list, so future CC-BY-SA deck data is neither relabelled MIT nor blocked by the strict reading."
+  },
+  "ADR-0014": {
+   "value": "approve",
+   "sha": "c932c9fd4ff2caceb21b8075a4c8a71992b382f3542335b9463781c3361127a3",
+   "draft": "It turns schema completeness into a failing gate, so a renamed field or a missing enum member cannot survive on a green suite."
+  },
+  "ADR-0015": {
+   "value": "approve",
+   "sha": "8bb0d5dcbfacca98597f3f982a02c6921ee0286a7ddb00ba10f89a9de85b00f5",
+   "draft": "It puts the kaikki licence and its credits in one auditable constant, so no parser or path can invent a licence for the dump."
+  },
+  "ADR-0016": {
+   "value": "approve",
+   "sha": "0d4bf991fa420adebd9f000db6bf8ce1825ada81dceb5bdd9852bc5754451e60",
+   "draft": "It fixes the only word-to-sentence association a reader can verify unaided, and leaves smarter matching to the ranking version."
+  },
+  "ADR-0017": {
+   "value": "approve",
+   "sha": "2fb85c7c3ff9899560005e5bae70a6d7927667d53ebd2dbe52f7aaeda123b31c",
+   "draft": "It binds every source row to the bytes it was built from, so a mislabelled archive is detectable after the fact."
+  },
+  "ADR-0018": {
+   "value": "approve",
+   "sha": "236e27a82cec0d693b78dd0b7af1f98b83d15b3c4b1f7d28fd31d70d87a09064",
+   "draft": "It makes the sense key hold by construction and keeps the dump's own index, so duplicate senses cannot silently survive."
+  },
+  "ADR-0019": {
+   "value": "approve",
+   "sha": "0535692d05857028f6c358147ece92347e8fe8736506ceec34917d1d960572a8",
+   "draft": "It gives the real-data claim an enforcing actor and a digest-bound proof, so a skip can never be read as a pass."
+  },
+  "ADR-0020": {
+   "value": "approve",
+   "sha": "f111cb8600c4dd2694d31e82fcfa24253db399d712059b8d0ed2f208d5d0895d",
+   "draft": "It creates the attribution carrier now, so the printing stage copies the exact credits instead of reconstructing them."
+  },
+  "ADR-0021": {
+   "value": "approve",
+   "sha": "5df4f18e67ff72c701cc0e89daa300a6e8a4c069de58c0e8a5a860b357084df6",
+   "draft": "It keeps only cardable senses in the index, so an empty definition cannot surface at deck validation after content is written."
+  },
+  "ADR-0022": {
+   "value": "approve",
+   "sha": "ab2dd8f677e9353ba9c43f3e56cb08923e4ca49e30653f75098c5b2a93956828",
+   "draft": "It states the single-edition limit and its two-file remedy plainly, instead of adding machinery to serve a test."
+  },
+  "ADR-0023": {
+   "value": "approve",
+   "sha": "a1444f5828a726103844755434289153d79a406f17cea5d674cd95b4f27e11e3",
+   "draft": "The lock, unique partial, batched commits and atomic publish are implemented and tested, and canon keeps a concurrent or failed build from ever damaging a published index."
+  },
+  "ADR-0024": {
+   "value": "approve",
+   "sha": "a3ab11ce43fe50404f0c4114b3c9e0abb6ba6595afe165fb6f9f87b088a4068c",
+   "draft": "The fail-fast default and the explicit --skip-bad-lines opt-in are implemented and tested, so a partial index can never be published as a silent success."
+  },
+  "ADR-0025": {
+   "value": "approve",
+   "sha": "ac11bc5644a23f4dafe1dc49bf46037a989ee2b9b4c1741180b1707eb8653970",
+   "draft": "The mode=ro URI and the four tested failure classes make the write boundary a property of the operating system rather than a convention."
+  },
+  "ADR-0026": {
+   "value": "approve",
+   "sha": "f9855ef1323d24f09159ff35b62cf04716701a06b924b8557f17e1b56b77647d",
+   "draft": "Deferring suitability while giving the operator a recorded denylist is implemented and tested, and canon keeps an unaccountable age claim out of the tool."
+  },
+  "ADR-0027": {
+   "value": "approve",
+   "sha": "f001258beef2b461075f9731343c09f2eddeaa608ca3fa2d7a91675060e5ec07",
+   "draft": "The determinism rule is implemented and tested with sources.origin the only excluded column, so two builds of the same bytes are provably equal."
+  },
+  "ADR-0028": {
+   "value": "approve",
+   "sha": "dd8b98546b7e2f6561e072da5daa4d907b63a2980ac7c062229f579c47610830",
+   "draft": "The --download flag is the single tested network path, and canon keeps the offline build default and the recorded URL table a test can enforce."
+  },
+  "ADR-0029": {
+   "value": "approve",
+   "sha": "9cb3186bcc3b0330d24dbc66239d3a3453f844f838004dfcde40649d69ae4a05",
+   "draft": "The .cache/ location and the unconditional ignore rules are in place and verified, so a derived CC-BY-SA index cannot be committed by accident."
+  },
+  "ADR-0030": {
+   "sha": "a92424ee24761c425240a9daf8b4fff039a05f17683d9a3b43aebc0a03209377",
+   "evidence": "missions/release-0.3.0/SPEC.md:56,58 and a live fetch run give 10/10/0; SPEC.md:37,94 repeat 'all three score 10', which this body copies.",
+   "value": "wait",
+   "missing": "Two candidates score 10 and the verb scores 0 (its example reads planted); the top two tie, so order picks. Rewrite the 10/10/10 claim."
+  },
+  "ADR-0031": {
+   "sha": "e785963f644a7689e127fcf3838a56360e4f9b111e8f759f97dfb73e34dfd644",
+   "evidence": "fetch_word.py:208 takes the dump example from the sense's own examples_json; :218 is the per-word supplement fallback, so 'per word, not per sense' is wrong.",
+   "value": "wait",
+   "missing": "False: a dump example comes from the sense's own row; only the supplement fallback uses the word pool. The scorer never checks the sentence."
+  },
+  "ADR-0032": {
+   "value": "approve",
+   "sha": "cf832abd369b8cb854139b68052cfd6ede52b73ba3aabb6f8c0fec373019f2c7",
+   "draft": "It fixes what a saved rank document must record, so a later reader can audit a pick from the file rather than trusting the tool that made it.",
+   "evidence": "missions/release-0.3.0/SPEC.md:153 pins every order and :167-195 fixes the document shape; SPEC.md:95 makes array reordering a different document."
+  },
+  "ADR-0033": {
+   "value": "wait",
+   "sha": "9e8385b38921d410fe07c2886f4942ee4351169f4a95649b75beed6994b91971",
+   "missing": "the AST walk over the three scripts and the 3.10/3.12 byte comparison, produced by slice 03's proof and tests/test_disambiguate.py",
+   "evidence": "disambiguate.py is absent and SPEC.md:101 leaves the 3.10/3.12 byte comparison to slice 03's proof, so the measured identity is unproven."
+  },
+  "ADR-0034": {
+   "value": "approve",
+   "sha": "99a2df8ed3e63b36cee2ca1bbe860c548cd74044c9c2f32de2c3fbe53e172b10",
+   "draft": "Naming one loader and one digest removes the two-inputs-one-verdict gap where a stamp and a lint could disagree about an untouched card.",
+   "evidence": "validate.py:74-79,111 define the one loader; approval_hash.py:84-101,204 reuse it and :282-308 verify the written bytes through it before os.replace."
+  },
+  "ADR-0035": {
+   "value": "approve",
+   "sha": "02caa257fee62777566de79000ee8006ebcbec8d6f0db62acb0e99e3da4931d9",
+   "draft": "Sealing the provenance fields as well as the text stops an edit that misattributes a definition from leaving the approval valid.",
+   "evidence": "approval_hash.py:84-101,204,282-308 implement the ten keys, NFC and the exit rules; deck.schema.json:145 still says 'approved card text'."
+  },
+  "ADR-0036": {
+   "value": "approve",
+   "sha": "5230058d2442556b3352a64365d5eca475d0e87d3e4d83fe35d83f8d9c9b01ee",
+   "draft": "Keying the synthetic-example rule on example_source removes two clauses that gave the same licence the opposite verdict.",
+   "evidence": "deck.schema.json:80 leaves source_policy.license a free string and :185 fixes the example_source enum; missions/release-0.3.0/SPEC.md:254 states the rule."
+  },
+  "ADR-0037": {
+   "value": "approve",
+   "sha": "68b84d5102a13a1be4f5af70c6be8c465de0e4814ed2daec3635783e347c00e8",
+   "draft": "Naming the required provenance fields stops a blanket rule from failing every clean card the v0.2.0 fetch produces.",
+   "evidence": "deck.schema.json:189 makes example_id nullable and :202 makes modifications empty legal; fetch_word.py:161 writes modifications as an empty string."
+  },
+  "ADR-0038": {
+   "value": "approve",
+   "sha": "858a7033620bac195a6b53178b76c7de2eb0291e52d4111d49391514c969b136",
+   "draft": "Evidence that crosses a module boundary or reads the real index is what a wrong rule cannot satisfy, unlike a fixture its author wrote.",
+   "evidence": "missions/release-0.3.0/SPEC.md:265 and :349 name the evidence each proof must carry; the draft's matrix was composed of author-written literals."
+  },
+  "ADR-0039": {
+   "value": "approve",
+   "sha": "330f56dd11554922d064ee24c8d54da5c8dd9615dadfb0034f43979c397f0ed6",
+   "draft": "Separate exit codes let a caller tell a deck that must not print from one that prints untidily, without reading the messages.",
+   "evidence": "missions/release-0.3.0/SPEC.md:261 fixes 0/1/2/3; deck.schema.json:115 says display ordinals come from position, not n."
+  },
+  "ADR-0040": {
+   "value": "approve",
+   "sha": "b4f016d7e2ce428473f841ef9fd8cf798daabb78aa62566225f0179ab804c2f3",
+   "draft": "An fsynced, mode-preserving replace under one writer is what keeps a power cut from destroying a hand-edited deck.",
+   "evidence": "approval_hash.py:282-308 fsyncs the temp file, copies the deck's mode, verifies through load_deck, replaces and fsyncs the directory."
+  },
+  "STORY-0001": {
+   "value": "approve",
+   "sha": "8a16d287d6b7c44f9033c97ad3b7920372162b13570da1779d4de92ff32ef72d",
+   "draft": "The record matches commit 14f6a05, the amended proof and the audit, and canon keeps the lesson that an exit-zero gate can be unsatisfiable with the slice's own texts."
+  },
+  "STORY-0002": {
+   "sha": "47bf655ae61f736f160cb099972e8ff30800a2c4d78056dc6cb568b1a87e4b72",
+   "value": "wait",
+   "missing": "Wrong count: the audit failed two items and ruled the other four proof items (1,2,3,5) met, not five."
+  },
+  "STORY-0003": {
+   "value": "approve",
+   "sha": "27d6496bfb64f00e8d381f8cd1c00509bee5acea4e56dd8295a3b86d120a1e6e",
+   "draft": "Every claim matches commit 3f44af1, the slice seed and the audit, and canon keeps the lesson that a proof contract can contradict the rule it means to test."
+  },
+  "STORY-0004": {
+   "value": "approve",
+   "sha": "c06a2ab1439d0da203b65d5847d25a3d69c5f7585f615cd4ff72c34611f2b19a",
+   "draft": "The measured document taxonomy and the content-classification rule match the code and commit 441f034, so canon keeps why OEWN documents are classified by content."
+  }
+ },
+ "report": {
+  "counts": {
+   "approve": 37,
+   "wait": 7
+  },
+  "base": null,
+  "selector_source": "default",
+  "read": {
+   "ADR-0001": [
+    "full"
+   ],
+   "ADR-0002": [
+    "full"
+   ],
+   "ADR-0003": [
+    "full"
+   ],
+   "ADR-0004": [
+    "full"
+   ],
+   "ADR-0005": [
+    "full"
+   ],
+   "ADR-0006": [
+    "full"
+   ],
+   "ADR-0007": [
+    "full"
+   ],
+   "ADR-0008": [
+    "full"
+   ],
+   "ADR-0009": [
+    "full"
+   ],
+   "ADR-0010": [
+    "full"
+   ],
+   "ADR-0011": [
+    "full"
+   ],
+   "ADR-0012": [
+    "full"
+   ],
+   "ADR-0013": [
+    "full"
+   ],
+   "ADR-0014": [
+    "full"
+   ],
+   "ADR-0015": [
+    "full"
+   ],
+   "ADR-0016": [
+    "full"
+   ],
+   "ADR-0017": [
+    "full"
+   ],
+   "ADR-0018": [
+    "full"
+   ],
+   "ADR-0019": [
+    "full"
+   ],
+   "ADR-0020": [
+    "full"
+   ],
+   "ADR-0021": [
+    "full"
+   ],
+   "ADR-0022": [
+    "full"
+   ],
+   "ADR-0023": [
+    "full"
+   ],
+   "ADR-0024": [
+    "full"
+   ],
+   "ADR-0025": [
+    "full"
+   ],
+   "ADR-0026": [
+    "full"
+   ],
+   "ADR-0027": [
+    "full"
+   ],
+   "ADR-0028": [
+    "full"
+   ],
+   "ADR-0029": [
+    "full"
+   ],
+   "ADR-0030": [
+    "full"
+   ],
+   "ADR-0031": [
+    "full"
+   ],
+   "ADR-0032": [
+    "full"
+   ],
+   "ADR-0033": [
+    "full"
+   ],
+   "ADR-0034": [
+    "full"
+   ],
+   "ADR-0035": [
+    "full"
+   ],
+   "ADR-0036": [
+    "full"
+   ],
+   "ADR-0037": [
+    "full"
+   ],
+   "ADR-0038": [
+    "full"
+   ],
+   "ADR-0039": [
+    "full"
+   ],
+   "ADR-0040": [
+    "full"
+   ],
+   "STORY-0001": [
+    "full"
+   ],
+   "STORY-0002": [
+    "full"
+   ],
+   "STORY-0003": [
+    "full"
+   ],
+   "STORY-0004": [
+    "full"
+   ]
+  },
+  "dropped": [],
+  "estimate": 120554,
+  "budget": 450000,
+  "budget_row": null,
+  "again_row": null,
+  "batches": [
+   {
+    "name": "batch-01.json",
+    "sha256": "6888238d39e96092b3e7926ab58d4ac40a77dcade2ffb498d8b231e5cfacf24d"
+   },
+   {
+    "name": "batch-02.json",
+    "sha256": "8a0f5230faff320fb1cef4ac62bf6c2e368c9bf3ac343acde85205270776864e"
+   },
+   {
+    "name": "batch-03.json",
+    "sha256": "5abded6bcb5866a0dc7d17ee651ebacd2696dd16d75b5a5de9c2f2e89b51b2bf"
+   },
+   {
+    "name": "batch-04.json",
+    "sha256": "f2f33d1f78e1c66be8efc76fac058a09b2dfc7e2f30e17807d72992c046d4e48"
+   }
+  ],
+  "overrides": [
+   {
+    "id": "ADR-0002",
+    "from": "wait",
+    "to": "wait",
+    "reason": "False: no release accepted it; schema and validator both shipped in v0.1.0 with the capacity rule. Rewrite to the draft contract only."
+   },
+   {
+    "id": "ADR-0003",
+    "from": "wait",
+    "to": "wait",
+    "reason": "Wrong citation: constraint 7 is Tuckcard parity. Cite SPEC US-006 and the section 7 agent-draft risk row instead."
+   },
+   {
+    "id": "ADR-0009",
+    "from": "wait",
+    "to": "wait",
+    "reason": "Lapsed: v0.2.0 kept the tests/ layout and added no CI glob. Record the deviation as open for v1.0.0 CI or a person decision."
+   },
+   {
+    "id": "STORY-0002",
+    "from": "wait",
+    "to": "wait",
+    "reason": "Wrong count: the audit failed two items and ruled the other four proof items (1,2,3,5) met, not five."
+   },
+   {
+    "id": "ADR-0030",
+    "from": "wait",
+    "to": "wait",
+    "reason": "Two candidates score 10 and the verb scores 0 (its example reads planted); the top two tie, so order picks. Rewrite the 10/10/10 claim."
+   },
+   {
+    "id": "ADR-0031",
+    "from": "wait",
+    "to": "wait",
+    "reason": "False: a dump example comes from the sense's own row; only the supplement fallback uses the word pool. The scorer never checks the sentence."
+   }
+  ],
+  "subagents_told_not_to_read": "lore/librarian/",
+  "seq": 1,
+  "state": {
+   "ADR-0001": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "172a2e24e4f3357ab566ef00fc99ddce9a7c1c9b88efa6304eb74a227d11b6ec",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0002": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "8b8e439bd38c998e33adb3a4a757b06c5aa39d87fef86e09a3ca3c1ca768dabd",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0003": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "7259a5e7759281a61f8767a84879edb578aa454e7413f2c5ed4ceb319e17f0f1",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0004": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "0935f1d3cca0c08052a2dd93c7df41d0e6f9ce0dcb507de38ae5dacdea917732",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0005": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "f7a7f5944d99ba5207e6921699e87aa48ac506ed97f0aa6d36d807d4573263c1",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0006": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "78418cd073bf07c16ffb41ab7d26ef41f660b81e6b2c0b834a9aee44640d9c89",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0007": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "8a3e66f9eeeb1d7864485f312fda49f49dbcb438b0ff27f11062d91eb203de3e",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0008": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "a9386d714327eb6361d7a0356689e2c1a951ab6634e3d5fe5749b9064d44ca55",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0009": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "1d32271d2505f4aaaabc0f92abd486df0bee489cd0bd5a91920877270a6254a0",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0010": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "a8619d351292f895a5f76a6bcf7002276e53d0438f0a6ff8eb12a072f5f9e78b",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0011": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "ee00027ca9c1079aaaab14e17db9a1a099616b86cf79c7966cdfe16cd2fb86f3",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0012": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "2eda86067cb345ea9992ae12de2ec63123740bb007bc4265a6bbf21c758e1d13",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0013": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "97c7fa218bca5036d53b8b8f66a4ada0f6b1f0489ac47b6f5dd05bb8295a339a",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0014": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "c932c9fd4ff2caceb21b8075a4c8a71992b382f3542335b9463781c3361127a3",
+    "refs": [],
+    "read_seq": 1
+   },
+   "STORY-0001": {
+    "status": "PROPOSED",
+    "stale": true,
+    "sha": "8a16d287d6b7c44f9033c97ad3b7920372162b13570da1779d4de92ff32ef72d",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0015": {
+    "status": "PROPOSED",
+    "stale": true,
+    "sha": "8bb0d5dcbfacca98597f3f982a02c6921ee0286a7ddb00ba10f89a9de85b00f5",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0016": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "0d4bf991fa420adebd9f000db6bf8ce1825ada81dceb5bdd9852bc5754451e60",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0017": {
+    "status": "PROPOSED",
+    "stale": true,
+    "sha": "2fb85c7c3ff9899560005e5bae70a6d7927667d53ebd2dbe52f7aaeda123b31c",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0018": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "236e27a82cec0d693b78dd0b7af1f98b83d15b3c4b1f7d28fd31d70d87a09064",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0019": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "0535692d05857028f6c358147ece92347e8fe8736506ceec34917d1d960572a8",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0020": {
+    "status": "PROPOSED",
+    "stale": true,
+    "sha": "f111cb8600c4dd2694d31e82fcfa24253db399d712059b8d0ed2f208d5d0895d",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0021": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "5df4f18e67ff72c701cc0e89daa300a6e8a4c069de58c0e8a5a860b357084df6",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0022": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "ab2dd8f677e9353ba9c43f3e56cb08923e4ca49e30653f75098c5b2a93956828",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0023": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "a1444f5828a726103844755434289153d79a406f17cea5d674cd95b4f27e11e3",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0024": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "a3ab11ce43fe50404f0c4114b3c9e0abb6ba6595afe165fb6f9f87b088a4068c",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0025": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "ac11bc5644a23f4dafe1dc49bf46037a989ee2b9b4c1741180b1707eb8653970",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0026": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "f9855ef1323d24f09159ff35b62cf04716701a06b924b8557f17e1b56b77647d",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0027": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "f001258beef2b461075f9731343c09f2eddeaa608ca3fa2d7a91675060e5ec07",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0028": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "dd8b98546b7e2f6561e072da5daa4d907b63a2980ac7c062229f579c47610830",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0029": {
+    "status": "PROPOSED",
+    "stale": true,
+    "sha": "9cb3186bcc3b0330d24dbc66239d3a3453f844f838004dfcde40649d69ae4a05",
+    "refs": [],
+    "read_seq": 1
+   },
+   "STORY-0002": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "47bf655ae61f736f160cb099972e8ff30800a2c4d78056dc6cb568b1a87e4b72",
+    "refs": [
+     "ADR-0029"
+    ],
+    "read_seq": 1
+   },
+   "STORY-0003": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "27d6496bfb64f00e8d381f8cd1c00509bee5acea4e56dd8295a3b86d120a1e6e",
+    "refs": [
+     "ADR-0016"
+    ],
+    "read_seq": 1
+   },
+   "STORY-0004": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "c06a2ab1439d0da203b65d5847d25a3d69c5f7585f615cd4ff72c34611f2b19a",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0030": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "a92424ee24761c425240a9daf8b4fff039a05f17683d9a3b43aebc0a03209377",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0031": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "e785963f644a7689e127fcf3838a56360e4f9b111e8f759f97dfb73e34dfd644",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0032": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "cf832abd369b8cb854139b68052cfd6ede52b73ba3aabb6f8c0fec373019f2c7",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0033": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "9e8385b38921d410fe07c2886f4942ee4351169f4a95649b75beed6994b91971",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0034": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "99a2df8ed3e63b36cee2ca1bbe860c548cd74044c9c2f32de2c3fbe53e172b10",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0035": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "02caa257fee62777566de79000ee8006ebcbec8d6f0db62acb0e99e3da4931d9",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0036": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "5230058d2442556b3352a64365d5eca475d0e87d3e4d83fe35d83f8d9c9b01ee",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0037": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "68b84d5102a13a1be4f5af70c6be8c465de0e4814ed2daec3635783e347c00e8",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0038": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "858a7033620bac195a6b53178b76c7de2eb0291e52d4111d49391514c969b136",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0039": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "330f56dd11554922d064ee24c8d54da5c8dd9615dadfb0034f43979c397f0ed6",
+    "refs": [],
+    "read_seq": 1
+   },
+   "ADR-0040": {
+    "status": "PROPOSED",
+    "stale": false,
+    "sha": "b4f016d7e2ce428473f841ef9fd8cf798daabb78aa62566225f0179ab804c2f3",
+    "refs": [],
+    "read_seq": 1
+   }
+  }
+ }
+}
