@@ -1,0 +1,36 @@
+[project]
+name = "vocabcard"
+version = "0.1.0"
+description = "Printable two-sided vocabulary flashcards by grade band, built from an offline, licence-clean lexical pipeline."
+requires-python = ">=3.10"
+dependencies = [
+    "jsonschema",
+    "ruamel.yaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "pillow",
+    "playwright",
+]
+
+[tool.ruff]
+line-length = 100
+# HACF's installed toolchain is not this project's code; exclude it so the
+# lint gates judge project tracks only.
+extend-exclude = [".agents"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "D"]
+ignore = ["D100", "D104"]  # public module / package docstrings optional
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["vocabcard"]
+
+[tool.ruff.format]
+quote-style = "double"

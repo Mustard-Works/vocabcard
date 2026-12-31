@@ -6,3 +6,12 @@
 /.openrig/
 .agents/**/__pycache__/
 # END HACF MANAGED BLOCK: gitignore
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+*.egg-info/
+.claude/

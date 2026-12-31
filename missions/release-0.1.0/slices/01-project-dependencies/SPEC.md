@@ -10,7 +10,7 @@ intent: "Pin the locked Python environment and point every gate at it, on the de
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: project_dependencies
 parent: vocabcard
 hacf_touches: [pyproject.toml, uv.lock, ".gitignore"]
@@ -44,12 +44,12 @@ US5
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Record the pre-build `git status --porcelain` baseline in the proof.
-- [ ] Write `pyproject.toml` per the rules; no requirements files.
-- [ ] Run `uv sync`; commit the generated `uv.lock`.
-- [ ] Append the ignore lines outside the managed block; verify its bytes are unchanged.
-- [ ] Run the four commands in the proof contract and record each exit code.
-- [ ] Re-record the locked versions and licences per the mission's §5.8 table.
+- [x] Record the pre-build `git status --porcelain` baseline in the proof.
+- [x] Write `pyproject.toml` per the rules; no requirements files.
+- [x] Run `uv sync`; commit the generated `uv.lock`.
+- [x] Append the ignore lines outside the managed block; verify its bytes are unchanged.
+- [x] Run the four commands in the proof contract and record each exit code.
+- [x] Re-record the locked versions and licences per the mission's §5.8 table.
 
 ## 4. The Negative Space (Constraints)
 
@@ -62,14 +62,14 @@ US5
 
 ## Proof contract
 
-- [ ] `uv sync --locked` exits 0; the proof records the command and exit code.
-- [ ] `uv run ruff check .` exits 0.
-- [ ] `uv run ruff format --check .` exits 0.
-- [ ] `uv run --python 3.10 python -c "import jsonschema, ruamel.yaml"` exits 0.
-- [ ] `git diff -- .gitignore` shows only additions outside the managed block; the managed block is byte-identical.
-- [ ] `git status --porcelain` equals the recorded baseline plus exactly the §5.2 files.
-- [ ] `test ! -e requirements.txt -a ! -e requirements-dev.txt`.
-- [ ] `pyproject.toml` records the locked versions and licences in the mission's §5.8 table with the read date.
+- [x] `uv sync --locked` exits 0; the proof records the command and exit code.
+- [x] `uv run ruff check .` exits 0.
+- [x] `uv run ruff format --check .` exits 0.
+- [x] `uv run --python 3.10 python -c "import jsonschema, ruamel.yaml"` exits 0.
+- [x] `git diff -- .gitignore` shows only additions outside the managed block; the managed block is byte-identical.
+- [x] `git status --porcelain` equals the recorded baseline plus exactly the §5.2 files.
+- [x] `test ! -e requirements.txt -a ! -e requirements-dev.txt`.
+- [x] `pyproject.toml` records the locked versions and licences in the mission's §5.8 table with the read date.
 
 ## Source material
 
