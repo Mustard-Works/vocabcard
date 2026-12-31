@@ -6,11 +6,11 @@
 
 ## What this proves
 
-Started at `c7b25c8` on `feature/v0.3.0`; this file was written before the build commit, which is
-the commit the handoff names. Every transcript below is this build's, replayed against
-`.cache/index.sqlite` (83,456,000 bytes, 73,204 senses, 53,891 words) with the project's own
-`fetch_word.py` (the document builder) and `disambiguate.py` (the ranker). The fetch chain is the
-product's: dump example first, then Tatoeba, then OEWN with the shared `used` set.
+Started at `c7b25c8` on `feature/v0.3.0`; the build commit is `5e2df0d` and this file follows it.
+Every transcript below is this build's, replayed against `.cache/index.sqlite` (83,456,000 bytes,
+73,204 senses, 53,891 words) with the project's own `fetch_word.py` (the document builder) and
+`disambiguate.py` (the ranker). The fetch chain is the product's: dump example first, then Tatoeba,
+then OEWN with the shared `used` set.
 
 | Proof item | Evidence |
 |---|---|
