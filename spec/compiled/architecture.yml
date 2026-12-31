@@ -1,0 +1,118 @@
+schema: hacf.ledger/v2
+nodes:
+- id: vocabcard
+  dimension: Layer
+  status: dirty
+  description: >-
+    VocabCard: a Claude Code plugin that turns a YAML deck into printable duplex vocabulary
+    flashcards. v0.1.0 delivers the scaffold, the licence layer, the deck schema and
+    its validator; the lexical pipeline, renderer and skills chain arrive in later
+    versions.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of: []
+- id: plugin_manifests
+  dimension: Module
+  status: dirty
+  files:
+  - .claude-plugin/**
+  - plugins/vocabcard/.claude-plugin/**
+  description: >-
+    Claude Code plugin and marketplace manifests. Makes the repository load as a plugin:
+    plugins/vocabcard declares the plugin (name, version, MIT licence, author from
+    git config) and .claude-plugin/marketplace.json lists it for installation. Gated
+    by `claude plugin validate --strict`.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+- id: deck_schema
+  dimension: Module
+  status: needs_review
+  files:
+  - plugins/vocabcard/skills/vocab-core/schemas/**
+  description: >-
+    The authoritative deck contract: JSON Schema 2020-12 for deck.yaml, inline (no
+    $defs) so completeness can be compared literally. Declares the four cross-field
+    invariants as prose for the validator: card n unique across the deck, cards_per_page
+    within the grid's capacity, agent-draft examples only when policy allows them,
+    and a real calendar date for the dump date.
+
+
+
+    Edges read by an LLM (code-graph backend `none`); needs review.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+- id: deck_validator
+  dimension: Module
+  status: needs_review
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/**
+  - tests/**
+  description: >-
+    The deck validator and its contract tests. validate.py loads a deck with a pinned
+    pure-Python YAML loader, validates it against the sibling schema, runs the four
+    semantic checks the schema names, and prints one sorted `<json-path>: <message>`
+    line per error with control characters escaped. tests/test_schema.py builds every
+    case inline (no fixtures) and includes the schema-completeness gate.
+
+
+
+    Edges read by an LLM (code-graph backend `none`); needs review.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on:
+    - deck_schema
+    implements: []
+    member_of:
+    - vocabcard
+- id: project_dependencies
+  dimension: Module
+  status: dirty
+  files:
+  - pyproject.toml
+  - uv.lock
+  description: >-
+    The pinned build environment: pyproject.toml (requires-python >=3.10, runtime
+    jsonschema and ruamel.yaml, dev ruff/pytest/Pillow/playwright) and the committed
+    uv.lock. Every gate runs through `uv run`.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+- id: reuse_licensing
+  dimension: Module
+  status: dirty
+  files:
+  - LICENSE
+  - LICENSES/**
+  - REUSE.toml
+  - DATA_ATTRIBUTION.md
+  description: >-
+    The FSFE REUSE licence layer and data attribution: MIT for code and docs, MIT
+    for the installed HACF toolchain, Apache-2.0 for the OpenRig-derived schemas,
+    and a reserved CC-BY-SA 4.0 block for future Wiktionary-derived deck data. DATA_ATTRIBUTION.md
+    records the Wiktionary, OEWN and Tatoeba obligations with the URLs and dates they
+    were checked.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
