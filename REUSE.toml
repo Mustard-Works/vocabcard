@@ -62,3 +62,19 @@ SPDX-License-Identifier = "Apache-2.0"
 path = ["plugins/vocabcard/skills/vocab-core/examples/**"]
 SPDX-FileCopyrightText = "2026 VocabCard contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The bundled typefaces are third-party font software under SIL OFL 1.1 and must
+# not inherit the MIT `plugins/**` block above. Each family ships its own OFL.txt
+# beside its binaries; LICENSES/OFL-1.1.txt is the canonical licence body.
+[[annotations]]
+path = ["plugins/vocabcard/skills/vocab-core/fonts/atkinson-hyperlegible/**"]
+SPDX-FileCopyrightText = "Copyright 2020 Braille Institute of America, Inc."
+SPDX-License-Identifier = "OFL-1.1"
+
+# Source Serif 4's OFL reserves the font name "Source". The files are
+# redistributed unmodified, so the reservation is not triggered.
+[[annotations]]
+path = ["plugins/vocabcard/skills/vocab-core/fonts/source-serif-4/**"]
+SPDX-FileCopyrightText = "Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)"
+SPDX-License-Identifier = "OFL-1.1"
+

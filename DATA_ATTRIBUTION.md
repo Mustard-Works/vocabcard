@@ -64,6 +64,60 @@ decks derived from them are committed, and those decks are `CC-BY-SA-4.0`, never
   seat by `orch-lead@vocabcard-hacf`, recorded in `missions/release-0.3.0/SPEC.md` — §1 (owner
   standing decisions, item 2) and §5.6.
 
+## Fonts (bundled)
+
+Both faces are third-party font software under **SIL OFL 1.1**, not project code, and each family
+keeps its own licence text beside its binaries. The version of each was read from the binary's own
+name table (nameID 5), not from a page.
+
+### Atkinson Hyperlegible — version 1.006
+
+- **Copyright:** Copyright 2020 Braille Institute of America, Inc.
+- **Licence:** SIL Open Font License 1.1 (`fonts/atkinson-hyperlegible/OFL.txt`).
+- **Check:** the OFL text was read on 2026-12-31 **before** the binaries were fetched; it states
+  "SIL Open Font License, Version 1.1", and each binary's name table carries the same statement
+  (nameID 13). The fetched files are static instances, not a variable font.
+- **Source:** <https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegible>, fetched
+  2026-12-31 from `https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/`.
+- **Files** (`plugins/vocabcard/skills/vocab-core/fonts/atkinson-hyperlegible/`):
+
+  | File | Bytes | SHA-256 |
+  |---|---|---|
+  | `AtkinsonHyperlegible-Regular.ttf` | 54,348 | `7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669` |
+  | `AtkinsonHyperlegible-Bold.ttf` | 55,256 | `5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f` |
+  | `AtkinsonHyperlegible-Italic.ttf` | 54,892 | `021beda4d3c6edfc78872e436d74009f9a1bcb294331908fe5747c61d3dcc514` |
+  | `AtkinsonHyperlegible-BoldItalic.ttf` | 55,288 | `7a46f1b0ef2f64b61065c1a6b5a11fcb9b019b44062d88ba121a083cc39e86bf` |
+
+- **Used on:** the card front (the headword) and the colophon.
+
+### Source Serif 4 — version 4.004
+
+- **Copyright:** Copyright 2014 The Source Serif 4 Project Authors
+  (<https://github.com/adobe-fonts/source-serif>), with Reserved Font Name "Source".
+- **Licence:** SIL Open Font License 1.1 (`fonts/source-serif-4/OFL.txt`).
+- **Check:** the OFL text was read on 2026-12-31 before the binaries were fetched; it states "SIL
+  Open Font License, Version 1.1", and each binary's name table carries the same statement. Both
+  files are **variable** fonts: axes `wght 200–900` (default 400) and `opsz 8–60` (default 20).
+- **Source:** <https://github.com/google/fonts/tree/main/ofl/sourceserif4>, fetched 2026-12-31 from
+  `https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/`.
+- **Files** (`plugins/vocabcard/skills/vocab-core/fonts/source-serif-4/`). The upstream names carry
+  the axis list in square brackets; they are stored without it so a CSS `url()` needs no escaping:
+
+  | Stored file | Upstream name | Bytes | SHA-256 |
+  |---|---|---|---|
+  | `SourceSerif4-VF.ttf` | `SourceSerif4[opsz,wght].ttf` | 1,209,508 | `97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b` |
+  | `SourceSerif4-Italic-VF.ttf` | `SourceSerif4-Italic[opsz,wght].ttf` | 855,432 | `15fbc7e4679489a501998c3669272637a6646388ef7e4bd77eebb5bf967a1f42` |
+
+- **Used on:** the card back (definition and example sentence).
+
+### What the OFL obliges here
+
+The licence must travel with the font, which is why each family directory holds its `OFL.txt`; both
+faces are redistributed **unmodified**, so the Reserved Font Name clause restricts nothing this
+project does. `REUSE.toml` annotates each family `OFL-1.1` under its own copyright holder, and
+`LICENSES/OFL-1.1.txt` holds the canonical licence body. No font is downloaded at build or render
+time; the files are committed.
+
 ## What this repository holds
 
 | Material | Where | Licence |
@@ -71,4 +125,5 @@ decks derived from them are committed, and those decks are `CC-BY-SA-4.0`, never
 | Derived decks built from Wiktionary | committed decks | `CC-BY-SA-4.0` |
 | Derived SQLite index (`.cache/index.sqlite`) | never committed (gitignored, derived) | `CC-BY-SA-4.0`, derived from Wiktionary text |
 | Source dumps (kaikki, WordNet, Tatoeba) | never committed | not distributed by this repository |
+| Bundled typefaces (Atkinson Hyperlegible, Source Serif 4) | `plugins/vocabcard/skills/vocab-core/fonts/` | `OFL-1.1`, each with its own `OFL.txt` |
 | The repository's own code, docs and assets | the tree | `MIT`, see `LICENSE` and `REUSE.toml` |
