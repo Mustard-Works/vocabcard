@@ -135,7 +135,7 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
@@ -143,28 +143,28 @@ nodes:
     The kaikki index builder and its contract tests. index_kaikki.py streams one Wiktextract
     JSONL pass (compression sniffed) into a locked SQLite index: `senses` (a row per
     gloss-bearing sense, never NULL), `words` (casefolded single-token keys), `examples`
-    (unique on source, external_id, word) and `sources` (a row per input: version,
+    (unique on source, external_id, word) and `sources` (one row per input: version,
     licence, attribution, origin, sha256, bytes, params_json). Supplements stream
-    against the populated `words` table, version-labelled, exact-token only; sentences
-    outside the example-word bounds or with an --exclude-words token are dropped.
-    Tatoeba (--tatoeba: .tar.bz2 or .tsv, English) accepts three or four tab fields
-    and discards the fourth `date-added`; any other count is a bad line. OEWN (--oewn)
-    takes a zip sniffed by content and read one sorted `.json` member at a time under
-    the per-member bound, a .jsonl[.gz] stream, or a whole .json after the 256 MiB
-    check (1 GiB with --allow-large-oewn); each member or whole input that is one
-    JSON value is classified by content — a synset document is read, an entry map
-    or frame table is counted in `oewn_documents[synset|entries|frames]` and not read,
-    and a document of no recognised kind, an unparseable one, or an empty one fails
-    naming it; a `{"id", "examples"}` record and each JSONL line stay records. External
-    ids are the sentence id and <synset>:<ordinal>. The build flocks `<out>.lock`
-    and publishes a mkstemp partial. `--download <kaikki|tatoeba|oewn>`, the only
-    network path, never builds: three table entries, a null-license one refused (exit
-    1) before any network, the body streamed in bounded chunks to a mkstemp partial,
-    an existing destination kept unless --force; success prints {source,url,path,bytes,sha256};
-    --download with a build flag exits 2; urllib is imported only inside download().
-    tests/test_fetch_word.py holds 58 cases: 16-21 (failure classes, `found: false`,
-    the chain, the download table), the published supplement layouts, document classification
-    and the one-line document rule.
+    against `words`, version-labelled, exact-token; sentences outside the example-word
+    bounds or carrying an --exclude-words token drop. Tatoeba (--tatoeba: .tar.bz2
+    or .tsv, English) accepts 3 or 4 tab fields, discarding a fourth `date-added`;
+    else a bad line. OEWN (--oewn) takes a content-sniffed zip read one sorted member
+    at a time under the per-member bound, a .jsonl[.gz] stream, or a whole .json after
+    the 256 MiB check (1 GiB with --allow-large-oewn); each single-value input is
+    classified by content - a synset document is read, an entry map or frame table
+    is counted in `oewn_documents[synset|entries|frames]` and not read, and an unrecognised,
+    unparseable or empty document fails naming it; a {"id", "examples"} record and
+    each JSONL line stay records. The build flocks `<out>.lock` and publishes a mkstemp
+    partial. `--download <kaikki|tatoeba|oewn>`, the only network path, never builds:
+    three table entries, a null-license one refused (exit 1) before any network, atomic
+    and non-destructive unless --force; one JSON line on success; a build flag with
+    it exits 2; urllib only in download(). tests/test_fetch_word.py holds 60 cases
+    (1-22): 16-21 (failure classes, `found: false`, the chain, the download table),
+    the published supplement layouts, document classification and the one-line rule,
+    and case 22 - the 20-word real-index gate asserting provenance, the `sources`
+    origin/sha256/bytes binding and breadth floors refusing a stub, with the optional
+    VOCABCARD_GROUND_TRUTH hook, plus a subprocess regression that VOCABCARD_PROOF=1
+    with no index fails rather than skips.
   inputs: []
   outputs: []
   edges:
@@ -175,8 +175,8 @@ nodes:
   provenance:
     last_slice: OPR.0.2.0.6
   review:
-    reviewed_at: '2026-12-31T08:56:57+00:00'
-    reviewed_by: audit:OPR.0.2.0.7
+    reviewed_at: '2026-12-31T09:08:20+00:00'
+    reviewed_by: audit:OPR.0.2.0.6
     summary: patched description
 - id: word_lookup
   dimension: Module

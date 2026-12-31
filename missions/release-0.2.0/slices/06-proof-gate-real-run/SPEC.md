@@ -2,7 +2,7 @@
 id: OPR.0.2.0.6
 slice: 06-proof-gate-real-run
 mission: release-0.2.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Make the real-data claim enforceable: split the metric, fail rather tha
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5, OPR.0.2.0.7]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: lexical_contract_tests
 parent: vocabcard
 hacf_touches: [tests/test_fetch_word.py]
