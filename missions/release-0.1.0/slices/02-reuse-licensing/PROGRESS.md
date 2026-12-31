@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
-- status: active
-- last event: 2026-12-31T06:05:26+00:00 executed
+- hacf_status: audited
+- status: done
+- last event: 2026-12-31T06:07:58+00:00 audited
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -19,3 +19,4 @@
 - 2026-12-31T06:02:33+00:00 audit_failed
 - 2026-12-31T06:05:11+00:00 executing - Start: 14f6a05a8a75d91af422b36adfe2518934c3ed31 escape_tracking: v1 R-21 re-execute: re-run the reuse lint gate against the amended allow-list proof contract.
 - 2026-12-31T06:05:26+00:00 executed
+- 2026-12-31T06:07:58+00:00 audited

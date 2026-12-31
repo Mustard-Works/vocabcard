@@ -59,6 +59,7 @@ file count, so the amended gate passes.
 
 No C1 artifact yet. This round's evidence is the gate run recorded above; the slice's `qa`
 artifact is the audit's, written with `hyper_spec.py proof` when the slice is judged.
+- proof/01-qa.md - qa PASS: reuse 6.3.0 lint exits 1 with only the three allow-listed unused texts and 236/236 files carrying both SPDX fields (job=v010-audit-02b rc=1); ruff check, ruff format --check and uv sync --locked all exit 0 on 33642c3.
 
 ## Residue / caveats
 

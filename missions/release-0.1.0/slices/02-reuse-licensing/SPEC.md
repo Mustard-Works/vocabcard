@@ -2,7 +2,7 @@
 id: OPR.0.1.0.2
 slice: 02-reuse-licensing
 mission: release-0.1.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Declare every linted path's licence and copyright, and state the attrib
 depends_on: [OPR.0.1.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: reuse_licensing
 parent: vocabcard
 hacf_touches: [LICENSE, LICENSES/, REUSE.toml, DATA_ATTRIBUTION.md]
