@@ -45,11 +45,11 @@ US7, US10
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Add the pytest `testpaths` block to `pyproject.toml` and confirm `uv run pytest tests/test_schema.py` still passes.
-- [ ] Add the six ignore lines outside the HACF managed block and confirm `git diff .gitignore` touches only the tail.
-- [ ] Write the kaikki.org section in `DATA_ATTRIBUTION.md`, quoting the row id and the decision, and stating no site read was performed.
-- [ ] Add the derived-index row to the holdings table.
-- [ ] Run the three proof commands and paste their output.
+- [x] Add the pytest `testpaths` block to `pyproject.toml` and confirm `uv run pytest tests/test_schema.py` still passes.
+- [x] Add the six ignore lines outside the HACF managed block and confirm `git diff .gitignore` touches only the tail.
+- [x] Write the kaikki.org section in `DATA_ATTRIBUTION.md`, quoting the row id and the decision, and stating no site read was performed.
+- [x] Add the derived-index row to the holdings table.
+- [x] Run the three proof commands and paste their output.
 
 ## 4. The Negative Space (Constraints)
 
@@ -62,11 +62,11 @@ US7, US10
 
 ## Proof contract
 
-- [ ] `uv run pytest --collect-only -q` exits 0 and lists only paths under `tests/`.
-- [ ] `uv run pytest tests/test_schema.py` exits 0 (no collection regression).
-- [ ] `git check-ignore --no-index -q .cache/index.sqlite` exits 0.
+- [x] `uv run pytest --collect-only -q` exits 0 and lists only paths under `tests/`.
+- [x] `uv run pytest tests/test_schema.py` exits 0 (no collection regression).
+- [x] `git check-ignore --no-index -q .cache/index.sqlite` exits 0.
 - [ ] `git check-ignore --no-index -q /tmp/vocabcard-elsewhere.sqlite` exits 1 (the rules do not over-match).
-- [ ] `DATA_ATTRIBUTION.md` contains the row id `qitem-20261231070722-e98b036d505d83f7` and the strings `CC-BY-SA-4.0`, `kaikki.org` and `.cache/index.sqlite`.
+- [x] `DATA_ATTRIBUTION.md` contains the row id `qitem-20261231070722-e98b036d505d83f7` and the strings `CC-BY-SA-4.0`, `kaikki.org` and `.cache/index.sqlite`.
 - [ ] `git diff --name-only` names exactly `pyproject.toml`, `.gitignore` and `DATA_ATTRIBUTION.md`.
 
 ## Source material
