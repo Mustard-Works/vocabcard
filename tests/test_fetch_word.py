@@ -10,7 +10,9 @@ Cases 11, 12 and 14 and the supplement identity rows arrive with slice
 published layouts that fix corrects — the CC0 export's fourth ``date-added``
 column and OEWN's zipped, keyed-object records — and its ``PROOF.md`` reads the
 staged real archives with their digests, so the layout is asserted here and
-observed there.
+observed there. Slice ``OPR.0.2.0.6`` adds case 22: the 20-word gate over a real
+index bound to the dump it was built from, its ground-truth hook, and the
+fail-closed check that the proof profile can never turn that gate into a skip.
 """
 
 from __future__ import annotations
@@ -33,6 +35,8 @@ import zipfile
 from pathlib import Path
 from types import ModuleType
 from typing import Any
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "plugins" / "vocabcard" / "skills" / "vocab-core" / "scripts" / "index_kaikki.py"
@@ -1861,3 +1865,222 @@ def test_download_case_21_build_flags_are_rejected(tmp_path: Path) -> None:
         assert result.returncode == 2, result.stderr
         assert result.stdout == ""
     assert not (tmp_path / "downloads").exists()
+
+
+#: Case 22's 20 words, four per grade band, written inline so the check needs no
+#: fixture (mission SPEC 5.8). Every word occurs with a gloss in the staged Simple
+#: English extract `simple-extract.jsonl.gz` (sha256 `79afd871…ef70a1`).
+GATE_WORDS: tuple[tuple[str, str], ...] = (
+    ("k-2", "cat"),
+    ("k-2", "dog"),
+    ("k-2", "water"),
+    ("k-2", "book"),
+    ("3-5", "plant"),
+    ("3-5", "animal"),
+    ("3-5", "family"),
+    ("3-5", "weather"),
+    ("6-8", "energy"),
+    ("6-8", "government"),
+    ("6-8", "planet"),
+    ("6-8", "molecule"),
+    ("9-12", "hypothesis"),
+    ("9-12", "photosynthesis"),
+    ("9-12", "democracy"),
+    ("9-12", "economy"),
+    ("gre", "ubiquitous"),
+    ("gre", "ephemeral"),
+    ("gre", "magnanimous"),
+    ("gre", "obfuscate"),
+)
+SOURCE_COLUMNS = (
+    "source",
+    "edition",
+    "version",
+    "license",
+    "attribution",
+    "origin",
+    "sha256",
+    "bytes",
+)
+#: A real Simple English extract indexes tens of thousands of senses; these floors keep a
+#: hand-written fixture or a twenty-word stub from passing as the real article (R-05).
+GATE_MIN_SENSES = 10_000
+GATE_MIN_WORDS = 1_000
+GATE_MIN_DUMP_BYTES = 1_000_000
+
+
+def file_sha256(path: Path) -> str:
+    """Return the SHA-256 of one file's bytes, streamed."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def index_source_rows(index: Path) -> dict[str, dict[str, Any]]:
+    """Return the index's ``sources`` rows keyed by source name."""
+    connection = sqlite3.connect(index)
+    try:
+        rows = connection.execute(
+            f"SELECT {', '.join(SOURCE_COLUMNS)} FROM sources ORDER BY source"
+        ).fetchall()
+    finally:
+        connection.close()
+    return {row[0]: dict(zip(SOURCE_COLUMNS, row)) for row in rows}
+
+
+def index_sense_totals(index: Path) -> tuple[int, int]:
+    """Return the index's (sense count, distinct word count)."""
+    connection = sqlite3.connect(index)
+    try:
+        count, words = connection.execute(
+            "SELECT count(*), count(DISTINCT word) FROM senses"
+        ).fetchone()
+    finally:
+        connection.close()
+    return int(count), int(words)
+
+
+@pytest.mark.skipif(
+    not os.environ.get("VOCABCARD_INDEX") and os.environ.get("VOCABCARD_PROOF") != "1",
+    reason=(
+        "VOCABCARD_INDEX is unset: no kaikki dump row is available to assert the 20-word "
+        "gate against; set VOCABCARD_PROOF=1 to make this case fail instead of skip (R-05)"
+    ),
+)
+def test_gate_case_22_twenty_words_carry_provenance_and_ground_truth() -> None:
+    """Case 22 (R-05): the real index answers all 20 words with provenance and ground truth.
+
+    The case is skipped only when ``VOCABCARD_INDEX`` is unset *and* the proof profile is
+    not active. Under ``VOCABCARD_PROOF=1`` a missing index fails the case, because the
+    headline real-data claim must never be recorded as a green skip.
+
+    The index is bound to the artefact it claims to come from: every ``sources`` row's
+    ``origin`` must exist and hash to the row's ``sha256``, and its ``bytes`` must equal
+    that file's size, so a checked-in index or a stub whose recorded digest has no file
+    behind it cannot pass. The breadth floors and the hand-recorded ground-truth file
+    keep a synthetic fixture from passing as the real Simple English dump.
+    """
+    index_label = os.environ.get("VOCABCARD_INDEX", "")
+    if not index_label:
+        pytest.fail(
+            "VOCABCARD_PROOF=1 requires VOCABCARD_INDEX to name an index built from the real "
+            "Simple English dump; the gated case fails rather than skips under the proof profile"
+        )
+    index = Path(index_label)
+    assert index.is_file(), f"{index_label}: the gate index does not exist"
+
+    sources = index_source_rows(index)
+    kaikki = sources.get("kaikki")
+    assert kaikki is not None, f"{index_label}: the gate index has no kaikki sources row"
+    assert kaikki["edition"] == "simple-enwiktionary"
+    assert kaikki["license"] == "CC-BY-SA-4.0"
+    assert kaikki["attribution"]
+    assert datetime.date.fromisoformat(kaikki["version"]), kaikki["version"]
+    assert kaikki["bytes"] >= GATE_MIN_DUMP_BYTES, (
+        f"the gate index was not built from a full Simple English extract: "
+        f"sources.bytes={kaikki['bytes']} (the staged dump is 4,726,754 bytes)"
+    )
+
+    sense_count, word_count = index_sense_totals(index)
+    assert sense_count >= GATE_MIN_SENSES, (
+        f"the gate index holds {sense_count} senses; a real Simple English extract holds "
+        f"tens of thousands (this floor refuses a stub or a twenty-word fixture)"
+    )
+    assert word_count >= GATE_MIN_WORDS, f"the gate index holds only {word_count} distinct words"
+
+    for source, row in sources.items():
+        origin = Path(row["origin"])
+        assert origin.is_file(), f"sources[{source}].origin {row['origin']} is not on disk"
+        assert row["sha256"] == file_sha256(origin), (
+            f"sources[{source}].sha256 does not name the bytes of its recorded origin"
+        )
+        assert row["bytes"] == origin.stat().st_size, source
+
+    index_digest = file_sha256(index)
+    fetched: dict[str, dict[str, Any]] = {}
+    for band, word in GATE_WORDS:
+        result = run_fetch("--word", word, "--db", index_label, "--index-digest")
+        assert result.returncode == 0, f"{word} ({band}): {result.stderr.strip()}"
+        document = json.loads(result.stdout)
+        assert document["found"] is True, f"{word} ({band}): the real index has no candidates"
+        assert document["candidates"], f"{word} ({band}): found=true with no candidates"
+        assert document["index"]["sha256"] == index_digest, (
+            f"{word} ({band}): the fetch digested an index other than {index_label}"
+        )
+        for candidate in document["candidates"]:
+            definition = candidate["definition"]
+            assert definition["text"], (word, band)
+            assert definition["source"], (word, band)
+            assert definition["dump_date"] == kaikki["version"], (word, band)
+            assert definition["url"].startswith("https://en.wiktionary.org/wiki/"), (word, band)
+            assert definition["license"] == "CC-BY-SA-4.0", (word, band)
+            assert definition["attribution"], (word, band)
+            example = candidate["example"]
+            assert candidate["needs_agent_draft"] is (example is None), (word, band)
+            if example is not None:
+                assert example["text"], (word, band)
+                assert example["source"], (word, band)
+                assert example["id"] is None or (
+                    isinstance(example["id"], str) and example["id"]
+                ), (word, band)
+                assert example["license"], (word, band)
+                assert example["attribution"], (word, band)
+        fetched[word] = document
+
+    ground_truth_label = os.environ.get("VOCABCARD_GROUND_TRUTH")
+    if ground_truth_label:
+        ground_truth_path = Path(ground_truth_label)
+        assert ground_truth_path.is_file(), (
+            f"{ground_truth_label}: the ground-truth file does not exist"
+        )
+        assert ROOT / "tests" not in ground_truth_path.resolve().parents, (
+            "the ground-truth file lives outside the repository, or in tests/fixtures only "
+            "after the person promotes it; this suite reads no fixture directory"
+        )
+        recorded = json.loads(ground_truth_path.read_text(encoding="utf-8"))
+        assert isinstance(recorded, dict) and recorded, (
+            "VOCABCARD_GROUND_TRUTH is not a non-empty JSON object of word to gloss substring"
+        )
+        known = {word for _, word in GATE_WORDS}
+        unknown = sorted(set(recorded) - known)
+        assert set(recorded) <= known, (
+            f"the ground truth names words outside the 20-word list: {unknown}"
+        )
+        for word, substring in recorded.items():
+            assert isinstance(substring, str) and substring, word
+            glosses = [
+                gloss for candidate in fetched[word]["candidates"] for gloss in candidate["glosses"]
+            ]
+            assert any(substring in gloss for gloss in glosses), (
+                f"{word}: the hand-recorded gloss substring {substring!r} was not found in the "
+                f"fetched candidate set ({len(fetched[word]['candidates'])} candidates)"
+            )
+
+
+def test_gate_case_22_proof_profile_fails_without_an_index() -> None:
+    """Case 22 under ``VOCABCARD_PROOF=1`` fails, never skips, when no index is set (R-05)."""
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if name not in ("VOCABCARD_INDEX", "VOCABCARD_GROUND_TRUTH")
+    }
+    environment["VOCABCARD_PROOF"] = "1"
+    node = (
+        f"{Path(__file__).resolve()}"
+        "::test_gate_case_22_twenty_words_carry_provenance_and_ground_truth"
+    )
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", node, "-q", "-p", "no:cacheprovider"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=environment,
+    )
+    combined = result.stdout + result.stderr
+    assert result.returncode != 0, "the gated case passed or skipped under the proof profile"
+    assert "1 failed" in result.stdout, combined
+    assert "1 skipped" not in result.stdout, combined
+    assert "VOCABCARD_INDEX" in combined, combined
