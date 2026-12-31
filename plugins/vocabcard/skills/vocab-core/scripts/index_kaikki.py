@@ -5,7 +5,7 @@ Usage::
     python3 index_kaikki.py --input <dump.jsonl[.gz|.bz2]> --edition <simple|full>
         --dump-date <YYYY-MM-DD> --out <index.sqlite> [--words <wordlist.txt>]
         [--tatoeba <sentences.tar.bz2|.tsv> --tatoeba-version <label>]
-        [--oewn <export.jsonl[.gz]|.json> --oewn-version <label>]
+        [--oewn <export.zip|.jsonl[.gz]|.json> --oewn-version <label>]
         [--min-example-words 4] [--max-example-words 15] [--batch 5000]
         [--exclude-words <denylist.txt>] [--allow-large-oewn]
         [--skip-bad-lines] [--progress-every 1000000]
@@ -47,6 +47,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import zipfile
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Any, BinaryIO
@@ -77,6 +78,12 @@ DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECIMAL_PATTERN = re.compile(r"[0-9]+")
 OEWN_JSON_LIMIT = 256 * MIB
 OEWN_ALLOWED_LIMIT = 1024 * MIB
+OEWN_ZIP_MEMBER_SUFFIX = ".json"
+# The container forms the OEWN reader accepts, named here once so the download
+# table and the reader cannot drift apart. The reader never picks a container by
+# suffix: it sniffs a zip by content, a gzip by its magic, and a document by its
+# first byte. This tuple is the vocabulary the download test asserts against.
+OEWN_ACCEPTED_CONTAINERS = (".zip", ".jsonl.gz", ".json.gz", ".jsonl", ".json")
 TATOEBA_MEMBER_SUFFIXES = (".csv", ".tsv")
 TATOEBA_LANGUAGE = "eng"
 
@@ -683,7 +690,12 @@ def open_gzip_or_plain(path: Path) -> BinaryIO:
 def _iter_tatoeba_lines(
     handle: BinaryIO, label: str, skip_bad_lines: bool
 ) -> Iterator[tuple[int, str, str] | None]:
-    """Yield the English sentences of one tab-separated Tatoeba stream."""
+    """Yield the English sentences of one tab-separated Tatoeba stream.
+
+    A line is ``id<TAB>lang<TAB>text``; the CC0 export appends a fourth
+    ``date-added`` column, which is discarded and never reaches the text. Any
+    other field count is a bad line under R-11.
+    """
     for lineno, raw in enumerate(handle, 1):
         fields: list[str] = []
         reason: str | None = None
@@ -692,9 +704,9 @@ def _iter_tatoeba_lines(
         except UnicodeDecodeError as exc:
             reason = f"not UTF-8 ({exc.reason})"
         else:
-            fields = line.rstrip("\r\n").split("\t", 2)
-            if len(fields) != 3:
-                reason = "not id<TAB>lang<TAB>text"
+            fields = line.rstrip("\r\n").split("\t")
+            if len(fields) not in (3, 4):
+                reason = "not id<TAB>lang<TAB>text[<TAB>date-added]"
             elif not DECIMAL_PATTERN.fullmatch(fields[0]):
                 reason = "non-numeric sentence id"
         if reason is not None:
@@ -702,7 +714,7 @@ def _iter_tatoeba_lines(
                 raise BuildError(f"{label}:{lineno}: {reason}")
             yield None
             continue
-        sentence_id, language, text = fields
+        sentence_id, language, text = fields[:3]
         if language != TATOEBA_LANGUAGE:
             continue
         yield lineno, sentence_id, text
@@ -714,11 +726,12 @@ def iter_tatoeba_sentences(
     """Yield English sentences from a Tatoeba ``.tar.bz2`` export or ``.tsv`` file.
 
     The CC0 export is a bzip2 tar holding ``sentences.csv``; each line is
-    ``id<TAB>lang<TAB>text``. A plain ``.tsv`` file with the same layout is read
-    directly, and compression is sniffed from the first bytes. A line that is
-    not three tab-separated fields, or whose id is not decimal, is a bad line
-    under R-11. A sentence in another language is skipped, because the index
-    holds English word keys.
+    ``id<TAB>lang<TAB>text``, and the export's fourth ``date-added`` column is
+    discarded. A plain ``.tsv`` file with the same layout is read directly, and
+    compression is sniffed from the first bytes. A line that is not three or
+    four tab-separated fields, or whose id is not decimal, is a bad line under
+    R-11. A sentence in another language is skipped, because the index holds
+    English word keys.
     """
     try:
         with path.open("rb") as probe:
@@ -768,21 +781,11 @@ def _first_content_byte(path: Path) -> bytes:
                 return chunk
 
 
-def oewn_example_rows(record: Any) -> list[tuple[str, int, str]] | None:
-    """Return ``(synset, ordinal, text)`` triples of one OEWN record, or ``None``.
-
-    A synset record is a JSON object carrying a string ``id`` and an optional
-    ``examples`` list. Each example is the WN example object with a ``text``
-    string; a bare string is accepted as the same value. The ordinal is the
-    example's position in the record's own list, so several examples of one
-    synset coexist (R-19).
-    """
-    if not isinstance(record, dict):
-        return None
-    synset = record.get("id")
-    if not isinstance(synset, str) or not synset:
-        return None
-    examples = record.get("examples", [])
+def _oewn_synset_rows(synset: str, record: dict[str, Any]) -> list[tuple[str, int, str]] | None:
+    """Return the ``(synset, ordinal, text)`` triples of one synset object."""
+    examples = record.get("examples")
+    if examples is None:
+        examples = record.get("example")
     if examples is None:
         return []
     if not isinstance(examples, list):
@@ -799,41 +802,160 @@ def oewn_example_rows(record: Any) -> list[tuple[str, int, str]] | None:
     return rows
 
 
+def oewn_example_rows(record: Any) -> list[tuple[str, int, str]] | None:
+    """Return ``(synset, ordinal, text)`` triples of one OEWN record, or ``None``.
+
+    A record is either the documented synset object carrying a string ``id`` and
+    an optional ``examples`` list, or the form the 2026 export publishes: one
+    JSON object keyed by synset id, whose values are those synset objects and
+    whose example list is named ``example`` (``examples`` is also accepted). A
+    keyed object expands to one record per key, so the same document parses
+    identically from a zip member, a whole ``.json`` document and a JSONL line.
+    Each example is the WN example object with a ``text`` string; a bare string
+    is accepted as the same value. The ordinal is the example's position in the
+    record's own list, so several examples of one synset coexist (R-19).
+    """
+    if not isinstance(record, dict) or not record:
+        return None
+    synset = record.get("id")
+    if isinstance(synset, str) and synset:
+        return _oewn_synset_rows(synset, record)
+    rows: list[tuple[str, int, str]] = []
+    for key, value in record.items():
+        if not isinstance(key, str) or not key or not isinstance(value, dict):
+            return None
+        keyed = _oewn_synset_rows(key, value)
+        if keyed is None:
+            return None
+        rows.extend(keyed)
+    return rows
+
+
+def oewn_container(filename: str) -> str | None:
+    """Return the accepted OEWN container suffix a name names, or ``None``.
+
+    Only the download table's agreement test uses this; the reader itself picks a
+    container by content, never by its name.
+    """
+    for suffix in OEWN_ACCEPTED_CONTAINERS:
+        if filename.endswith(suffix):
+            return suffix
+    return None
+
+
+def _iter_oewn_zip_members(
+    path: Path, label: str, limit: int
+) -> Iterator[tuple[str, int, str] | None]:
+    """Yield the examples of each ``.json`` member of a zipped OEWN export.
+
+    Members are read one at a time, sorted by name, so peak memory is one member
+    plus its parsed document rather than the whole archive. The bound is applied
+    to the member's uncompressed size. A member that is not a JSON object of
+    synsets fails the build naming the member; nothing is skipped silently.
+    """
+    try:
+        archive = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise BuildError(f"{label}: {exc}") from exc
+    found = False
+    try:
+        with archive:
+            members = sorted(
+                (
+                    info
+                    for info in archive.infolist()
+                    if not info.is_dir() and info.filename.endswith(OEWN_ZIP_MEMBER_SUFFIX)
+                ),
+                key=lambda info: info.filename,
+            )
+            for info in members:
+                found = True
+                if info.file_size > limit:
+                    raise UsageError(
+                        f"{label}:{info.filename}: {info.file_size} bytes exceeds the"
+                        f" {limit}-byte limit; pass --allow-large-oewn to accept it"
+                    )
+                try:
+                    with archive.open(info) as handle:
+                        document = json.load(handle)
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    raise BuildError(f"{label}:{info.filename}: {exc}") from exc
+                rows = oewn_example_rows(document) if isinstance(document, dict) else None
+                if rows is None:
+                    raise BuildError(f"{label}:{info.filename}: not a JSON object of synsets")
+                yield from rows
+    except zipfile.BadZipFile as exc:
+        raise BuildError(f"{label}: {exc}") from exc
+    if not found:
+        raise BuildError(f"{label}: no .json member")
+
+
+def _opens_as_a_whole_document(path: Path, first: bytes) -> bool:
+    """Return whether the input opens as one whole JSON document, not JSONL.
+
+    A JSONL stream opens with one complete JSON value on its first line; a
+    pretty-printed keyed document does not. A compact one-line keyed document
+    reads the same either way, so it is left to the streaming path.
+    """
+    if first != b"{":
+        return False
+    try:
+        with open_gzip_or_plain(path) as handle:
+            first_line = handle.readline()
+    except OSError as exc:
+        raise BuildError(f"{path}: {exc.strerror or exc}") from exc
+    try:
+        json.loads(first_line.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return True
+    return False
+
+
 def iter_oewn_examples(
     path: Path, label: str, allow_large: bool, skip_bad_lines: bool
 ) -> Iterator[tuple[str, int, str] | None]:
     """Yield the examples of one Open English WordNet export.
 
-    A ``.jsonl[.gz]`` stream carries one synset record per line. A whole
-    ``.json`` document (its first non-whitespace byte is ``[``) is loaded only
-    after a size check: over 256 MiB it is refused as a usage error unless
-    ``allow_large`` raises the bound to 1 GiB (R-14). The checked size is the
-    file's bytes as delivered, the same measure ``sources.bytes`` records. A
-    malformed JSONL line is a bad line under R-11.
+    A zip is detected by content and read one ``.json`` member at a time under
+    the per-member bound. A ``.jsonl[.gz]`` stream carries one synset record per
+    line. A whole ``.json`` document (a JSON array, or a keyed object that is
+    not one JSON value per line) is loaded only after a size check: over
+    256 MiB it is refused as a usage error unless ``allow_large`` raises the
+    bound to 1 GiB (R-14). The checked size is the file's bytes as delivered,
+    the same measure ``sources.bytes`` records; a zip is bounded per member
+    instead. A malformed JSONL line is a bad line under R-11.
     """
     try:
         size = path.stat().st_size
     except OSError as exc:
         raise BuildError(f"{label}: {exc.strerror or exc}") from exc
     limit = OEWN_ALLOWED_LIMIT if allow_large else OEWN_JSON_LIMIT
+    if zipfile.is_zipfile(path):
+        yield from _iter_oewn_zip_members(path, label, limit)
+        return
     if size > limit:
         raise UsageError(
             f"{label}: {size} bytes exceeds the {limit}-byte limit;"
             " pass --allow-large-oewn to accept it"
         )
-    if _first_content_byte(path) == b"[":
+    first = _first_content_byte(path)
+    if first == b"[" or _opens_as_a_whole_document(path, first):
         try:
             with open_gzip_or_plain(path) as handle:
                 document = json.load(handle)
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise BuildError(f"{label}: {exc}") from exc
-        if not isinstance(document, list):
-            raise BuildError(f"{label}: not a JSON array of synsets")
-        for position, record in enumerate(document, 1):
-            rows = oewn_example_rows(record)
-            if rows is None:
-                raise BuildError(f"{label}: record {position} is not a synset object")
-            yield from rows
+        if isinstance(document, list):
+            for position, record in enumerate(document, 1):
+                rows = oewn_example_rows(record)
+                if rows is None:
+                    raise BuildError(f"{label}: record {position} is not a synset object")
+                yield from rows
+            return
+        rows = oewn_example_rows(document) if isinstance(document, dict) else None
+        if rows is None:
+            raise BuildError(f"{label}: not a JSON array or object of synsets")
+        yield from rows
         return
     try:
         handle = open_gzip_or_plain(path)

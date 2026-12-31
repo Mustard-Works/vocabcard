@@ -6,8 +6,11 @@ Case numbers are mission SPEC 5.8's. The fetch-side cases (16-20, the four
 failure classes of 19 and the ``found: false`` read) arrive with slice
 ``OPR.0.2.0.5``, which also makes case 21's fetch-side half a real assertion.
 Cases 11, 12 and 14 and the supplement identity rows arrive with slice
-``OPR.0.2.0.3``; their fixtures are synthetic because no real Tatoeba or OEWN
-archive is on this machine, so the real archives' key layout is owed to the proof.
+``OPR.0.2.0.3``; their fixtures stay synthetic. Slice ``OPR.0.2.0.7`` adds the
+published layouts that fix corrects — the CC0 export's fourth ``date-added``
+column and OEWN's zipped, keyed-object records — and its ``PROOF.md`` reads the
+staged real archives with their digests, so the layout is asserted here and
+observed there.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import sqlite3
 import subprocess
 import sys
 import tarfile
+import zipfile
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -135,6 +139,39 @@ def write_tatoeba_archive(path: Path, lines: list[tuple[str, str, str]]) -> Path
 def write_oewn_jsonl(path: Path, records: list[dict[str, Any]]) -> Path:
     """Write one synset record per line, as the OEWN JSONL export does."""
     path.write_text("".join(json.dumps(record) + "\n" for record in records), encoding="utf-8")
+    return path
+
+
+def write_tatoeba_dated(path: Path, lines: list[tuple[str, str, str, str]]) -> Path:
+    """Write the CC0 export's four-column form: id, lang, text, date-added."""
+    path.write_text(
+        "".join(
+            f"{sentence_id}\t{language}\t{text}\t{date_added}\n"
+            for sentence_id, language, text, date_added in lines
+        ),
+        encoding="utf-8",
+    )
+    return path
+
+
+def write_tatoeba_dated_archive(path: Path, lines: list[tuple[str, str, str, str]]) -> Path:
+    """Write a bzip2 tar whose ``sentences.csv`` carries the fourth date column."""
+    payload = "".join(
+        f"{sentence_id}\t{language}\t{text}\t{date_added}\n"
+        for sentence_id, language, text, date_added in lines
+    ).encode("utf-8")
+    with tarfile.open(path, "w:bz2") as archive:
+        info = tarfile.TarInfo("sentences_CC0/sentences.csv")
+        info.size = len(payload)
+        archive.addfile(info, io.BytesIO(payload))
+    return path
+
+
+def write_oewn_zip(path: Path, members: dict[str, Any]) -> Path:
+    """Write the 2026 export's container: one JSON document per member name."""
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, document in members.items():
+            archive.writestr(name, json.dumps(document))
     return path
 
 
@@ -610,6 +647,81 @@ def test_supplement_tatoeba_tar_bz2_streams_like_tsv(tmp_path: Path) -> None:
     assert len(table_rows(archive_out, "examples", "id")) == 1
 
 
+def test_supplement_tatoeba_four_column_tsv_discards_the_date(tmp_path: Path) -> None:
+    """The CC0 export's fourth column is discarded and no sentence is lost (R-27)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    three = write_tatoeba(
+        tmp_path / "three.tsv",
+        [
+            ("1", "eng", "Plant trees in the garden."),
+            ("2", "eng", "Every plant needs the light."),
+        ],
+    )
+    four = write_tatoeba_dated(
+        tmp_path / "four.tsv",
+        [
+            ("1", "eng", "Plant trees in the garden.", "2019-01-12 19:39:42"),
+            ("2", "eng", "Every plant needs the light.", "2019-01-12 19:39:42"),
+        ],
+    )
+    three_out = tmp_path / "three.sqlite"
+    four_out = tmp_path / "four.sqlite"
+    for tatoeba, out in ((three, three_out), (four, four_out)):
+        result = run_builder(
+            source, out, "--tatoeba", str(tatoeba), "--tatoeba-version", "tatoeba-2026-12-31"
+        )
+        assert result.returncode == 0, result.stderr
+
+    rows = table_rows(four_out, "examples", "id")
+    assert rows == table_rows(three_out, "examples", "id")
+    assert len(rows) == 2
+    assert all("\t" not in row["text"] and "2019-" not in row["text"] for row in rows)
+
+    # Only the fourth column is discarded: a fifth field is still a bad line.
+    five = tmp_path / "five.tsv"
+    five.write_text(
+        "1\teng\tPlant trees in the garden.\t2019-01-12 19:39:42\textra\n", encoding="utf-8"
+    )
+    bad_out = tmp_path / "bad.sqlite"
+    result = run_builder(
+        source, bad_out, "--tatoeba", str(five), "--tatoeba-version", "tatoeba-2026-12-31"
+    )
+    assert result.returncode == 1
+    assert f"{five}:1:" in result.stderr
+    assert not bad_out.exists()
+
+
+def test_supplement_tatoeba_four_column_archive_member(tmp_path: Path) -> None:
+    """The CC0 archive's ``sentences.csv`` carries the date column; the reader drops it."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    archive = write_tatoeba_dated_archive(
+        tmp_path / "sentences_CC0.tar.bz2",
+        [("1", "eng", "Plant trees in the garden.", "2019-01-12 19:39:42")],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(
+        source, out, "--tatoeba", str(archive), "--tatoeba-version", "tatoeba-2026-12-31"
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert table_rows(out, "examples", "id") == [
+        {
+            "id": 1,
+            "word": "plant",
+            "source": "tatoeba",
+            "external_id": "1",
+            "text": "Plant trees in the garden.",
+            "license": "CC0-1.0",
+        }
+    ]
+    assert "examples[tatoeba]=1" in result.stderr
+
+
 def test_supplement_case_12_exclude_words_denylist(tmp_path: Path) -> None:
     """Case 12: a denylisted or too-short sentence is not indexed, and the denylist is recorded."""
     source = write_dump(
@@ -733,6 +845,189 @@ def test_oewn_json_document_is_read_after_the_size_check(tmp_path: Path) -> None
     assert oewn_example_rows(out) == [("plant", "oewn-0001-n:0", "The plant grows quickly.")]
     params = json.loads(query(out, "SELECT params_json FROM sources WHERE source = 'oewn'")[0][0])
     assert params["allow_large_oewn"] is True
+
+
+def test_oewn_zip_members_are_read_one_sorted_member_at_a_time(tmp_path: Path) -> None:
+    """The 2026 zip holds one keyed object per ``src/yaml/*.json`` member (R-27)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry("avenged", "adjective", [sense("For which vengeance has been taken.")]),
+            entry("water", "noun", [sense("A clear liquid.")]),
+        ],
+    )
+    archive = write_oewn_zip(
+        tmp_path / "english-wordnet-2026-json.zip",
+        {
+            "src/yaml/adj.all.json": {
+                "03159292-a": {
+                    "definition": ["for which vengeance has been taken"],
+                    "example": ["an avenged injury that healed"],
+                    "ili": "i18097",
+                    "members": ["avenged"],
+                    "partOfSpeech": "a",
+                }
+            },
+            "src/yaml/noun.Tops.json": {
+                "14646942-n": {
+                    "definition": ["a clear liquid"],
+                    "example": ["the water was cold and deep"],
+                    "members": ["water"],
+                    "partOfSpeech": "n",
+                }
+            },
+        },
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [
+        ("avenged", "03159292-a:0", "an avenged injury that healed"),
+        ("water", "14646942-n:0", "the water was cold and deep"),
+    ]
+    assert "examples[oewn]=2" in result.stderr
+
+
+def test_oewn_keyed_whole_document_expands_one_record_per_synset(tmp_path: Path) -> None:
+    """A pretty-printed keyed ``.json`` document reads like a zip member (R-27)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(
+        json.dumps(
+            {
+                "03159292-a": {"example": ["an avenged injury that healed"]},
+                "03159292-b": {"examples": ["a second avenged injury healed"]},
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [
+        ("avenged", "03159292-a:0", "an avenged injury that healed"),
+        ("avenged", "03159292-b:0", "a second avenged injury healed"),
+    ]
+
+
+def test_oewn_keyed_jsonl_line_expands_one_record_per_synset(tmp_path: Path) -> None:
+    """A keyed object on one JSONL line parses identically to the documented shape."""
+    source = write_dump(
+        tmp_path / "dump.jsonl",
+        [
+            entry("avenged", "adjective", [sense("Avenged.")]),
+            entry("water", "noun", [sense("A clear liquid.")]),
+        ],
+    )
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl",
+        [
+            {"03159292-a": {"example": ["an avenged injury that healed"]}},
+            {"id": "legacy-1", "examples": ["the water was cold and deep"]},
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [
+        ("avenged", "03159292-a:0", "an avenged injury that healed"),
+        ("water", "legacy-1:0", "the water was cold and deep"),
+    ]
+
+
+def test_oewn_zip_member_over_the_bound_is_refused(tmp_path: Path) -> None:
+    """A zip member over 256 MiB is a usage error unless ``--allow-large-oewn`` (R-14)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    archive = tmp_path / "large.zip"
+    with zipfile.ZipFile(archive, "w") as bundle:
+        info = zipfile.ZipInfo("src/yaml/huge.json")
+        info.compress_type = zipfile.ZIP_DEFLATED
+        with bundle.open(info, "w") as member:
+            block = b"0" * (1024 * 1024)
+            for _ in range(257):
+                member.write(block)
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 2
+    assert "src/yaml/huge.json" in result.stderr
+    assert "--allow-large-oewn" in result.stderr
+    assert not out.exists()
+
+
+def test_oewn_zip_member_that_does_not_parse_fails_naming_the_member(tmp_path: Path) -> None:
+    """A member the reader cannot parse fails the build; it is never skipped silently."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    archive = tmp_path / "oewn.zip"
+    with zipfile.ZipFile(archive, "w") as bundle:
+        bundle.writestr(
+            "src/yaml/adj.all.json",
+            json.dumps({"03159292-a": {"example": ["an avenged injury that healed"]}}),
+        )
+        bundle.writestr("src/yaml/broken.json", "{not json")
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 1
+    assert f"{archive}:src/yaml/broken.json:" in result.stderr
+    assert not out.exists()
+
+
+def test_oewn_jsonl_bad_line_names_its_line(tmp_path: Path) -> None:
+    """An unparsable JSONL line is a build failure naming the line (R-11)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.jsonl"
+    oewn.write_text(
+        json.dumps({"id": "legacy-1", "examples": []}) + "\n" + "{oops\n", encoding="utf-8"
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 1
+    assert f"{oewn}:2: not JSON" in result.stderr
+    assert not out.exists()
+
+
+def test_oewn_download_table_names_a_container_the_reader_accepts(tmp_path: Path) -> None:
+    """``--download oewn``'s filename is a container this reader really reads (R-27)."""
+    indexer = load_indexer()
+    filename = indexer.DOWNLOAD_SOURCES["oewn"]["filename"]
+    assert indexer.oewn_container(filename) == ".zip"
+    assert set(indexer.OEWN_ACCEPTED_CONTAINERS) >= {".zip", ".json", ".jsonl"}
+
+    # The reader picks the container by content: the same zip under a ``.json``
+    # name is still a zip, and its keyed members are read.
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    archive = write_oewn_zip(
+        tmp_path / "renamed.json",
+        {"src/yaml/adj.all.json": {"03159292-a": {"example": ["an avenged injury healed"]}}},
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(archive), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [("avenged", "03159292-a:0", "an avenged injury healed")]
 
 
 def test_supplement_skip_bad_lines_counts_a_non_numeric_tatoeba_id(tmp_path: Path) -> None:

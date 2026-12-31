@@ -6,11 +6,13 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: compiled
+- hacf_status: blocked
 - status: active
-- last event: 2026-12-31T08:26:33+00:00 compiled
+- last event: 2026-12-31T08:41:34+00:00 blocked
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
 
 - 2026-12-31T08:26:33+00:00 compiled - created by hyper_scope.py slice create
+- 2026-12-31T08:37:21+00:00 executing - Start: 1db8243eefe4a947fff3f984d71b1ecde19de5dd escape_tracking: v1
+- 2026-12-31T08:41:34+00:00 blocked - OPR.0.2.0.7 halted by the slice stop rule: the staged OEWN zip has 81 files in three document kinds (53 synset maps, 27 entries-*.json lemma maps, 1 frames.json frame table), and frames.json is not a synset object — build exit 1 "<zip>:src/yaml/frames.json: not a JSON object of synsets" — so proof item 2 cannot pass as written; options raised to orch-lead; Tatoeba half proven on the real archive (203625 rows, 0 tabs/dates); escape_tracking: v1

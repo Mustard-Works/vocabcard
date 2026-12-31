@@ -10,7 +10,7 @@ intent: "Make the Tatoeba and OEWN readers read the archives as they are actuall
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: blocked
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -112,15 +112,15 @@ a stop-and-report, never a silent skip.
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Extend `_iter_tatoeba_lines` to three-or-four fields, discarding the fourth, and keep the
+- [x] Extend `_iter_tatoeba_lines` to three-or-four fields, discarding the fourth, and keep the
       bad-line reasons for everything else.
-- [ ] Add content-sniffed zip support to `iter_oewn_examples`: one sorted `src/yaml/*.json` member
+- [x] Add content-sniffed zip support to `iter_oewn_examples`: one sorted `src/yaml/*.json` member
       at a time, each parsed under the per-member bound.
-- [ ] Generalise `oewn_example_rows` to expand a keyed object and to read the singular `example`
+- [x] Generalise `oewn_example_rows` to expand a keyed object and to read the singular `example`
       key, leaving the documented shape's behaviour identical.
-- [ ] Name the accepted OEWN containers in one place and assert the download table's `oewn`
+- [x] Name the accepted OEWN containers in one place and assert the download table's `oewn`
       filename is one of them.
-- [ ] Add the cases: a four-column Tatoeba `.tsv` and the four-column archive member; a synthetic
+- [x] Add the cases: a four-column Tatoeba `.tsv` and the four-column archive member; a synthetic
       zip with two `src/yaml/*.json` members; a keyed whole document; a keyed JSONL line; the
       per-member bound refusal; the download/reader container agreement.
 - [ ] Run the real-archive build and record digests, the summary line, the queries and peak RSS in
@@ -150,13 +150,13 @@ a stop-and-report, never a silent skip.
 
 ## Proof contract
 
-- [ ] `shasum -a 256` over the two staged archives (paths in the table above) prints the two
+- [x] `shasum -a 256` over the two staged archives (paths in the table above) prints the two
       recorded digests, pasted with the command's own output.
 - [ ] One builder run over the staged dump with `--tatoeba <staged tar> --tatoeba-version
       tatoeba-2026-12-31 --oewn <staged zip> --oewn-version 2026` exits 0, and the pasted summary
       line carries `examples[tatoeba]=N` and `examples[oewn]=M` both non-zero, with `elapsed`,
       `peak_rss` and `sha256`; the whole argv is pasted in the proof.
-- [ ] `SELECT count(*) FROM examples WHERE source = 'tatoeba' AND (text LIKE '%' || char(9) || '%'
+- [x] `SELECT count(*) FROM examples WHERE source = 'tatoeba' AND (text LIKE '%' || char(9) || '%'
       OR text LIKE '%2019-%')` returns 0, and three `children` rows are pasted showing clean text.
 - [ ] `SELECT word, external_id, substr(text, 1, 60) FROM examples WHERE source = 'oewn' ORDER BY id
       LIMIT 5` is pasted and every `external_id` matches `<synset>:<ordinal>`.
@@ -165,14 +165,14 @@ a stop-and-report, never a silent skip.
 - [ ] The proof states the container bounds it ran under (256 MiB per member/document, no
       `--allow-large-oewn`), the largest member it read, and the measured peak RSS for the
       supplement pass.
-- [ ] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits
+- [x] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits
       0, and `git diff` shows cases 11, 12, 14 and the two-supplement build's assertions unchanged.
-- [ ] `uv run pytest tests/test_fetch_word.py` and `uv run pytest tests/test_schema.py` exit 0;
+- [x] `uv run pytest tests/test_fetch_word.py` and `uv run pytest tests/test_schema.py` exit 0;
       `uv run ruff check .` and `uv run ruff format --check .` exit 0.
-- [ ] `git status --porcelain` shows no dump, archive, extracted member or index.
-- [ ] A member the reader cannot parse fails the build with the member name and line, tested; and
+- [x] `git status --porcelain` shows no dump, archive, extracted member or index.
+- [x] A member the reader cannot parse fails the build with the member name and line, tested; and
       the per-member bound refuses a member over 256 MiB without `--allow-large-oewn`, tested.
-- [ ] The proof quotes slice 03's owed sentence and states it is discharged here, with the observation
+- [x] The proof quotes slice 03's owed sentence and states it is discharged here, with the observation
       that produced it pasted beside it.
 
 ## Source material
