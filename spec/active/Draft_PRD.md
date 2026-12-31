@@ -8,6 +8,19 @@ lore_refs: []
 
 # SuperPRD: v0.2.0 — Offline Lexical Index & Fallback Ingestion
 
+> **Revision log — read this before the report.**
+> `d241376` is the revision the red team reviewed (`52667f6`, 24 findings). **This revision
+> post-dates that report.** At 2026-12-31T07:12Z the person answered the two calls the reviewed
+> draft left open (row `qitem-20261231070919-2a75362c8b16581c`): `input-delivery: "b"` — an explicit
+> `--download` step on the indexer — and `index-location: "b"` — a gitignored in-repo `.cache/`.
+> What changed, and nothing else: §2's raised-questions paragraph and §2.1 now quote the answers;
+> §3 and §5.2 make `--download` and the `.gitignore` rule part of the version; §5.4 gains the
+> download contract; §5.8 adds `urllib.request`/`hashlib`; §5.9 fixes residency at `.cache/`; §5.10
+> and §5.11 turn A2 from conditional to definite; §6, §7, §8 gain the download and cache risks and
+> metrics; §4 gains US9. **P1 and P2 are untouched and still open.** Findings in the report that
+> cite §2.1 item 2 ("never opens a socket"), conditional A2, or the index's location are decided by
+> these answers; every other finding stands against unchanged text.
+
 > **Stage status.** Architect's draft for `/hyper-redteam`. Scope is **v0.2.0 only**; v0.3.0
 > onward appears as context, never as scope. Two person calls are recorded as **pending** and are
 > not guessed anywhere below (§2). The lore graph holds 15 PROPOSED nodes and zero CANON nodes, so
@@ -62,18 +75,24 @@ gaps — they are person-owned calls that decide whether the kaikki path may be 
 | P1 | Which dump is ingested — Simple English (36.2 MB raw / 4.5 MB gzipped) or full English (24.8 GB / 2.9 GB), and may ingestion be wordlist-filtered? | `qitem-20261231070722-e98b036d505d83f7` | Which dump the proof is run on; whether `--words` is mandatory in the documented workflow. The code is identical either way. |
 | P2 | How is kaikki.org's **unstated** licence treated — CC-BY-SA 4.0 by provenance, hold off, or local-never-committed with nothing asserted? | same row | Whether the kaikki parser may be verified against a real dump at all, and what `definition_license` contains. Until answered, the kaikki path is built against the documented schema and **proven only on synthetic fixtures**. |
 
-**Raised by this stage, also pending** (§2.1): how the archives reach the machine, and where the
-built index lives. Both have a recommended default and are asked in their own row.
+**Answered by the person in this stage** — row `qitem-20261231070919-2a75362c8b16581c`, answered
+2026-12-31T07:12Z by `tj@external` through the Slack decision buttons:
+
+- `input-delivery: "b"` — *"v0.2.0: how should the kaikki / Tatoeba / OEWN archives reach this
+  machine?: Add an explicit --download step to the indexer"*.
+- `index-location: "b"` — *"v0.2.0: where should the built SQLite index live?: A gitignored
+  directory inside the repo, e.g. .cache/"*.
+
+**Both answers override this stage's recommendation, and both are now scope.** Neither is
+licence-bearing, so neither touches P2: `--download` is an explicit **build-time** step, and using
+it for kaikki still waits on P2, while Tatoeba (CC0-1.0) and OEWN (CC-BY-4.0) may be fetched now
+(§5.4). The repo-local index makes the `.gitignore` rule part of the version rather than a
+contingency (§5.9, A2).
 
 ### 2.1 What is still unanswered after this stage
 
-1. **P1 and P2** — as above, with TJ.
-2. **Input delivery.** The indexer is written to read a **local path only** and never open a socket
-   (that form is required under every possible answer, including "download for me", which would add
-   a separate fetch step). If the person wants the tool to download the archives, that is a
-   conditional addition gated on P2. Asked as question `input-delivery`.
-3. **Index location.** Both CLIs take an explicit path (`--out` / `--db`); no default is baked in, so
-   the code is the same under all three plausible answers. Asked as question `index-location`.
+**P1 and P2 only** — the dump choice and the kaikki licence, row
+`qitem-20261231070722-e98b036d505d83f7`. Every other call this stage needed has been answered.
 
 ## 3. Scope
 
@@ -83,9 +102,13 @@ built index lives. Both have a recommended default and are asked in their own ro
 - `plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py` — the lookup and fallback chain
   (§5.5, §5.6).
 - `tests/test_fetch_word.py` — the contract tests, inline data only (§5.7).
+- `--download` on the indexer: an explicit, build-time fetch of one named source into the local
+  cache (§5.4) — the person's `input-delivery: "b"`.
 - `[tool.pytest.ini_options] testpaths = ["tests"]` added to `pyproject.toml` (§5.10, A1).
-- Conditional on the person's answers, one or both of: a `.gitignore` entry for a repo-local index
-  path (A2) and a derived-index row in `DATA_ATTRIBUTION.md` (A3).
+- `.gitignore` entry for `.cache/`, the person's chosen index directory (§5.9, A2) — no longer a
+  contingency.
+- A derived-index row in `DATA_ATTRIBUTION.md` (A3), **still conditional on P2**: it would have to
+  name a licence the person has not yet chosen.
 
 ### Out of scope
 
@@ -114,6 +137,7 @@ built index lives. Both have a recommended default and are asked in their own ro
 | US6 | As a maintainer, I want the inputs optional and composable. | The index builds with the dump alone (supplement tables empty, fetch falls through to `needs_agent_draft`), with the dump plus either supplement, or with all three; each source's presence, version and licence is recorded in `sources`. | P1 |
 | US7 | As a maintainer, I want the contract proved without any real data checked in. | `uv run pytest tests/test_fetch_word.py` passes with every input written inline into `tmp_path`; the suite reads no fixture directory and commits no sample dump. | P0 |
 | US8 | As the person, I want the real-data claim gated on my licence answer. | The 20-word end-to-end check runs only when `VOCABCARD_INDEX` names a built index; otherwise it skips with a reason naming P1/P2. Its result is recorded in the proof, not asserted in advance. | P0 |
+| US9 | As the person, I want the indexer to fetch the archives itself rather than me hunting URLs. | `--download tatoeba` and `--download oewn` stream into `.cache/downloads/`, print `url`, `bytes` and `sha256`, and never build; `--download kaikki` refuses while its licence entry is null; no build ever opens a socket. | P0 |
 
 ## 5. Technical Specifications
 
@@ -145,9 +169,10 @@ built index lives. Both have a recommended default and are asked in their own ro
 | `plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py` | Looks up one word and applies the fallback chain (§5.5, §5.6) |
 | `tests/test_fetch_word.py` | Contract tests, inline data only (§5.7) |
 | `pyproject.toml` *(edit)* | Adds `[tool.pytest.ini_options] testpaths = ["tests"]` (A1) |
+| `.gitignore` *(edit)* | Adds `.cache/`, the person's chosen index directory (A2) |
 
-`DATA_ATTRIBUTION.md` (A3) and `.gitignore` (A2) are **conditional** edits, each waiting on one
-person answer. Creating any other product file is a scope violation.
+`DATA_ATTRIBUTION.md` (A3) is a **conditional** edit, waiting on P2. Creating any other product
+file is a scope violation.
 
 ### 5.3 Index contract
 
@@ -218,6 +243,9 @@ python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
     [--tatoeba <sentences_CC0.tar.bz2|.tsv>] [--tatoeba-version <label>] \
     [--oewn <english-wordnet-2026-json.zip|.json>] [--oewn-version <label>] \
     [--min-example-words 4] [--max-example-words 15] [--batch 5000]
+
+python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
+    --download <kaikki|tatoeba|oewn> [--download-to .cache/downloads] [--force]
 ```
 
 - **Input compression is sniffed, not trusted:** the first two bytes `1f 8b` mean gzip, `42 5a 68`
@@ -240,6 +268,23 @@ python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
   error (US6). Their archive formats are read under licences already confirmed in
   `DATA_ATTRIBUTION.md`; the builder records the observed container layout in the proof rather than
   asserting it here.
+- **`--download <source>` is an explicit, separate build-time step** (the person's answer), never a
+  side effect of a build. It fetches that one source's archive into `--download-to` (default
+  `<repo>/.cache/downloads/`), prints exactly one JSON line
+  `{"source","url","path","bytes","sha256"}` and exits; it builds nothing. Rules:
+  - **One URL table, read from the landing page at implementation time.** No URL is invented here;
+    each entry records its source URL, the date it was read, and the licence. A source whose table
+    entry has `license: null` is **refused** with a stderr line naming the open person question —
+    this is how kaikki stays unsent until P2 is answered, without this stage pre-judging the
+    answer. Tatoeba (CC0-1.0) and OEWN (CC-BY-4.0) are recorded non-null in `DATA_ATTRIBUTION.md`
+    and may be fetched now.
+  - The fetch follows no redirect off the recorded host, uses a plain, identifying `User-Agent`,
+    and applies a total timeout and a size ceiling. It never runs in a test.
+  - `--force` is required to replace an archive already on disk; without it the existing file is
+    kept and its hash printed.
+  - `--download` and `--input` are mutually exclusive; a build never opens a socket.
+  - Because Tatoeba's and kaikki's archives are large, the download is streamed to a `.partial`
+    file and replaced atomically, as the index is.
 - **`--edition`** maps to `simple-enwiktionary` / `enwiktionary` exactly as the handoff spells them.
 
 ### 5.5 `fetch_word.py` contract
@@ -356,6 +401,8 @@ as `tests/test_schema.py` already does for `validate.py`.
 | 17 | Provenance completeness (parametrised over all four chain outcomes) | Every deck-required field non-empty except a legitimately null `example_id` |
 | 18 | JSON document shape | `schema`, `index`, `candidates` present; `sort_keys` and trailing newline hold |
 | 19 | **20-word check** (k-2 → gre spread), `pytest.mark.skipif` unless `VOCABCARD_INDEX` is set | Every record carries source, dump date, URL and licence. Skips with a reason naming P1/P2. |
+| 20 | `--download kaikki` while its table entry has `license: null` | Exit 1, one stderr line naming the open person question; nothing written |
+| 21 | `--download tatoeba` paired with `--input`, and a build with `--download` present | Exit 2 each; no socket is opened (the test makes `socket.socket` raise) |
 
 The 20-word list is written inline in the test module with its grade band per word, so the check is
 reproducible without a fixture, and the proof quotes the index it ran against.
@@ -363,48 +410,56 @@ reproducible without a fixture, and the proof quotes the index it ran against.
 ### 5.8 Dependencies
 
 No new dependency. `sqlite3` (stdlib, version varies by interpreter — hence content-level, not
-byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`, `subprocess`.
-`pytest` is already a dev dependency. `jsonschema` and `ruamel.yaml` are untouched by this version.
+byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`, `shutil`,
+`subprocess`, and for the download step only `urllib.request` and `hashlib`. `pytest` is already a
+dev dependency. `jsonschema` and `ruamel.yaml` are untouched by this version. The download uses
+the standard library deliberately: adding an HTTP client package for one build-time fetch would
+widen the licence surface for no gain.
 
 ### 5.9 Runtime, permissions and data residency
 
-- **No network at runtime or test time.** Neither script opens a socket; the person supplies every
-  input path.
+- **No network in a build, a fetch or a test.** The one network path in this version is the explicit
+  `--download` command (§5.4); `--input`, `--db` and the tests all read local paths.
 - **One actor:** the local user. No auth, no service, no daemon. The only security boundary is the
   filesystem: the index is user-owned, and a malformed input must not be able to write outside
   `--out` (the partial file is created beside it, never in a temp dir the user did not name).
 - **No secret** is read or written. Input paths are recorded in `sources.origin`; that is a
   provenance record, not a credential.
-- **Residency:** dumps and archives never enter the repository (`DATA_ATTRIBUTION.md` already says
-  so). The index is a *derived* work of Wiktionary content and therefore CC-BY-SA 4.0 — it is a
-  local cache and must not be committed either. Where it physically sits is question
-  `index-location`; the design works with any answer because both CLIs take explicit paths.
+- **Residency — decided:** the person chose a **repo-local, gitignored cache** at `.cache/` in the
+  repository root: `.cache/downloads/` for archives, `.cache/*.sqlite` for built indexes. Nothing
+  there is ever committed (`.gitignore` entry A2), because dumps and archives are third-party data
+  and the index is a *derived* work of Wiktionary content, i.e. CC-BY-SA 4.0 at best. Both CLIs
+  still require an explicit path argument, so no code default silently places data anywhere; the
+  documented workflow uses `.cache/` because the person asked for it.
 
 ### 5.10 Execution checklist (ordered; execute runs it top to bottom)
 
 - [ ] 1. Add `[tool.pytest.ini_options] testpaths = ["tests"]` to `pyproject.toml` (A1). Rationale:
       today pytest collects from the repo root, which can wander into `.agents/`; the OPR.0.1.0
-      debt (§5.12 item 3) requires a glob covering both `tests/*.py` and `tests/unit/*.py`.
-- [ ] 2. Write `index_kaikki.py`: CLI, sniffed reader, streaming parse, schema above, atomic
-      publish, bounded memory.
+      debt (§5.12 item 3) requires a glob covering both `tests/*.py` and `tests/unit/*.py`. Add
+      `.cache/` to `.gitignore` (A2) in the same edit.
+- [ ] 2. Write `index_kaikki.py`: CLI (build and `--download` forms), sniffed reader, streaming
+      parse, schema above, atomic publish, bounded memory, the licence table for the download step.
 - [ ] 3. Write `fetch_word.py`: lookup, document order, fallback chain, JSON document, exit codes.
-- [ ] 4. Write `tests/test_fetch_word.py`, cases 1–18.
+- [ ] 4. Write `tests/test_fetch_word.py`, cases 1–18 and 20–21.
 - [ ] 5. Run `uv run pytest tests/test_fetch_word.py` and `uv run pytest tests/test_schema.py`, then
       `uv run ruff check .` and `uv run ruff format --check .`; all exit 0.
 - [ ] 6. Add case 19 and run it **only if P1 and P2 are answered and a dump is on disk**; record the
       index, the dump and the output in the proof.
 - [ ] 7. Ledger: `ensure-node` `lexical_index` and `word_lookup`, narrow `deck_validator`'s glob to
       `validate.py` (execute/audit's call, not this draft's).
-- [ ] 8. Apply A2/A3 only in the shape the person's answers require.
+- [ ] 8. Apply A3 only if P2 is answered; if P2 says "hold off", nothing in the kaikki path is
+      exercised and the version ships with the supplement path and the tests proved.
 
 ### 5.11 Owed amendments and carry-forwards
 
 - **A1 — `pyproject.toml`:** `[tool.pytest.ini_options] testpaths = ["tests"]` (this version).
-- **A2 — `.gitignore`, conditional on `index-location`:** only if the index is placed inside the
-  repository; an XDG cache needs no entry.
+- **A2 — `.gitignore`:** add `.cache/` (this version). The person chose a repo-local index; the
+  ignore rule is what keeps a multi-GB third-party blob and its derivative out of the history.
 - **A3 — `DATA_ATTRIBUTION.md`, conditional on P2:** add the derived SQLite index to the "What this
   repository holds" table as *never committed, derived, local cache*, with the licence the person
-  chooses in P2. Do not assert a licence the person has not chosen.
+  chooses in P2. Do not assert a licence the person has not chosen. Add the archive-download
+  provenance line (source URL, read date) for Tatoeba and OEWN now, which are already recorded.
 - **A4 — `SPEC.md` §5.4 (scribe):** the index column list gains `etymology_number` and
   `sense_index`, and the `sources` and `examples` tables are named; §5.2's tree gains
   `tests/test_fetch_word.py` is already correct.
@@ -416,8 +471,12 @@ byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`
 - **DO NOT** guess either pending answer: no `definition_license` value is hard-coded for kaikki,
   and no default dump, edition or filter is chosen for the person.
 - **DO NOT** vendor `wiktextract`, import it, or add it to `pyproject.toml`/`uv.lock`.
-- **DO NOT** make a network call in either script, the tests, or the build — not even a HEAD request
-  for a dump.
+- **DO NOT** make a network call during a build, a fetch or a test — not even a HEAD request for a
+  dump. The only network verb in this version is the explicit `--download` command, and it builds
+  nothing.
+- **DO NOT** fetch a source whose licence-table entry is `null`, and **DO NOT** fill that entry in
+  to make a download work. A null entry is how the open person question is represented in code.
+- **DO NOT** commit `.cache/`, weaken its ignore rule, or `git add -f` anything under it.
 - **DO NOT** commit a dump, an archive, or a built index; they are CC-BY-SA 4.0 derivative data at
   best and unlicensed at worst.
 - **DO NOT** read the kaikki dump, or any third-party data whose licence is unconfirmed, before P2
@@ -445,7 +504,9 @@ byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`
 | Two etymologies collide in a unique key | Senses silently lost. | `etymology_number` in the key; case 6 covers it. |
 | Tatoeba sentence matching picks a sense-inappropriate or huge sentence | Ugly cards, bloated index. | Length bounds at index time; deterministic shortest-then-id selection; ranking is v0.3.0's. |
 | SQLite versions differ between 3.10 and 3.12 | A byte-level determinism test would flake. | Determinism is asserted on logical content, not file bytes. |
-| The index is committed by accident | A CC-BY-SA (or unlicensed) blob under an MIT repository. | Explicit `--out`/`--db`, no in-repo default in the code; A2/A3 when the person picks a location; `.gitignore` review at audit. |
+| The index is committed by accident — now likelier, because the person put it inside the repo at `.cache/` | A CC-BY-SA (or unlicensed) multi-GB blob in an MIT repository. | `.gitignore` `.cache/` before the first download (A2); no code default writes there, every path is explicit; audit runs `git status --ignored` and checks the staged file list. |
+| A downloaded archive is not what it claims to be | A truncated or substituted dump silently poisons the index. | `--download` prints and records bytes and SHA-256; the build records the archive name and hash it consumed in `sources.origin`; a mismatch is the auditor's finding, not a silent pass. |
+| The one URL table goes stale or is populated from memory | A 404 at the worst moment, or a URL the person never approved. | Every entry records the page it was read from and the date; no URL is invented in this draft (§5.4). |
 | The ledger's `deck_validator` glob swallows the new scripts | Blast radius falsely reports the validator, and later audits inherit the lie. | Recorded as §5.1 and checklist step 7; execute/audit fix the graph. |
 | `needs_agent_draft` is read as "safe to invent" | Fabricated text reaches a deck. | It is a signal only; v0.5.0 gates it on `allow_agent_draft_examples`; v0.3.0's lint and the approval hash catch the rest. |
 | Unbounded `--limit` on a heavily polysemous word | Huge JSON documents. | Document order is deterministic and paging is `--limit`; v0.3.0 decides what a deck needs. |
@@ -454,7 +515,7 @@ byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`
 
 | Metric | Threshold |
 |---|---|
-| `uv run pytest tests/test_fetch_word.py` | Exit 0, 18/18 non-gated cases pass |
+| `uv run pytest tests/test_fetch_word.py` | Exit 0, 20/20 non-gated cases pass |
 | `uv run pytest tests/test_schema.py` | Exit 0 (no regression) |
 | `uv run ruff check .` / `uv run ruff format --check .` | Exit 0 / 0 |
 | Index build on the answered dump | Exit 0; peak RSS ≤ 512 MiB; measured throughput recorded |
@@ -462,13 +523,16 @@ byte-level, determinism), `gzip`, `bz2`, `zipfile`, `json`, `tarfile`, `pathlib`
 | Failed build over a good index | Previous index unchanged, byte for byte |
 | 20-word query spanning k-2 → gre (gated on P1+P2) | Every candidate carries source, dump date, URL and licence; zero fabricated values |
 | Fallback chain | Each of the four outcomes exercised by a test, with its licence string asserted |
-| No network | Both scripts run with sockets unusable; no import of `urllib`/`http`/`requests` |
+| No network in a build or a test | `index_kaikki.py --input` and `fetch_word.py` run with sockets unusable; neither imports `urllib` on the build path, and the fetch path never imports it |
+| Download refuses the unlicensed source | `--download kaikki` exits 1 naming P2 while the table entry is null; `--download tatoeba` and `--download oewn` succeed and print bytes and SHA-256 |
+| Cache stays out of git | `git status --ignored` shows `.cache/`; `git ls-files .cache` is empty |
 | Committed data | Zero dump, archive or index files in `git status` |
 
 ## Status
 
-`draft` — written by the architect seat for `/hyper-redteam`. Nothing here is approved, built or
-binding. Two person decisions (P1, P2) and two raised questions (`input-delivery`,
-`index-location`) are open; the design is deliberately valid under every answer so that resolve can
-compile the slices without waiting on them, and execute can prove everything except the real-data
-claim.
+`draft` — written by the architect seat for `/hyper-redteam`, revised 2026-12-31T07:12Z with the
+person's answers to `input-delivery: "b"` and `index-location: "b"` (row
+`qitem-20261231070919-2a75362c8b16581c`). Nothing here is approved, built or binding. **P1 and P2
+remain open** (row `qitem-20261231070722-e98b036d505d83f7`) and are the only unanswered calls; the
+design is valid under every answer to them, so resolve can compile the slices without waiting, and
+execute can prove everything except the real-data claim.
