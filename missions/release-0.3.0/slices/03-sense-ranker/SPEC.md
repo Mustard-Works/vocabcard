@@ -10,7 +10,7 @@ intent: "Select one candidate sense per word by edition routing, band tag exclus
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: sense_ranker
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py, plugins/vocabcard/skills/vocab-core/data/content_flags.txt, tests/test_disambiguate.py]
@@ -98,15 +98,15 @@ Whether the pick reads well to a teacher remains measured by the proof's recorde
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the input path (bytes in, strict decode), the preconditions including the `sense_index`/`pos` check, the band table and the edition check including per-candidate editions.
-- [ ] Implement tag exclusion, the adult-band document shape, the fallback warning, and the eligible set the validity rule then filters.
-- [ ] Implement definition validity: the three reasons with their pinned patterns, the one-reason precedence `proper_noun` > `form_of` > `stub`, the `reasons` list, and the validity refusal path with its one-line scope message and no stdout.
-- [ ] Implement the content list: the loader with its format checks and digest, the whole-token flag over the first gloss, the school-band scope with `content.applied`, the content refusal path with no fallback, the `content` object, the per-candidate `content:<category>` reasons, and `--allow-flagged` with its record and its exit-2 cases.
-- [ ] Implement the token rule, the clean-example test, the 4–18 window, the pos-gated inflection table and `example_match` recorded on the bare token comparison, with `example_tokens`.
-- [ ] Implement the one-term score, assert `components.example == score` on every entry, and the documented tie-break with `margin`/`tie` and the tied-index stderr line.
-- [ ] Emit the document with the `scoring` and `content` objects, `candidate_count`, pinned ordering and `sort_keys`, one trailing newline, through `sys.stdout.buffer`.
-- [ ] Write the seventeen test cases, including the AST structural test, the `index_kaikki.tokenize` equivalence table, the validity units, the inflection table with its cross-pos rejections, and both halves of the reversal invariant.
-- [ ] Run `uv run pytest tests/test_disambiguate.py`, then the real-data proof items, including the three content-gate cases and the override.
+- [x] Write the input path (bytes in, strict decode), the preconditions including the `sense_index`/`pos` check, the band table and the edition check including per-candidate editions.
+- [x] Implement tag exclusion, the adult-band document shape, the fallback warning, and the eligible set the validity rule then filters.
+- [x] Implement definition validity: the three reasons with their pinned patterns, the one-reason precedence `proper_noun` > `form_of` > `stub`, the `reasons` list, and the validity refusal path with its one-line scope message and no stdout.
+- [x] Implement the content list: the loader with its format checks and digest, the whole-token flag over the first gloss, the school-band scope with `content.applied`, the content refusal path with no fallback, the `content` object, the per-candidate `content:<category>` reasons, and `--allow-flagged` with its record and its exit-2 cases.
+- [x] Implement the token rule, the clean-example test, the 4–18 window, the pos-gated inflection table and `example_match` recorded on the bare token comparison, with `example_tokens`.
+- [x] Implement the one-term score, assert `components.example == score` on every entry, and the documented tie-break with `margin`/`tie` and the tied-index stderr line.
+- [x] Emit the document with the `scoring` and `content` objects, `candidate_count`, pinned ordering and `sort_keys`, one trailing newline, through `sys.stdout.buffer`.
+- [x] Write the seventeen test cases, including the AST structural test, the `index_kaikki.tokenize` equivalence table, the validity units, the inflection table with its cross-pos rejections, and both halves of the reversal invariant.
+- [x] Run `uv run pytest tests/test_disambiguate.py`, then the real-data proof items, including the three content-gate cases and the override.
 
 ## 4. The Negative Space (Constraints)
 
