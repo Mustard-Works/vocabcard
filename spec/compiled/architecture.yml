@@ -135,11 +135,25 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
-  description: ''
+  description: >-
+    The kaikki index builder and its contract tests. index_kaikki.py streams one sniffed
+    Wiktextract JSONL pass (gzip/bzip2/plain decided by the first bytes, never the
+    suffix) into a locked, batched SQLite index: one `senses` row per gloss-bearing
+    sense keyed (word, source_edition, pos, etymology_number, sense_index) with no
+    NULL key column, `words` holding every casefolded single-token key, and exactly
+    one `kaikki` `sources` row carrying edition, dump date, CC-BY-SA-4.0 licence,
+    attribution, origin, the input's sha256 and bytes, and canonical params_json.
+    It takes an exclusive non-blocking flock on <out>.lock, builds into a mkstemp
+    partial beside --out, commits every --batch rows, preflights free space at 2x
+    input + 256 MiB, and publishes with os.replace only on success; a failure deletes
+    only its own partial and never touches a previous index. tests/test_fetch_word.py
+    covers build cases 1-10, 13 and 15 plus the PRAGMA, summary and hard-redirect
+    rules, every input written inline into tmp_path. Supplement readers, --exclude-words
+    and --download belong to later slices.
   inputs: []
   outputs: []
   edges:
@@ -149,3 +163,7 @@ nodes:
     - vocabcard
   provenance:
     last_slice: OPR.0.2.0.2
+  review:
+    reviewed_at: '2026-12-31T07:54:51+00:00'
+    reviewed_by: audit:OPR.0.2.0.2
+    summary: patched description

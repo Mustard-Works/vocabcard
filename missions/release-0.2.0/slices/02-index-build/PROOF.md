@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/02-qa.md - qa PASS: Real build through the host runner rc=0 reproduced the builder index sha256 1f22ad0f… in two runs; R-04 gate proved on it (0 NULL key columns, dump digest 79afd871…/4726754 bytes recorded); 15 slice tests and 78 full-suite tests pass, both ruff gates rc 0.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
