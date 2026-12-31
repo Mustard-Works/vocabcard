@@ -32,16 +32,18 @@ available.
 - Agent-drafted, age-appropriate examples where the sources are thin, always
   flagged `example_source: agent_draft`.
 
-Wiktionary-derived decks and the PDFs made from them carry CC-BY-SA 4.0 terms; the
-software is MIT. See [THIRD_PARTY.md](THIRD_PARTY.md) and
-[DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md) when they land.
+Wiktionary-derived decks and the PDFs made from them will carry CC-BY-SA 4.0 terms;
+the software is MIT. Third-party licences and data attribution get their own files
+(`THIRD_PARTY.md`, `DATA_ATTRIBUTION.md`) as the dependency set is pinned.
 
 ## Status
 
-Under active development. **v0.1.0** covers the repository scaffold, REUSE 3.2/3.3
-licensing, the YAML deck schema and its validator. The plugin skills, starter decks
-and the duplex renderer arrive in the v0.2.0–v1.0.0 roadmap, which lives in the
-project's living master plan.
+Early development, nothing published yet. **v0.1.0 is in progress**: the repository
+scaffold, REUSE 3.2/3.3 licensing, the YAML deck schema and its validator are being
+built now. The plugin skills, starter decks and the duplex renderer follow in the
+v0.2.0–v1.0.0 roadmap, which lives in the project's living master plan. Until then
+the deck format and rendering described here are the specification, not shipped
+behaviour.
 
 ## The deck format
 
@@ -52,7 +54,12 @@ a card can be traced back to its source instead of trusted on faith.
 ## Building
 
 Python 3.10+ with [uv](https://docs.astral.sh/uv/). Rendering additionally needs
-Pillow and Playwright.
+Pillow and Playwright. The `pyproject.toml` and `uv.lock` land with v0.1.0; until
+then there is nothing to install.
+
+```sh
+git clone https://github.com/Mustard-Works/vocabcard.git
+cd vocabcard
 
 ```sh
 git clone https://github.com/Mustard-Works/vocabcard.git
