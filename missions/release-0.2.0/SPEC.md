@@ -42,7 +42,7 @@ Build a deterministic offline lexical index from a kaikki.org Wiktextract JSONL 
 
 **Deliberate absence.** v0.2.0 makes no appropriateness claim: it returns candidates in deterministic *document* order and never says which sense is right for a grade band. It drafts no text, renders nothing, and wraps nothing in a skill.
 
-**Provenance of this mission.** `spec/active/Draft_PRD.md` (`d241376`) is the architect's draft; `spec/active/RedTeam_Report.md` (`52667f6`) names 24 findings — 1 Blocker, 5 High, 11 Medium, 7 Low. This mission is the resolved form: every finding has a decision in §5.13, the person's five answers are quoted with their queue-row ids, and the six slices are cut from those decisions.
+**Provenance of this mission.** `spec/active/Draft_PRD.md` (`d241376`) is the architect's draft; `spec/active/RedTeam_Report.md` (`52667f6`) names 24 findings — 1 Blocker, 5 High, 11 Medium, 7 Low. This mission is the resolved form: every finding has a decision in §5.13, the person's four answers are quoted with their queue-row ids, and the six slices are cut from those decisions.
 
 ## 2. Confidence Mandate
 
@@ -54,9 +54,9 @@ Build a deterministic offline lexical index from a kaikki.org Wiktextract JSONL 
 - Ingestion uses the **Python standard library only** (`json`, `sqlite3`, `gzip`, `bz2`, `zipfile`, `tempfile`, `pathlib`, `urllib.request` only inside `download()`); **no vendored `wiktextract`**; **no live Wikimedia API** anywhere.
 - The deck provenance contract already exists (`plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json`); v0.2.0 produces values that validate against it unchanged. **No schema change in this version.**
 - Tatoeba (CC0-1.0), Open English WordNet (CC-BY-4.0) and Wiktionary text (CC-BY-SA-4.0) are recorded with source URL and check date in `DATA_ATTRIBUTION.md`.
-- The kaikki.org dump is **approved by the person** as CC-BY-SA 4.0 by provenance with attribution (§5.13 R-01, Q5).
+- The kaikki.org dump is **approved by the person** as CC-BY-SA 4.0 by provenance with attribution (§5.13 R-01; row `qitem-20261231070722-e98b036d505d83f7`).
 
-**No person call remains open.** Five answers were taken and are quoted in §5.13. Nothing in this mission is written to be "valid under every answer"; the claims below hold under the answers given, and the three alternatives that are no longer reachable are named where they matter.
+**No person call remains open.** Four answers were taken and are quoted in §5.13. Nothing in this mission is written to be "valid under every answer"; the claims below hold under the answers given, and the alternatives that are no longer reachable are named where they matter.
 
 **Why 9 and not 10.** Two things cannot be settled by writing: the exact Wiktextract and OEWN field layouts in the real archives (asserted only as *documented*, recorded as *observed* by the proof — R-02, R-14), and the measured peak RSS of a real build (a proof target, not a design claim).
 
@@ -82,7 +82,7 @@ Creating any other *product* file is a scope violation.
 - **CI, `THIRD_PARTY.md`, README, CHANGELOG, release tags** — v1.0.0.
 - **A multi-edition index** — one index holds one kaikki edition (§5.13 R-08).
 - **Resume/checkpoint of a failed build** — R-11, deferred with a named owner.
-- **A baked-in download URL table** — `--download` requires `--url` (§5.13 Q5).
+- **A general-purpose downloader** — `--download` knows exactly the three sources in its table and nothing else; no arbitrary URL flag, no "download if missing".
 - **A content-suitability classifier** — an operator denylist only (R-13).
 - **Any live Wikimedia API call, any JSON deck format, any Typst renderer** — graveyard decisions.
 - **Any ledger, lore or `SPEC.md` write by this mission's slices** — execute adds the nodes; the scribe carries §5.14.
@@ -97,7 +97,7 @@ Creating any other *product* file is a scope violation.
 - **US6 — Composable inputs, recorded identity.** As a maintainer, I want the supplements optional and every input's identity recorded. **Acceptance:** the index builds with the dump alone, with either supplement, or with both; each supplied source has exactly one `sources` row carrying `version`, `license`, `attribution`, `origin`, `sha256`, `bytes` and the canonical `params_json`; omitting a supplement is not an error. **P1.**
 - **US7 — Proved without committed data.** As a maintainer, I want the contract proved with no sample dump in the repository. **Acceptance:** `uv run pytest tests/test_fetch_word.py` passes with every input written inline into `tmp_path`; the suite reads no fixture directory, writes nothing under `tests/`, and commits no sample dump; the only case that touches real data is the gated one (US8). **P0.**
 - **US8 — The real-data claim is enforced, not asserted.** As the person, I want the headline check to have an enforcing actor. **Acceptance:** the metric is split — provenance completeness is a normal test, and the real-index run is separate (R-05); `VOCABCARD_PROOF=1` makes the real-index case **fail** (not skip) when `VOCABCARD_INDEX` is unset; the audit's proof names the index `sha256`, the dump `sha256` and date, the exact command, the full JSON output, and a hand-recorded ground-truth sample of at least three words; a skip is never recorded as a pass. **P0.**
-- **US9 — Explicit download.** As the operator, I want to fetch an archive deliberately. **Acceptance:** `index_kaikki.py --download --url <https-url> --dest <dir>` writes `<dest>/<basename>` atomically, prints one line with bytes and `sha256`, refuses a non-https URL (exit 2) and refuses to overwrite an existing file without `--force` (exit 1); no URL is baked into the code; `--download` is the only code path that opens a socket, proved structurally. **P1.**
+- **US9 — Explicit download.** As the operator, I want the indexer to fetch an archive deliberately, by source, without me hunting URLs. **Acceptance:** `index_kaikki.py --download <kaikki|tatoeba|oewn> [--download-to .cache/downloads]` streams that source's archive from the module's recorded table (each entry carrying its URL, the page it was read from and the read date), writes it atomically, prints one JSON line with `source`, `url`, `path`, `bytes` and `sha256`, and builds nothing; an unknown source exits 2; a source whose table entry has `license: null` exits 1 naming the block; an existing file is kept without `--force`; `--download` with `--input` exits 2; `--download` is the only code path that opens a socket, proved structurally. **P1.**
 - **US10 — The index cannot be committed.** As a maintainer, I want derived data out of version control by default. **Acceptance:** the documented location is `.cache/index.sqlite`; `.gitignore` covers `.cache/`, `*.sqlite`, `*.sqlite-journal`, `*.sqlite-wal`, `*.sqlite.partial` and `*.sqlite.lock`; `git check-ignore` accepts `.cache/index.sqlite`; after a real build, `git status --porcelain` shows no index, archive or dump. **P0.**
 
 ## 5. Technical Specifications
@@ -175,7 +175,7 @@ CREATE INDEX examples_by_word ON examples (word, source);
 ```
 
 - **No key column is NULL**, so the `UNIQUE` constraint actually holds. `etymology_number` is `-1` when the dump gives none and `fetch_word.py` maps it back to JSON `null` (R-04). `sense_index` is **assigned by the builder**, never trusted from the dump: the position of the sense within its entry's `senses[]`, plus a running offset over preceding entries with the same `(word, source_edition, pos, etymology_number)`. The dump's own index, when present, is kept in `dump_sense_index` so nothing is silently discarded.
-- **`words` is the association index** for supplementary sentences: a word key is inserted only when it is a single token (contains no whitespace). It is the set membership test for the matching rule (R-02) and the existence test behind `found`.
+- **`words` is the association index** for supplementary sentences: a word key is inserted only when it is a single token (contains no whitespace). It is the set membership test for the matching rule (R-02). `found` is derived from `senses`, not from `words`, so a multi-token entry still resolves its definitions even though it can never receive a supplement sentence.
 - **No wall clock, no random value and no absolute-path leakage into content** except `sources.origin`, which records the input path on purpose and is the one column excluded from the determinism comparison (R-22). `built_at` is deliberately absent.
 - **`examples` only holds sentences worth putting on a card**: a sentence is indexed only when its whitespace-token count is within `--min-example-words` (default 4) and `--max-example-words` (default 15), and only for words present in `words`. The bounds and both filters are recorded in `params_json`.
 - **Size discipline.** One `examples` row per (sentence, matching word), so a sentence that mentions three indexed words is stored three times and no more.
@@ -186,8 +186,8 @@ CREATE INDEX examples_by_word ON examples (word, source);
 python3 plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py \
     --input <path.jsonl[.gz|.bz2]> --edition <simple|full> --dump-date <YYYY-MM-DD> --out <cache.sqlite> \
     [--words <wordlist.txt>] \
-    [--tatoeba <sentences_CC0.tar.bz2|.tsv>] --tatoeba-version <label> \
-    [--oewn <english-wordnet-2026.zip|.json|.jsonl[.gz]>] --oewn-version <label> \
+    [--tatoeba <sentences_CC0.tar.bz2|.tsv> --tatoeba-version <label>] \
+    [--oewn <english-wordnet-2026.zip|.json|.jsonl[.gz]> --oewn-version <label>] \
     [--min-example-words 4] [--max-example-words 15] [--batch 5000] \
     [--exclude-words <denylist.txt>] [--skip-bad-lines] [--allow-large-oewn] \
     [--progress-every 1000000]
@@ -317,7 +317,7 @@ Every case builds its own JSONL / TSV / JSON / archive in `tmp_path` and calls t
 | 18 | Two senses, one Tatoeba sentence, no OEWN | First gets tatoeba, second gets `needs_agent_draft` (R-19) |
 | 19 | Missing DB, non-SQLite file, `user_version = 99`, SQLite without `senses` | Exit 1 with one stderr line each; a typo'd `--db` leaves no file (R-12) |
 | 20 | Document shape and defaults | `schema`, `word`, `word_key`, `found`, `index`, `sources`, `candidates`; `sort_keys`; trailing newline; `--edition` defaults to `any`; a word with a space and a slash is percent-encoded in `url` (R-20, R-21) |
-| 21 | Structural no-network and download guards | Both scripts import no network module except `urllib.request` inside `download()`; `--download --url http://…` exits 2 and writes nothing; an existing destination without `--force` exits 1 (R-16, US9) |
+| 21 | Structural no-network and download guards | Both scripts import no network module except `urllib.request` inside `download()`; an unknown source exits 2; a source whose table entry is `license: null` exits 1 and writes nothing; an existing destination without `--force` exits 1 (R-16, US9) |
 | 22 | **20-word check, k-2 → gre**, `pytest.mark.skipif` unless `VOCABCARD_INDEX` is set | Every record carries source, dump date, URL, licence and attribution; with `VOCABCARD_PROOF=1` and no index the case **fails**; with `VOCABCARD_GROUND_TRUTH=<json>` every recorded gloss substring is found (R-05) |
 
 The 20-word list is written inline in the test module with its grade band per word, so the check is reproducible without a fixture, and the proof quotes the index it ran against.
@@ -325,15 +325,16 @@ The 20-word list is written inline in the test module with its grade band per wo
 ### 5.9 `--download` (person answer `input-delivery: "b"`)
 
 ```
-python3 …/index_kaikki.py --download --url <https-url> --dest <dir> [--force]
+python3 …/index_kaikki.py --download <kaikki|tatoeba|oewn> [--download-to .cache/downloads] [--force]
 ```
 
-- **One path, one purpose:** fetch exactly one archive to `<dest>/<basename of the URL path>`; the build modes are untouched, and the build never downloads implicitly.
-- **HTTPS only:** a `http://`, `file://` or scheme-less URL exits 2 before any network use. **No URL is baked into the code** (Q5): the operator supplies it, because no URL was verified at compile time and a wrong constant is worse than a required argument.
-- **Atomic and non-destructive:** download to a `mkstemp` partial in `<dest>`, then `os.replace`; an existing destination is refused (exit 1) unless `--force`.
-- **Bounded:** a 30-second socket timeout, exactly one retry, a `User-Agent: VocabCard/0.2.0` header, and a streamed copy (never `read()` of the whole body).
-- **Honest about identity:** the summary line prints the byte count and the `sha256` of what arrived. The digest is *recorded*, not *verified* against an upstream constant, because v0.2.0 has no published digest to check against; the index's `sources.sha256` is where it becomes binding (§5.13 R-03).
-- **Exit codes:** 0 downloaded; 1 I/O failure or an existing destination without `--force`; 2 usage error, including a non-https URL.
+- **One path, one purpose:** fetch exactly one named source's archive into `--download-to` (default `.cache/downloads`, relative to the working directory as the documented workflow assumes the repository root); the build modes are untouched, and a build never downloads implicitly.
+- **A source table, not an operator URL.** The module holds exactly three entries, one per source: `{url, read_from, read_date, license, filename, max_bytes}`. Execute reads each URL from the source's own landing page at implementation time and records the page and the date, exactly as `DATA_ATTRIBUTION.md` records its licence checks. No URL is invented; a source whose `license` is `null` is **refused** (exit 1, one stderr line naming the block), which is how an unlicensed source stays unsent without the code pre-judging it. After the person's answer, kaikki's entry carries `CC-BY-SA-4.0`, Tatoeba's `CC0-1.0` and OEWN's `CC-BY-4.0`.
+- **One archive, named by its source:** the destination file is the source's recorded archive name; `--download` with an unknown source is a usage error (exit 2).
+- **Atomic and non-destructive:** the body streams to a `mkstemp` partial in `--download-to`, then `os.replace`; an existing file is kept unless `--force`, and its digest is printed either way.
+- **Bounded and honest:** a total timeout and a size ceiling per entry, a plain identifying `User-Agent`, no redirect off the recorded host, and a streamed copy (never `read()` of the whole body). Success prints exactly one JSON line to stdout — `{"source","url","path","bytes","sha256"}` — and nothing else.
+- **Identity is recorded, not verified:** the digest is printed and lands in the index's `sources.sha256`; v0.2.0 has no published upstream digest to compare against, and pinning one is a named v1.0.0 gap.
+- **Exit codes:** 0 downloaded; 1 I/O failure, an existing file without `--force`, or a refused (null-licence) source; 2 usage error, including an unknown source or `--download` combined with `--input`.
 
 ### 5.10 Dependencies
 
@@ -351,7 +352,7 @@ Measured at compile: `deck_validator`, via the glob artefact in §5.1. Planned n
 - [ ] 2. Slice `01`: `pyproject.toml` testpaths, `.gitignore` patterns, `DATA_ATTRIBUTION.md` rows (A1–A3).
 - [ ] 3. Slice `02`: `index_kaikki.py` build mode — CLI, sniffed reader, sense key, gloss skip, `sources`/`words`/`senses`, params, lock, batches, preflight, progress, summary, atomic publish.
 - [ ] 4. Slice `03`: supplement readers, `examples` table, matching rule, denylist, version requirement.
-- [ ] 5. Slice `04`: `--download` mode and the structural no-network test.
+- [ ] 5. Slice `04`: `--download` mode, the three-entry source table read from its pages, and the structural no-network test.
 - [ ] 6. Slice `05`: `fetch_word.py` — read-only open, ordering, chain, attribution, document, exit codes.
 - [ ] 7. Slice `06`: fail-closed profile, ground-truth hook, the real build and the 20-word proof with digests.
 - [ ] 8. Gates: `uv run pytest tests/test_fetch_word.py`, `uv run pytest tests/test_schema.py`, `uv run ruff check .`, `uv run ruff format --check .`, all exit 0; `git status --porcelain` shows no dump, archive or index.
@@ -367,7 +368,7 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | R-02 | High | **Exact-token association.** Casefolded word, single-token only; tokens are maximal `str.isalnum()` runs; membership, not substring; no stemming. Phrase entries get no supplement sentence (documented limit, v0.3.0). §5.7 is the contract; three tests. | resolve | §5.7, case 11 |
 | R-03 | High | **Input identity is recorded.** `sources.sha256` (bytes as delivered), `sources.bytes`, `sources.attribution`, `sources.params_json`; the fetch document repeats them under `sources`. A mislabelled archive is auditable after the fact, and the proof pins it. | resolve | §5.3, §5.5 |
 | R-04 | High | **No NULL in the unique key.** `etymology_number INTEGER NOT NULL` with `-1` = "none"; `sense_index` builder-assigned over `(word, edition, pos, etymology)`; `dump_sense_index` keeps the dump's own value; fetch maps `-1 → null`. The key now holds by construction. | resolve | §5.3, case 6 |
-| R-05 | High | **Split, fail closed, bind.** The enforced metric is provenance completeness (cases 9–12, 17); `VOCABCARD_PROOF=1` fails when `VOCABCARD_INDEX` is unset; the audit proof names index sha256, dump sha256 and date, command, full output and ≥3 hand-recorded ground-truth glosses passed via `VOCABCARD_GROUND_TRUTH`; a skip is never a pass. All three ship — P1/P2 are answered, so no waiver is expected. | resolve | §5.8 case 22, §8 |
+| R-05 | High | **Split, fail closed, bind.** The enforced metric is provenance completeness (cases 16–18, 20); `VOCABCARD_PROOF=1` fails when `VOCABCARD_INDEX` is unset; the audit proof names index sha256, dump sha256 and date, command, full output and ≥3 hand-recorded ground-truth glosses passed via `VOCABCARD_GROUND_TRUTH`; a skip is never a pass. All three ship — P1/P2 are answered, so no waiver is expected. | resolve | §5.8 case 22, §8 |
 | R-06 | High | **Attribution has a field.** `sources.attribution` per source, emitted on every `definition` and `example`; the OEWN string names **both** the OEWN team and Princeton WordNet, as `DATA_ATTRIBUTION.md` requires. The deck schema is unchanged; v0.4.0's footer consumes the strings. | resolve | §5.3, §5.6 |
 | R-07 | Med | **A gloss-less sense is not indexed.** Counted as `skipped_no_gloss`; `definition.text` can never be empty, so US3 holds unconditionally and a deck build cannot fail on `minLength: 1` after the fact. | resolve | §5.3, case 9 |
 | R-08 | Med | **One index holds one edition.** `sources` keeps its single-row shape; a second edition is a second file at a second path; `fetch --edition` defaults to `any` and yields `found: false` against the other edition. Multi-edition indices are explicitly unsupported (carry-forward v0.3.0). | resolve | §5.3, §5.13 carry-forward |
@@ -388,7 +389,7 @@ Owner `person` means the person answered a queue row (quoted below); owner `reso
 | R-23 | Low | **Date guard:** a real calendar date within `2000-01-01 … today (UTC)`, echoed in the summary and bound to the dump digest by the audit proof. Stronger upstream binding is impossible (the extraction carries no date) and is accepted. | resolve | §5.4, case 8 |
 | R-24 | Low | **Progress, summary and preflight:** `--progress-every`, one final summary line with counts, elapsed, peak RSS and index digest, plus a free-space preflight that prints both numbers. | resolve | §5.4 |
 
-**Carry-forwards recorded, not deferred silently:** multi-edition indices (R-08), build resume (R-11), phrase-word examples and inflection matching (R-02, R-07's neighbour), a verified download URL/digest table (Q5), and a suitability ranker (R-13) — each names a later version, and v0.3.0 is the named owner of the first four.
+**Carry-forwards recorded, not deferred silently:** multi-edition indices (R-08), build resume (R-11), phrase-word examples and inflection matching (R-02), pinning upstream archive digests in the download table, and a suitability ranker (R-13) — each names a later version, and v0.3.0 is the named owner of the first four.
 
 **Person decisions quoted verbatim.**
 
@@ -416,7 +417,8 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 - **DO NOT** infer a licence from a path, an extension or a source name. Exactly one constant, `KAIKKI_LICENSE = "CC-BY-SA-4.0"`, carries the person's answer and its row id; the supplement licences are `CC0-1.0` and `CC-BY-4.0` and nothing else is asserted.
 - **DO NOT** vendor `wiktextract`, import it, or add it to `pyproject.toml`/`uv.lock`.
 - **DO NOT** open a socket outside `download()`, and reach `download()` only through `--download`. No implicit fetch, no HEAD probe, no "if the file is missing, download it".
-- **DO NOT** bake a download URL into the code.
+- **DO NOT** fetch a source whose table entry has `license: null`, and do not fill that entry in to make a download work. A null entry is how a blocked source is represented in code.
+- **DO NOT** add a URL to the download table that was not read from the source's own page on the recorded date, and do not add a fourth source or an arbitrary-URL flag.
 - **DO NOT** commit a dump, an archive or a built index. `.cache/` and the `*.sqlite*` patterns are gitignored for exactly this reason.
 - **DO NOT** read `Eta-Partners/tuckcard`; its licence is unconfirmed.
 - **DO NOT** ingest GCIDE v0.54, any GPL/AGPL/LGPL dataset, or any proprietary prep list.
@@ -443,7 +445,8 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 | One malformed line fails a long build | Hours lost with no recourse | `--skip-bad-lines` with a reported count; resume deferred to v0.3.0 with the full-dump move as its trigger (R-11) |
 | OEWN's single JSON document exceeds the memory bound | OOM on a mid-range machine | `.jsonl` streamed; `.json` bounded at 256 MiB with an explicit opt-in to 1 GiB, recorded in `params_json` (R-14) |
 | The 20-word check is green and empty | The headline claim reads as met and is not | Split metric, fail-closed profile, digest-bound proof with ground truth (R-05) |
-| `--download` is an unverified supply chain | A wrong or tampered archive is fetched | HTTPS only, explicit URL, atomic write, digest printed and then recorded in the index; a pinned upstream digest is not available and is named as a v1.0.0 gap |
+| A downloaded archive is not what it claims to be | A truncated or substituted dump silently poisons the index | The table records URL, read page and date; `--download` prints `bytes` and `sha256`, and the index records the digest it consumed in `sources.sha256`; a mismatch is an audit finding, and pinning an upstream digest is a named v1.0.0 gap |
+| The download table goes stale or is filled from memory | A 404 at the worst moment, or a URL nobody read | Every entry records the page it was read from and the date; nothing is invented; a null-licence entry refuses rather than guesses |
 | `deck_validator`'s glob swallows the new scripts | Blast radius falsely reports the validator | Checklist step 1 narrows it and runs `hypergraph_updater.py` |
 | Two editions needed by one deck | One index cannot serve both bands | Two files, two paths; `--db` selects; multi-edition is an explicit v0.3.0 carry-forward (R-08) |
 
@@ -451,7 +454,7 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 
 | Metric | Threshold |
 |---|---|
-| `uv run pytest tests/test_fetch_word.py` | Exit 0; all 22 non-gated cases pass; no skip except the gated case, which is reported as a skip, never as a pass |
+| `uv run pytest tests/test_fetch_word.py` | Exit 0; all 21 non-gated cases pass; no skip except the gated case, which is reported as a skip, never as a pass |
 | `VOCABCARD_PROOF=1` with `VOCABCARD_INDEX` unset | The gated case **fails**: non-zero exit, asserted by its own test |
 | `uv run pytest tests/test_schema.py` | Exit 0 (no regression) |
 | `uv run ruff check .` / `uv run ruff format --check .` | Exit 0 / 0 |
@@ -462,6 +465,8 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 | Provenance completeness | Each of the four chain outcomes carries source, dump date, URL, licence and attribution (or a null example and `needs_agent_draft`) |
 | 20-word query, k-2 → gre, real index | Every candidate carries the provenance fields; ground truth for ≥3 words matches; index and dump digests recorded by audit |
 | No network in the build path | Structural test passes; the only network reference is inside `download()` |
+| Download by source | `--download tatoeba` and `--download oewn` print one JSON line with `url`, `bytes` and `sha256`; an unknown source exits 2; a null-licence entry exits 1 and writes nothing |
+| Cache stays out of git | `git check-ignore` accepts `.cache/index.sqlite`; `git ls-files .cache` is empty |
 | Committed data | `git status --porcelain` shows zero dump, archive or index files |
 
 ## Slices
@@ -472,7 +477,7 @@ Recorded, **not edited into `SPEC.md`** — the lead routes them to the scribe.
 | OPR.0.2.0.1 | slices/01-preconditions | Establish the non-code preconditions the index build depends on: pytest collection scoped to tests, derived-data ignore rules covering .cache/, and DATA_ATTRIBUTION.md carrying the kaikki.org licence answer and the derived-index row. |
 | OPR.0.2.0.2 | slices/02-index-build | Build index_kaikki.py's build mode: one sniffed, streamed JSONL pass into a locked, batched, atomically published SQLite index of gloss-bearing senses, with the source row and resolved parameters that make the build auditable. |
 | OPR.0.2.0.3 | slices/03-supplements | Add the two optional example sources to index_kaikki.py: a token-exact word association rule, Tatoeba and OEWN readers with required version labels and stated memory bounds, an operator denylist, and per-source identity rows. |
-| OPR.0.2.0.4 | slices/04-download | Add the explicit download mode to index_kaikki.py: one HTTPS-only, atomic, non-destructive archive fetch guarded by an explicit URL, with the structural test that proves nothing else opens a socket. |
+| OPR.0.2.0.4 | slices/04-download | Add the explicit download mode to index_kaikki.py: a source-keyed, HTTPS-only, atomic, non-destructive archive fetch driven by a recorded URL table, with the structural test that proves nothing else opens a socket. |
 | OPR.0.2.0.5 | slices/05-fetch-lookup | Build fetch_word.py: a read-only, deterministic lookup that prints one JSON document with schema-ready definition and example provenance for each candidate sense, or an explicit needs_agent_draft signal. |
 | OPR.0.2.0.6 | slices/06-proof-gate-real-run | Make the real-data claim enforceable: split the metric, fail rather than skip under the proof profile, and run the suite against a real Simple English index bound to digests and hand-recorded ground truth. |
 <!-- END HACF GENERATED: slices -->

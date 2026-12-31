@@ -578,8 +578,8 @@ nodes:
   relates_to: []
   supersedes: []
   superseded_by: null
-  stale: false
-  stale_reason: null
+  stale: true
+  stale_reason: impact
   legacy: null
   provenance:
     created_by: agent
@@ -619,8 +619,8 @@ nodes:
   relates_to: []
   supersedes: []
   superseded_by: null
-  stale: false
-  stale_reason: null
+  stale: true
+  stale_reason: impact
   legacy: null
   provenance:
     created_by: agent
@@ -698,8 +698,8 @@ nodes:
   relates_to: []
   supersedes: []
   superseded_by: null
-  stale: false
-  stale_reason: null
+  stale: true
+  stale_reason: impact
   legacy: null
   provenance:
     created_by: agent
@@ -815,8 +815,8 @@ nodes:
   relates_to: []
   supersedes: []
   superseded_by: null
-  stale: false
-  stale_reason: null
+  stale: true
+  stale_reason: impact
   legacy: null
   provenance:
     created_by: agent
@@ -1108,7 +1108,7 @@ nodes:
   context: null
   pointer:
     path: lore/ADRs/ADR-0028-the-indexer-s-only-network-path-is-an-explicit-url-supplied.md
-  content_sha256: b75b615faa89bde9edabce07b1332daab98b12048c93256b5380716af31159b6
+  content_sha256: dd8b98546b7e2f6561e072da5daa4d907b63a2980ac7c062229f579c47610830
   anchors:
     components: []
     files: []
@@ -1160,8 +1160,8 @@ nodes:
   relates_to: []
   supersedes: []
   superseded_by: null
-  stale: false
-  stale_reason: null
+  stale: true
+  stale_reason: impact
   legacy: null
   provenance:
     created_by: agent

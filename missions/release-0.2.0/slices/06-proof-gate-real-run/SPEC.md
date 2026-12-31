@@ -49,7 +49,7 @@ US7, US8
 
 - [ ] Write case 22 with the skipif condition, the fail-closed branch and the ground-truth assertion.
 - [ ] Write the test that `VOCABCARD_PROOF=1` with no index fails.
-- [ ] Obtain the archive (`--download --url …` or a local path), build `.cache/index.sqlite` and record the summary.
+- [ ] Obtain the archive (`--download kaikki` or a local path), build `.cache/index.sqlite` and record the summary.
 - [ ] Pick three or more words, read their glosses from the dump, and write the ground-truth JSON outside the repository.
 - [ ] Run `VOCABCARD_PROOF=1 VOCABCARD_INDEX=… VOCABCARD_GROUND_TRUTH=… uv run pytest tests/test_fetch_word.py` and record the output.
 - [ ] Hand the digests, commands and output to audit for the proof file.
