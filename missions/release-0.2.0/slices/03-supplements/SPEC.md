@@ -10,7 +10,7 @@ intent: "Add the two optional example sources to index_kaikki.py: a token-exact 
 depends_on: [OPR.0.2.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: audit_failed
+hacf_status: executed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -66,13 +66,13 @@ US6
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits 0 (cases 11, 12, 14 and the two-supplement build).
-- [ ] A build with the dump alone exits 0 and leaves `SELECT count(*) FROM examples` at 0.
-- [ ] A build with both supplements shows two `sources` rows whose `attribution` strings are non-empty, and the OEWN one names both `Open English WordNet` and `Princeton WordNet`.
-- [ ] `Plant` associates with `plant`; `Plants` associates with `plants` and not `plant` (a plural is not the singular); `planted` associates with neither (a different inflection is not a match); a phrase key has no supplement row; the proof pastes the query output.
-- [ ] `--tatoeba` without `--tatoeba-version` exits 2 and names the flag.
-- [ ] A sentence containing a denylisted token is absent from `examples`, and the denylist `sha256` appears in `params_json`.
-- [ ] Peak RSS for each supplement is recorded in the proof, with the input it was measured on.
+- [x] `uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` exits 0 (cases 11, 12, 14 and the two-supplement build).
+- [x] A build with the dump alone exits 0 and leaves `SELECT count(*) FROM examples` at 0.
+- [x] A build with both supplements shows two `sources` rows whose `attribution` strings are non-empty, and the OEWN one names both `Open English WordNet` and `Princeton WordNet`.
+- [x] `Plant` associates with `plant`; `Plants` associates with `plants` and not `plant` (a plural is not the singular); `planted` associates with neither (a different inflection is not a match); a phrase key has no supplement row; the proof pastes the query output.
+- [x] `--tatoeba` without `--tatoeba-version` exits 2 and names the flag.
+- [x] A sentence containing a denylisted token is absent from `examples`, and the denylist `sha256` appears in `params_json`.
+- [x] Peak RSS for each supplement is recorded in the proof, with the input it was measured on.
 
 ## Replan (R-26, 2026-12-31)
 
