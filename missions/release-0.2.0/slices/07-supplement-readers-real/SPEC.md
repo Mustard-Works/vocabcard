@@ -2,7 +2,7 @@
 id: OPR.0.2.0.7
 slice: 07-supplement-readers-real
 mission: release-0.2.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Make the Tatoeba and OEWN readers read the archives as they are actuall
 depends_on: [OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]

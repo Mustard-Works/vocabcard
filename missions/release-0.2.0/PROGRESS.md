@@ -19,5 +19,5 @@
 | OPR.0.2.0.4 | 04-download | audited | OPR.0.2.0.2 | 2026-12-31T08:24:05+00:00 audited |
 | OPR.0.2.0.5 | 05-fetch-lookup | audited | OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4 | 2026-12-31T08:35:42+00:00 audited |
 | OPR.0.2.0.6 | 06-proof-gate-real-run | compiled | OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.5, OPR.0.2.0.7 | 2026-12-31T07:17:15+00:00 compiled |
-| OPR.0.2.0.7 | 07-supplement-readers-real | executed | OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4 | 2026-12-31T08:53:28+00:00 executed |
+| OPR.0.2.0.7 | 07-supplement-readers-real | audited | OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4 | 2026-12-31T08:57:26+00:00 audited |
 <!-- END HACF GENERATED: slice-table -->

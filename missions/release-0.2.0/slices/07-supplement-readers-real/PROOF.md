@@ -254,6 +254,7 @@ oewn_documents[frames]=1` and the build exits 0.
 ## Artifacts
 
 - None yet. The QA artifact is the audit seat's to add.
+- proof/07-qa.md - qa PASS: All eight mini-requirements re-run against 1db8243..4f34885: the five pinned one-line cases, the trailing-whitespace/pretty-printed/array attacks and a 21 MB 154,203-record stream (peak 30 MiB) behave as stated; the real both-supplement build reproduces sha256 76fc1823… with 53/27/1 and 203625/229512; licence gate 305/305 with no MISSING section.
 
 ## Residue / caveats
 
