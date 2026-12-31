@@ -86,6 +86,7 @@ an upstream constant: v0.2.0 publishes none, and pinning them is the named v1.0.
 
 No C1 artifact yet. This round's evidence is the runs recorded above; the slice's `qa` artifact
 is the audit's, written with `hyper_spec.py proof` when the slice is judged.
+- proof/04-qa.md - qa PASS: All nine mini-requirements and seven proof items independently re-run: 94 suite and 7 oracle tests rc 0 through the host runner, a socket-blocked suite 94 rc 0, six of six structural-test mutation probes caught, every download refusal and success path driven in-process, and the real Tatoeba/OEWN layouts confirmed against both readers and ruled to the lead.
 
 ## Residue / caveats
 

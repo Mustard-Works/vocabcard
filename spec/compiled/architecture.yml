@@ -135,35 +135,35 @@ nodes:
     summary: patched description
 - id: lexical_index
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
   - tests/test_fetch_word.py
   description: >-
-    The kaikki index builder and its contract tests. index_kaikki.py streams one sniffed
-    Wiktextract JSONL pass (gzip/bzip2/plain decided by the first bytes, never the
-    suffix) into a locked, batched SQLite index: one `senses` row per gloss-bearing
-    sense keyed (word, source_edition, pos, etymology_number, sense_index) with no
-    NULL key column, `words` holding every casefolded single-token key, `examples`
-    unique on (source, external_id, word), and one `sources` row per input carrying
-    version, licence, attribution, origin, sha256, bytes and canonical params_json.
-    After the dump pass the `words` table is populated, then each optional supplement
-    is streamed consulting it rather than a Python set: Tatoeba (`--tatoeba`, a .tar.bz2
-    export or id-lang-text .tsv, English sentences only) and OEWN (`--oewn`, .jsonl[.gz]
-    streamed, or a whole .json loaded only after the size check; anything over 256
-    MiB is refused as a usage error, 1 GiB under --allow-large-oewn), each requiring
-    its --tatoeba-version/--oewn-version label. Association is exact-token only: casefolded
-    maximal str.isalnum() runs, membership against a single-token key, no substring,
-    stemming or phrase match; a sentence outside --min-example-words..--max-example-words
-    or carrying an --exclude-words token is dropped, and the denylist path and sha256
-    are recorded in params_json. External ids are the Tatoeba sentence id and <synset>:<ordinal>,
-    and the OEWN attribution names both Open English WordNet and Princeton WordNet.
-    The build takes an exclusive non-blocking flock on <out>.lock, writes a mkstemp
-    partial beside --out, preflights free space at 2x input + 256 MiB, and publishes
-    with os.replace only on success; a failure deletes only its own partial. tests/test_fetch_word.py
-    covers cases 1-15 plus the PRAGMA, summary, hard-redirect and supplement-identity
-    rules, every input written inline into tmp_path; the fetch-side halves of cases
-    6, 9 and 15 and --download belong to later slices.
+    The kaikki index builder and its contract tests. index_kaikki.py streams one Wiktextract
+    JSONL pass (compression sniffed from the first bytes, not the suffix) into a locked
+    SQLite index: `senses` (a row per gloss-bearing sense, keyed word/edition/pos/etymology/ordinal,
+    never NULL), `words` (casefolded single-token keys), `examples` (unique on source,
+    external_id, word) and `sources` (a row per input: version, licence, attribution,
+    origin, sha256, bytes, params_json). Supplements stream against the populated
+    `words` table: Tatoeba (`--tatoeba`: .tar.bz2 or .tsv, English) and OEWN (`--oewn`,
+    .jsonl[.gz] or a whole .json after the 256 MiB check, 1 GiB with --allow-large-oewn),
+    each version-labelled, exact-token only; a sentence outside --min-example-words..--max-example-words
+    or carrying an --exclude-words token is dropped, denylist path and sha256 in params_json.
+    External ids are the Tatoeba sentence id and <synset>:<ordinal>. The build flocks
+    `<out>.lock`, writes a mkstemp partial beside `--out` and publishes with os.replace
+    on success. `--download <kaikki|tatoeba|oewn>`, the only network path, never builds:
+    three entries ({url, read_from, read_date, license, filename, max_bytes}, all
+    https), a null-license one refused (exit 1) before any network, writing nothing;
+    the body streams in bounded chunks to a mkstemp partial beside the destination,
+    published with os.replace; an existing destination survives unless --force, its
+    digest printed anyway; a total timeout, byte ceiling, identifying User-Agent and
+    host-pinned redirect handler apply; success prints a sorted JSON line {source,url,path,bytes,sha256};
+    --download with a build flag exits 2; urllib is imported only inside download().
+    tests/test_fetch_word.py covers cases 1-15 and 21; case 21 adds a table test,
+    four guard tests and two ast structural tests (urllib only in download(), no socket/http/requests
+    import, URLs only in the table), the fetch-side halves of cases 6, 9, 15 and 21
+    wait on fetch_word.py, OPR.0.2.0.5.
   inputs: []
   outputs: []
   edges:
@@ -174,6 +174,6 @@ nodes:
   provenance:
     last_slice: OPR.0.2.0.4
   review:
-    reviewed_at: '2026-12-31T08:12:30+00:00'
-    reviewed_by: audit:OPR.0.2.0.3
+    reviewed_at: '2026-12-31T08:24:01+00:00'
+    reviewed_by: audit:OPR.0.2.0.4
     summary: patched description
