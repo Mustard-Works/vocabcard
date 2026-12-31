@@ -1,0 +1,5 @@
+**Decision.** The `example` term is a **printability** signal — "this sense can be illustrated with a real sentence that fits a card" — and never a claim that the sentence illustrates that sense. Its window is **4–18 whitespace tokens**, and every candidate records `example_tokens`.
+
+**Why, measured on the real *plant* document.** `fetch_word.py` selects an example per word, not per sense: the factory-sense candidate's selected example is a sentence about planting seeds, and the verb candidate's example reads "planted", which is not the token `plant`, so it scores 0. The window is the index's own floor (4, from `--min-example-words`) up to a stated 18-token print limit; the draft's 6–18 excluded the commonest supplement length (4–5) and left 16–18 unreachable, because supplement examples are filtered to 4–15 at index time.
+
+**Consequence.** `example_tokens` makes `components.example: 0` legible — 0 with `example_tokens: 3` is a window miss, 0 with `null` is no example at all. The term is kept because a sense with a real example beats one that would need an agent-drafted sentence, and a future fetcher that selects an example per sense is the named fix.

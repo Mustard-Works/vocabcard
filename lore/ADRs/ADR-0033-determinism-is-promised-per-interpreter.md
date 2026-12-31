@@ -1,0 +1,5 @@
+**Decision.** Determinism is promised **per interpreter**. `disambiguate.py` reads stdin as bytes and writes stdout through `sys.stdout.buffer`, imports no clock, randomness or network module at module level or inside a function, and reads no `os.environ`/`os.getenv`; an AST walk over all three scripts proves it. Byte identity across Python 3.10 and 3.12 is **measured** by the proof, and a divergence halts rather than passes.
+
+**Why.** The token rule is a maximal run of `str.isalnum()` characters compared after `str.casefold()`, and both are Unicode-version dependent; Python 3.10 and 3.12 carry different Unicode tables, so "same document, same answer" is a per-interpreter property and promising it across a range would be an untested claim. The owner's floor is 3.10 with 3.12 also supported (ADR-0005), so both are named. The console encoding is a separate drift path, and `fetch_word.py` already answers it on the output side; the ranker mirrors it on both sides.
+
+**Consequence.** The determinism metric compares stdout **and** stderr within one interpreter, and the proof runs the same document under both supported interpreters and records the comparison.

@@ -1,0 +1,5 @@
+**Decision.** **One canonical loader and one canonical hash implementation.** `approval_hash.py` and `lint.py` both load `validate.load_deck` by path (`safe`, pure, YAML 1.2, duplicate keys refused, 1 MiB and 1000-alias caps), and `lint.py` calls `approval_hash.py`'s digest function rather than recomputing a canonical form. `--write` may emit through ruamel's round-trip loader to keep comments, but must re-read the written bytes through the canonical loader and confirm every stamp before `os.replace`, failing closed. Tests assert `__code__` identity on both.
+
+**Why.** The draft had `--write` hash an `rt`-parsed value and lint re-hash a `safe`-parsed one while asserting they could not differ: two inputs, one of them unverified. Naming one loader turns a silent `hash_mismatch` on an untouched card into a refusal at write time. Lint's own reader would also have lost the validator's caps, so an over-cap deck or a duplicate key became a traceback instead of validate's one-line message.
+
+**Consequence.** A value the two loaders resolve differently cannot be stamped; the deck is left untouched and the tool exits 1 naming the card.

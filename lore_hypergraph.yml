@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 29
+  ADR: 40
   STORY: 4
   CANON: 0
 nodes:
@@ -1288,3 +1288,446 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.2.0.7
+- id: ADR-0030
+  type: decision
+  title: Sense selection carries no grade-signal term
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0030-sense-selection-carries-no-grade-signal-term.md
+  content_sha256: a92424ee24761c425240a9daf8b4fff039a05f17683d9a3b43aebc0a03209377
+  anchors:
+    components:
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+    symbols: []
+  planned:
+    components:
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:35+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:35+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0031
+  type: decision
+  title: The example term measures printability, not sense
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0031-the-example-term-measures-printability-not-sense.md
+  content_sha256: e785963f644a7689e127fcf3838a56360e4f9b111e8f759f97dfb73e34dfd644
+  anchors:
+    components:
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+    symbols: []
+  planned:
+    components:
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:37+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:37+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0032
+  type: decision
+  title: The rank document is an artefact of record
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0032-the-rank-document-is-an-artefact-of-record.md
+  content_sha256: cf832abd369b8cb854139b68052cfd6ede52b73ba3aabb6f8c0fec373019f2c7
+  anchors:
+    components:
+    - word_lookup
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+    symbols: []
+  planned:
+    components:
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:38+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:38+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0033
+  type: decision
+  title: Determinism is promised per interpreter
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0033-determinism-is-promised-per-interpreter.md
+  content_sha256: 9e8385b38921d410fe07c2886f4942ee4351169f4a95649b75beed6994b91971
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - sense_ranker
+    - deck_linter
+    - approval_hash
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:38+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:38+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0034
+  type: decision
+  title: One canonical loader and one canonical hash
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0034-one-canonical-loader-and-one-canonical-hash.md
+  content_sha256: 99a2df8ed3e63b36cee2ca1bbe860c548cd74044c9c2f32de2c3fbe53e172b10
+  anchors:
+    components:
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    symbols: []
+  planned:
+    components:
+    - approval_hash
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:38+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:38+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0035
+  type: decision
+  title: The approval seal covers ten fields
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0035-the-approval-seal-covers-ten-fields.md
+  content_sha256: 02caa257fee62777566de79000ee8006ebcbec8d6f0db62acb0e99e3da4931d9
+  anchors:
+    components:
+    - deck_schema
+    files: []
+    symbols: []
+  planned:
+    components:
+    - approval_hash
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:38+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:38+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0036
+  type: decision
+  title: The agent_draft licence rule keys on example_source
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0036-the-agent-draft-licence-rule-keys-on-example-source.md
+  content_sha256: 5230058d2442556b3352a64365d5eca475d0e87d3e4d83fe35d83f8d9c9b01ee
+  anchors:
+    components:
+    - deck_schema
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:42+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:42+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0037
+  type: decision
+  title: The required-provenance set is named, not blanket
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0037-the-required-provenance-set-is-named-not-blanket.md
+  content_sha256: 68b84d5102a13a1be4f5af70c6be8c465de0e4814ed2daec3635783e347c00e8
+  anchors:
+    components:
+    - deck_schema
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:43+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:43+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0038
+  type: decision
+  title: Independent evidence is a real run or a module boundary
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0038-independent-evidence-is-a-real-run-or-a-module-boundary.md
+  content_sha256: 858a7033620bac195a6b53178b76c7de2eb0291e52d4111d49391514c969b136
+  anchors:
+    components:
+    - word_lookup
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    symbols: []
+  planned:
+    components:
+    - sense_ranker
+    - deck_linter
+    - approval_hash
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:43+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:43+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0039
+  type: decision
+  title: Lint separates untidy from unpublishable
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0039-lint-separates-untidy-from-unpublishable.md
+  content_sha256: 330f56dd11554922d064ee24c8d54da5c8dd9615dadfb0034f43979c397f0ed6
+  anchors:
+    components:
+    - deck_schema
+    files: []
+    symbols: []
+  planned:
+    components:
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:43+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:43+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0
+- id: ADR-0040
+  type: decision
+  title: Deck writes are atomic and single-writer
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0040-deck-writes-are-atomic-and-single-writer.md
+  content_sha256: b4f016d7e2ce428473f841ef9fd8cf798daabb78aa62566225f0179ab804c2f3
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components:
+    - approval_hash
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2026-12-31T17:54:43+00:00'
+    source: OPR.0.3.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2026-12-31T17:54:43+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0

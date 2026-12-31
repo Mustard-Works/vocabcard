@@ -1,0 +1,5 @@
+**Decision.** The deck is written **once, atomically, by one writer**. `--write` fsyncs its sibling temporary file and the directory, copies the original file's mode before `os.replace`, creates no temporary file when nothing needs stamping, and states that concurrent writers are not supported in v0.3.0. A round-trip re-emit can normalise line endings and scalar quoting, and that is recorded and measured rather than promised away.
+
+**Why.** `os.replace` alone can leave a zero-length deck after a power loss and gives the deck the temporary file's mode, and a silently lost concurrent edit is the opposite of the atomicity v0.2.0 applied to the index. Not taking a lock is a deliberate difference: a single hand-edited deck is not an index build, and a lock nobody else honours is theatre. The EOL and quoting noise is a real consequence of preserving comments through ruamel.
+
+**Consequence.** The proof records the byte diff of a CRLF deck, and the parsed-equality test is stated as parsed equality rather than byte equality.

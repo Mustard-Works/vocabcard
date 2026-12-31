@@ -1,0 +1,5 @@
+**Decision.** The `agent_draft` licence rule keys on **`example_source`**, not on the licence string. For `agent_draft`, `example_license` must equal the deck's `source_policy.license`, and there is no "must not claim a third-party licence" clause. Comparison case-folds and strips both sides, expects the SPDX literal (`CC-BY-SA-4.0`), and the diagnostic names that form.
+
+**Why.** Every Wiktionary-derived deck is published under `CC-BY-SA-4.0` — the only licence the project permits — so "must carry the deck's licence" and "must not claim a third-party licence" described the **same input with opposite verdicts**, and two test cases could not both be green. `example_source` is the discriminator between synthetic and third-party text, never the licence string.
+
+**Consequence.** The deck's published licence is unchanged, so this is not a licensing statement and needed no owner answer. In v0.3.0 every definition is Wiktionary-derived, so a `custom`-band deck must still carry `CC-BY-SA-4.0` definitions; author-written definitions are v0.5.0 work.
