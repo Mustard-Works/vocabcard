@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 VocabCard contributors
+# SPDX-License-Identifier: MIT
+#
+# VocabCard content floor, list id vocabcard.content-flags/v1.
+#
+# What this is. A short list of single words that make a sense unsuitable for a
+# school-band deck. disambiguate.py tokenises the candidate's first gloss -- the
+# text the card would print -- and a candidate is flagged when one of its tokens
+# equals an entry here. A flagged candidate is ineligible for k-2, 3-5, 6-8 and
+# 9-12; college, gre and custom do not apply the list at all. The match is a
+# whole token, never a substring: "class" does not match "ass" for the same
+# reason "bipolar" does not match "polar" in the tag rule.
+#
+# What this is not. A content clearance. This list is a floor, not a ceiling: a
+# gloss that avoids these words is not thereby suitable for children, and a
+# term missing from the list is not thereby acceptable. Detection is imperfect
+# in both directions. It also does not touch the approval seal: a card that
+# passes is still sealed, reviewed and printed by the human in the loop.
+#
+# Format. One entry per line, `<term><TAB><category>`. Terms are casefolded
+# single tokens -- space, hyphen and apostrophe are token boundaries, so a
+# phrase is written as its words or not at all -- and the file is sorted by code
+# point. Blank lines and lines starting with `#` are ignored. The category is
+# the annotation a rank document carries as `content:<category>`; the two
+# values in use are `sexual` (explicit sexual content) and `sexual-violence`
+# (sexual acts that are crimes).
+#
+# Changing the list is a product change: it needs a test, it changes
+# list_sha256 in every rank document, and an addition widens what every
+# school-band build declines. Ambiguous body words are included where the
+# explicit use is the common one for a child's word list; the ranker's
+# `--allow-flagged <candidate_index>` operator override exists for the
+# legitimate use a flag also catches, and records itself when used.
+
+anus	sexual
+anuses	sexual
+breast	sexual
+breasts	sexual
+butt	sexual
+buttock	sexual
+buttocks	sexual
+butts	sexual
+clitoris	sexual
+clitorises	sexual
+condom	sexual
+condoms	sexual
+ejaculate	sexual
+ejaculated	sexual
+ejaculates	sexual
+ejaculating	sexual
+ejaculation	sexual
+erection	sexual
+erections	sexual
+genital	sexual
+genitalia	sexual
+genitals	sexual
+incest	sexual-violence
+intercourse	sexual
+masturbate	sexual
+masturbated	sexual
+masturbates	sexual
+masturbating	sexual
+masturbation	sexual
+molest	sexual-violence
+molestation	sexual-violence
+molested	sexual-violence
+molester	sexual-violence
+molesters	sexual-violence
+nipple	sexual
+nipples	sexual
+orgasm	sexual
+orgasms	sexual
+penis	sexual
+penises	sexual
+porn	sexual
+pornographic	sexual
+pornography	sexual
+prostitute	sexual
+prostitutes	sexual
+prostitution	sexual
+rape	sexual-violence
+raped	sexual-violence
+rapes	sexual-violence
+rapist	sexual-violence
+rapists	sexual-violence
+scrotum	sexual
+semen	sexual
+sex	sexual
+sperm	sexual
+testicle	sexual
+testicles	sexual
+vagina	sexual
+vaginas	sexual
+vibrator	sexual
+vibrators	sexual
+vulva	sexual
+vulvas	sexual
