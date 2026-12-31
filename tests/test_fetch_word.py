@@ -11,11 +11,13 @@ machine, so the real archives' key layout is owed to the proof.
 
 from __future__ import annotations
 
+import ast
 import bz2
 import datetime
 import fcntl
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -24,10 +26,13 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "plugins" / "vocabcard" / "skills" / "vocab-core" / "scripts" / "index_kaikki.py"
+FETCH_WORD = ROOT / "plugins" / "vocabcard" / "skills" / "vocab-core" / "scripts" / "fetch_word.py"
+NETWORK_MODULES = ("socket", "http", "requests", "urllib", "ssl", "asyncio", "ftplib", "smtplib")
 DUMP_DATE = "2026-12-01"
 SUMMARY_FIELDS = (
     "senses=",
@@ -838,3 +843,188 @@ def test_supplement_absent_leaves_the_examples_table_empty(tmp_path: Path) -> No
     assert "examples[oewn]=0" in result.stderr
     assert query(out, "SELECT COUNT(*) FROM examples") == [(0,)]
     assert query(out, "SELECT source FROM sources") == [("kaikki",)]
+
+
+def load_indexer() -> ModuleType:
+    """Import index_kaikki.py by path, since it is not an installed package."""
+    spec = importlib.util.spec_from_file_location("vocabcard_index_kaikki", BUILDER)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def imported_top_modules(tree: ast.Module) -> set[str]:
+    """Return the top-level names of every module the tree imports."""
+    names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module is not None:
+            names.add(node.module.split(".")[0])
+    return names
+
+
+def enclosing_functions(tree: ast.Module) -> dict[ast.AST, tuple[str, ...]]:
+    """Map each node to the names of the functions lexically around it, innermost first."""
+    parents: dict[ast.AST, ast.AST] = {}
+    for parent in ast.walk(tree):
+        for child in ast.iter_child_nodes(parent):
+            parents[child] = parent
+    enclosing: dict[ast.AST, tuple[str, ...]] = {}
+    for node in ast.walk(tree):
+        names: list[str] = []
+        current: ast.AST = node
+        while current in parents:
+            current = parents[current]
+            if isinstance(current, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                names.append(current.name)
+        enclosing[node] = tuple(names)
+    return enclosing
+
+
+def run_downloader(*arguments: str) -> subprocess.CompletedProcess[str]:
+    """Run the builder's download mode as a process and return the process."""
+    return subprocess.run(
+        [sys.executable, str(BUILDER), *arguments], capture_output=True, text=True, check=False
+    )
+
+
+def test_network_case_21_only_download_opens_a_socket() -> None:
+    """Case 21 (R-16): `ast` proves the download function is the only network path.
+
+    The fetch-side half of R-16 (``fetch_word.py`` imports no network module)
+    becomes a real assertion when slice ``OPR.0.2.0.5`` lands the file; until
+    then the builder's own surface is the one that exists to check.
+    """
+    builder_tree = ast.parse(BUILDER.read_text(encoding="utf-8"))
+    assert not (imported_top_modules(builder_tree) & {"socket", "http", "requests"})
+
+    enclosing = enclosing_functions(builder_tree)
+    urllib_uses: list[ast.AST] = []
+    for node in ast.walk(builder_tree):
+        if isinstance(node, ast.Name) and node.id == "urllib":
+            urllib_uses.append(node)
+        elif isinstance(node, ast.Import):
+            urllib_uses.extend(
+                alias for alias in node.names if alias.name.split(".")[0] == "urllib"
+            )
+        elif (
+            isinstance(node, ast.ImportFrom)
+            and node.module is not None
+            and node.module.split(".")[0] == "urllib"
+        ):
+            urllib_uses.append(node)
+
+    assert urllib_uses, "the structural check found no urllib reference at all"
+    assert all("download" in enclosing[node] for node in urllib_uses)
+
+    if FETCH_WORD.exists():
+        fetch_tree = ast.parse(FETCH_WORD.read_text(encoding="utf-8"))
+        assert not (imported_top_modules(fetch_tree) & set(NETWORK_MODULES))
+
+
+def test_network_case_21_urls_live_only_in_the_download_table() -> None:
+    """Every URL literal in the builder sits in the DOWNLOAD_SOURCES table."""
+    tree = ast.parse(BUILDER.read_text(encoding="utf-8"))
+    table = next(
+        node.value
+        for node in tree.body
+        if isinstance(node, ast.AnnAssign)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == "DOWNLOAD_SOURCES"
+    )
+    allowed = {
+        node.value
+        for node in ast.walk(table)
+        if isinstance(node, ast.Constant) and isinstance(node.value, str)
+    }
+    offenders = [
+        node.value
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Constant)
+        and isinstance(node.value, str)
+        and "://" in node.value
+        and node.value not in allowed
+    ]
+    assert offenders == []
+
+
+def test_download_case_21_table_records_three_https_sources_with_dates() -> None:
+    """Case 21: each of the three entries carries its URL, read page, date and licence."""
+    indexer = load_indexer()
+    table = indexer.DOWNLOAD_SOURCES
+
+    assert sorted(table) == ["kaikki", "oewn", "tatoeba"]
+    for source, entry in table.items():
+        assert sorted(entry) == [
+            "filename",
+            "license",
+            "max_bytes",
+            "read_date",
+            "read_from",
+            "url",
+        ], source
+        assert entry["url"].startswith("https://"), source
+        assert entry["read_from"].startswith("https://"), source
+        assert datetime.date.fromisoformat(entry["read_date"]), source
+        assert entry["license"] in {"CC-BY-SA-4.0", "CC0-1.0", "CC-BY-4.0"}, source
+        assert entry["filename"], source
+        assert entry["max_bytes"] > 0, source
+
+
+def test_download_case_21_unknown_source_is_a_usage_error(tmp_path: Path) -> None:
+    """Case 21: an unknown source exits 2 and creates nothing."""
+    downloads = tmp_path / "downloads"
+
+    result = run_downloader("--download", "nope", "--download-to", str(downloads))
+
+    assert result.returncode == 2
+    assert result.stdout == ""
+    assert not downloads.exists()
+
+
+def test_download_case_21_null_licence_is_refused_and_writes_nothing(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Case 21: a patched-in `license: null` exits 1 with one line and no network."""
+    indexer = load_indexer()
+    indexer.DOWNLOAD_SOURCES["tatoeba"]["license"] = None
+
+    code = indexer.main(["--download", "tatoeba", "--download-to", str(tmp_path / "downloads")])
+    captured = capsys.readouterr()
+
+    assert code == 1
+    assert captured.out == ""
+    lines = captured.err.strip().splitlines()
+    assert len(lines) == 1
+    assert "tatoeba" in lines[0] and "license: null" in lines[0]
+    assert not (tmp_path / "downloads").exists()
+
+
+def test_download_case_21_existing_destination_is_kept_without_force(tmp_path: Path) -> None:
+    """Case 21: an existing archive exits 1, prints its digest and stays byte-identical."""
+    downloads = tmp_path / "downloads"
+    downloads.mkdir()
+    kept = downloads / "simple-extract.jsonl.gz"
+    kept.write_bytes(b"recorded archive")
+
+    result = run_downloader("--download", "kaikki", "--download-to", str(downloads))
+
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert kept.read_bytes() == b"recorded archive"
+    assert hashlib.sha256(b"recorded archive").hexdigest() in result.stderr
+    assert len(result.stderr.strip().splitlines()) == 1
+    assert sorted(item.name for item in downloads.iterdir()) == ["simple-extract.jsonl.gz"]
+
+
+def test_download_case_21_build_flags_are_rejected(tmp_path: Path) -> None:
+    """Case 21: --download with --input or --edition is a usage error."""
+    for flags in (("--input", str(tmp_path / "dump.jsonl")), ("--edition", "simple")):
+        result = run_downloader(
+            "--download", "tatoeba", "--download-to", str(tmp_path / "downloads"), *flags
+        )
+        assert result.returncode == 2, result.stderr
+        assert result.stdout == ""
+    assert not (tmp_path / "downloads").exists()

@@ -10,7 +10,7 @@ intent: "Add the explicit download mode to index_kaikki.py: a source-keyed, HTTP
 depends_on: [OPR.0.2.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -48,12 +48,12 @@ US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Add the `--download` argument group (`--download`, `--download-to`, `--force`) and the mutual-exclusion guard with the build flags.
-- [ ] Read the three source pages, record each URL, the page it was read from and the date, and fill the table's licence fields from `DATA_ATTRIBUTION.md`.
-- [ ] Write `download()`: table lookup, null-licence refusal, streamed copy to mkstemp, atomic replace, `--force` guard, timeout, size ceiling, UA header.
-- [ ] Write the one-line JSON output with `source`, `url`, `path`, `bytes` and `sha256`.
-- [ ] Write case 21 (unknown source, null-licence source, existing destination, mutual exclusion, structural no-network) in `tests/test_fetch_word.py`.
-- [ ] Confirm no URL exists in the module outside the table, and none outside the table's documented read dates.
+- [x] Add the `--download` argument group (`--download`, `--download-to`, `--force`) and the mutual-exclusion guard with the build flags.
+- [x] Read the three source pages, record each URL, the page it was read from and the date, and fill the table's licence fields from `DATA_ATTRIBUTION.md`.
+- [x] Write `download()`: table lookup, null-licence refusal, streamed copy to mkstemp, atomic replace, `--force` guard, timeout, size ceiling, UA header.
+- [x] Write the one-line JSON output with `source`, `url`, `path`, `bytes` and `sha256`.
+- [x] Write case 21 (unknown source, null-licence source, existing destination, mutual exclusion, structural no-network) in `tests/test_fetch_word.py`.
+- [x] Confirm no URL exists in the module outside the table, and none outside the table's documented read dates.
 
 ## 4. The Negative Space (Constraints)
 
@@ -69,13 +69,13 @@ US9
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_fetch_word.py -k "download or network"` exits 0 (case 21).
-- [ ] `--download nope` exits 2 and writes nothing; `--download` with `--input` exits 2.
-- [ ] A source whose table entry is patched to `license: null` in-process exits 1, names the block, and writes nothing.
-- [ ] `--download` over an existing destination without `--force` exits 1 and leaves the file byte-identical.
-- [ ] The structural test reports that `fetch_word.py` imports no network module and that `urllib` occurs in `index_kaikki.py` only inside `download()`.
-- [ ] The three table entries each carry a `read_from` page and a `read_date`; the proof pastes the table's contents with the dates.
-- [ ] No test in the suite opens a socket (the structural test covers the import surface; the proof states that `--download` is never invoked by a test).
+- [x] `uv run pytest tests/test_fetch_word.py -k "download or network"` exits 0 (case 21).
+- [x] `--download nope` exits 2 and writes nothing; `--download` with `--input` exits 2.
+- [x] A source whose table entry is patched to `license: null` in-process exits 1, names the block, and writes nothing.
+- [x] `--download` over an existing destination without `--force` exits 1 and leaves the file byte-identical.
+- [x] The structural test reports that `fetch_word.py` imports no network module and that `urllib` occurs in `index_kaikki.py` only inside `download()`.
+- [x] The three table entries each carry a `read_from` page and a `read_date`; the proof pastes the table's contents with the dates.
+- [x] No test in the suite opens a socket (the structural test covers the import surface; the proof states that `--download` is never invoked by a test).
 
 ## Source material
 

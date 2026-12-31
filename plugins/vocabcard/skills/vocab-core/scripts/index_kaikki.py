@@ -10,6 +10,9 @@ Usage::
         [--exclude-words <denylist.txt>] [--allow-large-oewn]
         [--skip-bad-lines] [--progress-every 1000000]
 
+    python3 index_kaikki.py --download <kaikki|tatoeba|oewn>
+        [--download-to .cache/downloads] [--force]
+
 One streamed pass over the input yields one ``senses`` row per gloss-bearing
 sense and one ``words`` row per single-token lookup key. Each optional
 supplement is then streamed after ``words`` is populated, so association is
@@ -18,6 +21,12 @@ is built in a unique partial file beside ``--out``, committed in batches, and
 published with ``os.replace`` while an exclusive lock is held. Compression is
 sniffed from the first bytes, never from the suffix. Exit codes: 0 built, 1 an
 input, parse, lock or database failure, 2 a usage error.
+
+``--download`` is the only network path and never builds. It fetches one
+archive named by the recorded table into ``--download-to``, atomically and
+without overwriting an existing file unless ``--force``. Exit codes there:
+0 downloaded, 1 an I/O failure, an existing destination without ``--force``,
+or a source whose table entry has ``license: null``; 2 a usage error.
 """
 
 from __future__ import annotations
@@ -70,6 +79,44 @@ OEWN_JSON_LIMIT = 256 * MIB
 OEWN_ALLOWED_LIMIT = 1024 * MIB
 TATOEBA_MEMBER_SUFFIXES = (".csv", ".tsv")
 TATOEBA_LANGUAGE = "eng"
+
+# The one explicit download table: exactly three entries, one per source. Each
+# URL was read from the source's own page on ``read_date`` — kaikki.org's raw
+# data page names the Simple English extract, Tatoeba's downloads page carries
+# the CC0 sentence export on its own download host, and en-word.net's downloads
+# page lists the 2026 JSON export. Nothing here is guessed; a wrong URL is a
+# dated record, not a coincidence. ``license`` copies DATA_ATTRIBUTION.md; a
+# ``None`` entry is refused rather than filled in. ``max_bytes`` bounds the
+# stream, and pinning an upstream digest is a named v1.0.0 gap.
+DOWNLOAD_SOURCES: dict[str, dict[str, Any]] = {
+    "kaikki": {
+        "url": "https://kaikki.org/dictionary/downloads/simple/simple-extract.jsonl.gz",
+        "read_from": "https://kaikki.org/dictionary/rawdata.html",
+        "read_date": "2026-12-31",
+        "license": KAIKKI_LICENSE,
+        "filename": "simple-extract.jsonl.gz",
+        "max_bytes": 64 * MIB,
+    },
+    "tatoeba": {
+        "url": "https://downloads.tatoeba.org/exports/sentences_CC0.tar.bz2",
+        "read_from": "https://tatoeba.org/en/downloads",
+        "read_date": "2026-12-31",
+        "license": TATOEBA_LICENSE,
+        "filename": "sentences_CC0.tar.bz2",
+        "max_bytes": 64 * MIB,
+    },
+    "oewn": {
+        "url": "https://en-word.net/downloads/english-wordnet-2026-json.zip",
+        "read_from": "https://en-word.net/downloads",
+        "read_date": "2026-12-31",
+        "license": OEWN_LICENSE,
+        "filename": "english-wordnet-2026-json.zip",
+        "max_bytes": 64 * MIB,
+    },
+}
+DOWNLOAD_TIMEOUT_SECONDS = 300
+DOWNLOAD_CHUNK_BYTES = 256 * 1024
+DOWNLOAD_USER_AGENT = "vocabcard-indexer/0.2.0 (offline lexical index builder)"
 
 SCHEMA_SQL = """
 CREATE TABLE sources (
@@ -153,15 +200,14 @@ def build_parser() -> argparse.ArgumentParser:
         prog="index_kaikki.py",
         description="Build the VocabCard lexical index from a Wiktextract JSONL dump.",
     )
-    parser.add_argument("--input", required=True, help="dump path; compression is sniffed")
+    parser.add_argument("--input", help="dump path; compression is sniffed")
     parser.add_argument(
         "--edition",
-        required=True,
         choices=sorted(EDITION_LABELS),
         help="simple (simple-enwiktionary) or full (enwiktionary)",
     )
-    parser.add_argument("--dump-date", required=True, help="the dump's date, YYYY-MM-DD")
-    parser.add_argument("--out", required=True, help="index database to publish")
+    parser.add_argument("--dump-date", help="the dump's date, YYYY-MM-DD")
+    parser.add_argument("--out", help="index database to publish")
     parser.add_argument("--words", help="word list; keep only senses whose key is listed")
     parser.add_argument("--tatoeba", help="Tatoeba CC0 sentences: a .tar.bz2 export or a .tsv file")
     parser.add_argument("--tatoeba-version", help="the required version label for --tatoeba (R-17)")
@@ -187,6 +233,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--progress-every", type=int, default=1_000_000, help="progress line every N lines"
     )
+    parser.add_argument(
+        "--download",
+        choices=sorted(DOWNLOAD_SOURCES),
+        help="fetch one recorded source archive into --download-to and build nothing",
+    )
+    parser.add_argument(
+        "--download-to",
+        default=None,
+        help="directory for a --download archive (default .cache/downloads)",
+    )
+    parser.add_argument(
+        "--force", action="store_true", help="replace an existing --download destination"
+    )
     return parser
 
 
@@ -204,6 +263,24 @@ def resolve_dump_date(text: str, parser: argparse.ArgumentParser) -> str:
             f"--dump-date {text} is outside {MIN_DUMP_DATE.isoformat()}..{today.isoformat()}"
         )
     return value.isoformat()
+
+
+def validate_build_arguments(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
+    """End the run as a usage error when the build is missing a required flag."""
+    missing = [
+        flag
+        for flag, value in (
+            ("--input", args.input),
+            ("--edition", args.edition),
+            ("--dump-date", args.dump_date),
+            ("--out", args.out),
+        )
+        if value is None
+    ]
+    if missing:
+        parser.error(f"the build requires {', '.join(missing)}")
+    if args.download_to is not None or args.force:
+        parser.error("--download-to and --force are only valid with --download")
 
 
 def validate_supplement_labels(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
@@ -1030,10 +1107,153 @@ def run_build(args: argparse.Namespace) -> None:
         os.close(lock_descriptor)
 
 
+def download(source: str, destination: Path, force: bool) -> dict[str, Any]:
+    """Fetch one recorded source archive and return its identity record.
+
+    The table entry's licence is checked first, then the destination, so a
+    refusal reaches no network and writes nothing. The body streams into a
+    temporary file beside the destination and is published with
+    ``os.replace``; a failure leaves the destination untouched and removes the
+    partial. Identity is recorded, not verified: no upstream digest is
+    published for these archives in v0.2.0.
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    entry = DOWNLOAD_SOURCES[source]
+    url = str(entry["url"])
+    if entry["license"] is None:
+        raise BuildError(
+            f"download {source}: licence is unrecorded (license: null); refusing to fetch {url}"
+        )
+    target = destination / str(entry["filename"])
+    if target.exists() and not force:
+        digest = sha256_file(target)
+        raise BuildError(
+            f"download {source}: {target} already exists (sha256 {digest});"
+            " pass --force to replace it"
+        )
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise BuildError(f"download {source}: recorded URL is not https: {url}")
+    host = parsed.netloc
+
+    class HostPinnedRedirect(urllib.request.HTTPRedirectHandler):
+        """Follow a redirect only within the recorded host and scheme."""
+
+        def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+            redirect = urllib.parse.urlsplit(new_url)
+            if redirect.scheme != "https" or redirect.netloc != host:
+                raise BuildError(f"download {source}: refusing a redirect off {host} to {new_url}")
+            return super().redirect_request(request, file_pointer, code, message, headers, new_url)
+
+    try:
+        destination.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise BuildError(f"download {source}: {destination}: {exc.strerror or exc}") from exc
+    request = urllib.request.Request(url, headers={"User-Agent": DOWNLOAD_USER_AGENT})
+    opener = urllib.request.build_opener(HostPinnedRedirect)
+    ceiling = int(entry["max_bytes"])
+    digest = hashlib.sha256()
+    total = 0
+    deadline = time.monotonic() + DOWNLOAD_TIMEOUT_SECONDS
+    descriptor, partial_name = tempfile.mkstemp(
+        dir=destination, prefix=f"{target.name}.", suffix=".partial"
+    )
+    partial = Path(partial_name)
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            try:
+                with opener.open(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
+                    final = urllib.parse.urlsplit(response.geturl())
+                    if final.scheme != "https" or final.netloc != host:
+                        raise BuildError(
+                            f"download {source}: response came from {final.netloc}, not {host}"
+                        )
+                    declared = response.headers.get("Content-Length")
+                    if declared is not None and declared.isdigit() and int(declared) > ceiling:
+                        raise BuildError(
+                            f"download {source}: {declared} bytes exceeds the"
+                            f" {ceiling}-byte ceiling"
+                        )
+                    while True:
+                        if time.monotonic() > deadline:
+                            raise BuildError(
+                                f"download {source}: exceeded the"
+                                f" {DOWNLOAD_TIMEOUT_SECONDS}s transfer deadline"
+                            )
+                        chunk = response.read(DOWNLOAD_CHUNK_BYTES)
+                        if not chunk:
+                            break
+                        total += len(chunk)
+                        if total > ceiling:
+                            raise BuildError(
+                                f"download {source}: body exceeds the {ceiling}-byte ceiling"
+                            )
+                        digest.update(chunk)
+                        handle.write(chunk)
+            except urllib.error.HTTPError as exc:
+                raise BuildError(f"download {source}: HTTP {exc.code} from {url}") from exc
+            except urllib.error.URLError as exc:
+                raise BuildError(f"download {source}: {exc.reason}") from exc
+            except TimeoutError as exc:
+                raise BuildError(
+                    f"download {source}: timed out after {DOWNLOAD_TIMEOUT_SECONDS}s"
+                ) from exc
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(partial, target)
+    except BuildError:
+        partial.unlink(missing_ok=True)
+        raise
+    except OSError as exc:
+        partial.unlink(missing_ok=True)
+        raise BuildError(f"download {source}: {exc.strerror or exc}") from exc
+    return {
+        "source": source,
+        "url": url,
+        "path": str(target),
+        "bytes": total,
+        "sha256": digest.hexdigest(),
+    }
+
+
+def run_download(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    """Fetch the one named source and print its identity as one JSON line."""
+    build_only = (
+        args.input,
+        args.edition,
+        args.out,
+        args.dump_date,
+        args.words,
+        args.tatoeba,
+        args.oewn,
+        args.exclude_words,
+    )
+    if (
+        any(value is not None for value in build_only)
+        or args.allow_large_oewn
+        or args.skip_bad_lines
+    ):
+        parser.error("--download cannot be combined with build flags")
+    destination = Path(args.download_to or ".cache/downloads")
+    try:
+        document = download(args.download, destination, args.force)
+    except BuildError as exc:
+        emit(str(exc))
+        return 1
+    sys.stdout.write(json.dumps(document, sort_keys=True) + "\n")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """Build one index and return the process exit code."""
+    """Build one index, or fetch one archive, and return the exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.download is not None:
+        return run_download(args, parser)
+    validate_build_arguments(args, parser)
     args.dump_date = resolve_dump_date(args.dump_date, parser)
     validate_supplement_labels(args, parser)
     try:
