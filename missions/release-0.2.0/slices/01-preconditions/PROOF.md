@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/01-qa.md - qa PASS: 63 tests pass; check-ignore .cache/index.sqlite rc 0 and README.md rc 1; f1e0c1b..6f9adc9 names exactly nine paths
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
