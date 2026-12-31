@@ -1125,6 +1125,109 @@ def test_oewn_whole_document_of_no_recognised_kind_fails_naming_it(tmp_path: Pat
         assert not out.exists()
 
 
+def test_oewn_one_line_entry_map_document_is_classified_and_counted(tmp_path: Path) -> None:
+    """A compact one-line entry map is a document: classified, counted, never 0/0/0 (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(
+        json.dumps({"avenged": {"a": {"sense": [{"synset": "03159292-a"}]}}}), encoding="utf-8"
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert "examples[oewn]=0" in result.stderr
+    assert "oewn_documents[synset]=0" in result.stderr
+    assert "oewn_documents[entries]=1" in result.stderr
+    assert "oewn_documents[frames]=0" in result.stderr
+    assert oewn_example_rows(out) == []
+
+
+def test_oewn_one_line_synset_document_is_classified_and_read(tmp_path: Path) -> None:
+    """A compact one-line synset map is a document: counted and its rows stored (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(
+        json.dumps({"03159292-a": {"example": ["an avenged injury that healed"]}}), encoding="utf-8"
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [("avenged", "03159292-a:0", "an avenged injury that healed")]
+    assert "examples[oewn]=1" in result.stderr
+    assert "oewn_documents[synset]=1" in result.stderr
+    assert "oewn_documents[entries]=0" in result.stderr
+    assert "oewn_documents[frames]=0" in result.stderr
+
+
+def test_oewn_one_line_frame_table_document_is_classified_and_counted(tmp_path: Path) -> None:
+    """A compact one-line frame table is a document: classified and counted (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(
+        json.dumps({"ditransitive": "Somebody ----s somebody something"}), encoding="utf-8"
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert "examples[oewn]=0" in result.stderr
+    assert "oewn_documents[synset]=0" in result.stderr
+    assert "oewn_documents[entries]=0" in result.stderr
+    assert "oewn_documents[frames]=1" in result.stderr
+    assert oewn_example_rows(out) == []
+
+
+def test_oewn_multi_record_jsonl_stream_still_reads_as_records(tmp_path: Path) -> None:
+    """A genuine sequence of records keeps the JSONL path and reports no document (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("plant", "noun", [sense("A living organism.")])]
+    )
+    oewn = write_oewn_jsonl(
+        tmp_path / "oewn.jsonl",
+        [
+            {"id": "oewn-0001-n", "examples": [{"text": "The plant grows in soil."}]},
+            {"id": "oewn-0002-n", "examples": []},
+        ],
+    )
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 0, result.stderr
+    assert oewn_example_rows(out) == [("plant", "oewn-0001-n:0", "The plant grows in soil.")]
+    assert "examples[oewn]=1" in result.stderr
+    assert "oewn_documents[synset]=0" in result.stderr
+    assert "oewn_documents[entries]=0" in result.stderr
+    assert "oewn_documents[frames]=0" in result.stderr
+
+
+def test_oewn_one_line_unrecognised_document_fails_naming_it(tmp_path: Path) -> None:
+    """A compact one-line object of no recognised kind fails, named, never a silent zero (R-28)."""
+    source = write_dump(
+        tmp_path / "dump.jsonl", [entry("avenged", "adjective", [sense("Avenged.")])]
+    )
+    oewn = tmp_path / "oewn.json"
+    oewn.write_text(json.dumps({"foo": 1}), encoding="utf-8")
+    out = tmp_path / "index.sqlite"
+
+    result = run_builder(source, out, "--oewn", str(oewn), "--oewn-version", "2026")
+
+    assert result.returncode == 1
+    assert f"{oewn}: not a recognised OEWN document" in result.stderr
+    assert not out.exists()
+
+
 def test_oewn_document_counts_are_reported_without_a_supplement(tmp_path: Path) -> None:
     """The three document counts are always printed, and are zero without an OEWN input."""
     source = write_dump(

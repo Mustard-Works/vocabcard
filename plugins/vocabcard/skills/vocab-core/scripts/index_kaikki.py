@@ -938,24 +938,31 @@ def _iter_oewn_zip_members(
 
 
 def _opens_as_a_whole_document(path: Path, first: bytes) -> bool:
-    """Return whether the input opens as one whole JSON document, not JSONL.
+    """Return whether the whole input is one JSON value, not a record stream.
 
-    A JSONL stream opens with one complete JSON value on its first line; a
-    pretty-printed keyed document does not. A compact one-line keyed document
-    reads the same either way, so it is left to the streaming path.
+    The input is inspected as a document before it is treated as a record stream.
+    A first line that is not one complete JSON value (a pretty-printed document,
+    which spans lines; or a broken line, which fails later) belongs to a whole
+    document. A first line that is exactly one complete JSON value belongs to a
+    whole document only when nothing but whitespace follows it; anything after it
+    makes the input a stream of one record per line. Reading stops at the first
+    further content, so a large stream is never loaded whole.
     """
     if first != b"{":
         return False
     try:
         with open_gzip_or_plain(path) as handle:
             first_line = handle.readline()
+            try:
+                json.loads(first_line.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return True
+            for rest in handle:
+                if rest.strip():
+                    return False
+            return True
     except OSError as exc:
         raise BuildError(f"{path}: {exc.strerror or exc}") from exc
-    try:
-        json.loads(first_line.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
-        return True
-    return False
 
 
 def iter_oewn_examples(
@@ -969,8 +976,9 @@ def iter_oewn_examples(
 
     A zip is detected by content and read one ``.json`` member at a time under
     the per-member bound. A ``.jsonl[.gz]`` stream carries one synset record per
-    line. A whole ``.json`` document (a JSON array, or an object that is not one
-    JSON value per line) is loaded only after a size check: over 256 MiB it is
+    line. A whole ``.json`` document (a JSON array, or an object that is the
+    input's entire JSON value, compact or pretty-printed) is loaded only after a
+    size check: over 256 MiB it is
     refused as a usage error unless ``allow_large`` raises the bound to 1 GiB
     (R-14). The checked size is the file's bytes as delivered, the same measure
     ``sources.bytes`` records; a zip is bounded per member instead.
@@ -1010,6 +1018,20 @@ def iter_oewn_examples(
             return
         kind = oewn_document_kind(document)
         if kind is None:
+            # The documented record shape (``{"id": …, "examples": […]}``) is a
+            # record, not a document class: a file holding exactly one such
+            # record parses as one JSON value, so it reaches this branch and is
+            # read as a record. Any other object has no recognised kind.
+            if (
+                isinstance(document, dict)
+                and isinstance(document.get("id"), str)
+                and document["id"]
+            ):
+                rows = oewn_example_rows(document)
+                if rows is None:
+                    raise BuildError(f"{label}: malformed synset example list")
+                yield from rows
+                return
             raise BuildError(f"{label}: not a recognised OEWN document")
         document_counts[kind] += 1
         if kind != "synset":

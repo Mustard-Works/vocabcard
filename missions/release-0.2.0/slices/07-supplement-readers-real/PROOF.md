@@ -24,6 +24,46 @@ the call site. The real builds wrote outside the repository, into a fresh direct
 (`/tmp/opr0207-real.GFMjKLgh/`). The archives were only read; nothing was executed from their
 directories, and nothing was extracted to disk.
 
+### Fix round 2 — a one-line `.json` input is a document, not a record stream
+
+Audit iteration 1 (loop `~/.hacf/vocabcard-hacf/loops/hacf-loop-07-supplement-readers-real.md`)
+failed mini-requirement 3's first sentence: `_opens_as_a_whole_document` treated a first line that
+parsed as one JSON value as a record stream, so a compact one-line keyed document never reached
+classification — a one-line entry map reported `oewn_documents[...]=0/0/0` and exited 0, and a
+one-line synset document stored its row while reporting `synset=0`.
+
+The input is now inspected as a document first: if the first line is one complete JSON value and
+nothing but whitespace follows it, the whole input is one document and goes through
+`oewn_document_kind`; only further content makes it a record stream. A parsed object that is the
+documented `{"id": …, "examples": […]}` record shape is read as a record — the shape
+mini-requirement 4 keeps unchanged, and what the two-supplement build's single-record `.jsonl`
+input holds — while any other object of no recognised class still fails. The zip path, the Tatoeba
+half, the association rule, the download table and the size bounds are untouched, so the
+real-archive counts in this proof stand.
+
+Observed on compact one-line inputs (builder run directly against a one-entry dump,
+`--oewn-version 2026`; the same five shapes are pinned by tests):
+
+| One-line input | rc | observed counts / message |
+|---|---|---|
+| entry map | 0 | `examples[oewn]=0 oewn_documents[synset]=0 oewn_documents[entries]=1 oewn_documents[frames]=0` |
+| synset map | 0 | `examples[oewn]=1 oewn_documents[synset]=1 oewn_documents[entries]=0 oewn_documents[frames]=0`, row `03159292-a:0` |
+| frame table | 0 | `examples[oewn]=0 oewn_documents[synset]=0 oewn_documents[entries]=0 oewn_documents[frames]=1` |
+| `{"foo": 1}` | 1 | `not a recognised OEWN document` |
+| two-record `.jsonl` stream | 0 | `examples[oewn]=1 oewn_documents[synset]=0 oewn_documents[entries]=0 oewn_documents[frames]=0`, row `oewn-1-n:0` |
+
+Pinned by five added tests: `test_oewn_one_line_entry_map_document_is_classified_and_counted`,
+`test_oewn_one_line_synset_document_is_classified_and_read`,
+`test_oewn_one_line_frame_table_document_is_classified_and_counted`,
+`test_oewn_one_line_unrecognised_document_fails_naming_it` and
+`test_oewn_multi_record_jsonl_stream_still_reads_as_records`. Gates, through the host runner (which
+records no exit code, so `rc=` is the status observed at the call site):
+`uv run pytest tests/test_fetch_word.py -k "tatoeba or oewn or exclude or supplement"` → `30 passed,
+28 deselected`, `rc=0`; `uv run pytest tests/test_fetch_word.py tests/test_schema.py` → `121 passed`,
+`rc=0`; `uv run ruff check .` → `All checks passed!`, `rc=0`; `uv run ruff format --check .` →
+`108 files already formatted`, `rc=0`. `git diff tests/test_fetch_word.py` is additions only: cases
+11, 12, 14 and the two-supplement build's assertions are byte-identical to Start.
+
 ### The observation slice 03 owed, and where it is settled
 
 Slice `OPR.0.2.0.3` recorded: *"The real-archive observed keys remain owed — no real Tatoeba or
