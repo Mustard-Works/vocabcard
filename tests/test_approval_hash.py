@@ -496,3 +496,22 @@ def test_re_approve_requires_write(tmp_path: Path) -> None:
 def test_loader_identity() -> None:
     """The seal and the validator share one loader function object."""
     assert approval_hash.load_deck.__code__ is validate.load_deck.__code__
+
+
+# Spanning test (R-04; added by the audit for OPR.0.3.0.1). The bytes `--write`
+# publishes are read back through the module-level canonical functions that
+# slice 02's lint will call, so a stamp the round-trip writer produced cannot
+# disagree with the canonical loader that verifies it later.
+def test_written_deck_rechecks_through_canonical_functions(tmp_path: Path) -> None:
+    """A deck stamped by --write re-verifies through load_deck and digest."""
+    path = write_deck(tmp_path, render_deck([make_card(n=1), make_card(n=2, word="leaf")]))
+    result = run(path, "--write")
+    assert result.returncode == 0, result.stderr
+    document, error = approval_hash.load_deck(path)
+    assert error is None
+    cards = document["cards"]
+    assert len(cards) == 2
+    for position, card in enumerate(cards, start=1):
+        assert card["approval_hash"] is not None
+        assert card["approval_hash"] == approval_hash.digest(card, position)
+        assert card["approval_hash"] == expected_digest(card)
