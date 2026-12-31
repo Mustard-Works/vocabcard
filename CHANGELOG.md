@@ -6,10 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.2.0]
+## [0.2.0] - 2026-12-31
 
-v0.2.0 is code-complete and every slice is audited PASS. This heading is deliberately
-undated: dating the release and tagging it are the repository owner's call.
+The offline lexical index and the read-only lookup, with the kaikki.org dump and both
+supplement readers — Tatoeba CC0 and Open English WordNet 2026 — in this release.
 
 ### Added
 

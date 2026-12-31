@@ -13,8 +13,8 @@ its work is merged, not when its draft is written.
   operator denylist and an explicit `--download <kaikki|tatoeba|oewn>` mode; `fetch_word.py` opens
   that index read-only and prints one JSON document per word with definition and example
   provenance or `needs_agent_draft: true`; `tests/test_fetch_word.py` carries the contract cases
-  and the fail-closed real-index gate. All seven slices are audited PASS. Code-complete but not
-  dated or tagged: the release date is the owner's call.
+  and the fail-closed real-index gate. All seven slices are audited PASS. Released
+  2026-12-31 and tagged `v0.2.0`.
 
 ## Planned
 

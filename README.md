@@ -1,9 +1,7 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
-v0.1.0 is dated in CHANGELOG.md (`## [0.1.0] - 2026-12-31`). v0.2.0 is code-complete and every
-slice is audited PASS, but its CHANGELOG section is deliberately undated and no tag exists, so
-`check` reports the v0.2.0 Built entry as not a released version until the owner dates the section.
-Dating the release and tagging it are the owner's call, not a seat's.
+v0.1.0 and v0.2.0 are both dated in CHANGELOG.md (`## [0.1.0] - 2026-12-31`, `## [0.2.0] -
+2026-12-31`) and both are tagged, so each Built entry below names a released version.
 -->
 
 <div align="center">
@@ -203,8 +201,7 @@ The plan is kept in [docs/ROADMAP.md](docs/ROADMAP.md).
 - v0.6.0: Starter Grade-Band Example Decks
 - v1.0.0: Production Release & CI Integration
 
-v0.2.0 is code-complete and every slice is audited PASS, but its CHANGELOG section is not yet dated and no
-tag exists; the release date is the owner's call.
+v0.2.0 was released on 2026-12-31 and is tagged `v0.2.0`.
 
 ## 📚 References
 
