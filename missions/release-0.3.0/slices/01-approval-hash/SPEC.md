@@ -10,7 +10,7 @@ intent: "Seal an approved card with a canonical SHA-256 over the ten fields that
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: approval_hash
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py, tests/test_approval_hash.py]
@@ -48,13 +48,13 @@ US4
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the canonical form and the digest function; document the ten keys and where each value is read from in the module docstring.
-- [ ] Add default (print) mode with the per-card line and the mismatch exit rule.
-- [ ] Add `--write` with the round-trip loader, the temporary file, fsync, mode preservation, canonical verification and `os.replace`.
-- [ ] Add `--re-approve`, its announcements and the usage exit.
-- [ ] Add the malformed-card and unencodable-value refusals, each naming card and field.
-- [ ] Write the eleven test cases and run `uv run pytest tests/test_approval_hash.py`.
-- [ ] Run the proof commands and paste their output.
+- [x] Write the canonical form and the digest function; document the ten keys and where each value is read from in the module docstring.
+- [x] Add default (print) mode with the per-card line and the mismatch exit rule.
+- [x] Add `--write` with the round-trip loader, the temporary file, fsync, mode preservation, canonical verification and `os.replace`.
+- [x] Add `--re-approve`, its announcements and the usage exit.
+- [x] Add the malformed-card and unencodable-value refusals, each naming card and field.
+- [x] Write the eleven test cases and run `uv run pytest tests/test_approval_hash.py`.
+- [x] Run the proof commands and paste their output.
 
 ## 4. The Negative Space (Constraints)
 
@@ -67,14 +67,14 @@ US4
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_approval_hash.py` exits 0 with every case named in the output.
-- [ ] A known-answer vector: the test builds the ten-key canonical JSON itself, hashes it with `hashlib`, and the tool's digest equals it; both digests pasted.
-- [ ] `--write` over a commented deck with null hashes stamps every card, comments and key order survive, the parsed document is otherwise equal, the file mode is unchanged before and after (`stat` output pasted), and a second run reports `match` for every card.
-- [ ] The same deck stamped, then re-verified through `validate.load_deck`, shows no digest disagreement; `approval_hash.load_deck.__code__ is validate.load_deck.__code__` is asserted and the assertion's output pasted.
-- [ ] A read-only directory leaves the original deck byte-identical (sha256 before and after pasted) with no temporary file left in the directory listing.
-- [ ] `definition: 2024`, a lone surrogate and `example_source: invented` each exit 1 naming the card and the field, write nothing, and raise no traceback (transcript pasted).
-- [ ] A real-shaped card assembled from `fetch_word.py --db .cache/index.sqlite --word plant` candidate 0 is sealed; the exact command, the card's ten canonical values and the digest are pasted, with the source document's provenance noted.
-- [ ] The CRLF byte-diff measurement: `--write` on a CRLF deck, the byte difference before and after recorded (R-23).
+- [x] `uv run pytest tests/test_approval_hash.py` exits 0 with every case named in the output.
+- [x] A known-answer vector: the test builds the ten-key canonical JSON itself, hashes it with `hashlib`, and the tool's digest equals it; both digests pasted.
+- [x] `--write` over a commented deck with null hashes stamps every card, comments and key order survive, the parsed document is otherwise equal, the file mode is unchanged before and after (`stat` output pasted), and a second run reports `match` for every card.
+- [x] The same deck stamped, then re-verified through `validate.load_deck`, shows no digest disagreement; `approval_hash.load_deck.__code__ is validate.load_deck.__code__` is asserted and the assertion's output pasted.
+- [x] A read-only directory leaves the original deck byte-identical (sha256 before and after pasted) with no temporary file left in the directory listing.
+- [x] `definition: 2024`, a lone surrogate and `example_source: invented` each exit 1 naming the card and the field, write nothing, and raise no traceback (transcript pasted).
+- [x] A real-shaped card assembled from `fetch_word.py --db .cache/index.sqlite --word plant` candidate 0 is sealed; the exact command, the card's ten canonical values and the digest are pasted, with the source document's provenance noted.
+- [x] The CRLF byte-diff measurement: `--write` on a CRLF deck, the byte difference before and after recorded (R-23).
 
 ## Source material
 

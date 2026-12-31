@@ -227,3 +227,24 @@ nodes:
     implements: []
     member_of:
     - vocabcard
+- id: approval_hash
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+  - tests/test_approval_hash.py
+  description: >-
+    Canonical ten-field SHA-256 approval seal for a VocabCard deck: prints each card's
+    digest and status, or stamps null hashes through ruamel's round-trip loader and
+    verifies the written bytes through validate.load_deck before an atomic, mode-preserving
+    os.replace.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on:
+    - deck_schema
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.3.0.1
