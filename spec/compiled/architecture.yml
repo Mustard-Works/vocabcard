@@ -252,3 +252,21 @@ nodes:
     reviewed_at: '2026-12-31T18:03:24+00:00'
     reviewed_by: audit:OPR.0.3.0.1
     summary: reviewed; nothing patched
+- id: deck_linter
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+  - tests/test_lint.py
+  description: ''
+  inputs: []
+  outputs: []
+  edges:
+    depends_on:
+    - deck_schema
+    - approval_hash
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.3.0.2

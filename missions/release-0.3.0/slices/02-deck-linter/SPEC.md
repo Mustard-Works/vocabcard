@@ -10,7 +10,7 @@ intent: "Ask the questions the schema and the validator cannot \u2014 is the pro
 depends_on: [OPR.0.3.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_linter
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/lint.py, tests/test_lint.py]
@@ -49,13 +49,13 @@ US4, US5, US6, US7
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Load `validate.load_deck` and `approval_hash`'s digest by path; write the not-a-deck line and the loader-failure mapping.
-- [ ] Implement the seven error rules with their exact diagnostics.
-- [ ] Implement the three warning rules, including per-week page arithmetic.
-- [ ] Implement the output ordering, escaping and the four exit codes.
-- [ ] Write the fourteen test cases, including `--write` → `lint` and both `__code__` identity assertions.
-- [ ] Run `uv run pytest tests/test_lint.py`.
-- [ ] Run the proof commands and paste their output.
+- [x] Load `validate.load_deck` and `approval_hash`'s digest by path; write the not-a-deck line and the loader-failure mapping.
+- [x] Implement the seven error rules with their exact diagnostics.
+- [x] Implement the three warning rules, including per-week page arithmetic.
+- [x] Implement the output ordering, escaping and the four exit codes.
+- [x] Write the fourteen test cases, including `--write` → `lint` and both `__code__` identity assertions.
+- [x] Run `uv run pytest tests/test_lint.py`.
+- [x] Run the proof commands and paste their output.
 
 ## 4. The Negative Space (Constraints)
 
@@ -68,13 +68,13 @@ US4, US5, US6, US7
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_lint.py` exits 0 with every case named in the output.
-- [ ] The cross-module round trip: `approval_hash.py --write` then `lint.py` on one commented deck exits 0, with the transcript pasted.
-- [ ] `lint.digest.__code__ is approval_hash.digest.__code__` and `lint.load_deck.__code__ is validate.load_deck.__code__` both assert true; the assertion output is pasted.
+- [x] `uv run pytest tests/test_lint.py` exits 0 with every case named in the output.
+- [x] The cross-module round trip: `approval_hash.py --write` then `lint.py` on one commented deck exits 0, with the transcript pasted.
+- [x] `lint.digest.__code__ is approval_hash.digest.__code__` and `lint.load_deck.__code__ is validate.load_deck.__code__` both assert true; the assertion output is pasted.
 - [ ] Zero false positives on a real-shaped deck: a two-card `deck.yaml` assembled from `fetch_word.py --db .cache/index.sqlite --word plant` (candidates 0 and 1, `--allow-draft`) lints with exit 0 and prints nothing; the command, the deck and the empty output are pasted.
-- [ ] One character edited in an approved definition exits 1 with `hash_mismatch` naming the card (transcript pasted).
-- [ ] A duplicate YAML key and a deck over the 1 MiB cap each exit 1 with validate's one-line message and no traceback (transcript pasted).
-- [ ] Per-week page arithmetic: a two-week deck of 5 and 5 cards at `cards_per_page: 4` draws one warning naming each week and its orphans, and `--strict` exits 3 while an error still exits 1 (transcript pasted).
+- [x] One character edited in an approved definition exits 1 with `hash_mismatch` naming the card (transcript pasted).
+- [x] A duplicate YAML key and a deck over the 1 MiB cap each exit 1 with validate's one-line message and no traceback (transcript pasted).
+- [x] Per-week page arithmetic: a two-week deck of 5 and 5 cards at `cards_per_page: 4` draws one warning naming each week and its orphans, and `--strict` exits 3 while an error still exits 1 (transcript pasted).
 
 ## Source material
 
