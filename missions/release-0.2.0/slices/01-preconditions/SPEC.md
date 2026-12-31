@@ -10,7 +10,7 @@ intent: "Establish the non-code preconditions the index build depends on: pytest
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: project_dependencies
 parent: vocabcard
 hacf_touches: [pyproject.toml, ".gitignore", DATA_ATTRIBUTION.md]

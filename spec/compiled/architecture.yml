@@ -84,6 +84,7 @@ nodes:
   files:
   - pyproject.toml
   - uv.lock
+  - .gitignore
   description: >-
     The pinned build environment: pyproject.toml (requires-python >=3.10, runtime
     jsonschema and ruamel.yaml, dev ruff/pytest/Pillow/playwright) and the committed
@@ -95,6 +96,8 @@ nodes:
     implements: []
     member_of:
     - vocabcard
+  provenance:
+    last_slice: OPR.0.2.0.1
 - id: reuse_licensing
   dimension: Module
   status: dirty
@@ -116,3 +119,5 @@ nodes:
     implements: []
     member_of:
     - vocabcard
+  provenance:
+    last_slice: OPR.0.2.0.1

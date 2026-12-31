@@ -34,3 +34,8 @@ known-first-party = ["vocabcard"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[tool.pytest.ini_options]
+# HACF's installed toolchain lives under `.agents/` and ships its own tests; scope
+# collection to this project's suite so `pytest` never descends into it.
+testpaths = ["tests"]

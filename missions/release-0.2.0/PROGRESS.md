@@ -13,7 +13,7 @@
 <!-- BEGIN HACF GENERATED: slice-table -->
 | id | slice | hacf_status | depends_on | last event |
 |---|---|---|---|---|
-| OPR.0.2.0.1 | 01-preconditions | compiled |  | 2026-12-31T07:17:13+00:00 compiled |
+| OPR.0.2.0.1 | 01-preconditions | executed |  | 2026-12-31T07:20:04+00:00 executed |
 | OPR.0.2.0.2 | 02-index-build | compiled | OPR.0.2.0.1 | 2026-12-31T07:17:13+00:00 compiled |
 | OPR.0.2.0.3 | 03-supplements | compiled | OPR.0.2.0.2 | 2026-12-31T07:17:13+00:00 compiled |
 | OPR.0.2.0.4 | 04-download | compiled | OPR.0.2.0.2 | 2026-12-31T07:17:13+00:00 compiled |
