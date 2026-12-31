@@ -10,7 +10,7 @@ intent: "Reject an invalid deck with one structured line per error and prove eve
 depends_on: [OPR.0.1.0.1, OPR.0.1.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_validator
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/validate.py, tests/test_schema.py]
@@ -44,12 +44,12 @@ US3, US4, US5
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write `validate.py` per §5.4: schema read, pinned loader, iter_errors, semantic checks, escaping, exit codes.
-- [ ] Write the test module: valid deck, every enum member, boundaries, then every negative case with its expected path.
-- [ ] Add the schema-completeness test (field-name and enum-list comparison against the handoff literal).
-- [ ] Add the no-`--schema` test and the `additionalProperties` parent-path test.
-- [ ] Run both pytest invocations and both ruff commands; record exit codes and the ruamel version.
-- [ ] Confirm no `tests/fixtures/` or `tests/candidate_outputs/` file was written.
+- [x] Write `validate.py` per §5.4: schema read, pinned loader, iter_errors, semantic checks, escaping, exit codes.
+- [x] Write the test module: valid deck, every enum member, boundaries, then every negative case with its expected path.
+- [x] Add the schema-completeness test (field-name and enum-list comparison against the handoff literal).
+- [x] Add the no-`--schema` test and the `additionalProperties` parent-path test.
+- [x] Run both pytest invocations and both ruff commands; record exit codes and the ruamel version.
+- [x] Confirm no `tests/fixtures/` or `tests/candidate_outputs/` file was written.
 
 ## 4. The Negative Space (Constraints)
 
