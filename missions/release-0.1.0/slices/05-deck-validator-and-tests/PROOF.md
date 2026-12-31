@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/05-qa.md - qa PASS: 63/63 contract tests pass on both invocations; validate.py independently exercised on 17 built decks; all four semantic invariants reachable and named
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
