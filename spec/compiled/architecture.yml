@@ -58,8 +58,8 @@ nodes:
   dimension: Module
   status: needs_review
   files:
-  - plugins/vocabcard/skills/vocab-core/scripts/**
-  - tests/**
+  - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+  - tests/test_schema.py
   description: >-
     The deck validator and its contract tests. validate.py loads a deck with a pinned
     pure-Python YAML loader, validates it against the sibling schema, runs the four
@@ -133,3 +133,19 @@ nodes:
     reviewed_at: '2026-12-31T07:27:03+00:00'
     reviewed_by: audit:OPR.0.2.0.1
     summary: patched description
+- id: lexical_index
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+  - tests/test_fetch_word.py
+  description: ''
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.2.0.2

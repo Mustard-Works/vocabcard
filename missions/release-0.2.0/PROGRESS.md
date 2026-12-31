@@ -14,7 +14,7 @@
 | id | slice | hacf_status | depends_on | last event |
 |---|---|---|---|---|
 | OPR.0.2.0.1 | 01-preconditions | audited |  | 2026-12-31T07:28:18+00:00 audited |
-| OPR.0.2.0.2 | 02-index-build | compiled | OPR.0.2.0.1 | 2026-12-31T07:17:13+00:00 compiled |
+| OPR.0.2.0.2 | 02-index-build | executed | OPR.0.2.0.1 | 2026-12-31T07:51:23+00:00 executed |
 | OPR.0.2.0.3 | 03-supplements | compiled | OPR.0.2.0.2 | 2026-12-31T07:17:13+00:00 compiled |
 | OPR.0.2.0.4 | 04-download | compiled | OPR.0.2.0.2 | 2026-12-31T07:17:13+00:00 compiled |
 | OPR.0.2.0.5 | 05-fetch-lookup | compiled | OPR.0.2.0.2, OPR.0.2.0.3, OPR.0.2.0.4 | 2026-12-31T07:17:13+00:00 compiled |

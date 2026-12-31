@@ -10,7 +10,7 @@ intent: "Build index_kaikki.py's build mode: one sniffed, streamed JSONL pass in
 depends_on: [OPR.0.2.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: lexical_index
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py, tests/test_fetch_word.py]
@@ -50,12 +50,12 @@ US1, US2, US6
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the CLI and the sniffed, streamed reader.
-- [ ] Write the sense extractor and the key derivation (§5.3), including the gloss skip and the `-1` sentinel.
-- [ ] Write the schema creation, `sources`/`words`/`senses` population and canonical `params_json`.
-- [ ] Write the lock, the mkstemp partial, the batched commits, the preflight and the summary.
-- [ ] Write tests for build cases 1–10, 13 and 15 in `tests/test_fetch_word.py`, each building its input in `tmp_path`.
-- [ ] Run the slice's tests and `uv run ruff check .` / `uv run ruff format --check .`.
+- [x] Write the CLI and the sniffed, streamed reader.
+- [x] Write the sense extractor and the key derivation (§5.3), including the gloss skip and the `-1` sentinel.
+- [x] Write the schema creation, `sources`/`words`/`senses` population and canonical `params_json`.
+- [x] Write the lock, the mkstemp partial, the batched commits, the preflight and the summary.
+- [x] Write tests for build cases 1–10, 13 and 15 in `tests/test_fetch_word.py`, each building its input in `tmp_path`.
+- [x] Run the slice's tests and `uv run ruff check .` / `uv run ruff format --check .`.
 
 ## 4. The Negative Space (Constraints)
 
