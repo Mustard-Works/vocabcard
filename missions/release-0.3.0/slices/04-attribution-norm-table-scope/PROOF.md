@@ -135,6 +135,7 @@ changed, and no product file moved, so a documentation-only change could not alt
 
 None yet. The C1 artifacts under `proof/` are written by `/hyper-audit` with `hyper_spec.py proof`;
 this file carries the builder's transcripts, which are not C1 artifacts.
+- proof/04-qa.md - qa PASS: The only product change in 087b3d2..42a4e01 is a 16-line insertion into DATA_ATTRIBUTION.md recording Brysbaert 2014 and SUBTLEX-US as dropped because their licence could not be established with no read claimed, Kuperman 2012 AoA opt-in and unread, citing mission SPEC §1 decision 2 and §5.6.
 
 ## Residue / caveats
 

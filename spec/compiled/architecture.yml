@@ -107,7 +107,7 @@ nodes:
     summary: patched description
 - id: reuse_licensing
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - LICENSE
   - LICENSES/**
@@ -120,6 +120,14 @@ nodes:
     records the Wiktionary, OEWN, Tatoeba and kaikki.org obligations with the check
     behind each; the kaikki.org entry is the repository owner's recorded by-provenance
     decision on queue row qitem-20261231070722-e98b036d505d83f7, not a read of kaikki.org.
+    Its 'Norm tables (considered and not adopted)' section (OPR.0.3.0.4) records the
+    owner's standing decision 2 of 2026-12-31: Brysbaert 2014 concreteness and SUBTLEX-US
+    dominance are dropped from the roadmap and out of the accepted signal set because
+    their licence could not be established, and the file states plainly that no licence
+    statement was read for either; Kuperman 2012 AoA stays the single opt-in, unbuilt,
+    unread signal and no table file is committed. The section cites mission SPEC §1
+    standing decision 2 and §5.6 rather than the slice's '§5.12 D2' pointer, because
+    D2 is R-08's trade-off group and records nothing about norm tables.
   inputs: []
   outputs: []
   edges:
@@ -130,8 +138,8 @@ nodes:
   provenance:
     last_slice: OPR.0.3.0.4
   review:
-    reviewed_at: '2026-12-31T07:27:03+00:00'
-    reviewed_by: audit:OPR.0.2.0.1
+    reviewed_at: '2026-12-31T18:24:25+00:00'
+    reviewed_by: audit:OPR.0.3.0.4
     summary: patched description
 - id: lexical_index
   dimension: Module

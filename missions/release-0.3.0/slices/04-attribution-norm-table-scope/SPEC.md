@@ -2,7 +2,7 @@
 id: OPR.0.3.0.4
 slice: 04-attribution-norm-table-scope
 mission: release-0.3.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Record in DATA_ATTRIBUTION.md that Brysbaert 2014 concreteness and SUBT
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: reuse_licensing
 parent: vocabcard
 hacf_touches: [DATA_ATTRIBUTION.md]
