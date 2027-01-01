@@ -111,34 +111,38 @@ nodes:
     summary: patched description
 - id: reuse_licensing
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - LICENSE
   - LICENSES/**
   - REUSE.toml
   - DATA_ATTRIBUTION.md
   description: >-
-    The FSFE REUSE licence layer and data attribution: MIT for code and docs, MIT
-    for the installed HACF toolchain, Apache-2.0 for the OpenRig-derived schemas,
-    the CC-BY-SA-4.0 derived-data block for the v0.2.0 index, and SIL OFL 1.1 for
-    the two bundled typefaces. LICENSES/ holds the canonical licence bodies (including
-    OFL-1.1.txt); REUSE.toml annotates the Atkinson Hyperlegible and Source Serif
-    4 families as OFL-1.1 under their own copyright holders, each narrower than the
-    plugins/** MIT block. DATA_ATTRIBUTION.md records the Wiktionary, OEWN, Tatoeba
-    and kaikki.org obligations with the check behind each; the kaikki.org entry is
-    the repository owner's recorded by-provenance decision on queue row qitem-20261231070722-e98b036d505d83f7,
+    The FSFE REUSE licence layer and data attribution: MIT for code and docs and for
+    the installed HACF toolchain, Apache-2.0 for the OpenRig-derived schemas, the
+    CC-BY-SA-4.0 derived-data block for the v0.2.0 index, CC-BY-SA-4.0 for the v0.6.0
+    starter word lists, and SIL OFL 1.1 for the two bundled typefaces. LICENSES/ holds
+    the canonical licence bodies (including OFL-1.1.txt). REUSE.toml applies the last
+    matching block, so the wordlists/** annotation (SPDX-FileCopyrightText '2027 VocabCard
+    contributors', SPDX-License-Identifier CC-BY-SA-4.0) follows the plugins/** MIT
+    group on purpose: the starter lists are project-authored selections published
+    under the licence of the decks they feed, narrower than MIT and not inheriting
+    it. The examples/** block was not duplicated. The Atkinson Hyperlegible and Source
+    Serif 4 families are annotated OFL-1.1 under their own copyright holders, each
+    narrower than the plugins/** MIT block. DATA_ATTRIBUTION.md records the Wiktionary,
+    OEWN, Tatoeba and kaikki.org obligations and the check behind each; the kaikki.org
+    entry is the repository owner's recorded by-provenance decision on queue row qitem-20261231070722-e98b036d505d83f7,
     not a read of kaikki.org. Its 'Fonts (bundled)' section records each family's
     source URL, version read from the binary name table, byte length and sha256, and
     that both are redistributed unmodified so the OFL reserved-name clause restricts
     nothing here. Its 'Norm tables (considered and not adopted)' section (OPR.0.3.0.4)
     records the owner's standing decision 2 of 2026-12-31: Brysbaert 2014 concreteness
     and SUBTLEX-US dominance are dropped from the roadmap and out of the accepted
-    signal set because their licence could not be established, and the file states
-    plainly that no licence statement was read for either; Kuperman 2012 AoA stays
-    the single opt-in, unbuilt, unread signal and no table file is committed. The
-    section cites mission SPEC 1 standing decision 2 and 5.6 rather than the slice's
-    '5.12 D2' pointer, because D2 is R-08's trade-off group and records nothing about
-    norm tables.
+    signal set because their licence could not be established, with no licence statement
+    read for either; Kuperman 2012 AoA stays the single opt-in, unbuilt, unread signal
+    and no table file is committed. The section cites mission SPEC 1 standing decision
+    2 and 5.6 rather than the slice's '5.12 D2' pointer, D2 being R-08's trade-off
+    group.
   inputs: []
   outputs: []
   edges:
@@ -149,8 +153,8 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.2
   review:
-    reviewed_at: '2026-12-31T23:57:30+00:00'
-    reviewed_by: audit:OPR.0.3.0.3
+    reviewed_at: '2027-01-01T04:24:57+00:00'
+    reviewed_by: audit:OPR.0.6.0.2
     summary: patched description
 - id: lexical_index
   dimension: Module
@@ -441,7 +445,7 @@ nodes:
     summary: patched description, edges.depends_on, edges.implements, edges.member_of
 - id: skill_chain
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/SKILL.md
   - plugins/vocabcard/skills/vocab-new/SKILL.md
@@ -456,7 +460,25 @@ nodes:
     the refusals) and the six steps themselves - vocab-new, vocab-fetch, vocab-draft,
     vocab-review, vocab-render, vocab-restyle. Documentation only: these files describe
     the six scripts the chain calls and never run one, so the node carries no code
-    and no runtime artefact; it depends on the modules it documents.
+    and no runtime artefact; it depends on the modules it documents. OPR.0.6.0.2 removed
+    the sentences that said no length rule existed, and the chain now carries one
+    text-budget rule end to end. vocab-core §2 gives capacity.json's exact_min_paired_total
+    as the evidence the budget was chosen above, and §7 states the rule: five per-card
+    errors (definition_sentences, definition_floor, definition_min_words, example_floor,
+    shared_budget), BUDGET_CHARS keyed by (print.grid, print.type_scale) and never
+    by grade_band, budget_unmeasured as an error on an unmeasured pair, budget_page_unmeasured
+    as a warning off the measured Letter, and exit codes 0/1/2/3. The order is what
+    makes it a gate: vocab-draft runs lint.py --allow-draft before each sign-off,
+    the seal follows the validator's exit 0, and vocab-review runs --strict at G4,
+    where a rule line on a sealed deck is a defect. A failing card is refused, not
+    adjusted: vocab-draft holds the three routes in cost order (a different word,
+    another gloss of the same sense, the human's own edit), never shrinks type, and
+    carries the human-edit licence reading; vocab-fetch never drops a word for the
+    length of its gloss, and vocab-new asks for no length; vocab-review routes the
+    five card-text classes to vocab-draft and budget_unmeasured to vocab-restyle;
+    vocab-render and vocab-restyle say the text rule gates before the renderer while
+    the fit gate stays the only physical gate, and a restyle onto an unmeasured pair
+    makes lint.py refuse the deck.
   inputs: []
   outputs: []
   edges:
@@ -473,25 +495,27 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.2
   review:
-    reviewed_at: '2027-01-01T04:03:31+00:00'
-    reviewed_by: audit:OPR.0.6.0.1
-    summary: reviewed; nothing patched
+    reviewed_at: '2027-01-01T04:24:57+00:00'
+    reviewed_by: audit:OPR.0.6.0.2
+    summary: patched description
 - id: starter_decks
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
   description: >-
     The six starter example decks of v0.6.0 and the inputs they are built from. wordlists/
     holds the project-authored 196-word selection in six bands (20/24/32/32/40/48)
-    with the licence reads that preceded it, and examples/ holds one deck per band,
-    built from those words by the same fetch and rank path a personal deck uses. The
-    list is a list of words, not of cards: the gloss and example are chosen again
-    at build time and are gated by lint.py's text-budget rule at that band's measured
-    layout, so the list gates the vocabulary and the rule gates the text. No third-party
-    list text is committed; the four references the handoff names were read at their
-    licence statements only and none is a source of words.
+    with the licence reads that preceded it; examples/ is empty today and will hold
+    one deck per band in slices 3-8, built from those words by the same fetch and
+    rank path a personal deck uses, so the glob is their coverage and not a claim
+    of files that exist. The list is a list of words, not of cards: the gloss and
+    example are chosen again at build time and are gated by lint.py's text-budget
+    rule at that band's measured layout, so the list gates the vocabulary and the
+    rule gates the text. No third-party list text is committed; the four references
+    the handoff names were read at their licence statements only and none is a source
+    of words.
   inputs: []
   outputs: []
   edges:
@@ -505,3 +529,7 @@ nodes:
   - OPR.0.6.0.2
   provenance:
     last_slice: OPR.0.6.0.2
+  review:
+    reviewed_at: '2027-01-01T04:24:57+00:00'
+    reviewed_by: audit:OPR.0.6.0.2
+    summary: patched description

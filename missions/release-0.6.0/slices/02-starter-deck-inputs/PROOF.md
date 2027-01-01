@@ -38,6 +38,7 @@ successor sentence, and `vocab-review` §5.1.
 
 - proof/02-qa.md - qa PASS: 196 words in six bands of register, 252 candidates resolved through fetch_word.py and disambiguate.py and gated by lint.split_rule, 196 kept with every replacement named; four licences read and recorded, none usable as a source, no third-party text committed; ten skill sentences replaced and the grep for the retired ones is empty.
 - proof/02-qa-r2.md - qa PASS: Correction round: the run is 252 candidates / 196 kept / 56 replaced and the REUSE reading is 551/551/551, read last over the shipped tree; the tenth skill edit (vocab-restyle:201) is in and the three-wording grep is empty.
+- proof/03-qa.md - qa PASS: Auditor's close: 551/551/551 read last over fb3e9eb with no missing section, 196/196 words comply, the ten skill edits and the three-wording grep verified, and the ledger reconciled at reuse_licensing, skill_chain and starter_decks.
 
 ## Residue / caveats
 
