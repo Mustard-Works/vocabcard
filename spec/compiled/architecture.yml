@@ -273,7 +273,7 @@ nodes:
     summary: reviewed; nothing patched
 - id: deck_linter
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/lint.py
   - tests/test_lint.py
@@ -281,14 +281,27 @@ nodes:
     lint.py lints one VocabCard deck for the questions the schema and validate.py
     cannot ask: every required provenance value filled in, each licence and example_id
     consistent with the example_source it is paired with, an approved card still hashing
-    to its seal, n values unique and ascending, and each teaching week filling its
-    print sheets. It loads the validator's load_deck and the seal's digest by path
-    rather than reimplementing them, so the 1 MiB cap, duplicate-key refusal and the
-    canonical approval form each have one implementation, and it skips the hash rule
-    for a card the seal cannot canonicalise instead of raising. Every defect is one
+    to its seal, n values unique and ascending, each teaching week filling its print
+    sheets, and, since v0.6.0, the mission §5.1 text budget. It loads the validator's
+    load_deck and escape_message and the seal's digest by path, so the 1 MiB cap,
+    duplicate-key refusal and the canonical approval form have one implementation,
+    and it skips the hash rule for a card the seal cannot canonicalise instead of
+    raising. The text rules are five, each an error naming itself: definition_sentences
+    (more than two), definition_floor (no character other than whitespace), definition_min_words
+    (fewer than the owner's four whitespace words), example_floor (fewer than four
+    whitespace words in the example) and shared_budget (definition plus example over
+    the band's B). Words are str.split() runs, the 4-18 window's own count, not disambiguate.tokenize;
+    sentences are the segments after a run of . ! ? or … followed by whitespace or
+    the end of the text. BUDGET_CHARS is keyed by the deck's (print.grid, print.type_scale),
+    never by grade_band: 2x2/extra-large 369, 2x3/large 281, 2x4/standard 309, 2x5/compact-medium
+    293, 2x6/compact 278. It is a stated table priced against capacity.json's exact_min_paired_total
+    and never read from that file at run time; a pair it lacks is budget_unmeasured,
+    an error, and a page other than the measured Letter is budget_page_unmeasured,
+    a warning. split_rule is the one exported function object that answers those five
+    rules for one card, and render_duplex.py imports it by path. Every defect is one
     escaped line in the validator's `<json-path>: <message>` shape, sorted with warnings
-    after errors, and it exits 0 on a clean deck or warnings, 1 on any error, 2 on
-    usage and 3 on warnings under --strict.
+    after errors; it exits 0 on a clean deck or warnings, 1 on any error, 2 on usage
+    and 3 on warnings under --strict.
   inputs: []
   outputs: []
   edges:
@@ -302,9 +315,9 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.1
   review:
-    reviewed_at: '2027-01-01T01:29:34+00:00'
-    reviewed_by: audit:OPR.0.4.0.6
-    summary: reviewed; nothing patched
+    reviewed_at: '2027-01-01T04:03:31+00:00'
+    reviewed_by: audit:OPR.0.6.0.1
+    summary: patched description
 - id: sense_ranker
   dimension: Module
   status: clean
@@ -380,55 +393,55 @@ nodes:
     summary: reviewed; nothing patched
 - id: duplex_renderer
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
   - tests/test_render_duplex.py
   - plugins/vocabcard/skills/vocab-core/data/capacity.json
   description: >-
-    The v0.4.0 renderer. render_duplex.py drives an approved deck to a duplex sheet:
-    it loads it via validate.py's load_deck (imported by path, one loader); reads
-    page_size, grid, cards_per_page, type_scale, theme, title, grade_band, source_policy.license;
-    no geometry override; refuses an empty deck, a non-2xN grid, cards_per_page above
-    capacity, an empty example_sentence, a first null approval_hash — one stderr line,
-    exit 1, nothing written. It resolves Chromium from --chromium, $PLAYWRIGHT_CHROMIUM,
-    the Playwright cache, by integer build, headless shell winning ties, never downloading
-    one; fills card_sheet.html per page, styles.css inlined, every @font-face src
-    an absolute file:// URL; measures the written document (four faces loaded, a width
-    probe vs the generic fallback); top-aligns back cells, adds overlong, re-measures;
-    rasterises each page's colophon band at device scale 4, scanning bottom-up for
-    lowest painted ink, recording colophon_clearance_in beside colophon_clearance_floor_in
-    = 0.20 (R-18), no UNPRINTABLE_MARGIN_IN; prints the PDF at CSS page size; derives
-    the two-zone colophon (VOCABCARD, title, band, week(s), n cards; the licence's
-    full https:// URL plus its example-source credits), --colophon-lh at 1.0; writes
-    a sorted, timestamp-free vocabcard.fit/v1 fit_report.json naming browser path,
-    build, version, four font digests. pass is false, exit 1, for nonzero overflow_px
-    or colophon_overflow_px, painted ink below the 0.20in floor (one stderr line naming
-    reading and floor), or a missing or doubled card. theme dark exits 2 with the
-    §5.5 line, writing only dark HTML; --preview <n> renders one card as a device-scale-2
-    PNG, no report, exit 0. It owns data/capacity.json, the six-row vocabcard.capacity/v1
-    paired definition/example evidence, measured by a proof script outside the repo
-    and never read by the renderer. It shares tests/test_render_duplex.py with render_templates,
-    keeps its template_* cases, and case 17 asserts the table's six rows, curves and
-    note.
+    The duplex renderer: render_duplex.py drives an approved deck to a duplex sheet
+    through validate.py's load_deck (imported by path, one loader) and the deck's
+    own page_size, grid, cards_per_page, type_scale, theme and licence. Refusals,
+    one line and nothing written: an empty deck, a non-2xN grid, cards_per_page above
+    capacity, an empty example_sentence, a first null approval_hash and, since v0.6.0,
+    an unmeasured (grid, type_scale). lint.py is imported by path as vocabcard_lint,
+    an unimportable or split_rule-less module is a named refusal, and a pair outside
+    BUDGET_CHARS stops the run before the HTML. Its split_rule is the linter's own
+    object; the report's split block is {rule: text_budget_v1, applied: true, budget_chars,
+    floors {definition_chars 1, example_words 4}}, each card entry carries definition_chars,
+    example_chars and split_violations from lint.split_rule, and pass now requires
+    them empty. Chromium resolves from --chromium, $PLAYWRIGHT_CHROMIUM or the Playwright
+    cache by integer build, never downloading; card_sheet.html fills per page, styles.css
+    inlined, file:// font srcs, faces gated; back cells top-aligned and re-measured;
+    colophon bands rasterised at device scale 4 bottom-up for lowest ink, giving colophon_clearance_in
+    beside the 0.20in floor; PDF at CSS page size; --colophon-lh 1.0; a sorted, timestamp-free
+    vocabcard.fit/v1 report names browser, build, version, font digests. pass is false,
+    exit 1, for overflow_px or colophon_overflow_px, ink under the floor, a missing
+    or doubled card, or a split violation. dark exits 2 with the §5.5 line, writing
+    only HTML; --preview <n> renders one card as a device-scale-2 PNG, no report.
+    It owns data/capacity.json: six vocabcard.capacity/v1 rows, each a full curve
+    at every integer definition length with exact_min_paired_total (369/281/309/309/293/278),
+    measured outside the repo, never read by the renderer. It shares tests/test_render_duplex.py
+    with render_templates; case 17 asserts the rows, curves, minima and note.
   inputs: []
   outputs: []
   edges:
     depends_on:
     - deck_schema
     - deck_validator
+    - deck_linter
     implements: []
     member_of:
     - vocabcard
   provenance:
     last_slice: OPR.0.6.0.1
   review:
-    reviewed_at: '2027-01-01T01:29:34+00:00'
-    reviewed_by: audit:OPR.0.4.0.6
-    summary: reviewed; nothing patched
+    reviewed_at: '2027-01-01T04:03:31+00:00'
+    reviewed_by: audit:OPR.0.6.0.1
+    summary: patched description, edges.depends_on, edges.implements, edges.member_of
 - id: skill_chain
   dimension: Module
-  status: needs_review
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/SKILL.md
   - plugins/vocabcard/skills/vocab-new/SKILL.md
@@ -460,6 +473,6 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.1
   review:
-    reviewed_at: '2027-01-01T02:50:28+00:00'
-    reviewed_by: audit:OPR.0.5.0.7
+    reviewed_at: '2027-01-01T04:03:31+00:00'
+    reviewed_by: audit:OPR.0.6.0.1
     summary: reviewed; nothing patched

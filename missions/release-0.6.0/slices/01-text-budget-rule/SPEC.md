@@ -2,7 +2,7 @@
 id: OPR.0.6.0.1
 slice: 01-text-budget-rule
 mission: release-0.6.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Put the text-budget rule in lint.py \u2014 the four tests, the per-band
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: deck_linter
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/lint.py, plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py, plugins/vocabcard/skills/vocab-core/data/capacity.json, tests/test_lint.py, tests/test_render_duplex.py]

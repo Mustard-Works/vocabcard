@@ -40,6 +40,8 @@ come from the linter's own function object, so the gate and the message cannot d
 ## Artifacts
 
 - proof/01-qa.md - qa PASS: The full check is 233 passed / 1 skipped and eight lint.py runs paste the rule; the four-word minimum and the shared maximum are two rules, 483 senses refuse the minimum, and render.split_rule is lint.split_rule with split.applied true on every report.
+- proof/02-qa.md - qa PASS: Auditor re-run: 78 targeted and 233 full pytest pass; the definition minimum and the floor refuse different texts, the split term fails alone at max_overflow_px 0, and the sentence refusals (221/205) were re-derived from the index.
+- proof/03-qa.md - qa PASS: REUSE: 546/546 files carry SPDX licence and copyright, missing_copyright_info 0; the only non-compliance is three unused LICENSES texts, untouched by this range.
 
 ## Residue / caveats
 
