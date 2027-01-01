@@ -181,9 +181,13 @@ fixing them:
 Items 1–3 are the three parked debts, so the list above is the whole of what the final audit found
 outside its own slice. Two things it also named are not carry-forwards: **the handoff's false claims**,
 corrected at this close (lines 4, 7 and 8 of `docs/handoff/v0.6.0.md`, each now pointing at
-`wordlists/README.md`), and **two answered owner rows still `in-progress`**
-(`qitem-20270101113313-e23e7351498fa0f6`, `qitem-20270101180247-7f36c197d2c53246`), which are the lead's
-to close with their closure reasons.
+`wordlists/README.md`), and **two answered owner rows**
+(`qitem-20270101113313-e23e7351498fa0f6`, `qitem-20270101180247-7f36c197d2c53246`), which were still
+`in-progress` when the audit named them and **were closed by the lead before this record was written** —
+`done` / `no-follow-on` at `2027-01-01T18:15:33Z` for both, with their closure reasons recorded in their
+resolutions: the GRE batch answer (`1. a`, executed at `7ec69be` and `1c57c95`) and the declined
+punctuation variant. What the final audit named as outstanding is therefore recorded as done, so a reader
+does not go looking for work that was finished before the close was written.
 
 **Held.** `## [0.6.0]` is dated **2027-01-01**; **the tag is gated on v0.5.0's missing librarian report,
 which is with TJ**, and cutting it stays the lead's. TJ's standing instruction — *"once v0.6.0 is
