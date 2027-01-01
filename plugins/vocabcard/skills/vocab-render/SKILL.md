@@ -279,10 +279,14 @@ Every one of these is a real temptation and a refusal:
 - **Never re-run a refusal with an edited invocation to see what happens.** A line matching none of
   the tables is §3.3's, not an invitation to improvise.
 
-**There is no length rule and no budget here.** Definition length is OPEN, and the fit gate is the
-only size gate the chain has (`../vocab-core/SKILL.md` §4; mission §5.9). Do not invent a character
-limit at the refusal — measured on this host, a 294-character definition fit its `2x2` extra-large
-cell with 0 overflow and a 451-character one did not (§7.4): the cell decides, not a number in prose.
+**The text-budget rule gates before this skill, and the fit gate is still the physical gate.** A card
+over its band's budget never arrives here: `vocab-draft` ran `lint.py --allow-draft` before the
+sign-off and `vocab-review` runs `lint.py --strict` at G4, so a deck that reaches the renderer has
+already passed the five text rules at its measured layout (`../vocab-core/SKILL.md` §7). What this
+skill measures is the other question — whether the pair physically fits the cell — and the cell
+decides there, not a number in prose: the renderer refuses a layout the capacity table never measured
+(`budget_unmeasured` is an error to the linter too) and reports the rule and its budget in the fit
+report's `split` block beside the overflow numbers.
 
 ## 7. The walk, pasted
 

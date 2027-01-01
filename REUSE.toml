@@ -63,6 +63,14 @@ path = ["plugins/vocabcard/skills/vocab-core/examples/**"]
 SPDX-FileCopyrightText = "2026 VocabCard contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# The starter word lists of v0.6.0 (mission OPR.0.6.0 §5.7). Project-authored selections,
+# published under the same licence as the decks they feed; they sit under the MIT
+# `plugins/**` group above, so this block must follow it.
+[[annotations]]
+path = ["plugins/vocabcard/skills/vocab-core/wordlists/**"]
+SPDX-FileCopyrightText = "2027 VocabCard contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # The bundled typefaces are third-party font software under SIL OFL 1.1 and must
 # not inherit the MIT `plugins/**` block above. Each family ships its own OFL.txt
 # beside its binaries; LICENSES/OFL-1.1.txt is the canonical licence body.

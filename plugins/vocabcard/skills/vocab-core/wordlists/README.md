@@ -1,0 +1,64 @@
+# The six starter word lists
+
+`vocabcard-example-decks.yaml` holds the 196 words the six starter decks are built from —
+20 / 24 / 32 / 32 / 40 / 48 across `k-2`, `3-5`, `6-8`, `9-12`, `college` and `gre`. This file
+records where they came from, what was read before a word was written, and how the list was
+locked.
+
+## Licence reads, recorded before the first word
+
+The four references the v0.6.0 handoff names were read at their **licence statement or landing
+page only**. No list file was opened, downloaded or copied, so nothing in this directory carries
+third-party list text. Read on **2027-01-01** (UTC).
+
+| Reference | What was read | Verdict |
+|---|---|---|
+| **Dolch** (Dolch sight words) | `sightwords.com/sight-words/dolch/` — a site-wide copyright notice in the footer naming Sight Words: Teach Your Child to Read (2027), and one permission line, quoted: "You are free to use and download any of our resources on this website." | **Unidentified.** The page states neither public domain nor a licence for the list itself. The "Dolch PD" claim in `docs/handoff/v0.6.0.md` is **unsupported by any licence statement we could read**, and the 1936/1948 books' U.S. renewal status is unconfirmed. Treated as **not usable as a source of text**; no text taken. |
+| **NGSL** (New General Service List) | `newgeneralservicelist.com/new-general-service-list/` — "New General Service List by Browne, C., Culligan, B., and Phillips, J. is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License." | **CC BY-SA 4.0** — a **share-alike** licence. Safe to read and cite, but not a source of committed text under this project's licence rule (share-alike text stays out of the repository). No text taken. |
+| **NAWL** (New Academic Word List) | the same site and page, which names NAWL only as "Academic English (NAWL 1.2)"; the family footer reads "Word lists released under Creative Commons", and the site home page says "Free under Creative Commons, including commercial use" without naming a variant. | **No NAWL-specific statement found**; the family terms read from the NGSL page are CC BY-SA 4.0. Share-alike and, for NAWL itself, unconfirmed — **not a source of text**. No text taken. |
+| **Octanove Vocabulary Profile** | `github.com/openlanguageprofiles/olp-en-cefrj` — the Octanove Vocabulary Profile C1/C2 (v1.0) is released under the "Creative Commons Attribution-ShareAlike 4.0 International License"; the CEFR-J A1–B2 profile beside it carries Tono Laboratory, TUFS's own citation terms and no formal licence. | **CC BY-SA 4.0** — share-alike; the CEFR-J list is separately **not openly licensed**. Neither is a source of text. No text taken. |
+
+**None of the four is on the project's safe list**, so none was used as a source of words, and no
+text from any of them is committed. That is a property of the references, not a compromise of the
+list: the selection below is the project's own.
+
+If a later version wants to seed from one of these lists, that is a person's decision with the
+readings above in front of them — **Dolch needs that decision first**, because its status is
+unidentified rather than merely inconvenient.
+
+## How the selection was made
+
+The words are **project-authored**: each band's list was written from that band's register —
+concrete nouns and everyday verbs for `k-2`, the common world for `3-5`, school-and-nature
+vocabulary for `6-8`, the analytical and civic vocabulary of `9-12`, academic prose for `college`,
+and the harder literary and formal register for `gre` — and then put through the chain the project
+ships:
+
+1. `fetch_word.py --word <word> --db .cache/index.sqlite` looks the word up;
+2. `disambiguate.py --fetch - --grade-band <band>` selects one sense for the band;
+3. the selected definition and example are checked with **`lint.py`'s own `split_rule`** at that
+   band's measured budget (`BUDGET_CHARS`: 369 / 281 / 309 / 309 / 293 / 278).
+
+A candidate that did not resolve in the index, carried no example, or failed the rule was
+**replaced** by the next candidate and the replacement re-run. Nothing was dropped silently: every
+replacement is named in the slice's proof.
+
+**The band does not change the gloss.** `disambiguate.py` reports `grade_signal: none` in its rank
+document and its `scoring.band_effects` are `edition_warning`, `exclusion_eligibility` and
+`content_eligibility` only — the definition a word receives is the same for every band. What the
+band scopes is the **budget** the pair is measured against, which is why the list records the
+layout and `budget_chars` per band beside the words.
+
+## What the lock means
+
+The counts are locked and every word passed the chain on 2027-01-01. The same scripts run again at
+build time and choose the gloss and example again; the rule gates them then, and a word that has
+stopped complying is a build-time replacement, not a licence to shorten a definition by hand.
+
+The three words the handoff names as cross-band overlaps are assigned once:
+
+| word | band |
+|---|---|
+| `empirical` | `college` |
+| `corroborate` | `college` |
+| `cogent` | **not in the list** — the word is not in the staged index (`disambiguate.py` exits 1, "document carries found: false"), so it cannot become a complying card. It is named here rather than dropped silently. |

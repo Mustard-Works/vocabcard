@@ -59,7 +59,13 @@ The three facts a skill may rely on that are not exit codes:
 
 `capacity.json` carries `definition_capacity_chars` and `example_capacity_chars` per band. They are a
 secondary measurement — each field rendered alone with the other absent — and its own `isolated_maxima`
-key says they are **not a budget** and are never added. Do not read them as one.
+key says they are **not a budget** and are never added. Do not read them as one. Each row also carries
+`pairs` measured at every integer definition length from 1 to the band's isolated definition maximum,
+and `exact_min_paired_total` — the exact minimum of `definition_chars + example_chars` over that whole
+curve. That minimum is the evidence the shared budget in `lint.py` was chosen above (369 / 281 / 309 /
+309 / 293 / 278, §7); the row is evidence and the constants are a stated choice, so a re-measurement
+that changes a row changes what we can say, never the gate, and `lint.py` never reads this file at run
+time.
 
 ## 3. The index
 
@@ -175,13 +181,25 @@ skill that owns the artefact.
 - **It will not build the index for the user.** Next step: the operator builds or points at
   `.cache/index.sqlite` (§3).
 
-## 7. Two seams, and neither is a rule here
+## 7. The text-budget rule, and the one remaining seam
 
-**The definition length is open, and the text budget is unassigned.** Nothing in this version bounds a
-definition's length: no script enforces one, no constant exists, and no version has been given it. If a
-budget is ever assigned it belongs in `lint.py` — a length rule written in skill prose is not a gate —
-and it must change the file inventory with it. Read §5.9 of the mission for the seam; do not read a rule
-out of this file.
+**The text budget is `lint.py`'s, and it gates before the seal.** `lint.py` carries five per-card
+rules, each one error that names it: at most two sentences in the definition (`definition_sentences`);
+at least one character that is not whitespace (`definition_floor`); at least four whitespace words in
+the definition (`definition_min_words`, the owner's minimum, chosen 2027-01-01); at least four
+whitespace words in the example (`example_floor`); and `len(definition) + len(example_sentence)` within
+the band's `B` (`shared_budget`). Two deck-level checks sit beside them: **`budget_unmeasured`** is an
+**error** on a `(print.grid, print.type_scale)` pair the capacity table never measured — the deck is
+ungated, not cheap — and **`budget_page_unmeasured`** is a **warning** on any page other than the
+measured Letter. The constants are `BUDGET_CHARS` in that script, keyed by the physical pair and never
+by `grade_band`; `data/capacity.json` is their evidence, not their source at run time.
+
+A failing card is **refused, not adjusted**: the routes, in cost order, are a different word, another
+gloss of the same sense, or the human's own edit — never smaller type and never truncation. The order
+that makes the rule a gate rather than a post-mortem is fixed: `vocab-draft` runs
+`lint.py --allow-draft` **before** each sign-off, the seal follows the validator's exit 0, and
+`vocab-review` runs `lint.py --strict` at G4, where a rule line on a sealed deck is a defect. Exit
+codes are 0 clean, 1 any error, 2 usage and 3 warnings under `--strict`.
 
 **The seal does not validate the deck.** `approval_hash.py` stamps a card without checking the schema,
 and it will stamp an empty `example_sentence` and exit 0. What stands between a placeholder and paper is

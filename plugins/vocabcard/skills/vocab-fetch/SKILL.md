@@ -331,7 +331,8 @@ line, and hand to **`vocab-draft`**, this skill's only successor. In the report,
 - **Never writes a definition or example from scratch**, and never runs `validate.py`, `lint.py`,
   `approval_hash.py` or `index_kaikki.py`.
 - **Never reports the rank document on a refusal path**, because it does not exist there.
-- **Never asks for a definition or example length.** That budget is unassigned
-  (`../vocab-core/SKILL.md` §7), and a limit asked for here would be a rule no script enforces.
+- **Never asks for a definition or example length, and never discards a word for the length of its
+  gloss.** The budget is `lint.py`'s and it is already assigned (`../vocab-core/SKILL.md` §7); a gloss
+  the rule refuses is a fact to report, not a reason to drop the word here.
 - **Never claims the deck is printable.** Between this skill and the end of draft's rounds it is not,
   and §8 says which verifier refuses it and why.

@@ -202,6 +202,6 @@ only successor. It refuses to start without `.cache/index.sqlite` and names the 
   skill; the skill itself does not run it.
 - **Never writes a card**, an `n`, a `week` or an `approval_hash`, and never writes a seed word list — the
   words are the user's.
-- **Never asks for a definition or example length.** That budget is unassigned (`../vocab-core/SKILL.md`
-  §7); a limit asked for here would be a rule no script enforces.
+- **Never asks for a definition or example length.** The budget is `lint.py`'s and it is already
+  assigned (`../vocab-core/SKILL.md` §7); asking here would invite a limit the scripts do not read.
 - **Never lets the user believe a `dark` deck will print.**

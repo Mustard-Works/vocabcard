@@ -10,7 +10,7 @@ intent: "Author the six-band 196-word starter list the handoff cites but which d
 depends_on: [OPR.0.6.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/wordlists/**", plugins/vocabcard/skills/vocab-core/SKILL.md, plugins/vocabcard/skills/vocab-draft/SKILL.md, plugins/vocabcard/skills/vocab-fetch/SKILL.md, plugins/vocabcard/skills/vocab-new/SKILL.md, plugins/vocabcard/skills/vocab-render/SKILL.md, plugins/vocabcard/skills/vocab-review/SKILL.md, REUSE.toml]
@@ -53,15 +53,15 @@ US8, US9, US10
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Read the four licence statements and write the table into `wordlists/README.md`.
-- [ ] Draft the 196 words band by band and dedupe across bands.
-- [ ] Run `fetch_word.py` + `disambiguate.py` + the rule over every word; replace failures and re-run.
-- [ ] Paste the per-band pass summary into `PROOF.md`.
-- [ ] Edit the five `SKILL.md` files' length sentences (nine edits, §5.8 of the mission).
-- [ ] Add the starter-deck batch sign-off paragraph and the human-edit licence reading to `vocab-draft`.
-- [ ] Add the routing and G4-must-be-silent text to `vocab-review`.
-- [ ] Add the `wordlists/**` block to `REUSE.toml` and run `uvx --with charset-normalizer reuse lint`.
-- [ ] Create the `starter_decks` node and paste the ledger output.
+- [x] Read the four licence statements and write the table into `wordlists/README.md`.
+- [x] Draft the 196 words band by band and dedupe across bands.
+- [x] Run `fetch_word.py` + `disambiguate.py` + the rule over every word; replace failures and re-run.
+- [x] Paste the per-band pass summary into `PROOF.md`.
+- [x] Edit the five `SKILL.md` files' length sentences (nine edits, §5.8 of the mission).
+- [x] Add the starter-deck batch sign-off paragraph and the human-edit licence reading to `vocab-draft`.
+- [x] Add the routing and G4-must-be-silent text to `vocab-review`.
+- [x] Add the `wordlists/**` block to `REUSE.toml` and run `uvx --with charset-normalizer reuse lint`.
+- [x] Create the `starter_decks` node and paste the ledger output.
 
 ## 4. The Negative Space (Constraints)
 
@@ -76,14 +76,14 @@ US8, US9, US10
 
 ## Proof contract
 
-- [ ] The licence table: reference, what was read, date, verdict — and the sentence saying no third-party text was copied.
-- [ ] `wordlists/vocabcard-example-decks.yaml` with 196 words in six bands; a count pasted from the file.
-- [ ] The per-band resolution run: 20/24/32/32/40/48 passing words, pasted, after the replacements.
-- [ ] A grep for "unassigned" and "no length rule" over `plugins/vocabcard/skills/*/SKILL.md` returning nothing the rule contradicts, pasted.
-- [ ] The nine quoted edits, before and after, with file and line.
-- [ ] The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it.
-- [ ] `reuse lint` output showing the `wordlists/**` block and no finding.
-- [ ] The `starter_decks` node creation command and its ledger output.
+- [x] The licence table: reference, what was read, date, verdict — and the sentence saying no third-party text was copied.
+- [x] `wordlists/vocabcard-example-decks.yaml` with 196 words in six bands; a count pasted from the file.
+- [x] The per-band resolution run: 20/24/32/32/40/48 passing words, pasted, after the replacements.
+- [x] A grep for "unassigned" and "no length rule" over `plugins/vocabcard/skills/*/SKILL.md` returning nothing the rule contradicts, pasted.
+- [x] The nine quoted edits, before and after, with file and line.
+- [x] The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it.
+- [x] `reuse lint` output showing the `wordlists/**` block and no finding.
+- [x] The `starter_decks` node creation command and its ledger output.
 
 ## Source material
 

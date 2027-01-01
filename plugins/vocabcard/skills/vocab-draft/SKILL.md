@@ -16,8 +16,10 @@ The scripts, their exact exit codes, the paths and the card mapping are in `../v
 This file cites it rather than restating it, and every command below is run under `python3` with the
 project's `uv` environment (`.venv/bin/python` on this host).
 
-**Its one successor is `vocab-review`.** Draft never lints, renders or restyles; it hands the deck on
-sealed, with the validator's own exit behind the seal (§11).
+**Its one successor is `vocab-review`.** Draft never renders or restyles; it **does lint**, running
+`lint.py --allow-draft` before each sign-off so no human is asked to approve text the rule refuses, and
+it hands the deck on sealed, with the validator's exit and that silent linter run behind the seal (§1,
+§5, §11).
 
 ---
 
@@ -35,6 +37,20 @@ week is one sheet. Walk the weeks in order, one round each:
 The last round of the last week is followed by the seal (§5), which is the last act of this skill. Do
 not open a round for a week the deck does not have: a three-card deck at `cards_per_page: 4` has one
 week, and offering "week 2" would ask the human to approve cards that do not exist.
+
+**Run the linter before the sign-off, never after the seal.** Before a round presents its cards, run
+`lint.py --allow-draft` on the deck (the deck is unsealed at that point, so the seal rule is the one
+error it must not report) and show a card's failing lines **with the card**: the human is being asked
+to approve text, and the rule is about that text. A rule line is not a licence to shorten anything by
+hand (§3) — it is the reason a card goes back for a different word, another gloss, or the human's own
+edit. Never run `--strict` here; that is G4's (`../vocab-review/SKILL.md` §5).
+
+**Starter decks are signed off as one batch.** For a starter deck built from
+`../vocab-core/wordlists/` — and only for one — the round is the whole deck rather than a week: present
+every card with its nine provenance fields and the rendered sheet once, take **one** sign-off for the
+batch, then `validate.py` exit 0 → `lint.py` → `approval_hash.py --write`. A personal deck keeps the
+weekly rounds above: its cards are the person's own reading, and a week is the unit they review. An
+edit inside a batch reopens the batch for that card, exactly as an edit reopens a week.
 
 ## 2. The presentation: a proposal, not a verdict
 
@@ -105,10 +121,21 @@ nine-row mapping (`../vocab-core/SKILL.md` §5), and `approval_hash` is the **se
 can see is wrong: a wrong provenance value is `vocab-fetch`'s, and the route is back to fetch, not a
 hand edit here.
 
-Take the human's words verbatim. Do not reword an edit, do not shorten a definition that looks long,
-and do not lengthen an example "for balance": no length rule exists in this version — the definition
-length is an open seam and any text budget is unassigned (`../vocab-core/SKILL.md` §7). A rule written
-into this file would be a rule no script enforces.
+Take the human's words verbatim. Do not reword an edit, and do not lengthen an example "for balance".
+**A definition can be too long or too short for the rule, and the rule is `lint.py`'s**: at most two
+sentences, at least one non-whitespace character and at least four whitespace words in the definition,
+at least four whitespace words in the example, and definition plus example within the band's `B`
+(`../vocab-core/SKILL.md` §7). Do not shorten a definition by hand to make it fit, and never touch the
+type. Quote the linter's line, then take the next route in cost order: **a different word** — usually
+the only one available — **another gloss of the same sense** (92 of 73,204 senses carry two), or **the
+human's own edit**, taken verbatim and shown again for the sign-off.
+
+**The human-edit licence reading.** A human's rewritten definition is carried verbatim and keeps
+`definition_license: CC-BY-SA-4.0`. The field records the *source* of the definition text, and an edit
+of a Wiktionary-derived gloss is an edit of that text under the same licence — the seal then covers the
+new string. An **agent-authored** definition is a different matter: this chain has no category that
+produces definition text at all, which is why it is refused. The gap — no `definition_license` value
+says "human-authored" — is carried as debt, not papered over by the edit path.
 
 **`provenance.modified` and `provenance.modifications` are not this skill's**, and they stay pinned to
 `false` / `""` on every card fetch wrote, edited or not: the nine-row mapping pins them. Say so when a
@@ -437,5 +464,6 @@ fit report, no PDF, no lint run.
   card that already has text (§4).
 - **Never reads stdout's status word as the seal's result** (§7).
 - **Never describes the seal as validating the schema; it does not** (§8).
-- **Never asks for a definition or example length.** That budget is unassigned
-  (`../vocab-core/SKILL.md` §7), and a limit asked for here would be a rule no script enforces.
+- **Never asks for a definition or example length.** The budget is `lint.py`'s and it is already
+  assigned (`../vocab-core/SKILL.md` §7): quote the linter's number and the card's failing line, and
+  never invite a human to set a limit the scripts do not read.

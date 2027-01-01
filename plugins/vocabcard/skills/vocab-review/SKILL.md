@@ -190,7 +190,23 @@ and do not present the warning as if the deck had also been asked about.
 | **provenance** | `cards[0].provenance.definition_source: empty (provenance_incomplete)` | **`vocab-fetch`** |
 | **licence** | `cards[0].provenance.definition_license: expected CC-BY-SA-4.0 (SPDX form), found CC BY-SA 4.0` | **`vocab-draft`** (§5.7's licence row; see the note below) |
 | **duplicate `n`** | `cards[1].n: duplicate 1 (n_unique)` | **`vocab-draft`** (§5.7's `n` row) |
+| **text budget — sentences** | `cards[0].definition: 3 sentences, over the 2-sentence maximum (definition_sentences)` | **`vocab-draft`**: card text — a different word, another gloss of the sense, or the human's edit |
+| **text budget — floor** | `cards[0].definition: empty: no character other than whitespace (definition_floor)` | **`vocab-draft`** |
+| **text budget — the owner's minimum** | `cards[0].definition: 2 words, under the 4-word minimum (definition_min_words)` | **`vocab-draft`**: the minimum is a constant, not a suggestion, and it is never met by shortening type |
+| **text budget — example floor** | `cards[0].example_sentence: 3 words, under the 4-word minimum (example_floor)` | **`vocab-draft`** |
+| **text budget — the shared maximum** | `cards[0]: 370 characters, over the 369-character budget for 2x2/extra-large (shared_budget)` | **`vocab-draft`**: quote the number and the layout; the pair is over its band's `B` |
+| **an unmeasured layout** | `print: no text budget measured for 2x3/standard; the measured pairs are 2x2/extra-large, 2x3/large, 2x4/standard, 2x5/compact-medium, 2x6/compact (budget_unmeasured)` | **`vocab-restyle`**: `grid` and `type_scale` are the print block's, and a pair the table never measured is not renderable in this version |
 | **a document that will not load** | `(document): found duplicate key "word" with value "forest" (original value: "forest")` | **`vocab-draft`**: the loader refused it, so no skill can read it; the repair is the human's, in the round where the deck is in front of them, and the deck is validated again afterwards |
+
+`budget_page_unmeasured` is the one rule line that is a **warning**: a deck on a page other than the
+measured Letter keeps its number, so it routes nowhere and is presented as the G4 decision (§6).
+
+**A rule line at G4 on a sealed deck is a defect, not a warning to live with.** The rule gates before
+the seal (`../vocab-draft/SKILL.md` §1, `../vocab-core/SKILL.md` §7), so a sealed deck that fails it
+means the text changed after the sign-off, or the rule moved under an older seal. Either way the
+remedy is a new G3 on the changed text — show the card, take the sign-off — then `validate.py` exit 0,
+then `approval_hash.py --write --re-approve`, which re-stamps only the cards whose text changed. Never
+re-seal unshown text to make G4 quiet.
 
 The licence row is the one place where routing by field class and §5.7's lint row disagree:
 `definition_license` is a `provenance.*` path, which §4 calls fetch's, but §5.7 gives licence its own
