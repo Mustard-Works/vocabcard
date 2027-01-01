@@ -93,6 +93,8 @@ full list: `hyper_lore.py list --status REJECTED`
 - [STORY-0008](STORIES/STORY-0008-slice-opr-0-3-0-3-applied-the-second-pass-s-findings-and-lef.md) Slice OPR.0.3.0.3 applied the second pass's findings and left the content gate to the owner
 - [STORY-0009](STORIES/STORY-0009-slice-opr-0-3-0-3-implemented-the-owner-s-content-floor-for.md) Slice OPR.0.3.0.3 implemented the owner's content floor for the school bands
 - [STORY-0010](STORIES/STORY-0010-slice-opr-0-3-0-3-s-three-prose-counts-were-replaced-by-thei.md) Slice OPR.0.3.0.3's three prose counts were replaced by their measured values
+- [STORY-0011](STORIES/STORY-0011-slice-opr-0-4-0-3-measures-matched-definition-example-pairs.md) Slice OPR.0.4.0.3 measures matched definition/example pairs, so a shared budget is derivable
+- [STORY-0012](STORIES/STORY-0012-slice-opr-0-4-0-4-states-the-grid-in-numbers-after-the-first.md) Slice OPR.0.4.0.4 states the grid in numbers, after the first fix swapped one inversion for another
 
 ## Where things live
 

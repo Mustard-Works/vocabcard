@@ -1,9 +1,9 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
-v0.1.0 and v0.2.0 are dated in CHANGELOG.md (`## [0.1.0] - 2026-12-31`, `## [0.2.0] -
-2026-12-31`) and both are tagged. v0.3.0 is built and every slice is audited PASS, but its
-CHANGELOG section is deliberately undated and no tag exists yet, so the check reports the v0.3.0
-Built entry as not a released version until the release commit dates the section.
+v0.1.0, v0.2.0 and v0.3.0 are dated in CHANGELOG.md and tagged. v0.4.0 is built and every slice
+is audited PASS, but its CHANGELOG section is deliberately undated and no tag exists yet — the
+tag waits on the owner's open text-budget question, not on paperwork — so the check reports the
+v0.4.0 Built entry as not a released version until the release commit dates the section.
 -->
 
 <div align="center">
@@ -24,11 +24,12 @@ Built entry as not a released version until the release commit dates the section
 <!-- one bullet per released version, oldest first -->
 - A repository that loads as a Claude Code plugin, with the REUSE licensing layer and a validated deck format (v0.1.0);
 - A local lexical index built once from a kaikki.org Wiktextract dump, and a read-only lookup that returns each sense with its definition and example provenance (v0.2.0);
-- A deterministic sense ranker that proposes one sense per word and records its margin and any tie, a deck linter, and a ten-field approval seal (v0.3.0).
+- A deterministic sense ranker that proposes one sense per word and records its margin and any tie, a deck linter, and a ten-field approval seal (v0.3.0);
+- A duplex renderer that turns a sealed deck into a printable two-page-per-sheet PDF, with a fit report that refuses a card that would be clipped before any ink (v0.4.0).
 <!-- /hacf:pitch -->
 
 <p align="center">
-    <a href="https://github.com/Mustard-Works/vocabcard/commits/main"><img src="https://img.shields.io/badge/built-v0.3.0-blue" alt="Built"/></a>
+    <a href="https://github.com/Mustard-Works/vocabcard/commits/main"><img src="https://img.shields.io/badge/built-v0.4.0-blue" alt="Built"/></a>
     <a href="https://github.com/Mustard-Works/vocabcard/stargazers"><img src="https://img.shields.io/github/stars/Mustard-Works/vocabcard?style=social" alt="GitHub stars"/></a>
     <a href="https://github.com/Mustard-Works/vocabcard/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Mustard-Works/vocabcard" alt="License"/></a>
 </p>
@@ -65,8 +66,12 @@ engine rather than a judge — it applies no reading-level signal, and on most w
 of the candidates decided. A linter then asks the questions the schema cannot, and an approval seal binds
 the exact wording a reviewer signed off to the credits a printed card will carry.
 
-Printing is still ahead: the renderer that turns a deck into a duplex PDF — word-only fronts, backs mirrored
-on the long edge, dashed scissor lines and a fit report per page — is v0.4.0.
+Printing is no longer ahead. The renderer turns a sealed deck into a duplex sheet: word-only fronts,
+backs mirrored cell for cell so a long-edge flip puts each definition behind its own word, dashed
+scissor lines, and a colophon carrying the credits the sheet owes. It measures every card before it
+prints and refuses a run whose card would be clipped at the cut line — the fit gate, not a guess. A
+measured paired capacity table sits beside it as evidence; the text-budget rule it would feed is not
+built, because its shape is the owner's still-open decision.
 
 ## ✨ Features
 
@@ -92,6 +97,14 @@ on the long edge, dashed scissor lines and a fit report per page — is v0.4.0.
 - **`approval_hash.py`**: a canonical SHA-256 over the ten card fields that decide what a printed card says and credits — the definition with its dump date, URL and licence, the example sentence with its source, id and licence, the part of speech and the word. It prints one line per card, stamps unapproved cards atomically with `--write`, and requires `--re-approve` to re-stamp a mismatch. Normalisation is Unicode NFC and nothing else, so any edit that survives NFC breaks the seal and an NFC-equivalent respelling does not.
 - **`lint.py`**: runs after `validate.py` and asks what the schema cannot — that every provenance string is filled, that each licence and each example id matches its source, that every approved card still hashes to its approval, that `n` is unique, and that each week's card count fills its sheets. Exit 1 means not publishable, exit 3 under `--strict` means publishable but untidy, and a clean deck prints nothing.
 - **Attribution for what was not adopted**: `DATA_ATTRIBUTION.md` records that two candidate norm tables were dropped because their licence could not be established, and that one age-of-acquisition table is the only remaining opt-in signal — unbuilt, and not read by this version.
+
+### Duplex PDF Renderer & Fit Reporting (v0.4.0)
+- **`render_duplex.py`**: loads one approved `deck.yaml` and writes `<deck>.pdf` — two pages per sheet, the fronts in row-major order and the backs mirrored cell for cell, so printing double-sided and flipping on the long edge puts each definition behind its own word — a self-contained `<deck>.html`, and `fit_report.json`. The deck decides the page size, the grid, the type scale and the theme; there is no geometry override flag. The fronts carry the word alone in Atkinson Hyperlegible, the backs the definition and example in Source Serif 4, and dashed cut lines separate the cells. The sheet is type, rules and whitespace — no image, logo or decorative asset.
+- **The fit gate, proved by making it fail**: every card is measured against its cell, `fit_report.json` records `overflow_px` per card, and `pass` is true only when every card is 0. A failing run still writes the PDF, the HTML and the report, then exits 1. An over-long card is top-aligned so the loss falls on its tail, clipped at the cut line in the PDF, and named in the report; the sheet is never silently shrunk or rewritten. Measured both ways: the mockup's over-long card — a 513-character / 95-word definition in a 4.25 x 5.28in cell — reports 201px of overflow, and an eight-card deck with exactly one over-long card exits 1 with a single non-zero entry naming card 6 at 455px.
+- **What it refuses, one stderr line each**: a deck with no cards, a grid that is not `2xN`, a `cards_per_page` above the grid's capacity, an empty example, and a card with no `approval_hash`. A `theme: dark` print run exits 2 naming `color` and `mono` and writes only the HTML, because dark is a screen theme; `--preview` still renders a dark card at page geometry. A missing browser, or any of the four faces not loading, fails the run and names the face and its `src` rather than falling back to a system face.
+- **A colophon that wraps rather than ellipsizes**: the band prints the deck title, the week, the full CC BY-SA 4.0 URL and exactly the credits the deck's own provenance calls for — a deck with no OEWN example credits no OEWN. Its clearance is measured to the **lowest painted ink**, not to an element box, and gated at a stated 0.20in floor: the worst case reads 0.2422in on Letter and 0.2526in on A4, while a three-line credit set reads 0.1615in with the band still fitting — so the sheet can fail on clearance alone. Both the reading and the floor are in the report.
+- **Measured capacity, and the rule it declines to choose**: `data/capacity.json` records the six band/layout rows as a **paired** curve — the longest example that fits beside each definition length, the two fields rendered together at the band's sizes — with `k-2` in full and the other five sampled and monotone. On `k-2` the isolated maxima are 398 definition and 728 example characters, **1,126** summed, but the pair carries at most **643** example characters and **677** characters in total: summing the two maxima overstates the paired maximum by 75%. The file labels the isolated maxima *not a budget*. The split rule that would sit beside the curve is **not built** — its shape is the owner's open decision — so the schema, the linter and the renderer carry no floor, no budget and no per-field cap. The renderer enforces the fit gate; it does not enforce a text budget.
+- **The grid stated in numbers**: both `deck.schema.json` grid descriptions read "a `2xN` value means 2 columns by N rows" and name the capacity `N x 2`, and one test in each suite pins the direction. The renderer was measured on all ten layouts to build 2 columns by N rows, row-major, before that wording was accepted.
 
 ## ⚡ Get Started
 
@@ -182,10 +195,22 @@ alone; `--re-approve` is needed to re-stamp one whose text changed. `lint.py` th
 not publishable, 3 for one that is publishable but untidy under `--strict`, and prints nothing for a clean
 one. `--allow-draft` lints a deck before sign-off.
 
+### 9. Render the sheet
+
+```sh
+uv run python plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py deck.yaml --out build/
+```
+
+It writes `build/deck.pdf`, `build/deck.html` and `build/fit_report.json`, and exits 0 only when every
+card fits its cell and the colophon clears its clearance floor; a failing run still writes all three so
+the sheet can be looked at. Print double-sided, flip on the long edge, at 100% scale, and cut along the
+dashed lines. `--preview <n>` renders one card as a PNG at its print cell, and `--chromium <path>` names
+the browser — the renderer never downloads one.
+
 ## 📚 Core Architecture
 
-A deck is a YAML file validated against `deck.schema.json`. Two layers sit beside that contract: the
-lexical index and the lookup that reads it.
+A deck is a YAML file validated against `deck.schema.json`. Three layers sit beside that contract: the
+lexical index and the lookup that reads it, and the renderer that prints it.
 
 The index is one SQLite file (`PRAGMA user_version = 1`) with a `sources` row per input, a `words` set for
 sentence association, one `senses` row per gloss-bearing sense, and an `examples` table built from the
@@ -196,14 +221,26 @@ and the resolved build parameters, so a mislabelled archive is auditable after t
 ranking. `disambiguate.py` reads that document and proposes one sense, recording its score, margin, tie flag
 and every exclusion; it applies no grade signal and the document says so. `approval_hash.py` seals the ten
 card fields a printed card is built from, and `lint.py` checks the seal, the provenance, the licences and
-each week's page arithmetic. Rendering and the plugin skills chain are later versions.
+each week's page arithmetic.
+
+`render_duplex.py` then turns a sealed deck into a sheet. It fills one fixed-height cell per card from the
+deck's grid, page size, type scale and theme, measures every card and the colophon's painted ink in a
+headless browser, and gates the run on both: a card that overflows its cell, or a colophon whose lowest ink
+sits under the 0.20in clearance floor, fails the run after the PDF and the report are written. The report
+records the overflow per card and the clearance beside the floor, so a reader can compare the sheet with
+their own printer. The browser is the only process the renderer starts and it is never downloaded; the four
+bundled faces are the only ones the sheet uses, and a face that fails to load fails the run. The plugin
+skills chain is a later version.
 
 Grade bands set the grid and the weekly word count: k-2 2x2 and 4 words, 3-5 2x3 and 6, 6-8 and 9-12 2x4
-and 8, college 2x5 and 10, gre 2x6 and 12. US Letter is the default paper size; A4 is available.
+and 8, college 2x5 and 10, gre 2x6 and 12. A grid is stated in numbers — a `2xN` value means 2 columns by
+N rows — and US Letter is the default paper size; A4 is available.
 
 ## 📂 Directory Structure
 
-- `plugins/vocabcard/` - the plugin: its manifest, `skills/vocab-core/` (the deck schema, the six scripts, the content list under `data/`, and the bundled fonts) and its licence annotations.
+- `plugins/vocabcard/` - the plugin: its manifest, `skills/vocab-core/` (the deck schema, the scripts — index
+  builder, lookup, ranker, sealer, linter, validator and duplex renderer — the sheet templates, the content
+  list and the measured capacity under `data/`, and the bundled fonts) and its licence annotations.
 - `missions/` - the mission and slice records for the versions in the roadmap.
 - `spec/` - the compiled specification the missions are built from.
 - `lore/` and `lore_hypergraph.yml` - the project's decision and fact records.
@@ -220,9 +257,14 @@ Run the gates through the locked environment:
 ```sh
 uv run pytest tests/test_schema.py tests/test_fetch_word.py
 uv run pytest tests/test_disambiguate.py tests/test_approval_hash.py tests/test_lint.py
+uv run pytest tests/test_render_duplex.py
 uv run ruff check .
 uv run ruff format --check .
 ```
+
+The renderer suite needs a locally cached Chromium and bundled fonts; where the browser is missing it fails
+rather than skips, and `--chromium <path>` names one elsewhere. Its measured numbers are pinned to the browser
+build and font digests the fit report records, so a different engine measures different values.
 
 The real-data case is skipped unless an index is configured. To run it against a real build, and to make a
 missing index a failure instead of a skip:
@@ -239,15 +281,16 @@ The plan is kept in [docs/ROADMAP.md](docs/ROADMAP.md).
 - v0.1.0: Repo Scaffold, REUSE Licensing & Deck Schema
 - v0.2.0: Kaikki.org Indexer & Fallback Ingestion
 - v0.3.0: Grade-Level Disambiguation, Linter & Approval Hash
+- v0.4.0: Duplex PDF Renderer & Fit Reporting
 
 ### Planned
-- v0.4.0: Duplex PDF Renderer & Fit Reporting
 - v0.5.0: Claude Code Plugin Skills Chain
 - v0.6.0: Starter Grade-Band Example Decks
 - v1.0.0: Production Release & CI Integration
 
-v0.2.0 was released on 2026-12-31 and is tagged `v0.2.0`. v0.3.0's work is built and audited, but its
-CHANGELOG section is not yet dated and no tag exists; the release commit dates it.
+v0.3.0 was released on 2026-12-31 and is tagged. v0.4.0's work is built and audited, but its CHANGELOG
+section is not yet dated and no tag exists: the tag waits on the owner's open text-budget question, not
+on paperwork. The release commit dates the section.
 
 ## 📚 References
 

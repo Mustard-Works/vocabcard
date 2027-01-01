@@ -6,6 +6,63 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0]
+
+The duplex renderer: one approved deck becomes a print-ready sheet, a self-contained HTML and a fit
+report that decides whether the run is printable. Every slice is audited PASS; the lead dates this
+section and tags the version. **One half of one slice is deliberately unbuilt** — the text-budget
+rule is gated on the owner's open purpose question and does not exist in the product. The renderer
+enforces the **fit gate**, not a text budget.
+
+### Added
+
+- **Duplex sheet**: `render_duplex.py` loads one approved `deck.yaml`, lays the cards out on the
+  deck's own page size, grid, type scale and theme, and writes `<deck>.pdf` (two pages per sheet,
+  fronts row-major), a self-contained `<deck>.html` and `fit_report.json`. Fronts carry the word
+  alone in Atkinson Hyperlegible; backs carry the definition and example in Source Serif 4, mirrored
+  cell for cell so a long-edge flip puts each definition behind its own word; dashed cut lines
+  separate the cells. There is no geometry override flag.
+- **Sheet templates**: `templates/card_sheet.html` and `templates/styles.css` hold the geometry, the
+  two typefaces, the cut lines, the colophon and the colour and mono print themes. The sheet has no
+  image, logo or decorative asset: it is type, rules and whitespace.
+- **Fit gate**: every card is measured against its cell; `fit_report.json` records `overflow_px` per
+  card and `pass` is true only when every card is 0. A failing run still writes the PDF, the HTML and
+  the report, then exits 1. An over-long card is top-aligned so the loss falls on its tail, clipped
+  at the cut line in the PDF, and named in the report; the sheet is never silently shrunk or
+  rewritten. The gate was proved by making it fail: the mockup's over-long card measures 201px of
+  overflow, and an eight-card deck with one over-long card exits 1 with a single non-zero entry
+  naming card 6 at 455px.
+- **Refusals, one stderr line each**: a deck with no cards, a grid that is not `2xN`, a
+  `cards_per_page` above the grid's capacity, an empty example, and a card with no `approval_hash`.
+  A `theme: dark` print run exits 2 naming `color` and `mono` and writes only the HTML; `--preview`
+  renders a dark card at page geometry. A missing browser, or any of the four faces not loading,
+  fails the run and names the face and its `src` rather than falling back to a system face.
+- **Colophon that wraps rather than ellipsizes**: the band prints the deck title, the week, the full
+  CC BY-SA 4.0 URL and exactly the credits the deck's own provenance calls for — a deck with no OEWN
+  example credits no OEWN. Its clearance is measured to the lowest painted ink, not to a box, and
+  gated at a stated 0.20in floor: the worst case reads 0.2422in on Letter and 0.2526in on A4, while a
+  three-line credit set reads 0.1615in and fails on clearance alone with the band still fitting.
+  Both readings are in the report beside the floor the code reads.
+- **Measured capacity**: `data/capacity.json` records the six band/layout rows as a **paired** curve
+  — the longest example that fits beside each definition length, the two fields rendered together —
+  with `k-2` in full and the other five sampled. On `k-2` the isolated maxima are 398 definition and
+  728 example characters, **1,126** summed, but the pair carries at most **643** example characters
+  and **677** characters in total: summing the two maxima overstates the paired maximum by 75%. The
+  file labels the isolated maxima *not a budget*. The split rule that would sit beside this curve is
+  **not built**: its shape waits on the owner's open decision, so the schema, the linter and the
+  renderer carry no floor, no budget and no per-field cap.
+- **Tests**: `tests/test_render_duplex.py` proves the parity rule over all five grids, the page
+  counts and sizes, the fit gate and its failing direction, the dark refusal, the colophon's credit
+  derivation and print fit, the four-face font gate, the self-contained HTML and the paired capacity
+  file. At the closing audit the full suite passed 214 tests with 1 skipped.
+
+### Changed
+
+- **Grid prose in numbers**: both `deck.schema.json` grid description strings now read "a `2xN`
+  value means 2 columns by N rows", naming the capacity `N x 2`. One test in each suite pins the
+  direction, so editing the prose alone or the parser alone fails. No field, enum value, `required`
+  entry, invariant or compatibility policy moved.
+
 ## [0.3.0] - 2026-12-31
 
 The sense ranker, the deck linter and the approval seal, with the data attribution for the norm

@@ -1,7 +1,7 @@
 schema: hacf.lore/v1
 id_counters:
   ADR: 50
-  STORY: 10
+  STORY: 12
   CANON: 0
 nodes:
 - id: ADR-0001
@@ -2366,3 +2366,77 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.3.0.3
+- id: STORY-0011
+  type: story
+  title: Slice OPR.0.4.0.3 measures matched definition/example pairs, so a shared
+    budget is derivable
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0011-slice-opr-0-4-0-3-measures-matched-definition-example-pairs.md
+  content_sha256: bccb8d9d18cbdbbca5f1752c00578d9bf4b36786180cb47c9c588fb4e8b12dee
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:31:46+00:00'
+    source: OPR.0.4.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:31:46+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0.3
+- id: STORY-0012
+  type: story
+  title: Slice OPR.0.4.0.4 states the grid in numbers, after the first fix swapped
+    one inversion for another
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0012-slice-opr-0-4-0-4-states-the-grid-in-numbers-after-the-first.md
+  content_sha256: 205ba8aa1bb832cd08ff8d9d175373e75e7bc3f676b289c72685e71b05191e63
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:31:47+00:00'
+    source: OPR.0.4.0.4
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:31:47+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.4.0.4

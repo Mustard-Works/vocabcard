@@ -34,7 +34,43 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2027-01-01 [field-note] (agent:hyper-resolve, slice OPR.0.4.0.6) Grid direction is settled in numbers, not letters: slice 04 followed R-07's "C columns × R rows" token faithfully and still read 2x6 as 6 columns by 2 rows, so slice 06 requires both deck.schema.json strings to read "a 2xN value means 2 columns by N rows" (capacity N x 2) and pins that order in the schema suite and against parse_grid. Slice 04 stays audited and untouched; R-19 supersedes its prescription. anchors: none
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.4.0.6) The two direction pins are deliberately literal: the schema pin asserts the verbatim clause "a 2xN value means 2 columns by N rows" in both strings and "N x 2", and the renderer pin derives the expected order from parse_grid ((2, N)) and asserts the prose carries it, so editing the prose alone or the parser alone fails one suite. The literal clause also means a future grid family whose first number is not 2 fails by design - the enum is 2xN only. After the sweep, the sole remaining rows-first line in the repo is slice 04 mission slice row OPR.0.4.0.4, generated from its audited frontmatter and left verbatim under R-19. anchors: none
 
+## At close: what is built, what is held
+
+**The text-budget rule is not built.** Slice `03`'s rule half (items 3–5) is gated on the owner's
+open decision `qitem-20261231235447-9dd3070328573fd5` — shared budget with floors (recommended),
+fixed split, or separate caps. No floor, shared budget or per-field maximum exists in the product,
+and the gated rule case was not written. The renderer enforces the **fit gate** only: a card that
+overflows its cell fails the run. Anything that describes v0.4.0 as enforcing a text budget is wrong.
+
+**The owner's question is a purpose question, not a constant.** The choice decides whether the rule
+exists to prevent clipping or to impose a house style. The measured numbers put the two purposes far
+apart: the candidate shape (floors 3/4 words, a 240-character shared budget) refuses **962 of 73,204
+senses (1.31%)** at every band, while only **34–41 senses (0.05–0.06%, roughly 37)** cannot fit at
+all. At `k-2` the rule costs 28× what cannot fit. That gap is the question the owner is answering.
+
+**The candidate's flat 962 is by construction, not measurement.** None of its three tests reads the
+band — the definition floor counts definition words, the example floor counts example words, the
+shared budget compares `definition_chars + example_chars` — so its per-band refusal count is the same
+number repeated six times. It is reported as one number, never as six findings, and it is not a
+capacity figure.
+
+**The definition length is OPEN; the example's 4–18-token window is SETTLED.** The window comes from
+v0.3.0 §5.3 and test case 11. The definition has no chosen length; the measured distributions
+(median 10 words, p95 19 words / 104 characters over 73,204 senses) are evidence, not a decision. A
+fixed per-field cap is a different shape, withheld: the schema and the linter carry no cap.
+
+**Two record corrections this version owes.**
+
+- The grid prose was corrected only on the **second** attempt. `98c34bd` swapped one inversion for
+  another — it kept the letter token "RxC", which binds R to the first number, so `2x6` still read
+  rows-first while `print.grid` read columns-first — and the audit (`01c0966`) caught it. The R-19
+  replan (`b986672`) stated the rule in numbers, "a `2xN` value means 2 columns by N rows", and the
+  fix (`7c392e0`) passed audit at `5071d06`.
+- The `friend` card figure is **513 characters / 95 words**. The mockup's overlong definition is 95
+  words at 20pt in a 4.25 x 5.28in cell; the 95-word reading is part of the figure wherever it
+  appears, not a detail behind the character count.
+
 ## Lore capture
 
-- replans: <filled by the lead at mission close>
-- stories: <STORY ids proposed by the scribe, or none>
+- replans: 2
+- stories: STORY-0011, STORY-0012
