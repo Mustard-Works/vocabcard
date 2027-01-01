@@ -30,7 +30,7 @@ be. The handoff also promises six starter decks (196 words) from a word list tha
 exist** in the repository or on this host. v0.6.0 supplies both, and it must supply them in the
 right order: the rule first, so no deck is approved under a rule that did not exist.
 
-**Solution.** Three tests in `lint.py`, run before a card is signed off:
+**Solution.** Four tests in `lint.py`, run before a card is signed off:
 
 1. the definition carries at most **two sentences**;
 2. a **floor under each field** — the definition is non-empty after `strip()`, the example carries
@@ -47,13 +47,24 @@ decision for every one of them** — §5.9. Two of those decisions change what t
 - **the rule gates before the seal** (R-02), so the owner approves compliant text once;
 - **an unmeasured layout is refused, not warned** (R-06), so the rule cannot silently not apply.
 
-**One question is open and it is the owner's** (R-01): the shape A they approved was described by a
-guarantee that shape A does not deliver — *"it can never produce a three-word definition beside a
-two-hundred-character example"*. Shape A admits that pair in every band. The question offers the
-bound that would deliver it — a **minimum on the definition**, mirroring the example's four-word
-floor, measured in §5.2 — against dropping the promise. It is posted through `orch-lead`; until it
-is answered the constants are **proposed**, and slice 1 records the answer before it writes a number
-into `lint.py`.
+**Both owner questions are answered, and both answers are decisions of this mission** (2027-01-01):
+
+- **R-01 — the promise.** The shape A TJ approved was described by a guarantee shape A does not
+  deliver — *"it can never produce a three-word definition beside a two-hundred-character
+  example"*. Asked whether to add the bound that would deliver it, or withdraw the promise, TJ
+  chose **A** (`qitem-20270101033638-0f54922a84088905`, answer `definition-floor: "a"`): a
+  **four-word minimum on the definition**, mirroring the example's existing four-word floor,
+  alongside the shared per-band maximum. The promise therefore holds by construction. Measured cost
+  in §5.2: 483 of the 18,792 buildable senses refused by the minimum alone, the whole rule at
+  4.63–4.99% of that base.
+- **The seed words.** Asked who authors the 196 starter words — the file the handoff cites does not
+  exist — TJ chose **A** (`qitem-20270101033702-683a998223e7d293`, answer `seed-lists: "a"`): this
+  version authors them, as project-authored selections per band, no third-party list text copied,
+  `CC-BY-SA-4.0` with a REUSE annotation, locked only once all 196 resolve through the fetch chain
+  and pass the rule (§5.7).
+
+The six maxima are not a third question: they are the measured minima of each band's capacity curve
+and apply either way.
 
 **Deliberate absence.** No schema change (deck schema stays `0.1.0`), no new text category, no
 agent-authored definition, no truncation, no type scaling, no A4 measurement, and no edit to the
@@ -63,20 +74,22 @@ closed missions `release-0.4.0` / `release-0.5.0`.
 
 **Settled by measurement (this pass, read-only over `.cache/index.sqlite`, 73,204 senses):** the six
 exact minima; the refusal cost of the rule on three named denominators; the cost of the
-**definition minimum** the open question offers, at two, three, four and five words; the fact that
+**definition minimum the owner chose**, at two, three, four and five words; the fact that
 the example floor's own count is `len(text.split())`, not `disambiguate.tokenize` (R-04), which
 moves the example-floor refusals from 252 to 260 of 18,792.
+
+**Settled by the owner, 2027-01-01:** the four-word minimum on the definition (`definition-floor:
+"a"`) and this version authoring the 196 words (`seed-lists: "a"`).
 
 **Settled by this resolution:** the per-deck order (R-02), the severity of an unmeasured layout
 (R-06), the counting units (R-04), the fixture pair (R-05), the evidence run (R-07), the
 denominators (R-08), the guarantee's wording (R-09), the human-edit licence reading (R-10), the
 report contract (R-11), and the inventory (R-03). Each is in §5.9 with its reason.
 
-**Still open, and it blocks the constants, not the compile:** the owner's answers to the two
-questions on the live row — the R-01 shape question (a four-word definition minimum, or withdraw the
-promise) and who authors the 196 words. The six maxima are not a third question: they are the
-measured minima and apply either way. Slice 1's first task is to record both answers; a slice that
-writes a constant before they land is out of contract.
+**Nothing is open.** Both owner answers are recorded above with their queue rows, and every other
+finding has a decision in §5.9. The mission is unblocked: slice 1 builds the rule with the four-word
+minimum fixed, and slice 2 authors the word list. A slice that writes `368`, `280`, `308`, a
+three-word floor or any other number of its own choosing is out of contract.
 
 **Named limits, not gaps to be fixed here:** the guarantee holds for text whose wrapping behaves
 like the measured filler (the fit gate is the only absolute gate); the sentence counter misses a
@@ -90,7 +103,7 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 
 | Path | Change |
 |---|---|
-| `plugins/vocabcard/skills/vocab-core/scripts/lint.py` | The three tests (and the fourth, only if the owner chooses it), the per-band table keyed by `(print.grid, print.type_scale)`, the documented counting rules |
+| `plugins/vocabcard/skills/vocab-core/scripts/lint.py` | The four tests — sentences, the two floors, the shared budget — the per-band table keyed by `(print.grid, print.type_scale)`, and the documented counting rules |
 | `plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py` | The `split` block applies the one rule function; `split_violations` is populated; the pass-gate term can fail |
 | `plugins/vocabcard/skills/vocab-core/data/capacity.json` | Five curves densified to every integer definition length; each row carries its exact minimum paired total as evidence |
 | `tests/test_lint.py`, `tests/test_render_duplex.py` | The rule's cases, the counting limits, the tokenizer-parity table, the unmeasured refusal, the fixture-pair move, object-identity of the rule |
@@ -105,8 +118,9 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 ### Out of scope
 
 - Any schema change, any new text category, any agent-authored definition.
-- Truncation, type scaling, dropping an example, a fixed split or separate per-field **maximums**
-  unless the owner's R-01 answer adds a definition **minimum**.
+- Truncation, type scaling, dropping an example, a fixed split and any separate per-field
+  **maximum**. The definition carries a **minimum**, not a maximum: a maximum cannot forbid a short
+  definition beside a long example, which is the pair this version exists to make impossible.
 - A4 capacity rows (the number applies; the guarantee is Letter-only; the fit gate governs).
 - v1.0.0 items (CI, README, CHANGELOG, tag, physical print verification).
 - Any edit to `missions/release-0.4.0/` or `missions/release-0.5.0/`.
@@ -120,14 +134,15 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
   example; the table reproduces from a named command with a named constant set.
 - **US2 — an over-long card is refused before print, on every layout.** As a deck author, I want an
   over-long card refused before anything is printed. Acceptance: `lint.py` exits 1 naming the card,
-  the field and the rule (`definition_sentences`, `definition_floor`, `example_floor`,
-  `shared_budget`, `budget_unmeasured`); a deck on a layout with no measured number fails
-  `budget_unmeasured` rather than passing ungated; a sealed deck that fails cannot be printed.
-- **US3 — short definitions pass, collapsed fields do not.** As a teacher, I want a concise
-  definition allowed and a collapsed field refused. Acceptance: "A language." passes the definition
-  floor; an empty or whitespace-only definition fails `definition_floor`; an example under four
-  words fails `example_floor`; no definition minimum applies unless the owner chose one, so a
-  definition may spend up to `B − (four words)` characters.
+  the field and the rule (`definition_sentences`, `definition_floor`, `definition_min_words`,
+  `example_floor`, `shared_budget`, `budget_unmeasured`); a deck on a layout with no measured number
+  fails `budget_unmeasured` rather than passing ungated; a sealed deck that fails cannot be printed.
+- **US3 — collapsed fields are refused, and so is a definition too short to mean anything.** As a
+  teacher, I want a field that carries text and a definition with substance. Acceptance: a
+  definition under four words fails `definition_min_words` — so `"A language."` is **refused**, which
+  is the cost the owner accepted when choosing the floor; a whitespace-only definition fails
+  `definition_floor`; an example under four words fails `example_floor`; a definition that is long
+  enough may spend the rest of the budget, up to `B − (a four-word example)` characters.
 - **US4 — a failure shortens text, never type.** As a user, I want a failure to change the text.
   Acceptance: the refusal routes to a shorter gloss of the same sense, a human edit, or a different
   word, and the proof quotes a run of each; no code path changes `type_scale`, truncates a string,
@@ -167,7 +182,7 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 | 2a | `definition_floor` | `definition.strip()` — at least one non-space character | ≥ 1 |
 | 2b | `example_floor` | `len(example.strip().split())` — **whitespace words**, the same count `disambiguate.py:494` uses for the 4–18 window (R-04) | ≥ 4 |
 | 3 | `shared_budget` | `len(definition) + len(example_sentence)` — Unicode code points, spaces included | ≤ B for the deck's `(grid, type_scale)` |
-| 4 (only if the owner chooses it) | `definition_min_words` | `len(definition.split())` — whitespace words, the same count as `example_floor` | ≥ the owner's minimum; **4** is the smallest that delivers the R-01 guarantee |
+| 2c | `definition_min_words` | `len(definition.strip().split())` — whitespace words, the same count as `example_floor` | ≥ **4** (the owner's choice, `definition-floor: "a"`); the smallest minimum that forbids a three-word definition |
 | — | `budget_unmeasured` | the deck's `(grid, type_scale)` is not one of the five measured pairs | **error, exit 1** (R-06) |
 | — | `budget_page_unmeasured` | `page_size` is not the measured Letter | warning (exit 3 under `--strict`) |
 
@@ -218,13 +233,14 @@ them (R-08). Read-only over `.cache/index.sqlite`, table `senses`
   the 127 (`jasmine`, *"A yellow color."*) has a three-word definition. The two bases give 2.57% and
   2.56%, and the same conclusion: this SPEC quotes the 18,792 one, and quotes it with this sentence.
 
-**The definition minimum the open question offers**, measured the same way (whitespace words — the
-same count `example_floor` uses): a **two**-word minimum refuses 161 (0.22% of 73,204; 159 valid; 87
-buildable); **three** words 414 (0.57%; 401 valid; 234 buildable); **four** words — the smallest
-minimum that forbids a three-word definition at all, and therefore the smallest that delivers the
-shape-A promise — **836 (1.14%; 817 valid; 483 of the 18,792 buildable, 2.57%)**; **five** words
-2,056 (2.81%; 1,341 valid; 777 buildable). With a four-word minimum on top of the shared budget the
-whole rule refuses **4.63–4.99%** of the buildable base (871–938 senses), against 2.12–2.49% today.
+**The definition minimum the owner chose — four words**, measured the same way (whitespace words —
+the same count `example_floor` uses): a **two**-word minimum would refuse 161 (0.22% of 73,204; 159
+valid; 87 buildable); **three** words 414 (0.57%; 401 valid; 234 buildable); **four** words — the
+smallest minimum that forbids a three-word definition at all, and therefore the smallest that
+delivers the shape-A promise — **836 (1.14%; 817 valid; 483 of the 18,792 buildable, 2.57%)**;
+**five** words 2,056 (2.81%; 1,341 valid; 777 buildable). With the four-word minimum on top of the
+shared budget the whole rule refuses **4.63–4.99%** of the buildable base (871–938 senses), against
+2.12–2.49% without it.
 
 **Withdrawn, and recorded because it was briefly put to the owner.** The first pass of this document
 offered a 120-character **maximum** on the definition as the remedy. It cannot be one: a maximum
@@ -308,6 +324,11 @@ closed here.
 
 ### 5.7 The six starter decks and the word list that does not exist
 
+**The owner chose this version authors the words** (`qitem-20270101033702-683a998223e7d293`,
+`seed-lists: "a"`): project-authored selections per band, no third-party list text copied,
+`CC-BY-SA-4.0` with a REUSE annotation, locked only once all 196 resolve through the fetch chain and
+pass the rule.
+
 | deck | words | grid | `cards_per_page` | weeks | type scale |
 |---|---|---|---|---|---|
 | k-2 | 20 | 2x2 | 4 | 5 | extra-large |
@@ -341,7 +362,7 @@ finds all six:
 
 | File | Line | Change |
 |---|---|---|
-| `vocab-core/SKILL.md` | `:180–183` ("The definition length is open, and the text budget is unassigned") | Replaced by the rule: the three tests, the constants table's home, `budget_unmeasured` as an error, and the exit codes |
+| `vocab-core/SKILL.md` | `:180–183` ("The definition length is open, and the text budget is unassigned") | Replaced by the rule: the four tests, the constants table's home, `budget_unmeasured` as an error, and the exit codes |
 | `vocab-core/SKILL.md` | §2 (`capacity.json` field-by-field) | The new per-row evidence key (`exact_min_paired_total`) documented beside the curve |
 | `vocab-draft/SKILL.md` | `:19` ("Draft never lints, renders or restyles") | Amended to "never renders or restyles; it runs `lint.py --allow-draft` before each sign-off" |
 | `vocab-draft/SKILL.md` | `:108–112` ("do not shorten a definition that looks long: no length rule exists") | Replaced: the rule exists; shorten the text, never the type; the routes of §5.6 |
@@ -358,7 +379,7 @@ finds all six:
 
 | # | Sev | Finding (abridged) | Resolution |
 |---|---|---|---|
-| R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Owner question, through the lead.** One lettered ask: (A) add a four-word **minimum** on the definition — the mirror of the example's floor, and the smallest minimum that forbids a three-word definition, cost §5.2 — or (B) accept shape A and drop the promise in the product's own words. The 120-character **cap** first offered as the remedy is withdrawn: a maximum cannot forbid a short definition beside a long example. Slice 1 records the answer; no constant is written before it |
+| R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Answered: A** (`qitem-20270101033638-0f54922a84088905`, `definition-floor: "a"`). A **four-word minimum** on the definition — the mirror of the example's floor, and the smallest minimum that forbids a three-word definition — cost in §5.2. The 120-character **cap** first offered as the remedy is withdrawn and recorded: a maximum cannot forbid a short definition beside a long example |
 | R-02 | P0 | The rule fires after the seal (§5.9 of the draft), so it cannot gate what the owner approves | **Reordered** (§5.5): `lint --allow-draft` by `vocab-draft` before sign-off, seal after, `lint --strict` at G4 must be silent. Fixed in every deck slice and in both skill edits |
 | R-03 | P1 | The inventory misses three files and half of a fourth | **Complete inventory** in §5.8 (six skills, nine edits, plus the `capacity.json` key) |
 | R-04 | P1 | "Four tokens under `disambiguate.tokenize`" vs the window's `len(text.split())` | **Whitespace words** — the window's own count; the floor is not a new rule. Cost stated (260, not 252). Pinned by a parity test on a fixed table |
@@ -414,10 +435,9 @@ band with `fit_report.json` `pass: true`.
   path. A card that does not fit is refused.
 - **DO NOT** change `print.type_scale`, the theme, the grid or the page size in response to a rule
   failure. The type is not the lever; the text is.
-- **DO NOT** add a per-field character cap to `deck.schema.json`, or to the renderer and linter, for
-  the built shape. A definition **minimum** exists only if the owner's R-01 answer adds one, and
-  then it is a linter test with the owner's constant; a definition maximum is not the remedy for
-  R-01 and must not be built in its place.
+- **DO NOT** add a per-field character cap to `deck.schema.json`, or to the renderer and linter. The
+  definition carries a **four-word minimum**, the owner's choice; a definition maximum is not the
+  R-01 remedy and must not be built in its place.
 - **DO NOT** derive the constants from `capacity.json` at run time, or present the measured curve as
   the rule.
 - **DO NOT** present `budget_unmeasured` as a pass, or let a deck with no measured number print
@@ -452,7 +472,7 @@ band with `fit_report.json` `pass: true`.
 
 | Metric | Target |
 |---|---|
-| The rule ships with an owner-approved shape | The R-01 and seed-list answers are on their queue rows; `lint.py` carries the six approved maxima and, if chosen, the definition minimum |
+| The rule ships with the owner's shape | Both answers are on their queue rows (`definition-floor: "a"`, `seed-lists: "a"`); `lint.py` carries the six measured maxima and the four-word definition minimum |
 | The rule gates before print | A 3-sentence definition, a whitespace-only definition, a 3-word example, an over-`B` pair and an unmeasured layout each exit 1 from `lint.py` naming the rule |
 | The rule gates before the seal | The deck slices' order is `lint --allow-draft` → sign-off → `validate` → seal → `lint --strict` silent; `vocab-draft`'s constraint amended |
 | The renderer's split term can fail | A violating deck makes `fit_report.json` `pass: false`, with a test; `split.floors` is in the rule's units |
@@ -468,7 +488,7 @@ band with `fit_report.json` `pass: true`.
 <!-- BEGIN HACF GENERATED: slices -->
 | id | slice | intent |
 |---|---|---|
-| OPR.0.6.0.1 | slices/01-text-budget-rule | Put the text-budget rule in lint.py — the three tests, the per-band constants keyed by (grid, type_scale) and the counting rules — make the renderer's split term fail from the same function object, and record the densified capacity evidence and the evidence run. |
+| OPR.0.6.0.1 | slices/01-text-budget-rule | Put the text-budget rule in lint.py — the four tests, the per-band constants keyed by (grid, type_scale) and the counting rules — make the renderer's split term fail from the same function object, and record the densified capacity evidence and the evidence run. |
 | OPR.0.6.0.2 | slices/02-starter-deck-inputs | Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the six skill files that still tell a human no length rule exists — including the order that puts the rule before the seal. |
 | OPR.0.6.0.3 | slices/03-deck-k-2 | Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 cards a page over 5 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
 | OPR.0.6.0.4 | slices/04-deck-3-5 | Build the 3-5 starter deck: 24 words on a 2x3 grid at large, 6 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
