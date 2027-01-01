@@ -2,7 +2,7 @@
 id: OPR.0.6.0.5
 slice: 05-deck-6-8
 mission: release-0.6.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Build the 6-8 starter deck: 32 words on a 2x4 grid at standard, 8 cards
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/6-8/**"]

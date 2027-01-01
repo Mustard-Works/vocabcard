@@ -501,34 +501,36 @@ nodes:
     summary: patched description
 - id: starter_decks
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
   description: >-
-    The six starter example decks of v0.6.0 and the inputs they are built from. wordlists/
-    holds the project-authored 196-word selection in six bands (20/24/32/32/40/48)
-    with the licence reads that preceded it. examples/ holds two of the six today:
-    k-2/ with deck.yaml (twenty cards, one word each, on 2x2 at extra-large, four
-    cards a page over five weeks, every card carrying the source, dump date, URL and
-    licence for its definition and the source, id and licence for its example, each
-    sealed with its own approval hash) and k-2/README.md (the list the words came
-    from, the CC-BY-SA-4.0 annotation the whole directory inherits, the owner's 2027-01-01
-    batch sign-off, and the two examples replaced before the seal, water and hat);
-    and 3-5/ with deck.yaml (twenty-four cards on 2x3 at large, six a page over four
-    weeks, every card sealed, five cards reselected on the owner's "A" - shadow at
-    sense 8810 and travel at 7173, with Tatoeba CC0 examples for bucket and curious
-    - then ladder swapped for thunder at sense 1049 on the owner's "D", the 3-5 band's
-    position 12 moved with it, the single changed card re-approved with --write --re-approve
-    and the sheet re-rendered) and 3-5/README.md (the same licence, the two owner
-    decisions, the swap and why ladder's index carries no complete sentence). Slices
-    05-08 add the other four, 6-8, 9-12, college and gre. The examples/ glob is their
-    coverage, not a claim of files that exist. The list is a list of words, not of
-    cards: the gloss and example are chosen again at build time and are gated by lint.py's
-    text-budget rule at that band's measured layout, so the list gates the vocabulary
-    and the rule gates the text. No third-party list text is committed; the four references
-    the handoff names were read at their licence statements only and none is a source
-    of words.
+    The six starter example decks of v0.6.0 and their inputs. wordlists/ holds the
+    project-authored 196-word selection in six bands (20/24/32/32/40/48) and its licence
+    reads. examples/ holds three of the six today - k-2/, 3-5/ and 6-8/ - each pairing
+    deck.yaml with a README; every card carries full provenance for its definition
+    and example plus its own approval hash. k-2/ is twenty cards on 2x2 at extra-large,
+    four a page over five weeks; its README carries the source list, the inherited
+    CC-BY-SA-4.0 licence, the 2027-01-01 sign-off and the pre-seal water and hat replacements.
+    3-5/ is twenty-four cards on 2x3 at large, six a page over four weeks; five were
+    reselected on the owner's "A" (shadow at sense 8810 and travel at 7173, Tatoeba
+    CC0 examples for bucket and curious), then ladder for thunder at sense 1049 on
+    the owner's "D", the band's position 12 moving with it, that card re-approved,
+    the sheet re-rendered; its README carries both decisions and why ladder's index
+    holds no complete sentence. 6-8/ is thirty-two cards on 2x4 at standard, eight
+    a page over four weeks, sealed once: 32 stamped, 32 unique; five flagged cards
+    fixed by selection on the owner's "1. A" (orbit at sense 10544, whisper at 3401,
+    Tatoeba CC0 examples for compass 34690 and habitat 35729) and latitude left for
+    alloy at sense 30618 on the owner's "2. alloy", the band's position 30 moving
+    with it and the pool recorded both ways; its README carries both answers verbatim,
+    the five fixes with sense ids, the swap and Printing figures from the shipped
+    fit_report.json. Slices 06-08 add the other three: 9-12, college and gre. The
+    examples/ glob is coverage, not a claim of existing files. The list lists words,
+    not cards: gloss and example are chosen and gated by lint.py's text-budget rule
+    at build time, so the list gates the vocabulary, the rule the text. No third-party
+    list text is committed; the four references the handoff names were read at their
+    licence statements only, none a source of words.
   inputs: []
   outputs: []
   edges:
@@ -543,6 +545,6 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.5
   review:
-    reviewed_at: '2027-01-01T09:58:32+00:00'
-    reviewed_by: audit:OPR.0.6.0.4
+    reviewed_at: '2027-01-01T10:28:23+00:00'
+    reviewed_by: audit:OPR.0.6.0.5
     summary: patched description
