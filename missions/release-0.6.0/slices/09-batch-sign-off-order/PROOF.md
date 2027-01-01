@@ -21,6 +21,7 @@ and the text rule is still `lint.py`'s: the paragraph cites it one above rather 
 ## Artifacts
 
 - proof/09-qa.md - qa PASS: The batch sign-off paragraph now says text and previews before the sign-off with the provenance reachable by name, the sheet with fit_report.json after the seal, and that the sheet cannot precede it - with the renderer's own refusal produced against an unsealed copy of the k-2 deck.
+- proof/10-qa.md - qa PASS: Auditor's close: the batch paragraph carries requirement 1's four things with the unsealed-deck refusal reproduced by hand, both refs checked with git ls-tree, REUSE 563/563/563, and the radius skill_chain reconciled after the builder left it unflagged.
 
 ## Residue / caveats
 

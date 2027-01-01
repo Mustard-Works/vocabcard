@@ -455,30 +455,31 @@ nodes:
   - plugins/vocabcard/skills/vocab-render/SKILL.md
   - plugins/vocabcard/skills/vocab-restyle/SKILL.md
   description: >-
-    The chain's seven skill documents: vocab-core, the shared reference the six step
-    skills cite (scripts and exit codes, paths, the index build, the card mapping,
-    the refusals) and the six steps themselves - vocab-new, vocab-fetch, vocab-draft,
-    vocab-review, vocab-render, vocab-restyle. Documentation only: these files describe
-    the six scripts the chain calls and never run one, so the node carries no code
-    and no runtime artefact; it depends on the modules it documents. OPR.0.6.0.2 removed
-    the sentences that said no length rule existed, and the chain now carries one
-    text-budget rule end to end. vocab-core §2 gives capacity.json's exact_min_paired_total
-    as the evidence the budget was chosen above, and §7 states the rule: five per-card
-    errors (definition_sentences, definition_floor, definition_min_words, example_floor,
-    shared_budget), BUDGET_CHARS keyed by (print.grid, print.type_scale) and never
-    by grade_band, budget_unmeasured as an error on an unmeasured pair, budget_page_unmeasured
-    as a warning off the measured Letter, and exit codes 0/1/2/3. The order is what
-    makes it a gate: vocab-draft runs lint.py --allow-draft before each sign-off,
-    the seal follows the validator's exit 0, and vocab-review runs --strict at G4,
-    where a rule line on a sealed deck is a defect. A failing card is refused, not
-    adjusted: vocab-draft holds the three routes in cost order (a different word,
-    another gloss of the same sense, the human's own edit), never shrinks type, and
-    carries the human-edit licence reading; vocab-fetch never drops a word for the
-    length of its gloss, and vocab-new asks for no length; vocab-review routes the
-    five card-text classes to vocab-draft and budget_unmeasured to vocab-restyle;
-    vocab-render and vocab-restyle say the text rule gates before the renderer while
-    the fit gate stays the only physical gate, and a restyle onto an unmeasured pair
-    makes lint.py refuse the deck.
+    Seven SKILL.md files - vocab-core (the reference the six steps cite: scripts,
+    exit codes, paths, index build, mapping, refusals) plus vocab-new, vocab-fetch,
+    vocab-draft, vocab-review, vocab-render, vocab-restyle. Documentation only: scripts
+    described, never run; no code, no runtime artefact; the node depends on the modules
+    it documents. OPR.0.6.0.2 dropped the 'no length rule' sentences; one text-budget
+    rule runs end to end. vocab-core §7 states it: five per-card errors (definition_sentences,
+    definition_floor, definition_min_words, example_floor, shared_budget), BUDGET_CHARS
+    keyed by (print.grid, print.type_scale) never grade_band, budget_unmeasured an
+    error, budget_page_unmeasured a warning off Letter, exits 0/1/2/3; §2's exact_min_paired_total
+    is the evidence the budget sits above. Order gates it: --allow-draft before each
+    sign-off, the seal after validate.py's exit 0, --strict at G4, where a rule line
+    on a sealed deck is a defect. A failing card is refused, not adjusted: three routes
+    in cost order (a different word, another gloss of the same sense, the human's
+    own edit), never smaller type, and the human-edit licence reading. vocab-fetch
+    drops no word for gloss length, vocab-new asks for none, vocab-review routes the
+    five card-text classes to vocab-draft and budget_unmeasured to vocab-restyle,
+    and render and restyle gate it before the fit gate, the only physical one, a restyle
+    onto an unmeasured pair refused by lint.py. OPR.0.6.0.9 rewrote vocab-draft's
+    batch paragraph: starter decks only, one round for the whole deck; BEFORE the
+    sign-off, text plus per-card previews (render_duplex.py --preview N, all an unsealed
+    deck allows), the nine provenance fields reachable, not transcribed: name the
+    deck file and the artefact that prints them; one sign-off; after it validate.py
+    exit 0, approval_hash.py --write, then the sheet with fit_report.json and the
+    deck README, the renderer refusing an unapproved deck. Personal decks keep weekly
+    rounds; an edit reopens the batch.
   inputs: []
   outputs: []
   edges:
@@ -495,8 +496,8 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.2
   review:
-    reviewed_at: '2027-01-01T04:24:57+00:00'
-    reviewed_by: audit:OPR.0.6.0.2
+    reviewed_at: '2027-01-01T08:09:03+00:00'
+    reviewed_by: audit:OPR.0.6.0.9
     summary: patched description
 - id: starter_decks
   dimension: Module
