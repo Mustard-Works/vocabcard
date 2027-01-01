@@ -13,7 +13,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/empirical
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -32,7 +32,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/corroborate
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -52,7 +52,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/paradigm
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -72,7 +72,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/analogy
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -110,7 +110,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/theoretical
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -146,7 +146,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/facilitate
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -166,12 +166,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/implicit
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 2
+  week: 1
   word: implicit
 - approval_hash: 
     49e5a54c32e8c33bbdfba6c45897b954bab9e55a5cd2f37d75c1613ec21140b8
@@ -189,7 +189,7 @@ cards:
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
-  week: 2
+  week: 1
   word: pedagogy
 - approval_hash: 
     ef9ee51f91e6cda7bbfa7f043f033ed58cd71f0caa0f12815f3b0f7b35779fec
@@ -204,7 +204,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/pragmatic
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -223,7 +223,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/coherence
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -241,7 +241,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/robust
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -260,7 +260,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/subsequent
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -297,7 +297,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/attribute
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -315,12 +315,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/variable
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 3
+  week: 2
   word: variable
 - approval_hash: 
     1f24372ccf77b2c7c1925c89e1b6f9861b5cc47eb04cd74692ab86fd785213cb
@@ -335,12 +335,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/abstraction
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 3
+  week: 2
   word: abstraction
 - approval_hash: 
     62db176f8a3f4e711becf475a1365471e9b66577779f065d344e229abb4ce250
@@ -354,12 +354,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/consensus
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 3
+  week: 2
   word: consensus
 - approval_hash: 
     e218311ae6f4849aa39b9b9e7e7fb243c0ba20c905844de7bf767ae4b70f06d5
@@ -374,12 +374,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/criterion
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 3
+  week: 2
   word: criterion
 - approval_hash: 
     b2bdd69398d1325e13f3c4788c6356a827fcd6f2329b92c7de83fd540560fcad
@@ -394,7 +394,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/explicit
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -414,7 +414,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/feasible
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -434,7 +434,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/incentive
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -454,7 +454,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/deduction
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -473,12 +473,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/proposition
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: proposition
 - approval_hash: 
     1f7a5e05abc97f31dfdd8215fea76da64be82e9d055c9e5ffeceab82d33f8033
@@ -492,12 +492,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/quantitative
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: quantitative
 - approval_hash: 
     070fc271e64075c42154be6329e7ba5c6ca427905c09b47d45162d4ab243fa10
@@ -516,7 +516,7 @@ cards:
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: methodology
 - approval_hash: 
     0d34a12bdd9f8a9a967c6027d91381cfe2a8cfea354cf79c44fc5ac14af53389
@@ -531,12 +531,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/qualitative
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: qualitative
 - approval_hash: 
     56cd5b82b8e48bb33ac3dbe75c19b6055e56e90d308c4e2b67479241605e4777
@@ -554,7 +554,7 @@ cards:
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: taxonomy
 - approval_hash: 
     e569d419058e345be95e7979ebe6b220d1cfa29ca128a21a6fa80e30b4ffbaf6
@@ -569,12 +569,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/validity
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 4
+  week: 3
   word: validity
 - approval_hash: 
     dae4cf527e9ecb16a2f8fd5e9736db0fbac90b341ccbafa8e6155fe94fc20c7a
@@ -589,7 +589,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/aggregate
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -609,7 +609,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/assess
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
@@ -628,12 +628,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/intrinsic
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: intrinsic
 - approval_hash: 
     396d1148120610ec147f947d06ac36ee3805788a488fe31fc2e50d77bb3aff2f
@@ -647,12 +647,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/marginal
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: marginal
 - approval_hash: 
     5a71312905cead7a1eea56165e2df1e7b5976368cafddde2a16e79f62beb9de8
@@ -667,12 +667,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/nominal
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: nominal
 - approval_hash: 
     5c587c73c0c3d188ddca0ddcf69d28de356a83768e4913203c67d5aa7ef1dfec
@@ -691,7 +691,7 @@ cards:
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: ontology
 - approval_hash: 
     92ae8422f757bcc0771b860fb2ea7090a1ccb6c3f86d76ce29c4de5c818cf4a2
@@ -706,12 +706,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/abstract
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: abstract
 - approval_hash: 
     35a07fc066ae0440378be2254f7ec599ea4cc7594c33c302225e1220285d096f
@@ -729,7 +729,7 @@ cards:
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: accuracy
 - approval_hash: 
     26f6ff41d06033015140bc0697ffc6d9445190b90a45d251f5c7742488ce6795
@@ -742,12 +742,12 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/adjacent
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: adjacent
 - approval_hash: 
     1482e6ac00a4f86fd976f6b387fefc3c3b55f387edf6dee697360c65aec03921
@@ -760,17 +760,17 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/advocate
-    example_id:
+    example_id: null
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
-  week: 5
+  week: 4
   word: advocate
 description: Forty academic words, one card per word on a 2x5 sheet.
 grade_band: college
 print:
-  cards_per_page: 8
+  cards_per_page: 10
   grid: 2x5
   page_size: letter
   theme: color

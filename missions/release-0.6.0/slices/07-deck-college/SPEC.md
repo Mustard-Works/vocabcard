@@ -10,7 +10,7 @@ intent: "Build the college starter deck: 40 words on a 2x5 grid at compact-mediu
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: audit_failed
+hacf_status: executed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/college/**"]

@@ -36,15 +36,23 @@ corrected an earlier line that attached `46629bd2` to "the batch".
 `qitem-20270101105816-d4a766fc3670df69`, and `proof/07-qa-r3.md` carries the nine swaps verified
 independently of the dispatch (sense ids, example surfaces, no duplicates), the word list moved in place,
 a **pre-check that proved only the nine `n` values would move before `--re-approve` ran**, the re-seal
-(9 stamped, 31 untouched, 40 verify), G4 silent, the sheet's own figures (`pass: true`, 10 pages,
+(9 stamped, 31 untouched, 40 verify), G4 silent, the sheet's own figures (`pass: true`, 8 pages after the page-division fix,
 `colophon_clearance_in: 0.2448` against the report's `0.2` floor, `qualitative` widest at 225 of 293), and
 the generated presentation — 40 lines, sha256 `eaf6c99e…`.
+
+**Round 4 restores the contract's page division.** The deck was 8 cards a page over 5 weeks under a 2x5
+grid; it is now **10 a page over 4 weeks**, as the slice intent, its Confidence Mandate and mission §5.7 fix.
+`proof/07-qa-r4.md` carries the print block before and after, the check that **no approval hash moved** (forty
+stored values diffed and forty digests recomputed), G4 silent, the sheet re-rendered at **8 pages / 4
+sheets** with `qualitative` widest at 225 of 293, and `present_deck.py` still printing 40 lines and
+`eaf6c99e…` — the check that the card list itself did not change.
 
 ## Artifacts
 
 - proof/07-qa.md - qa PASS: Forty college cards through the chain, validate 0 and lint --allow-draft silent at B=293 with empirical widest at 223, forty previews before the sign-off, and every example attributed to its surface - 28 from senses.examples_json, 12 from the word-keyed table, none unattributed. Fourteen odd-reading cards are flagged by shape, from derivative's sense mismatch to induction's circular gloss and four source-grammar defects; nothing sealed.
-- proof/07-qa-r2.md - qa PASS: TJ's 'a' is quoted verbatim; five cards fixed by selection with sense ids 44145/13008/63609/4047/31776, nine named as unfixable by any source row for one follow-up question, a first seal stamping forty cards, forty matches, G4 silent, and a sheet gating true on ten pages with empirical widest at 223/293. The presentation is present_deck.py stdout after the five fixes (21943b5), 40 lines, sha256 46629bd2.
-- proof/07-qa-r3.md - qa PASS: TJ's 'A' is quoted verbatim; nine swaps verified independently of the dispatch with sense ids and example surfaces, the word list moved in place, a pre-check proved only the nine n values would move before --re-approve ran (9 stamped, 31 untouched, 40 verify), G4 silent, the sheet gating true on ten pages with qualitative widest at 225/293, and the batch is present_deck.py stdout, 40 lines, sha256 eaf6c99e.
+- proof/07-qa-r2.md - qa PASS: TJ's 'a' is quoted verbatim; five cards fixed by selection with sense ids 44145/13008/63609/4047/31776, nine named as unfixable by any source row for one follow-up question, a first seal stamping forty cards, forty matches, G4 silent, and a sheet gating true (ten pages then, eight after the page-division correction) with empirical widest at 223/293. The presentation is present_deck.py stdout after the five fixes (21943b5), 40 lines, sha256 46629bd2.
+- proof/07-qa-r3.md - qa PASS: TJ's 'A' is quoted verbatim; nine swaps verified independently of the dispatch with sense ids and example surfaces, the word list moved in place, a pre-check proved only the nine n values would move before --re-approve ran (9 stamped, 31 untouched, 40 verify), G4 silent, the sheet gating true on eight pages (the page division corrected in the record round) with qualitative widest at 225/293, and the batch is present_deck.py stdout, 40 lines, sha256 eaf6c99e.
+- proof/07-qa-r4.md - qa PASS: The page division returns to the contract: cards_per_page 10 and weeks 1-4 under the 2x5 grid, with twenty stored hashes and forty recomputed digests showing nothing moved, G4 silent, and the sheet re-rendered at eight pages and four sheets, qualitative widest at 225/293. present_deck.py still prints 40 lines and eaf6c99e.
 
 ## Residue / caveats
 

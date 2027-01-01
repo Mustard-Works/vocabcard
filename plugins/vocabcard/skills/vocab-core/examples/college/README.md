@@ -1,7 +1,8 @@
 # The college starter deck
 
 `deck.yaml` holds the forty college cards this version ships: forty academic words, one card each, on a 2x5
-sheet at `compact-medium`, eight cards a page over five weeks — ten pages, one sheet per week. It is a
+sheet at `compact-medium`, **ten cards a page over four weeks** — eight pages, one sheet per week (the
+contract's division: 40 = 4 × 10 on a 2x5 grid, whose ten cells a sheet fills exactly). It is a
 **starter** deck: an example of what the chain produces at this band, not a vocabulary programme.
 
 ## Where the words come from
@@ -113,8 +114,9 @@ shipped `fit_report.json`** at `~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.7/re
 | field (that file) | value |
 |---|---|
 | `pass` | `true` |
-| `pages` | `10` |
+| `pages` | `8` |
 | `max_overflow_px` | `0` |
+| `sheets` | `4` |
 | `colophon_clearance_in` | `0.2448` |
 | `colophon_clearance_floor_in` | `0.2` |
 
