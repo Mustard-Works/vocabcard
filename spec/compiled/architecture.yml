@@ -376,7 +376,7 @@ nodes:
     summary: patched description
 - id: duplex_renderer
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
   - tests/test_render_duplex.py
@@ -384,27 +384,28 @@ nodes:
     The v0.4.0 render engine. render_duplex.py drives one approved deck to a duplex
     sheet: it loads the deck through validate.py's load_deck (imported by path, one
     loader), reads page_size, grid, cards_per_page, type_scale, theme, title, grade_band
-    and source_policy.license from it with no geometry override flag, and refuses
-    an empty deck, a grid that is not 2xN, cards_per_page above the grid capacity,
-    an empty example_sentence and the first null approval_hash - one stderr line and
-    exit 1, nothing written. It resolves Chromium from --chromium, $PLAYWRIGHT_CHROMIUM,
-    then the Playwright cache, ordered by integer build with the headless shell winning
-    a tie, and never installs one; fills card_sheet.html per page with styles.css
-    inlined and every @font-face src rewritten to an absolute file:// URL; writes
-    <deck>.html first and measures that written document; requires the four faces
-    loaded plus a width probe against the generic fallback; top-aligns every back
-    cell under a measure class, adds overlong, re-measures; prints the duplex PDF
-    at CSS page size; derives the two-zone colophon (VOCABCARD, title, band, week(s),
-    n cards; the licence as its full https:// URL plus the credits the deck's own
-    example sources owe), pinning --colophon-lh at 1.0 in its own skeleton; and writes
-    a sorted, timestamp-free vocabcard.fit/v1 fit_report.json carrying the browser
-    path, build, version and four font digests. pass is false, and the exit 1, when
-    any overflow_px or colophon_overflow_px is non-zero or a card is missing or doubled.
-    theme dark on a print run exits 2 with the one §5.5 line after writing only the
-    dark HTML; --preview <n> renders one card in its print cell as a device-scale-2
-    PNG sheet, writes no report, and exits 0 even when the card overflows. It shares
-    tests/test_render_duplex.py with render_templates and keeps that file's template_*
-    cases.
+    and source_policy.license with no geometry override flag, and refuses an empty
+    deck, a grid not 2xN, cards_per_page above capacity, an empty example_sentence
+    and the first null approval_hash - one stderr line and exit 1, nothing written.
+    It resolves Chromium from --chromium, $PLAYWRIGHT_CHROMIUM, then the Playwright
+    cache, ordered by integer build with the headless shell winning a tie, never installing
+    one; fills card_sheet.html per page with styles.css inlined and every @font-face
+    src rewritten to an absolute file:// URL; measures the written document; requires
+    the four faces loaded plus a width probe against the generic fallback; top-aligns
+    every back cell, adds overlong, re-measures; rasterises each page's colophon band
+    strip at device scale 4 and scans bottom-up for the lowest painted ink, recording
+    colophon_clearance_in beside colophon_clearance_floor_in = 0.20 (R-18) and deleting
+    the unread UNPRINTABLE_MARGIN_IN = 0.25; prints the duplex PDF at CSS page size;
+    derives the two-zone colophon (VOCABCARD, title, band, week(s), n cards; the licence's
+    full https:// URL plus the credits the deck's example sources owe), pinning --colophon-lh
+    at 1.0; and writes a sorted, timestamp-free vocabcard.fit/v1 fit_report.json with
+    browser path, build, version and four font digests. pass is false and the exit
+    1 when any overflow_px or colophon_overflow_px is non-zero, the painted ink is
+    below the 0.20in floor (one stderr line naming the reading and the floor), or
+    a card is missing or doubled. theme dark exits 2 with the one §5.5 line after
+    writing only the dark HTML; --preview <n> renders one card as a device-scale-2
+    PNG, writes no report, exits 0. It shares tests/test_render_duplex.py with render_templates
+    and keeps its template_* cases.
   inputs: []
   outputs: []
   edges:
@@ -417,6 +418,6 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.5
   review:
-    reviewed_at: '2027-01-01T00:42:10+00:00'
-    reviewed_by: audit:OPR.0.4.0.2
+    reviewed_at: '2027-01-01T00:56:41+00:00'
+    reviewed_by: audit:OPR.0.4.0.5
     summary: patched description

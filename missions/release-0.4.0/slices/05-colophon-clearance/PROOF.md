@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/05-qa.md - qa PASS: The painted ink, not the box, is what the gate reads: the worst-case colophon records 0.2422in on Letter and 0.2526in on A4 across all six bands (floor 0.20in, box 0.2534in), a three-line credit set measures 0.1615in with overflow 0 and exits 1 on clearance alone, and the 7/7 oracle, the 37-case renderer file and the twelve-cell matrix pass.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
