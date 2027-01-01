@@ -2490,7 +2490,7 @@ nodes:
   context: null
   pointer:
     path: lore/ADRs/ADR-0052-a-resolved-word-with-no-example-is-an-in-deck-placeholder-an.md
-  content_sha256: 759af0f5691a091a577715e59067d4da25249617d71aa182d2ae37c8f6c0d3b7
+  content_sha256: d842eff5973db86111d30a989109ae198c3e71092dc12bdb14470fd02d20bc5c
   anchors:
     components:
     - deck_schema

@@ -18,7 +18,9 @@ definition the human edits at G3. The placeholder needs none of those.
 **Cost, stated plainly.** The closure is prose, not code. Measured: `approval_hash.py --write` on a
 placeholder deck exits 0 and stamps it, and `lint.py --strict` on the sealed result exits 3 without
 mentioning the field at all. Only `validate.py` refuses it, at every stage. Making the seal call the
-validator is the structural fix and is a v0.3.0-owned script change — **owed, not done**. Until it lands
+validator is the structural fix. That script is owned by v0.3.0, which is closed and audited, so the
+change cannot be made in place; it needs its own slice in a later version. It is **owed, not done**, and
+carried by queue row `qitem-20270101014346-49c08c983d3a8c94`. Until it lands
 the mission must not read as if the seal enforces the schema.
 
 **Evidence.** R-02 (P0); the lead's decision of 2027-01-01 (option C with the validate-gated seal and the

@@ -79,8 +79,9 @@ starter deck (that is v0.6.0), and does not touch the renderer.
   example and no seal, and nothing may be printed from it. A reader meets this state here, at the
   version boundary, rather than discovering it at a release.
 - **The seal does not enforce the schema, and this version does not make it.** `approval_hash.py`
-  calling the validator is the structural fix; it is a v0.3.0-owned script change and is **owed, not
-  done** (§5.6, §7). The gate that keeps a placeholder off paper is the chain's, and it is prose.
+  calling the validator is the structural fix; the script is v0.3.0-owned and closed, so the change is
+  **owed, not done**, and carried by queue row `qitem-20270101014346-49c08c983d3a8c94` (§5.6, §7). The
+  gate that keeps a placeholder off paper is the chain's, and it is prose.
 
 ## 2. Confidence Mandate
 
@@ -106,8 +107,9 @@ Three facts that constrain the build and are recorded rather than assumed:
   **3** and does not mention the field at all. Only `validate.py` refuses it, at every stage. R-02's
   guard is therefore a prose gate on `vocab-draft`, fail-closed on any validate that did not run and exit
   0, and §5.10 check 7 pastes the output of the state it blocks rather than pretending a script enforces
-  it. Making the seal itself validate is owed to v0.3.0 and is recorded as debt, not as a property of
-  this version.
+  it. Making the seal itself validate is a v0.3.0-owned change that v0.3.0 cannot make in place; it is
+  recorded as debt on queue row `qitem-20270101014346-49c08c983d3a8c94`, not as a property of this
+  version.
 
 Settled and sourced: the frozen deck schema and its four invariants; the nine provenance fields; the
 ten-field seal; Python 3.10 with 3.12 supported; `uv`; the licence set; the two bundled faces; lore
@@ -392,10 +394,13 @@ state.
 **The enforcement gap, stated plainly.** This closure is prose, not code. `approval_hash.py` does **not**
 validate the deck — measured, it stamps an empty `example_sentence` and exits 0 — so a skill that skipped
 `validate.py`, or a human running the script by hand, can still seal a placeholder. The structural fix is
-for `approval_hash.py` to call the validator before it writes; that is a **v0.3.0-owned script change**,
-it is **owed and not done**, and it does not belong to a version scoped to skills. Until it lands, the
-mission must not be read as if the seal enforces the schema. The chain's gate is what stands between a
-placeholder and paper, and §5.10 check 7 proves the state rather than a mechanism.
+for `approval_hash.py` to call the validator before it writes. That script is owned by v0.3.0, which is
+closed and audited, so the change **cannot be made in place**: it needs its own slice in a later version,
+with its own audit and a compatibility note (today the seal accepts what the validator rejects). It is
+therefore **owed, not done**, and it does not belong to a version scoped to skills. The debt is carried by
+queue row `qitem-20270101014346-49c08c983d3a8c94`, not by this document. Until it lands, the mission must
+not be read as if the seal enforces the schema. The chain's gate is what stands between a placeholder and
+paper, and §5.10 check 7 proves the state rather than a mechanism.
 
 ### 5.7 Failure routing
 
@@ -478,7 +483,7 @@ Every red-team finding and what this mission does with it.
 | # | Severity | Decision |
 |---|---|---|
 | R-01 | P0 | **Two invocations, one owner.** First seal `approval_hash.py --write`; any seal after a round that edited a sealed card is `--write --re-approve`; only `vocab-draft` may run either, only after G3's sign-off on the new text, never before the human has seen the changed card. The evidence recorded is the exit code plus stderr's `card N: stamped` / `re-approved <old> -> <new>` lines. Stated in §5.3 step 3, §5.4's draft contract, §5.7 and §5.8. |
-| R-02 | P0 | **In-deck placeholder, unsealable by design** (the lead's decision of 2027-01-01, on this pass's recommendation). Fetch writes `example_sentence: ""`, `example_source: agent_draft`, `example_id: null`, `example_license` = the deck's `source_policy.license`; draft finds placeholders by `(example_source == agent_draft and example_sentence == "")`. The seal is permitted only by a `validate.py` run that **ran and exited 0** — fail-closed against a non-zero exit, a usage exit, a crash or signal, a timeout, a missing or unimportable script and a deck that will not load. The window is steps 2–3 only and produces no seal, fit report or PDF. The gate is prose: `approval_hash.py` does not validate, and making it do so is a v0.3.0-owned script change that is owed and not done (§5.6, §7). Rejected: a schema change (a versioned change to a frozen contract for a transient state), a side work list (a second record that can drift from the deck), and drafting at fetch time (the sentence would predate the definition the human edits at G3). |
+| R-02 | P0 | **In-deck placeholder, unsealable by design** (the lead's decision of 2027-01-01, on this pass's recommendation). Fetch writes `example_sentence: ""`, `example_source: agent_draft`, `example_id: null`, `example_license` = the deck's `source_policy.license`; draft finds placeholders by `(example_source == agent_draft and example_sentence == "")`. The seal is permitted only by a `validate.py` run that **ran and exited 0** — fail-closed against a non-zero exit, a usage exit, a crash or signal, a timeout, a missing or unimportable script and a deck that will not load. The window is steps 2–3 only and produces no seal, fit report or PDF. The gate is prose: `approval_hash.py` does not validate, and making it do so is a change to a v0.3.0-owned script that cannot be made in place — owed, not done, carried by queue row `qitem-20270101014346-49c08c983d3a8c94` (§5.6, §7). Rejected: a schema change (a versioned change to a frozen contract for a transient state), a side work list (a second record that can drift from the deck), and drafting at fetch time (the sentence would predate the definition the human edits at G3). |
 | R-03 | P1 | **A header default table and one real question.** §5.4's table gives the source of all twelve values: six asked, `title` asked, `cards_per_page` derived from the grid, `description` empty, `primary_wordlist`/`license`/`dictionary_source` stated defaults, and `allow_agent_draft_examples` a genuine permission question with no default. The defaults are quoted back at G1 so the user can change any of them. |
 | R-04 | P1 | **The refusal carries its own artefact.** On exit 1 there is no rank document, so the travelling artefact is the refusal line plus the fetch document's candidate list with indices; a validity refusal has no override and the word is dropped; a content refusal takes one chosen index; `disambiguate.py` exit 2 is its own row (§5.7) and re-asks rather than retries. Corrected in §5.4, §5.5 and §5.7. |
 | R-05 | P1 | **Route by field class, not by history.** `provenance.*` → `vocab-fetch`; card text → `vocab-draft`; unclassifiable → `vocab-draft`. Decidable from the path alone, which is all review has (§5.4, §5.7). |
@@ -538,7 +543,7 @@ runner; no skill installs anything.
 | Transcription errors when a skill writes YAML. | A card that validates but says the wrong thing. | The nine-row mapping is the only copy rule; `validate.py`, `lint.py` and the seal each verify afterwards. |
 | The seal is written before every week is reviewed. | Unreviewed text is sealed as approved. | One seal, after the last round (§5.4); the rounds are weekly and the seal is the final act. |
 | A placeholder is sealed and printed. | An empty back reaches paper. | The seal is gated on a `validate.py` run that ran and exited 0, fail-closed against every path where it did not run; the placeholder fails it at every stage. The gate is prose, so check 7 pastes the state and the refused seal rather than asserting it. |
-| The prose gate is bypassed by a hand-run script. | The same empty back, outside the chain. | Named, not hidden: `approval_hash.py` does not validate (§5.6). The structural fix is that script calling the validator — a v0.3.0-owned change, owed and not done; it is recorded as debt against v0.3.0 rather than as a property of this version. |
+| The prose gate is bypassed by a hand-run script. | The same empty back, outside the chain. | Named, not hidden: `approval_hash.py` does not validate (§5.6). The structural fix is that script calling the validator — a v0.3.0-owned change that cannot be made in place, owed and not done, carried by queue row `qitem-20270101014346-49c08c983d3a8c94` rather than by this version. |
 | A re-seal blesses an edit no gate saw. | An unauthorised change is stamped. | Only `vocab-draft` runs `--re-approve`, only after G3 sign-off, and stderr's `re-approved` lines are the record. |
 | A week's page-fill warning is treated as noise. | The gate stops being read. | Exit 3 is named as the normal end state; G4 decides once, and the proof records it. |
 | The user tries to print a dark deck. | A confusing failure at the last step. | `vocab-new` says it at intake; `vocab-render` repeats the renderer's one line, says `<deck>.html` exists and offers `--preview`. |
