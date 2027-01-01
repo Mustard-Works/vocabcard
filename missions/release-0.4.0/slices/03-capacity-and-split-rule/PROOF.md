@@ -176,6 +176,8 @@ nothing.
 
 ## Artifacts
 
+- proof/03-qa.md - qa PASS: gre re-measured from scratch reproduces all 11 paired points and both maxima (384/576); case 17 and 212 tests pass; 73,204 senses read-only give 962 refusals at every band against 34-41 that cannot fit; the gated rule half is correctly unbuilt.
+
 ## The licence gate, run last
 
 ```console
