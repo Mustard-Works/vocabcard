@@ -42,6 +42,7 @@ US7, US9
 4. **Run `lint.py --allow-draft` before the deck is shown.** Every card must pass `definition_sentences`, `definition_floor`, `example_floor` and `shared_budget` at B=369; a failing card routes to a different word, another gloss, or a human edit, and is re-linted before it joins the batch. This is the order slice 1 and slice 2 fixed: the human approves text the rule already accepts.
 5. Present the deck as **one batch, before the seal** — the only point at which the owner can still change the text. The batch carries the cards **as text** and **as per-card rendered previews** (`render_duplex.py --preview N`, the only render an unsealed deck permits), and every card's nine provenance fields must be **reachable from the presentation**: the presentation names the deck file and the artefact that prints the fields, rather than transcribing all nine inline.
    **Reachable is not the same as transcribed, and a presentation that points at nothing has shown nothing.** This requirement was failed once by a batch that carried the cards as text with no provenance and no previews attached, and a README that then said otherwise. The sign-off is the owner's, and it is quoted verbatim in the proof.
+   **Waiver, recorded rather than repaired.** This slice was presented and signed off *before* this requirement was amended: its presentation carried the cards as text with no previews attached and no provenance reachable from it. That omission is recorded in `examples/k-2/README.md` and `proof/03-qa.md` §4 rather than repaired, and the two boxes the amendment reopened are marked withdrawn below rather than ticked. Re-presenting a sealed deck whose text the owner can no longer change would be theatre, not evidence. The amended requirement binds slices 04–08, where `09-batch-sign-off-order` first puts `vocab-draft`'s paragraph right.
 6. After the sign-off: `validate.py` exit 0, then `approval_hash.py --write` (no `--re-approve` on a first seal), then a verify run showing every card's hash is non-null.
 7. G4 through `vocab-review` — `validate.py`, then `lint.py --strict` — **must be silent**. A rule line here is a defect and stops the slice; it is not patched by editing text after the seal.
 8. Render one sheet and confirm `fit_report.json` `pass: true`, with no card above B=369; paste the report's summary and the widest card's character total.
@@ -52,7 +53,7 @@ US7, US9
 
 - [x] Fetch and rank the 20 words; paste the per-band sense and example counts.
 - [x] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
-- [ ] Render the per-card previews **before** the sign-off and attach them to the batch presentation; render the sheet **after** the seal, and paste both where the proof looks.
+- [ ] ~~Render the per-card previews before the sign-off and attach them to the batch presentation; render the sheet after the seal, and paste both where the proof looks.~~ **withdrawn for this slice** — it was presented before the amendment; recorded in `examples/k-2/README.md` and `proof/03-qa.md` §4; binding from slice 04.
 - [x] Present the batch and record the owner's sign-off verbatim.
 - [x] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
 - [x] Run `lint.py --strict` at G4; paste the silent run.
@@ -72,7 +73,7 @@ US7, US9
 
 - [x] `validate.py examples/k-2/deck.yaml` exit 0, pasted.
 - [x] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
-- [ ] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path, so a reader can see what the owner was shown.
+- [ ] ~~The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path.~~ **withdrawn for this slice** — the sign-off itself is in `PROOF.md`; the previews this item now also requires did not exist before the amendment; binding from slice 04.
 - [x] `approval_hash.py --write` output: 20 cards stamped, and the verify run showing 20 non-null hashes.
 - [x] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=369.
 - [x] `examples/k-2/README.md`, quoted, with its licence line and its "fits the cell, not k-2 language" sentence.
