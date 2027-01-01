@@ -1,7 +1,7 @@
 {
   "name": "vocabcard",
   "description": "Printable two-sided vocabulary flashcards by grade band, built from an offline, licence-clean lexical pipeline.",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "license": "MIT",
   "author": {
     "name": "graymustard"

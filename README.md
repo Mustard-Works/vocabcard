@@ -1,8 +1,8 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
-v0.1.0 through v0.6.0 are dated in CHANGELOG.md; v0.1.0–v0.5.0 are tagged. v0.6.0's tag is gated on
-v0.5.0's outstanding librarian report, so the release commit that cuts it is still owed — the check
-reports the built versions, and passes.
+v0.1.0 through v0.6.0 are dated in CHANGELOG.md and all six are tagged; v0.6.0 was released on
+2027-01-01 with the v0.5.0 librarian report in its tag. The check reports the built versions, and
+passes.
 -->
 
 <div align="center">
