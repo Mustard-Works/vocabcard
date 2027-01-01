@@ -71,6 +71,15 @@ path = ["plugins/vocabcard/skills/vocab-core/wordlists/**"]
 SPDX-FileCopyrightText = "2027 VocabCard contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# The sample PDFs under media/examples/ are rendered from the starter decks, so
+# they carry the decks' licence and not the MIT `media/**` block above. A sheet of
+# Wiktionary-derived definitions is a derivative work, and REUSE would otherwise
+# stamp it MIT on the strength of its folder.
+[[annotations]]
+path = ["media/examples/**"]
+SPDX-FileCopyrightText = "2027 VocabCard contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # The bundled typefaces are third-party font software under SIL OFL 1.1 and must
 # not inherit the MIT `plugins/**` block above. Each family ships its own OFL.txt
 # beside its binaries; LICENSES/OFL-1.1.txt is the canonical licence body.
