@@ -10,7 +10,7 @@ intent: "Write the intake skill: eight answers plus a stated default table produ
 depends_on: [OPR.0.5.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-new/SKILL.md]
@@ -49,14 +49,14 @@ US1
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the "no script runs here" statement.
-- [ ] Write the eight questions in order with their accepted answers and defaults.
-- [ ] Read the band rows from `data/capacity.json` and write them as the grid and type-scale defaults.
-- [ ] Write the header default table, one row per header value, with its source.
-- [ ] Write the write-the-files section: the deck header, `cards: []`, `words.txt`.
-- [ ] Write the quote-back section and the dark warning.
-- [ ] Run the intake against the walk's k-2 answers and paste the deck it produces.
-- [ ] Run `validate.py` on that header-only deck and paste the refusal, to show the inadmissible state is stated and real.
+- [x] Write the frontmatter and the "no script runs here" statement.
+- [x] Write the eight questions in order with their accepted answers and defaults.
+- [x] Read the band rows from `data/capacity.json` and write them as the grid and type-scale defaults.
+- [x] Write the header default table, one row per header value, with its source.
+- [x] Write the write-the-files section: the deck header, `cards: []`, `words.txt`.
+- [x] Write the quote-back section and the dark warning.
+- [x] Run the intake against the walk's k-2 answers and paste the deck it produces.
+- [x] Run `validate.py` on that header-only deck and paste the refusal, to show the inadmissible state is stated and real.
 
 ## 4. The Negative Space (Constraints)
 
@@ -69,12 +69,12 @@ US1
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] The header the skill writes for the walk's `k-2` answers carries all twelve required values, pasted as YAML, with `cards_per_page: 4` derived from `grid: 2x2` (invariant 2 holds) and the seven defaults quoted back — pasted.
-- [ ] `words.txt` is written one word per line in the order given — pasted.
-- [ ] `validate.py` on the header-only deck exits 1 and names the missing cards, pasted, showing the "not admissible" state the skill states is real.
-- [ ] The dark warning is present in the body verbatim and names both printable themes — pasted.
-- [ ] The body names `vocab-fetch` as the single successor — pasted.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] The header the skill writes for the walk's `k-2` answers carries all twelve required values, pasted as YAML, with `cards_per_page: 4` derived from `grid: 2x2` (invariant 2 holds) and the seven defaults quoted back — pasted.
+- [x] `words.txt` is written one word per line in the order given — pasted.
+- [x] `validate.py` on the header-only deck exits 1 and names the missing cards, pasted, showing the "not admissible" state the skill states is real.
+- [x] The dark warning is present in the body verbatim and names both printable themes — pasted.
+- [x] The body names `vocab-fetch` as the single successor — pasted.
 
 ## Source material
 

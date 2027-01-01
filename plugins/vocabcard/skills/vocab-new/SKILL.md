@@ -1,0 +1,192 @@
+---
+name: vocab-new
+description: The intake that opens a deck — eight answers plus the stated header table, written as a deck.yaml header carrying all twelve required values and a words.txt. It runs no script, and its one successor is vocab-fetch.
+---
+
+# vocab-new — the intake: eight answers, a stated header table, one deck header
+
+This is gate **G1** of the chain, and the only step that runs before any word is looked up. It asks eight
+questions, writes `deck.yaml` and `words.txt` from a table in which every header value has a named source,
+and quotes the seven derived or defaulted values back so the user can change any of them.
+
+**No script runs in this skill.** Nothing here reads the index, validates, lints, seals or renders;
+`vocab-new` writes two text files and stops. Scripts, paths, exit codes, the card mapping and the refusals
+are in `../vocab-core/SKILL.md`, and this file cites it rather than restating it.
+
+**Its one successor is `vocab-fetch`.** Nothing else follows this skill.
+
+---
+
+## 1. The eight questions
+
+Ask them one at a time, in this order, in plain language. Take the answer the user gives; where a default
+exists, offer it as the default rather than making the user type it out.
+
+| # | Question | Accepted answers | Default |
+|---|---|---|---|
+| 1 | Which grade band is the deck for? | `k-2`, `3-5`, `6-8`, `9-12`, `college`, `gre`, `custom` | none — asked |
+| 2 | What is the deck's title? | free text, printed as given | none — asked |
+| 3 | Which words? | a pasted list, or the name of a list the user points at | none — asked |
+| 4 | Which paper size? | `letter`, `a4` | `letter` |
+| 5 | Which grid? | `2x2`, `2x3`, `2x4`, `2x5`, `2x6` | the band's row in `data/capacity.json` |
+| 6 | Which theme? | `color`, `mono`, `dark` | `color` |
+| 7 | Which type scale? | `extra-large`, `large`, `standard`, `compact-medium`, `compact` | the band's row in `data/capacity.json` |
+| 8 | May this deck carry agent-drafted example sentences? | `yes`, `no` | **none — a permission question, never defaulted** |
+
+**Question 3, the words.** Accept either a pasted list or the name of a list that already exists (this
+version ships no seed list; a band seed list lands in v0.6.0 and drops into this same question without a
+change here). Write the words into `words.txt` either way, one word per line, in the order given — do not
+sort them, because `vocab-fetch` numbers cards `1…N` in `words.txt` order. Record the name as
+`source_policy.primary_wordlist`, which defaults to `user-supplied` when the words were pasted rather than
+named.
+
+**Question 5 and 7, the band rows.** Read the band's row out of `data/capacity.json` (its `grid` and
+`type_scale` fields) and offer those two values as that band's defaults; the table's own rows are `k-2`
+`2x2` / `extra-large`, `3-5` `2x3` / `large`, `6-8` and `9-12` `2x4` / `standard`, `college` `2x5` /
+`compact-medium`, `gre` `2x6` / `compact`. The band `custom` has no row in that file, so there is no band
+default for it: ask for the grid and the type scale and require an answer. The measurements in
+`data/capacity.json` were taken at page size `letter`; choosing `a4` changes the paper, not those
+measurements (`../vocab-core/SKILL.md` §2).
+
+**Question 8 is a permission, not a setting.** It gates the only path by which a card with no example can
+ever be completed: `example_source: agent_draft` is legal only when
+`source_policy.allow_agent_draft_examples` is `true`, and when it is `false` a word the fallback leaves
+exampleless is dropped at G2 rather than given a placeholder. There is no default, because either answer
+is a decision the human has to make — an unstated one would decide whether such a card is completable at
+all.
+
+## 2. The header default table
+
+Every header value, and where its value comes from. Write this table as it stands; a value that is not
+covered here is a fault in this table, and the intake stops rather than inventing one.
+
+| Header value | Source |
+|---|---|
+| `grade_band` | asked |
+| `title` | asked |
+| `description` | `""` unless the user offers one (the schema allows empty) |
+| `print.page_size` | asked, default `letter` |
+| `print.grid` | asked, default the band's row in `data/capacity.json` (`k-2` `2x2` … `gre` `2x6`) |
+| `print.type_scale` | asked, default the band's row in `data/capacity.json` (`extra-large` … `compact`) |
+| `print.theme` | asked, default `color` |
+| `print.cards_per_page` | **derived**: the grid's capacity, 2 × N (invariant 2 holds by construction); the user may lower it and that is the only value that changes the week arithmetic |
+| `source_policy.primary_wordlist` | the name the user gives, default `user-supplied` |
+| `source_policy.license` | `CC-BY-SA-4.0` — the deck republishes Wiktionary text, so it inherits the share-alike |
+| `source_policy.dictionary_source` | `Wiktionary (kaikki.org Wiktextract)` |
+| `source_policy.allow_agent_draft_examples` | asked — no default; `false` means a word the fallback leaves exampleless is a G2 drop, not a placeholder |
+
+That is twelve values: seven asked (`grade_band`, `title`, `page_size`, `grid`, `theme`, `type_scale`,
+`allow_agent_draft_examples`), and five this table supplies.
+
+## 3. `cards_per_page` is derived, and it is the only value that moves the weeks
+
+`print.grid` is the physical capacity of a sheet: `2xN` means 2 columns by N rows, so `2x2` is 4 slots
+and `2x6` is 12. `print.cards_per_page` is the requested placement count, and the validator's invariant 2
+requires it to be at most that capacity. Write it as the capacity — 2 × N — so the invariant holds by
+construction and nothing has to be checked afterwards.
+
+It is the only header value that changes a later week's arithmetic: `vocab-fetch` puts
+`floor((i-1) / cards_per_page) + 1` on each card, so one week's cards fill one sheet. A user may lower it
+below the capacity — put fewer cards on a sheet, more weeks — and when they do, re-state the derivation
+("grid `2x4` holds 8; you asked for 6, so each week is 6 cards and the last sheet is partial") instead of
+leaving the number unexplained. Never raise it above the capacity: the validator refuses that deck.
+
+## 4. What it writes
+
+Two files, and nothing else. `deck.yaml` is the header block with `cards: []`; `words.txt` is the words,
+one per line, in the order given — the format `index_kaikki.py --words` accepts
+(`../vocab-core/SKILL.md` §3). For the walk's `k-2` answers — title "Spring Words — Grade 1", ten pasted
+words, and every default accepted, with the permission answered `yes` — the intake writes exactly this:
+
+```yaml
+grade_band: k-2
+title: "Spring Words — Grade 1"
+description: ""
+print:
+  page_size: letter
+  grid: 2x2
+  cards_per_page: 4
+  type_scale: extra-large
+  theme: color
+source_policy:
+  primary_wordlist: user-supplied
+  license: CC-BY-SA-4.0
+  dictionary_source: Wiktionary (kaikki.org Wiktextract)
+  allow_agent_draft_examples: true
+cards: []
+```
+
+```text
+meadow
+brave
+forest
+curious
+apple
+quiet
+gentle
+journey
+harvest
+patient
+```
+
+`cards_per_page: 4` is `grid: 2x2`'s capacity, 2 × 2 — derived, not chosen. This example is the shape the
+table produces; the deck a user gets carries their title, their words and their answers.
+
+## 5. Quote the seven defaults back
+
+Before handoff, quote back every value the user did not type. There are exactly seven, and each is shown
+with the source of its value so none of them is invisible:
+
+| Value written | Where it came from |
+|---|---|
+| `description: ""` | not offered, so empty |
+| `print.page_size` | your default, `letter` |
+| `print.grid` | the band's row in `data/capacity.json` |
+| `print.type_scale` | the band's row in `data/capacity.json` |
+| `print.theme` | your default, `color` |
+| `print.cards_per_page` | derived from the grid: 2 × N |
+| `source_policy.primary_wordlist` | `user-supplied`, because the words were pasted |
+
+Offer to change any of the seven, and re-state the deck if one changes.
+
+Two further header values are stated rather than defaulted, because they follow from what the deck
+republishes and not from a preference: `source_policy.license: CC-BY-SA-4.0` (Wiktionary text, so the
+share-alike travels with it) and `source_policy.dictionary_source: Wiktionary (kaikki.org Wiktextract)`.
+Say both out loud as well, and say why they are fixed.
+
+## 6. A dark deck does not print
+
+If the answer to question 6 is `dark`, say this once, here, before writing anything:
+
+> A `dark` deck previews on screen and cannot be printed: the renderer refuses it at exit 2, writing the
+> HTML but no PDF. Choose `color` or `mono` if you want paper.
+
+The refusal belongs at intake, not only at the renderer — this is the cheapest moment to change it.
+
+## 7. The deck it writes is not admissible yet, and that is expected
+
+A header-only deck is **not admissible** to `validate.py` or `lint.py`: the schema requires at least one
+card, so the validator exits **1** with `cards: [] should be non-empty` and the linter refuses it for the
+same reason. Say this plainly when the files are written, so the first refusal is not a surprise:
+`vocab-fetch` fills `cards` from the index, and only then does the deck become admissible to the rest of
+the chain. Until then the deck carries no seal, no fit report and no PDF, and the chain produces none of
+them from it.
+
+## 8. Handoff
+
+Write the two files, quote the seven defaults back, and hand to **`vocab-fetch`**, which is this skill's
+only successor. It refuses to start without `.cache/index.sqlite` and names the path it looked for.
+
+## 9. What this skill never does
+
+- **Never invents a header value.** If a value is missing from the table in §2, the table is wrong and the
+  intake stops rather than filling the gap with a plausible default.
+- **Never defaults `allow_agent_draft_examples`.** It is a permission question and it must be answered.
+- **Never runs a script** — not `validate.py`, not `lint.py`, not `fetch_word.py`, not `index_kaikki.py`.
+  It writes two text files. The refusal quoted in §7 was observed by running the validator outside this
+  skill; the skill itself does not run it.
+- **Never writes a card**, an `n`, a `week` or an `approval_hash`, and never writes a seed word list — the
+  words are the user's.
+- **Never asks for a definition or example length.** That budget is unassigned (`../vocab-core/SKILL.md`
+  §7); a limit asked for here would be a rule no script enforces.
+- **Never lets the user believe a `dark` deck will print.**
