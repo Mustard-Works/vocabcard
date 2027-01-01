@@ -1,3 +1,15 @@
+---
+slice: OPR.0.5.0.8
+candidate_sha: da825bff79bdd9bf3705488e48342e61f19c1429
+artifact_type: qa
+verdict: PASS
+money_evidence: "The walk verbatim: three k-2 words — one of them the placeholder —
+  through new → fetch → draft → review → render on the staged index, every command
+  and exit code recorded, landing on pass=true max_overflow_px=0
+  colophon_clearance_in=0.3255, then the dark, over-long, print-block and re-seal
+  refusals and an empty git diff over scripts/schemas/templates."
+---
+
 # OPR.0.5.0.8 — the chain walk, verbatim
 
 The transcript of the v0.5.0 chain walked end to end on the real index

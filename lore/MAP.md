@@ -102,6 +102,8 @@ full list: `hyper_lore.py list --status REJECTED`
 - [STORY-0010](STORIES/STORY-0010-slice-opr-0-3-0-3-s-three-prose-counts-were-replaced-by-thei.md) Slice OPR.0.3.0.3's three prose counts were replaced by their measured values
 - [STORY-0011](STORIES/STORY-0011-slice-opr-0-4-0-3-measures-matched-definition-example-pairs.md) Slice OPR.0.4.0.3 measures matched definition/example pairs, so a shared budget is derivable
 - [STORY-0012](STORIES/STORY-0012-slice-opr-0-4-0-4-states-the-grid-in-numbers-after-the-first.md) Slice OPR.0.4.0.4 states the grid in numbers, after the first fix swapped one inversion for another
+- [STORY-0013](STORIES/STORY-0013-slice-opr-0-5-0-2-states-three-intake-claims-as-the-scripts.md) Slice OPR.0.5.0.2 states three intake claims as the scripts measured them, after a run contradicted each
+- [STORY-0014](STORIES/STORY-0014-slice-opr-0-5-0-3-places-the-placeholder-refusal-at-require.md) Slice OPR.0.5.0.3 places the placeholder refusal at require_cards, measured on the walk's own deck
 
 ## Where things live
 

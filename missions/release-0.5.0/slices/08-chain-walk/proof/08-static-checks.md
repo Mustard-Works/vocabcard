@@ -1,3 +1,15 @@
+---
+slice: OPR.0.5.0.8
+candidate_sha: da825bff79bdd9bf3705488e48342e61f19c1429
+artifact_type: qa
+verdict: PASS
+money_evidence: "§5.10 checks 1–5 and 10 over all seven SKILL.md files: every
+  frontmatter parses with its name matching the directory, five of the six step
+  skills name exactly one successor and vocab-core names none, every cited flag is
+  in that script's --help, the five render exit-1 lines match the source, both
+  manifests parse, and git diff over scripts/schemas/templates is empty."
+---
+
 # OPR.0.5.0.8 — the §5.10 static checks, 1–5 and 10
 
 Run from the project root:

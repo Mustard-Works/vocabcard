@@ -38,7 +38,45 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.8) The seal's gap is measurable on the walk's own deck: approval_hash.py --write exits 0 and stamps card 3 against example_sentence '', then validate.py still exits 1. The stamp moves with the text — 91a7d1f7… empty versus f25eded5… drafted — so the empty-example stamp is over text nobody could print. anchors: none
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.8) On the walk's 2x2 extra-large letter cell a 352-character definition still fitted (overflow_px 0) and a 417-character one overflowed by 60 px with 0 bytes on stderr; the fit gate is per cell and there is no character limit to cite. anchors: none
 
+## At close: what is built, what is held
+
+**Built.** Seven `SKILL.md` files and the `skill_chain` ledger node, and no product code: every script,
+the schema, the templates, the fonts and the mockup are untouched, and §5.10 check 10 is an empty
+`git diff` over `scripts/`, `schemas/` and `templates/`. All eight slices are `audited` PASS. The walk
+of §5.10 check 6 ran on the staged index — three `k-2` words, one of them the placeholder — and reached
+a PDF with `pass: true`, `max_overflow_px=0` and the colophon clearing 0.3255in; review's exit 3 on the
+short last week was accepted at G4 and re-run without `--strict`. The chain is prose over scripts that
+already existed, so its refusals are the scripts' refusals and its only new artefact is the seven files.
+
+**The placeholder window, stated plainly.** A card may exist in a deck that is **deliberately not yet
+printable**: between `vocab-fetch`'s write and the end of `vocab-draft`'s last round the deck carries
+`example_sentence: ""` with `example_source: agent_draft`, no seal and no fit report. That is a normal
+state of this chain, not a defect. In that window `validate.py` refuses the deck; `lint.py` exits **1**
+plainly and **0** only under `--allow-draft`, and never names the field; `render_duplex.py` refuses at
+`require_cards`, one check before `require_approved`; and `vocab-draft` may not seal it, because the
+seal is permitted only by a `validate.py` run that **ran and exited 0**. The gate is prose:
+`approval_hash.py --write` stamps the empty example and exits 0, measured, and making the seal validate
+is owed on queue row `qitem-20270101014346-49c08c983d3a8c94`, not done here.
+
+**The text budget is still UNASSIGNED.** v0.5.0 is skills-only and carries no budget text anywhere: no
+constant, no floor, no per-field cap, and no code that would enforce one. The **definition length is
+OPEN** and the example's **4–18-token window is SETTLED** (v0.3.0 §5.3, and the ranker's scoring rule
+reads it). A length rule is not a fit rule: the renderer refuses a card that overflows its cell and
+never shrinks the type to rescue one.
+
+**Two replans, two STORYs.** R-14 (`0ba0f8d`, slice `02`) corrected three intake sentences a run of the
+script contradicted — the header-only deck's `lint.py` exit, the count of defaults quoted back, and the
+label on the ten-word example — and their four mission restatements. R-15 (`c4187f6`, slice `03`) moved
+the placeholder's renderer refusal to `require_cards` after measuring it on the walk's own deck, scoped
+the two `lint.py` numbers to the decks they were measured on, and fixed four pointers. Both are
+PROPOSED as `STORY-0013` and `STORY-0014`; no seat approves lore.
+
+**Held, recorded, not fixed.** §5.10 check 2 cannot be satisfied as worded — `vocab-render` hands the
+PDF to the person who prints, so five of the six step skills name exactly one *skill* successor and the
+sixth names none, which the mission's own chain table already says. v0.4.0 remains untagged and no tag
+for v0.5.0 is decided; nothing in this version depends on either.
+
 ## Lore capture
 
-- replans: <filled by the lead at mission close>
-- stories: <STORY ids proposed by the scribe, or none>
+- replans: 2
+- stories: STORY-0013, STORY-0014

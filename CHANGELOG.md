@@ -6,6 +6,88 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0]
+
+The seven-skill chain: one guided path from a word list to a printed duplex sheet. Each skill is a thin
+contract over the scripts the earlier versions shipped — it reads one artefact, calls named scripts,
+refuses what the product refuses, and hands to exactly one next skill. **This version adds no product
+code**: every script, the deck schema, the templates, the fonts and the mockup are untouched, and the
+version's proof is a walk of the whole chain on the real index rather than a unit test. All eight
+slices are audited PASS; the lead dates this section and tags the version, and no tag is decided yet.
+
+Three limits are stated in the skills rather than left to be discovered. **`vocab-review` cannot tell a
+transcription from an edit, and says so** — the deck carries no such record, `provenance.modified` stays
+`false` on every card fetch writes, and the seal records what a person approved rather than who wrote
+it, so review reports which skill *owns* a field and never guesses which skill produced a string. **The
+chain cannot rescue an over-long definition by shrinking type**: a fit failure returns to `vocab-draft`
+with `fit_report.json`, and changing paper, grid or type scale does not help either. **A `dark` deck is
+screen-only**: its print run exits 2 and writes only the HTML, and `--preview N` is the one path that
+renders a dark card. Two more facts belong beside them: the placeholder gate is **prose, not code**
+(`approval_hash.py` does not validate — measured, it stamps an empty `example_sentence` and exits 0, so
+making the seal validate is owed on its own queue row, not done here), and the text budget stays
+**unassigned** — this version carries no budget, floor or per-field cap, and no code that would enforce
+one.
+
+### Added
+
+- **`vocab-core`**, the reference every step skill cites and nothing invokes: which script does what,
+  their exact exit codes, where the schema, the fonts, the templates, the content list and the capacity
+  table live, how the index is built, the nine-row card mapping and the things the product refuses. It
+  says plainly that it is not a step and names no successor.
+- **`vocab-new`**, the intake: one question at a time — grade band, title, words, page size, grid,
+  theme, type scale, and a permission question about agent-drafted examples — writes a `deck.yaml`
+  header carrying all twelve required values plus a `words.txt`, and quotes back every default the
+  product supplied: seven on the default path and five on a `custom` deck, which asks for `grid` and
+  `type_scale` because `data/capacity.json` has no `custom` row. For a `dark` deck it says at intake
+  that the deck will preview on screen and cannot be printed.
+- **`vocab-fetch`**, words into cards: per word, `fetch_word.py` then `disambiguate.py`, one card per
+  resolved word transcribed by the nine-row mapping, with the fetch document's provenance carried onto
+  the card. A resolved word the fallback left exampleless becomes a **bounded placeholder** —
+  `example_sentence: ""`, `example_source: agent_draft`, `example_id: null` — legal only when the deck
+  permits agent drafts, and the deck is deliberately schema-invalid in that window. Every refusal is
+  reported with the script's own line and the fetch document's candidate list with indices; a validity
+  refusal has no override, and a content refusal takes one named `--allow-flagged` index.
+- **`vocab-draft`**, the human gate: one week per round, each card presented with its nine provenance
+  fields and the ranker's tie, edits to the definition and the example only, one agent-drafted sentence
+  written over a placeholder, and a seal **permitted only by a `validate.py` run that ran and exited
+  0**. The gate is fail-closed: a non-zero or usage exit, a crash or signal, a timeout, a missing or
+  unimportable script and a deck that will not load each refuse the seal, and the skill quotes what the
+  run produced — or that it produced nothing — with its exit code. `--write` is the first seal and
+  `--write --re-approve` a seal after an edit; the two flags never travel apart.
+- **`vocab-review`**, the two-script gate: `validate.py`, then `lint.py --strict`, nothing written and
+  no card ever edited. Every diagnostic is routed by **field class** — `provenance.*` to `vocab-fetch`,
+  card text to `vocab-draft`, anything unclassifiable to `vocab-draft` — and exit 3 is presented as a
+  decision for the human rather than a pass. On a deck whose card count does not fill its sheets, exit
+  3 is the ordinary end state, and the skill says so.
+- **`vocab-render`**, the print step: run `render_duplex.py` once and report the sheet count, the page
+  size and the print instructions — double-sided, flip on the long edge, 100% / actual size, cut on the
+  dashed lines. Its five exit-1 causes are classified by two facts only, whether `fit_report.json`
+  exists and the stderr line, and each routes to the skill or the operator that owns it. A `dark`
+  deck's exit 2 repeats the renderer's one line, says `<deck>.html` was written before the refusal, and
+  offers `--preview`.
+- **`vocab-restyle`**, the print-only step: change one or more of the five `print` keys and nothing
+  else, preview the worst-looking card with `--preview N` (which informs and never gates), then
+  re-enter review and render, because a new grid changes the fit and the per-week page arithmetic. A
+  restyle needs no re-approval, because the seal covers ten text and provenance fields none of which it
+  touches.
+- **A stated chain, and a walk of it.** The mission's §5 fixes the order, gives each skill its scripts,
+  its exit codes and its one successor, and names the six human gates (G1–G6). The walk ran three `k-2`
+  words — `apple`, `river` and `beaver`, whose fallback left no example — through
+  `new → fetch → draft → review → render` on the staged index: the PDF prints with `pass: true`,
+  `max_overflow_px` 0 and the colophon clearing 0.3255in, and review's exit 3 on the short last week
+  (`week 1: 3 cards leave 1 empty slot(s) at cards_per_page=4`) was accepted at G4 and re-run without
+  `--strict`. The refusals were walked too: a dark deck, an over-long card at 60px of overflow, a
+  print-block error, and a placeholder the seal's gate will not run against.
+
+### Changed
+
+- **The plugin is seven skill directories.** `plugins/vocabcard/skills/` now holds `vocab-core`,
+  `vocab-new`, `vocab-fetch`, `vocab-draft`, `vocab-review`, `vocab-render` and `vocab-restyle`, each a
+  `SKILL.md` with YAML frontmatter whose `name` matches its directory. The plugin manifest is
+  unchanged: Claude Code discovers a skill from the directory, so no skills array was added.
+- **The ledger gains one node.** `skill_chain` covers the seven files and depends on `deck_schema`,
+  `deck_validator`, `sense_ranker`, `deck_linter`, `approval_hash` and `duplex_renderer`.
+
 ## [0.4.0]
 
 The duplex renderer: one approved deck becomes a print-ready sheet, a self-contained HTML and a fit
