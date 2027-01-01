@@ -10,7 +10,7 @@ intent: "Write the render skill: run the renderer, classify all five exit-1 caus
 depends_on: [OPR.0.5.0.5]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-render/SKILL.md]
@@ -49,13 +49,13 @@ US6
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the single invocation.
-- [ ] Write the exit-0 report with the print instructions.
-- [ ] Write the classification rule and the five rows, matching `vocab-core`'s quoted lines.
-- [ ] Write the exit-2 dark refusal with the written HTML.
-- [ ] Write the preview rule and the refusal to suggest resizing.
-- [ ] Run the renderer on the walk's deck and paste the exit 0 output and the report.
-- [ ] Exercise the print-block refusal, the fit failure and the dark refusal, and paste each transcript.
+- [x] Write the frontmatter and the single invocation.
+- [x] Write the exit-0 report with the print instructions.
+- [x] Write the classification rule and the five rows, matching `vocab-core`'s quoted lines.
+- [x] Write the exit-2 dark refusal with the written HTML.
+- [x] Write the preview rule and the refusal to suggest resizing.
+- [x] Run the renderer on the walk's deck and paste the exit 0 output and the report.
+- [x] Exercise the print-block refusal, the fit failure and the dark refusal, and paste each transcript.
 
 ## 4. The Negative Space (Constraints)
 
@@ -68,13 +68,13 @@ US6
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] The walk's render exits 0 and the output is pasted with the sheet count, page size and print instructions.
-- [ ] The five exit-1 lines in the skill match `vocab-core`'s quotes and the script's source, each with its `file:line` — pasted.
-- [ ] A fit failure is pasted: exit 1, `fit_report.json` present, the failing cards named with `n` and `overflow_px`, routed to `vocab-draft`.
-- [ ] A print-block error (a restyle to `2x2` with `cards_per_page: 8`) is pasted: exit 1, no `fit_report.json`, routed to `vocab-restyle`.
-- [ ] The dark deck is pasted: exit 2, the one-line refusal, `<deck>.html` shown to exist, and `--preview` offered.
-- [ ] `--preview` on an over-long card is pasted: exit 0, with the overflow reported and no gate.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] The walk's render exits 0 and the output is pasted with the sheet count, page size and print instructions.
+- [x] The five exit-1 lines in the skill match `vocab-core`'s quotes and the script's source, each with its `file:line` — pasted.
+- [x] A fit failure is pasted: exit 1, `fit_report.json` present, the failing cards named with `n` and `overflow_px`, routed to `vocab-draft`.
+- [x] A print-block error (a restyle to `2x2` with `cards_per_page: 8`) is pasted: exit 1, no `fit_report.json`, routed to `vocab-restyle`.
+- [x] The dark deck is pasted: exit 2, the one-line refusal, `<deck>.html` shown to exist, and `--preview` offered.
+- [x] `--preview` on an over-long card is pasted: exit 0, with the overflow reported and no gate.
 
 ## Source material
 
