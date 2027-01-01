@@ -11,6 +11,17 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 
 ## Notes
 
+> **STANDING OWNER INSTRUCTION — hold all releases after v0.6.0.** TJ, 2027-01-01 03:06 PST, verbatim:
+> *"once v0.6.0 is released hold further releases as I want to plan more versions between v0.6.0 and
+> v1.0.0"*. **v0.6.0 itself proceeds** — slice 08, its audit, mission close and the tag on PASS are not
+> held. **After v0.6.0 ships, nothing else ships until TJ says so:** no tag of any kind (not v0.6.1,
+> v0.7.0 or v1.0.0), no release push, no publish, no GitHub release, no version bump, no CHANGELOG entry
+> for a version that does not exist. What follows v0.6.0 is a roadmap TJ is going to define; **v1.0.0 is
+> not assumed to be next**, and the parked v1.0.0 debts (the provenance gate
+> `qitem-20270101035611-f1596fc91a2f6932` and its neighbours) stay parked until a version exists to carry
+> them. A seat restoring this mission reads this line before its slice order. Row:
+> `qitem-20270101110632-c9fc4943540ffa95`.
+
 - 2027-01-01 - mission scaffolded.
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) The mission's §5.2 sentence count (218/202) came from the draft's terminator-run counter, which loses the last sentence of any definition not ending in a terminator; §5.1's segment rule refuses 221/205, so k-2's buildable cell is 872 not 871. The linter follows §5.1; the mission table is not this slice's document to edit. anchors: none
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) The five sampled capacity curves were not measurable below definition length 12 in the draft's dense run; measuring 1..11 showed every band flat at its length-1 value (541/527/527/460/432), so the merge could demand agreement with the committed sample instead of deriving the gap from monotonicity. anchors: none
