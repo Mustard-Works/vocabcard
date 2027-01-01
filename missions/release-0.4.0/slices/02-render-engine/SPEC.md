@@ -2,7 +2,7 @@
 id: OPR.0.4.0.2
 slice: 02-render-engine
 mission: release-0.4.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Drive the sheet from a deck: resolve a cached Chromium, write a self-co
 depends_on: [OPR.0.4.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: duplex_renderer
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py, tests/test_render_duplex.py]

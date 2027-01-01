@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/02-qa.md - qa PASS: Mockup reproduced and the gate made to fail: 2 pages at 612x792pt, a 4.25x5.28in cell and 201px on the long card exiting 1; one over-long card in an 8-card deck exits 1 at 455px naming card 6; dark, unapproved, four layout and two browser/face refusals each measured; 34 contract cases and the 208-test full suite pass.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
