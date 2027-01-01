@@ -215,13 +215,12 @@ fields independently.
 **Test 1 — the definition carries at most two sentences.** Deterministic counting, specified here
 because a rule in prose is not a gate: split the definition on runs of `.`, `!`, `?` and `…` that
 are followed by whitespace or the end of the text; every non-empty segment is one sentence; text
-with no terminator is one sentence; a trailing terminator does not create an empty sentence. The
-count is Unicode code points, the same as the measurement. **Named limitation:** an abbreviation
-followed by whitespace ("e.g. a tool") is counted as a sentence boundary, so a legitimate
-two-sentence gloss carrying two such abbreviations would be refused; the linter's test cases pin
-the behaviour, and the route is a human edit. Measured: **218 of 73,204** senses exceed two
-sentences (202 of the 37,687 valid ones) — 99.70% comply, reproducing the operator's independent
-99.7%.
+with no terminator is one sentence; a trailing terminator does not create an empty sentence.
+**Named limitation:** an abbreviation followed by whitespace ("e.g. a tool") is counted as a
+sentence boundary, so a legitimate two-sentence gloss carrying two such abbreviations would be
+refused; the linter's test cases pin the behaviour, and the route is a human edit. Measured:
+**218 of 73,204** senses exceed two sentences (202 of the 37,687 valid ones) — 99.70% comply,
+reproducing the operator's independent 99.7%.
 
 **Test 2 — a floor under each field.** The example carries at least **four tokens** under the
 settled tokenizer (`disambiguate.tokenize`), the lower bound of the 4–18 window; a card whose
@@ -242,9 +241,10 @@ the draft says this plainly instead of claiming a floor it does not enforce. A s
 maximum is offered as option B in §5.4 for the owner who wants the illustration enforced directly.
 
 **Test 3 — the shared maximum.** For a card, `len(definition) + len(example_sentence) ≤ B`, where
-`len` counts every character including spaces, and `B` is keyed by the deck's `(print.grid,
-print.type_scale)` — the physical pair the table measured — not by `grade_band` alone. A short
-definition may spend less and let the example spend more; the total is the only test.
+`len` counts every character including spaces (Unicode code points, the measurement's own count),
+and `B` is keyed by the deck's `(print.grid, print.type_scale)` — the physical pair the table
+measured — not by `grade_band` alone. A short definition may spend less and let the example spend
+more; the total is the only test.
 
 ### 5.4 The maximum: the number, its derivation, and what it refuses
 
@@ -575,10 +575,6 @@ band with `fit_report.json` `pass: true`.
 | The word list is committed and clean | 196 words in six bands; README states method and licence; REUSE annotation present |
 | Compatibility is honest | No schema change; no existing test broken; the three new error classes and the re-seal path documented and tested |
 
-## Status
-
-- draft
-
 ## Source material
 
 - `docs/handoff/v0.6.0.md`; `docs/handoff/VocabCard_Living_Master_Plan.md`; `SPEC.md` §3, §5.2
@@ -601,3 +597,7 @@ band with `fit_report.json` `pass: true`.
   `~/.hacf/vocabcard-hacf/data/proof/v0.6.0-draft/densify_curves.py` (exact minima, dense curves,
   pinned browser build 1223) and `propose_budget.py` (refusal counts over 73,204 senses, read-only
   `.cache/index.sqlite`)
+
+## Status
+
+- draft
