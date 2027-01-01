@@ -88,7 +88,7 @@ one.
 - **The ledger gains one node.** `skill_chain` covers the seven files and depends on `deck_schema`,
   `deck_validator`, `sense_ranker`, `deck_linter`, `approval_hash` and `duplex_renderer`.
 
-## [0.4.0]
+## [0.4.0] - 2026-12-31
 
 The duplex renderer: one approved deck becomes a print-ready sheet, a self-contained HTML and a fit
 report that decides whether the run is printable. Every slice is audited PASS; the lead dates this
