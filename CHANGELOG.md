@@ -6,7 +6,7 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.6.0]
+## [0.6.0] - 2027-01-01
 
 The six starter grade-band decks, and the text-budget rule that keeps their card text printable. The
 rule is four tests in `lint.py` — at most two sentences, a non-empty definition, a four-word example
@@ -14,7 +14,8 @@ floor, a four-word definition minimum — plus one shared per-band maximum in ch
 definition and the example together. It gates **before** the seal, so a human approves text that
 already complies. The six decks are 196 cards, every one a source text with `modified: false`, every
 one sealed, silent at G4, and rendering `pass: true` with no overflow and no empty cell. All nine
-slices are audited PASS; the lead dates this section and cuts the tag.
+slices are audited PASS; the section is dated, and the tag is still gated on v0.5.0's outstanding
+librarian report.
 
 The rule's own limits are stated rather than left to be found. It **refuses; it never shortens** — a
 failing card routes to another gloss of the same sense, a human edit or a different word, and no code

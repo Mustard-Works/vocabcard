@@ -166,28 +166,55 @@ longer say no length rule exists, and ledger node `starter_decks`.
    from `9156cdfc…` because seventeen cards moved. A presentation that cannot be regenerated is a
    defect, not a style.
 
-**The items no slice owns.** The final audit named these, and the close records rather than fixes them:
+**The close's carry-forward list.** Six items no slice owns, and the close records them rather than
+fixing them:
 
 | # | Item | Whose |
 |---|---|---|
-| 1 | Two answered owner rows still `in-progress`: `qitem-20270101113313-e23e7351498fa0f6` and `qitem-20270101180247-7f36c197d2c53246`. | the lead closes them with their closure reasons |
-| 2 | `docs/handoff/v0.6.0.md` lines 4 and 7 — "saved seed files" and "Dolch PD" — both false. | **corrected at mission close**, pointing at `wordlists/README.md` and the deck READMEs |
-| 3 | The printed credit line's short form — `qitem-20270101074825-54edf5dd6394c7c3`, blocked on the release tag. | a version that ships printed sheets |
-| 4 | `definition_license` has no human-authored value (R-10) — `qitem-20270101035611-f1596fc91a2f6932`. | a schema change, not this mission |
-| 5 | The seal does not enforce the rule order: measured, `approval_hash.py --write` seals a two-word definition and exits 0 — `qitem-20270101014346-49c08c983d3a8c94`. | v1.0.0's line |
-| 6 | `split.floors` is pinned to `{"definition_chars": 1, "example_words": 4}` and does not disclose the four-word definition minimum (§5.12). | a later slice |
+| 1 | The printed credit line's short form — `qitem-20270101074825-54edf5dd6394c7c3`. | a version that ships printed sheets |
+| 2 | `definition_license` has no human-authored value (R-10) — `qitem-20270101035611-f1596fc91a2f6932`. | a schema change, not this mission |
+| 3 | The seal does not enforce the rule order: measured, `approval_hash.py --write` seals a two-word definition and exits 0 — `qitem-20270101014346-49c08c983d3a8c94`. | v1.0.0's line |
+| 4 | `split.floors` is pinned to `{"definition_chars": 1, "example_words": 4}` and does not disclose the four-word definition minimum (§5.12). | a later slice |
+| 5 | The proof-ref tool gap: a ref minted by `hyper_spec.py proof --candidate-sha auto` holds no copy of the artifact it is for, because the snapshot precedes the write. Slices 03 and 08 minted a second ref that does hold it; the tool is unchanged. | the toolchain |
+| 6 | **TJ's hold**: after v0.6.0 nothing ships — no tag, release push, publish, version bump or CHANGELOG entry for a version that does not exist — until TJ defines what sits between v0.6.0 and v1.0.0. | TJ |
 
-The same audit also recorded a **tool gap** no slice owns: a ref minted by `hyper_spec.py proof
---candidate-sha auto` holds no copy of the artifact it is for, because the snapshot precedes the write.
-Slices 03 and 08 minted a second ref that does hold it; the tool is unchanged.
+Items 1–3 are the three parked debts, so the list above is the whole of what the final audit found
+outside its own slice. Two things it also named are not carry-forwards: **the handoff's false claims**,
+corrected at this close (lines 4, 7 and 8 of `docs/handoff/v0.6.0.md`, each now pointing at
+`wordlists/README.md`), and **two answered owner rows still `in-progress`**
+(`qitem-20270101113313-e23e7351498fa0f6`, `qitem-20270101180247-7f36c197d2c53246`), which are the lead's
+to close with their closure reasons.
 
-**Held.** v0.6.0 is not tagged: dating `## [0.6.0]` and cutting the tag are the lead's. TJ's standing
-instruction — *"once v0.6.0 is released hold further releases as I want to plan more versions between
-v0.6.0 and v1.0.0"* — is quoted verbatim at the top of this file and binds everything that follows the
-release: v1.0.0 is not assumed to be next, and the parked debts stay parked until a version exists to
-carry them.
+**Held.** `## [0.6.0]` is dated **2027-01-01**; **the tag is gated on v0.5.0's missing librarian report,
+which is with TJ**, and cutting it stays the lead's. TJ's standing instruction — *"once v0.6.0 is
+released hold further releases as I want to plan more versions between v0.6.0 and v1.0.0"* — is quoted
+verbatim at the top of this file and binds everything that follows the release: v1.0.0 is not assumed to
+be next, and the parked debts stay parked until a version exists to carry them.
 
 ## Lore capture
 
-- replans: <filled by the lead at mission close>
-- stories: <STORY ids proposed by the scribe, or none>
+- replans: 9
+  All nine are `spec-resolve`'s. Each names its slice and what it changed.
+  - `91d389f` OPR.0.6.0.2 — the seventh skill file (`vocab-restyle`) into the inventory, requirement 3
+    corrected for `cogent`'s absence from the index, requirement 12's `budget_unmeasured` routing moved
+    to restyle.
+  - `30e3178` OPR.0.6.0.3–08 — requirement 5 corrected: previews and reachable provenance before the
+    sign-off, the sheet and `fit_report` after the seal (it had asked for a sheet the renderer refuses).
+  - `0773e20` OPR.0.6.0.9 + 02 — the batch-sign-off paragraph given its own successor slice; slice 02's
+    requirement 11 reverted to its audited text.
+  - `b91fac8` OPR.0.6.0.3 — the presentation waiver recorded rather than boxes ticked for work the slice
+    could not do.
+  - `fcd5bb5` OPR.0.6.0.3 — the withdrawal reason corrected: the previews existed; the requirement to
+    attach them did not.
+  - `48c0ed0` OPR.0.6.0.7 — mission §5.7's order corrected (`validate → lint → seal` stopped at its
+    second step on an unsealed deck).
+  - `9862b33` OPR.0.6.0.8 — the batch presentation is `present_deck.py`'s stdout, never a seat's prose
+    (added after the lead hand-typed a wrong card list).
+  - `72343f5` OPR.0.6.0.7 — the same guard added to the slice that failed it, so the contract carries its
+    own reason.
+  - `630df84` OPR.0.6.0.7–08 + mission — the guard names its interpreter (`.venv/bin/python3`) and
+    defines the hash (lines joined by newline, no trailing newline).
+- stories: STORY-0015, STORY-0016, STORY-0017, STORY-0018, STORY-0019, STORY-0020, STORY-0021, STORY-0022, STORY-0023
+  One per replan, in the order of the list above: `STORY-0015` is `91d389f`, `30e3178` → `0016`,
+  `0773e20` → `0017`, `b91fac8` → `0018`, `fcd5bb5` → `0019`, `48c0ed0` → `0020`, `9862b33` → `0021`,
+  `72343f5` → `0022`, `630df84` → `0023`. All PROPOSED; no seat approves lore.

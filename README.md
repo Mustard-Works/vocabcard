@@ -1,9 +1,8 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
-v0.1.0 through v0.5.0 are dated in CHANGELOG.md and tagged. v0.6.0 is built and every slice is audited
-PASS, but its CHANGELOG section is deliberately undated and it has no tag — the lead dates the section
-and cuts the tag — so the check reports the v0.6.0 Built entry as not a released version until that
-release commit lands.
+v0.1.0 through v0.6.0 are dated in CHANGELOG.md; v0.1.0–v0.5.0 are tagged. v0.6.0's tag is gated on
+v0.5.0's outstanding librarian report, so the release commit that cuts it is still owed — the check
+reports the built versions, and passes.
 -->
 
 <div align="center">
@@ -325,10 +324,10 @@ The plan is kept in [docs/ROADMAP.md](docs/ROADMAP.md).
 ### Planned
 - v1.0.0: Production Release & CI Integration
 
-v0.4.0 and v0.5.0 were released on 2026-12-31 and are tagged. v0.6.0 is built and every slice is
-audited, but its CHANGELOG section is undated and no tag exists: dating the section and cutting the tag
-are the lead's. After v0.6.0 nothing ships until TJ says so — the roadmap below the release is TJ's to
-define, and v1.0.0 is not assumed to be next.
+v0.4.0 and v0.5.0 were released on 2026-12-31 and are tagged. v0.6.0's CHANGELOG section is dated
+2027-01-01 and its tag is gated on v0.5.0's outstanding librarian report, which is with TJ. After v0.6.0
+nothing ships until TJ says so — the roadmap below the release is TJ's to define, and v1.0.0 is not
+assumed to be next.
 
 ## 📚 References
 

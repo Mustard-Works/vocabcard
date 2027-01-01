@@ -8,14 +8,16 @@ Agents read this file first to see where to pick up, and update it after each ta
 
 ## Current Sprint Goal
 - [x] v0.6.0 — the text-budget rule and the six starter grade-band decks (mission `OPR.0.6.0`). **All
-  nine slices are audited PASS and the docs pass and mission record are committed. The tag is not cut:
-  dating `## [0.6.0]` and tagging are the lead's.**
+  nine slices are audited PASS, the docs pass and mission record are committed, and the CHANGELOG
+  section is dated 2027-01-01. The tag is gated on v0.5.0's outstanding librarian report, which is with
+  TJ.**
 
 ## Session State
 - Mission `OPR.0.6.0` lives at `missions/release-0.6.0/` with nine slices, every one audited PASS:
   `01-text-budget-rule`, `02-starter-deck-inputs`, `03-deck-k-2` … `08-deck-gre`, and
-  `09-batch-sign-off-order`. The lead fills `- replans:` in `NOTES.md` at close; the `- stories:` line
-  was held with it rather than invented.
+  `09-batch-sign-off-order`. `NOTES.md` carries the compiled `- replans: 9` line with all nine
+  `spec-resolve` commits beneath it; the `- stories:` line is still held for the scribe to propose one
+  STORY per replan.
 - **The rule lives in `lint.py` and nowhere else.** Four tests — `definition_sentences` (≤ 2),
   `definition_floor` (non-empty), `example_floor` (≥ 4 whitespace words), `shared_budget`
   (`len(definition) + len(example_sentence)` ≤ `B`) — plus the owner's `definition_min_words` (≥ 4,
@@ -53,9 +55,9 @@ Agents read this file first to see where to pick up, and update it after each ta
   `ADR-0063` (a human edit carries the same licence), both parked `lore_decision_needed`.
 - Branches: `feature/v0.6.0` is the working line. `v0.1.0`–`v0.5.0` are tagged, and `origin/main` is at
   the v0.5.0 release commit (`db47e51`); the v0.6.0 release is not pushed yet.
-- `CHANGELOG.md` carries an **undated** `## [0.6.0]` below `[Unreleased]`. `hyper_readme.py check`
-  therefore reports one line — v0.6.0 is not a released version — which is the state every version was
-  in before its release commit; the README's header comment says so.
+- `CHANGELOG.md` carries a dated `## [0.6.0] - 2027-01-01` below `[Unreleased]`. `hyper_readme.py check`
+  passes on six dated versions; the tag is the only thing v0.6.0 is waiting for, and it is gated on
+  v0.5.0's librarian report rather than on anything in this mission.
 
 ## Recent Decisions
 - **The tag is the lead's.** v0.6.0 is dated and tagged by the lead, not a seat; the CHANGELOG section
@@ -73,7 +75,8 @@ Agents read this file first to see where to pick up, and update it after each ta
 
 ## Next Steps
 - The lead closes `OPR.0.6.0` (`hyper_spec.py lint --mission missions/release-0.6.0 --mission-close`),
-  fills `- replans:` in `NOTES.md`, dates the CHANGELOG section and cuts the tag, then reports it.
+  and cuts the v0.6.0 tag once v0.5.0's librarian report clears; the scribe proposes one STORY per
+  replan — nine — when the lead asks for them.
 - After v0.6.0 ships, **nothing ships** until TJ defines the versions between v0.6.0 and v1.0.0.
 - The person approves or rejects the 78 PROPOSED lore nodes with `/hyper-lore-approve`; 24 are stale and
   waiting. No seat approves lore.

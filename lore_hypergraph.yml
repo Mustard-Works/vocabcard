@@ -1,7 +1,7 @@
 schema: hacf.lore/v1
 id_counters:
   ADR: 64
-  STORY: 14
+  STORY: 23
   CANON: 0
 nodes:
 - id: ADR-0001
@@ -3121,3 +3121,336 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.6.0
+- id: STORY-0015
+  type: story
+  title: Slice OPR.0.6.0.2's inventory missed the seventh skill file and required
+    a word the index does not carry
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0015-slice-opr-0-6-0-2-s-inventory-missed-the-seventh-skill-file.md
+  content_sha256: 237a2fc20bbee0f7890a9839f997e881320528a2c5ccac2f8c7219a99dbb5aa2
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:12+00:00'
+    source: OPR.0.6.0.2
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:12+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.2
+- id: STORY-0016
+  type: story
+  title: Six deck slices required a rendered sheet the renderer refuses before the
+    seal
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0016-six-deck-slices-required-a-rendered-sheet-the-renderer-refus.md
+  content_sha256: fdd5072b94732def829698fbba24f0975155a05f2e7bf3bd16d0d0732bfb71ac
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:13+00:00'
+    source: OPR.0.6.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:13+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.3
+- id: STORY-0017
+  type: story
+  title: A closed slice could not be amended in place, so the batch-sign-off correction
+    got a successor slice
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0017-a-closed-slice-could-not-be-amended-in-place-so-the-batch-si.md
+  content_sha256: 02626474c077a3535ef201d8aa1b338798f577e5eac94d294ba3b58b9d7e95fc
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:15+00:00'
+    source: OPR.0.6.0.9
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:15+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.9
+- id: STORY-0018
+  type: story
+  title: Slice OPR.0.6.0.3 records the presentation waiver instead of ticking a box
+    for work it did not do
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0018-slice-opr-0-6-0-3-records-the-presentation-waiver-instead-of.md
+  content_sha256: 15ff3d2ec11c10b307f3654cc44994283965782eff729e514014dfb298d34d5b
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:17+00:00'
+    source: OPR.0.6.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:17+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.3
+- id: STORY-0019
+  type: story
+  title: Slice OPR.0.6.0.3's withdrawal reason said the previews did not exist; they
+    did
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0019-slice-opr-0-6-0-3-s-withdrawal-reason-said-the-previews-did.md
+  content_sha256: 00d43a65285989b7c42ca0174bde64f6ebca66581edc3712a61b2e92fe483630
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:19+00:00'
+    source: OPR.0.6.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:19+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.3
+- id: STORY-0020
+  type: story
+  title: The mission's batch order put a plain lint before the seal, where it cannot
+    run
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0020-the-mission-s-batch-order-put-a-plain-lint-before-the-seal-w.md
+  content_sha256: da1ec3db67419e8cf9a361191c29ee606175120bcd2c42069f994996bbc0c670
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:21+00:00'
+    source: OPR.0.6.0.7
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:21+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.7
+- id: STORY-0021
+  type: story
+  title: The batch presentation is the script's stdout, made a requirement after a
+    hand-typed batch failed
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0021-the-batch-presentation-is-the-script-s-stdout-made-a-require.md
+  content_sha256: c917f9fa116da495b041a1fa95d69a32478b1e4e0056b31bdf1c344c13fa56f5
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:23+00:00'
+    source: OPR.0.6.0.7
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:23+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.7
+- id: STORY-0022
+  type: story
+  title: The presentation guard names its interpreter and defines its hash, so a re-run
+    cannot fail for the wrong reason
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0022-the-presentation-guard-names-its-interpreter-and-defines-its.md
+  content_sha256: 29bc9bc571f75d455cb545319cd65d4bd66c67ecbb4550d1c70c2899a114941c
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:25+00:00'
+    source: OPR.0.6.0.8
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:25+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.8
+- id: STORY-0023
+  type: story
+  title: The generated-presentation rule reached the mission paragraph and slice 08,
+    not only the slice that failed
+  status: PROPOSED
+  origin: agent
+  context: vocabcard
+  pointer:
+    path: lore/STORIES/STORY-0023-the-generated-presentation-rule-reached-the-mission-paragrap.md
+  content_sha256: 46834201c8fb4a3e69c6acda2341f85e26cc55ae782cd27ca71a1376c7e60c96
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T18:20:26+00:00'
+    source: OPR.0.6.0.8
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T18:20:26+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0.8

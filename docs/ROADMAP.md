@@ -72,8 +72,8 @@ its work is merged, not when its draft is written.
   rule refuses and never shortens; the maximum says "this fits the cell", not "this is k-2 language";
   the guarantee is soundness, not completeness; the sentence counter misses a terminator before a
   closing quote; `split.floors` does not disclose the definition minimum; and the seal does not
-  enforce the order. All nine slices are audited PASS. Built but not yet dated or tagged: dating the
-  section and cutting the tag are the lead's, and after this release nothing ships until TJ says so.
+  enforce the order. All nine slices are audited PASS. Dated 2027-01-01; the tag is gated on v0.5.0's
+  outstanding librarian report, and after this release nothing ships until TJ says so.
 
 ## Planned
 

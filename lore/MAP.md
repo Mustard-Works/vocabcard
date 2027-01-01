@@ -123,6 +123,15 @@ full list: `hyper_lore.py list --status REJECTED`
 - [STORY-0012](STORIES/STORY-0012-slice-opr-0-4-0-4-states-the-grid-in-numbers-after-the-first.md) Slice OPR.0.4.0.4 states the grid in numbers, after the first fix swapped one inversion for another
 - [STORY-0013](STORIES/STORY-0013-slice-opr-0-5-0-2-states-three-intake-claims-as-the-scripts.md) Slice OPR.0.5.0.2 states three intake claims as the scripts measured them, after a run contradicted each
 - [STORY-0014](STORIES/STORY-0014-slice-opr-0-5-0-3-places-the-placeholder-refusal-at-require.md) Slice OPR.0.5.0.3 places the placeholder refusal at require_cards, measured on the walk's own deck
+- [STORY-0015](STORIES/STORY-0015-slice-opr-0-6-0-2-s-inventory-missed-the-seventh-skill-file.md) Slice OPR.0.6.0.2's inventory missed the seventh skill file and required a word the index does not carry
+- [STORY-0016](STORIES/STORY-0016-six-deck-slices-required-a-rendered-sheet-the-renderer-refus.md) Six deck slices required a rendered sheet the renderer refuses before the seal
+- [STORY-0017](STORIES/STORY-0017-a-closed-slice-could-not-be-amended-in-place-so-the-batch-si.md) A closed slice could not be amended in place, so the batch-sign-off correction got a successor slice
+- [STORY-0018](STORIES/STORY-0018-slice-opr-0-6-0-3-records-the-presentation-waiver-instead-of.md) Slice OPR.0.6.0.3 records the presentation waiver instead of ticking a box for work it did not do
+- [STORY-0019](STORIES/STORY-0019-slice-opr-0-6-0-3-s-withdrawal-reason-said-the-previews-did.md) Slice OPR.0.6.0.3's withdrawal reason said the previews did not exist; they did
+- [STORY-0020](STORIES/STORY-0020-the-mission-s-batch-order-put-a-plain-lint-before-the-seal-w.md) The mission's batch order put a plain lint before the seal, where it cannot run
+- [STORY-0021](STORIES/STORY-0021-the-batch-presentation-is-the-script-s-stdout-made-a-require.md) The batch presentation is the script's stdout, made a requirement after a hand-typed batch failed
+- [STORY-0022](STORIES/STORY-0022-the-presentation-guard-names-its-interpreter-and-defines-its.md) The presentation guard names its interpreter and defines its hash, so a re-run cannot fail for the wrong reason
+- [STORY-0023](STORIES/STORY-0023-the-generated-presentation-rule-reached-the-mission-paragrap.md) The generated-presentation rule reached the mission paragraph and slice 08, not only the slice that failed
 
 ## Where things live
 
