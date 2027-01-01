@@ -10,7 +10,7 @@ intent: "Walk the finished chain end to end on the real index \u2014 three k-2 w
 depends_on: [OPR.0.5.0.1, OPR.0.5.0.2, OPR.0.5.0.3, OPR.0.5.0.4, OPR.0.5.0.5, OPR.0.5.0.6, OPR.0.5.0.7]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: null
@@ -48,15 +48,15 @@ US8, US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Run the static checks 1–5 and 10 and paste each output.
-- [ ] Run the intake, paste the deck header it writes.
-- [ ] Run fetch over the three words, including the exampleless one, and paste the deck and the drop report.
-- [ ] Run the draft round, paste the sign-offs, the `validate.py` exit code and the seal's output.
-- [ ] Run review, paste the exit 3 and the accepted re-run.
-- [ ] Run render, paste the exit 0, the sheet count and the fit report.
-- [ ] Run the dark, over-long and print-block refusals; paste each.
-- [ ] Run the placeholder and re-seal walks; paste each.
-- [ ] Write `PROOF.md` with every transcript and the artefact paths.
+- [x] Run the static checks 1–5 and 10 and paste each output.
+- [x] Run the intake, paste the deck header it writes.
+- [x] Run fetch over the three words, including the exampleless one, and paste the deck and the drop report.
+- [x] Run the draft round, paste the sign-offs, the `validate.py` exit code and the seal's output.
+- [x] Run review, paste the exit 3 and the accepted re-run.
+- [x] Run render, paste the exit 0, the sheet count and the fit report.
+- [x] Run the dark, over-long and print-block refusals; paste each.
+- [x] Run the placeholder and re-seal walks; paste each.
+- [x] Write `PROOF.md` with every transcript and the artefact paths.
 
 ## 4. The Negative Space (Constraints)
 
@@ -69,13 +69,13 @@ US8, US9
 
 ## Proof contract
 
-- [ ] The seven frontmatter blocks are pasted with their parsed `name` and `description`, and the directory names match.
-- [ ] Each of the six step skills names exactly one successor and `vocab-core` names none, pasted.
-- [ ] The script and flag coverage table is pasted with each `--help` comparison.
-- [ ] The walk's deck is pasted with three cards, one carrying the agent-drafted example and its `agent_draft` provenance.
-- [ ] The run's exit codes are pasted in order — `new`, `fetch`, `draft` (with `validate.py` 0 and the seal 0), `review` (3, accepted, re-run 0), `render` (0) — with the PDF's page count and `pass: true`.
-- [ ] The dark refusal, the fit failure, the print-block refusal, the placeholder gate and the re-seal are each pasted with their exit codes and messages.
-- [ ] `git diff --stat` over `scripts/`, `schemas/` and `templates/` is empty, pasted.
+- [x] The seven frontmatter blocks are pasted with their parsed `name` and `description`, and the directory names match.
+- [x] Each of the six step skills names exactly one successor and `vocab-core` names none, pasted.
+- [x] The script and flag coverage table is pasted with each `--help` comparison.
+- [x] The walk's deck is pasted with three cards, one carrying the agent-drafted example and its `agent_draft` provenance.
+- [x] The run's exit codes are pasted in order — `new`, `fetch`, `draft` (with `validate.py` 0 and the seal 0), `review` (3, accepted, re-run 0), `render` (0) — with the PDF's page count and `pass: true`.
+- [x] The dark refusal, the fit failure, the print-block refusal, the placeholder gate and the re-seal are each pasted with their exit codes and messages.
+- [x] `git diff --stat` over `scripts/`, `schemas/` and `templates/` is empty, pasted.
 
 ## Source material
 
