@@ -369,9 +369,14 @@ pass the rule.
   budget (R-15). A word that fails is **replaced at list-authoring time, never silently dropped**;
   if a band cannot reach its count, the count is a decision for the lead, not the seat.
 - **Batch sign-off.** One paragraph in `vocab-draft`, scoped to starter decks: the deck is presented
-  as one batch (every card with its nine provenance fields, and the rendered sheet), signed off
-  once, then `validate.py` → `lint.py` → `approval_hash.py --write`. Personal decks keep the weekly
-  rounds.
+  as one batch **before the seal** — the cards as text, per-card previews (`render_duplex.py
+  --preview N`, the only render an unsealed deck permits), and every card's nine provenance fields
+  **reachable from the presentation** by pointing at the deck file and the artefact that prints
+  them — signed off once, then `validate.py` → `lint.py` → `approval_hash.py --write`, and only then
+  the sheet and its `fit_report.json`. **Reachable is not transcribed**: a presentation that names
+  no artefact has shown nothing, which is how slice 03's batch was signed off with no provenance
+  attached. The sheet cannot precede the seal; the renderer refuses an unapproved deck. Personal
+  decks keep the weekly rounds.
 - **What the budget does not say.** It expresses "this text fits the cell", not "this is k-2
   language". A 200-character k-2 gloss in two sentences passes. The deck READMEs say so.
 
@@ -515,7 +520,7 @@ the purpose; one rendered deck per band with `fit_report.json` `pass: true`.
 | The word list's provenance is contested | Project-authored selections; each named reference's licence read and recorded before use; no third-party text copied |
 | A constant changes after approval and re-gates sealed decks | The rule now runs before the seal, so the defect surfaces at G4 with a named remedy (`--write --re-approve`); a re-measurement is a new version and a new approval |
 | The renderer→linter import couples two modules | The pattern is the existing one; object identity is tested; the dependency and its failure message are recorded |
-| Starter-deck batch approval weakens G3 | Scoped to starter decks, one added paragraph, the same validate and lint gates, and the proof quotes the owner's approval of the rendered sheet |
+| Starter-deck batch approval weakens G3 | Scoped to starter decks, one added paragraph, the same validate and lint gates, and the proof quotes the owner's approval of a batch whose previews and provenance sit beside it |
 
 ## 8. Success Metrics
 
