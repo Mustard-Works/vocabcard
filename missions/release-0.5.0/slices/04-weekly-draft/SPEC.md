@@ -2,7 +2,7 @@
 id: OPR.0.5.0.4
 slice: 04-weekly-draft
 mission: release-0.5.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Write the human gate: weekly rounds with per-card sign-off, the one age
 depends_on: [OPR.0.5.0.3]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-draft/SKILL.md]
