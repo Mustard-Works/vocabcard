@@ -346,7 +346,7 @@ nodes:
     summary: patched description
 - id: render_templates
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
   - plugins/vocabcard/skills/vocab-core/templates/styles.css
@@ -369,8 +369,23 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.4.0.1
+    last_slice: OPR.0.4.0.2
   review:
     reviewed_at: '2027-01-01T00:22:43+00:00'
     reviewed_by: audit:OPR.0.4.0.1
     summary: reviewed; nothing patched
+- id: duplex_renderer
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+  description: ''
+  inputs: []
+  outputs: []
+  edges:
+    depends_on: []
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.4.0.2

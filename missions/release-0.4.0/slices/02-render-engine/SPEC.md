@@ -10,7 +10,7 @@ intent: "Drive the sheet from a deck: resolve a cached Chromium, write a self-co
 depends_on: [OPR.0.4.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: duplex_renderer
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py, tests/test_render_duplex.py]
@@ -51,16 +51,16 @@ US1, US2, US3, US4, US5, US6, US7, US8, US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the loader, the pure `front_cell`/`back_cell`, and the named preconditions with their exit-1 lines.
-- [ ] Write the browser resolution with integer build ordering and the no-install rule.
-- [ ] Write the template fill, the CSS inlining and the absolute `file://` font rewrite; write `<deck>.html` first.
-- [ ] Write the four-face status gate and the width probe.
-- [ ] Write the top-aligned measurement, the `overlong` print class, and the PDF call.
-- [ ] Write the colophon derivation, the full-URL rendering and the colophon measurement.
-- [ ] Write `fit_report.json`, the pass gate and the exit codes.
-- [ ] Write the dark refusal and the preview path.
-- [ ] Write test cases 1–15 and run `uv run pytest tests/test_render_duplex.py -k "not split and not capacity"`.
-- [ ] Reproduce the mockup through the renderer and paste the page size, page count, cell geometry and 201px overflow.
+- [x] Write the loader, the pure `front_cell`/`back_cell`, and the named preconditions with their exit-1 lines.
+- [x] Write the browser resolution with integer build ordering and the no-install rule.
+- [x] Write the template fill, the CSS inlining and the absolute `file://` font rewrite; write `<deck>.html` first.
+- [x] Write the four-face status gate and the width probe.
+- [x] Write the top-aligned measurement, the `overlong` print class, and the PDF call.
+- [x] Write the colophon derivation, the full-URL rendering and the colophon measurement.
+- [x] Write `fit_report.json`, the pass gate and the exit codes.
+- [x] Write the dark refusal and the preview path.
+- [x] Write test cases 1–15 and run `uv run pytest tests/test_render_duplex.py -k "not split and not capacity"`.
+- [x] Reproduce the mockup through the renderer and paste the page size, page count, cell geometry and 201px overflow.
 
 ## 4. The Negative Space (Constraints)
 
@@ -77,16 +77,16 @@ US1, US2, US3, US4, US5, US6, US7, US8, US9
 
 ## Proof contract
 
-- [ ] `uv run pytest tests/test_render_duplex.py -k "not split and not capacity"` exits 0, every case named in the output.
-- [ ] The mockup reproduction: the k-2 2x2 Letter sheet is 2 pages at 612x792pt, the cell is 4.25x5.28in and `max_overflow_px` is **201** on the long card — the page size, page count, cell geometry and report pasted.
-- [ ] The written `<deck>.html` opens from a `tmp_path` `--out` and its four faces report `loaded` there; the stylesheet is inlined and the font URLs are absolute `file://` — pasted.
-- [ ] A `theme: dark` run exits 2 with the one line and the `--out` listing is exactly `<deck>.html`; a dark `--preview 2` writes the PNG and no `fit_report.json` — pasted.
-- [ ] The browser resolution picks build 1223 over a `chromium-999` fixture, records the path and version, and a bogus `--chromium` exits 1 with one line and no traceback — pasted.
-- [ ] The font gate exits 1 for each of the four deleted files in turn and for an undeclared family, and reports all four `loaded` on the real tree — pasted.
-- [ ] The report is `vocabcard.fit/v1`, sorted, timestamp-free, and carries `browser`, `browser_version`, four font digests, `split`, `colophon_overflow_px` — pasted.
-- [ ] The colophon prints the title, week, full `https://` URL and the derived credits for a deck with one `oewn-2026` and one `tatoeba-cc0` example; `pdftotext` pasted and `colophon_overflow_px` 0.
-- [ ] `approval_hash: null` exits 1 naming the card; `--preview` of it succeeds — pasted.
-- [ ] The suite reports each browser-backed case as failed, not skipped, when `VOCABCARD_ALLOW_NO_BROWSER` is unset and no browser is found — pasted.
+- [x] `uv run pytest tests/test_render_duplex.py -k "not split and not capacity"` exits 0, every case named in the output.
+- [x] The mockup reproduction: the k-2 2x2 Letter sheet is 2 pages at 612x792pt, the cell is 4.25x5.28in and `max_overflow_px` is **201** on the long card — the page size, page count, cell geometry and report pasted.
+- [x] The written `<deck>.html` opens from a `tmp_path` `--out` and its four faces report `loaded` there; the stylesheet is inlined and the font URLs are absolute `file://` — pasted.
+- [x] A `theme: dark` run exits 2 with the one line and the `--out` listing is exactly `<deck>.html`; a dark `--preview 2` writes the PNG and no `fit_report.json` — pasted.
+- [x] The browser resolution picks build 1223 over a `chromium-999` fixture, records the path and version, and a bogus `--chromium` exits 1 with one line and no traceback — pasted.
+- [x] The font gate exits 1 for each of the four deleted files in turn and for an undeclared family, and reports all four `loaded` on the real tree — pasted.
+- [x] The report is `vocabcard.fit/v1`, sorted, timestamp-free, and carries `browser`, `browser_version`, four font digests, `split`, `colophon_overflow_px` — pasted.
+- [x] The colophon prints the title, week, full `https://` URL and the derived credits for a deck with one `oewn-2026` and one `tatoeba-cc0` example; `pdftotext` pasted and `colophon_overflow_px` 0.
+- [x] `approval_hash: null` exits 1 naming the card; `--preview` of it succeeds — pasted.
+- [x] The suite reports each browser-backed case as failed, not skipped, when `VOCABCARD_ALLOW_NO_BROWSER` is unset and no browser is found — pasted.
 
 ## Source material
 

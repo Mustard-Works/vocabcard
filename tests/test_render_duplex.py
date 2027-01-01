@@ -1,25 +1,39 @@
-"""Template contract tests for the v0.4.0 duplex sheet (slice OPR.0.4.0.1).
+"""Contract tests for the v0.4.0 duplex sheet: the templates (slice 01) and the renderer (slice 02).
 
-Each case fills ``templates/card_sheet.html`` and ``templates/styles.css`` directly —
-this module never imports ``render_duplex.py`` — and loads the result in the cached
-Chromium at print media, wrapped in the same minimal document skeleton the renderer
-builds. Every case name contains ``template`` so ``uv run pytest -k template``
-selects this slice's contract.
+Part one fills ``templates/card_sheet.html`` and ``templates/styles.css`` directly and
+never imports ``render_duplex.py``; every case name there contains ``template``. Part two
+drives ``scripts/render_duplex.py`` as a process, or imports its pure geometry and browser
+resolver by path, and covers cases 1-15 of mission §5.11. Cases 16 (the split rule) and
+17 (the capacity table) belong to slice ``03`` and are gated on the owner's shape
+decision, so ``uv run pytest tests/test_render_duplex.py -k "not split and not capacity"``
+is the renderer's oracle.
+
+Every case builds its deck inline in ``tmp_path``; no fixture deck is read. Browser-backed
+cases resolve the cached Chromium and fail rather than skip when it is missing (R-15),
+unless ``VOCABCARD_ALLOW_NO_BROWSER=1`` is set; the skip report names each skipped case.
 """
 
 from __future__ import annotations
 
+import ast
 import html
+import importlib.util
+import json
 import os
 import re
 import shutil
 import string
 import subprocess
-from collections.abc import Iterator
+import sys
+from collections.abc import Iterator, Sequence
 from pathlib import Path
+from types import ModuleType
+from typing import Any
 
 import pytest
+from PIL import Image
 from playwright.sync_api import Browser, Page, sync_playwright
+from ruamel.yaml import YAML
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "vocabcard" / "skills" / "vocab-core"
@@ -698,3 +712,937 @@ def test_template_band_top_edge_carries_one_dashed_stroke(browser: Browser, tmp_
         print("template_band_stroke: one stroke at the band top ->", strokes, stroke)
     finally:
         page.close()
+
+
+RENDERER = PLUGIN / "scripts" / "render_duplex.py"
+PX_PER_MM = PX_PER_IN / 25.4
+LETTER_PT = (612.0, 792.0)
+A4_PT = (595.28, 841.89)
+LETTER_PNG = (1632, 2112)
+
+DARK_LINE = (
+    'render_duplex.py: deck theme "dark" is screen-only; print themes are color and '
+    "mono; use --preview <n> for a dark card"
+)
+
+GRIDS: dict[str, tuple[int, int]] = {
+    "2x2": (2, 4),
+    "2x3": (3, 6),
+    "2x4": (4, 8),
+    "2x5": (5, 10),
+    "2x6": (6, 12),
+}
+
+POOL = [
+    "plant",
+    "river",
+    "garden",
+    "friend",
+    "window",
+    "stone",
+    "water",
+    "light",
+    "harbour",
+    "meadow",
+    "lantern",
+    "pocket",
+]
+
+SHORT_DEF = "A short meaning."
+SHORT_EX = "A short example sentence."
+APPROVED = "a" * 64
+
+
+# --------------------------------------------------------------------------- #
+# Fixtures and helpers
+# --------------------------------------------------------------------------- #
+
+_MODULES: dict[str, ModuleType] = {}
+
+
+def _renderer() -> ModuleType:
+    """Import ``render_duplex.py`` by path for its pure functions and constants."""
+    if "render_duplex" not in _MODULES:
+        spec = importlib.util.spec_from_file_location("render_duplex", RENDERER)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        _MODULES["render_duplex"] = module
+    return _MODULES["render_duplex"]
+
+
+def _browser_or_fail() -> Path:
+    """Return the cached Chromium, failing the calling case, never skipping it (R-15).
+
+    The check runs inside the test body rather than in a fixture, so a missing browser
+    is reported as a failure of each browser-backed case and not as a setup error or a
+    silent skip. ``VOCABCARD_ALLOW_NO_BROWSER=1`` is the documented opt-out.
+    """
+    try:
+        executable, _ = _renderer().resolve_browser(None, os.environ)
+    except Exception as refusal:  # noqa: BLE001 - the refusal object is the message
+        reason = getattr(refusal, "message", str(refusal))
+        if os.environ.get("VOCABCARD_ALLOW_NO_BROWSER") == "1":
+            pytest.skip(f"no cached Chromium: {reason}")
+        pytest.fail(
+            f"no cached Chromium: {reason}; set VOCABCARD_ALLOW_NO_BROWSER=1 to skip the "
+            "browser-backed renderer cases"
+        )
+    return executable
+
+
+def _provenance(source: str = "wiktionary") -> dict[str, Any]:
+    """Return a complete provenance block for one example source."""
+    return {
+        "definition_source": "Wiktionary via kaikki.org",
+        "definition_dump_date": "2026-12-01",
+        "definition_url": "https://en.wiktionary.org/wiki/plant",
+        "definition_license": "CC-BY-SA-4.0",
+        "example_source": source,
+        "example_id": None,
+        "example_license": "CC-BY-SA-4.0" if source == "wiktionary" else "CC0-1.0",
+        "modified": False,
+        "modifications": "",
+    }
+
+
+def _card(
+    n: int,
+    word: str,
+    definition: str = SHORT_DEF,
+    example: str = SHORT_EX,
+    *,
+    source: str = "wiktionary",
+    week: int = 1,
+    approval: str | None = APPROVED,
+) -> dict[str, Any]:
+    """Return one schema-shaped card."""
+    return {
+        "n": n,
+        "week": week,
+        "word": word,
+        "part_of_speech": "noun",
+        "definition": definition,
+        "example_sentence": example,
+        "approval_hash": approval,
+        "provenance": _provenance(source),
+    }
+
+
+def _cards(count: int, *, definition: str = SHORT_DEF, example: str = SHORT_EX) -> list[Any]:
+    """Return ``count`` short cards drawn from the sample words."""
+    return [
+        _card(index + 1, POOL[index % len(POOL)], definition, example) for index in range(count)
+    ]
+
+
+def _deck(
+    cards: Sequence[dict[str, Any]],
+    *,
+    page_size: str = "letter",
+    grid: str = "2x2",
+    cards_per_page: int = 4,
+    scale: str = "extra-large",
+    theme: str = "color",
+    title: str = "Backyard Words",
+    licence: str = "CC-BY-SA-4.0",
+) -> dict[str, Any]:
+    """Return a schema-shaped deck around the given cards."""
+    return {
+        "grade_band": "k-2",
+        "title": title,
+        "description": "Inline test deck.",
+        "print": {
+            "page_size": page_size,
+            "grid": grid,
+            "cards_per_page": cards_per_page,
+            "type_scale": scale,
+            "theme": theme,
+        },
+        "source_policy": {
+            "primary_wordlist": "seed",
+            "license": licence,
+            "dictionary_source": "kaikki.org",
+            "allow_agent_draft_examples": False,
+        },
+        "cards": list(cards),
+    }
+
+
+def _write(tmp_path: Path, deck: dict[str, Any], name: str = "deck") -> Path:
+    """Write a deck to ``tmp_path`` through the pinned safe YAML dumper."""
+    path = tmp_path / f"{name}.yaml"
+    yaml = YAML(typ="safe")
+    yaml.default_flow_style = False
+    with path.open("w", encoding="utf-8") as handle:
+        yaml.dump(deck, handle)
+    return path
+
+
+def _run(
+    deck: Path,
+    out: Path,
+    *options: str,
+    browser: Path | None = None,
+    renderer: Path = RENDERER,
+) -> subprocess.CompletedProcess[str]:
+    """Run the renderer as a process, with the resolved browser passed explicitly."""
+    command = [sys.executable, str(renderer), str(deck), "--out", str(out)]
+    if browser is not None:
+        command += ["--chromium", str(browser)]
+    command += list(options)
+    return subprocess.run(command, capture_output=True, text=True, check=False)
+
+
+def _report(out: Path) -> dict[str, Any]:
+    """Return the written fit report."""
+    return json.loads((out / "fit_report.json").read_text(encoding="utf-8"))
+
+
+def _pdf_boxes(path: Path) -> tuple[int, list[tuple[float, float]]]:
+    """Return the page count and page sizes of a PDF, without adding a PDF library."""
+    raw = path.read_bytes()
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+    boxes = [
+        (float(values[2]), float(values[3]))
+        for values in (match.split() for match in re.findall(rb"/MediaBox\s*\[([^\]]*)\]", raw))
+    ]
+    return pages, boxes
+
+
+def _one_line(result: subprocess.CompletedProcess[str]) -> str:
+    """Return stderr when it is exactly one line, failing the test otherwise."""
+    lines = [line for line in result.stderr.splitlines() if line.strip()]
+    assert len(lines) == 1, f"expected one stderr line, got {result.stderr!r}"
+    return lines[0]
+
+
+def _plugin_copy(tmp_path: Path) -> Path:
+    """Copy the plugin into ``tmp_path`` so a font can be removed without touching the repo."""
+    target = tmp_path / "plugin"
+    for name in ("scripts", "templates", "fonts", "schemas"):
+        shutil.copytree(PLUGIN / name, target / name, ignore=shutil.ignore_patterns("__pycache__"))
+    return target
+
+
+def _font_statuses(page: Page) -> dict[tuple[str, str, str], str]:
+    """Return every declared face's status, keyed by (family, weight, style)."""
+    reported = page.evaluate(
+        """async () => {
+            const faces = [...document.fonts];
+            for (const face of faces) {
+                if (face.status !== 'loaded') {
+                    try { await face.load(); } catch (error) { /* settles as error */ }
+                }
+            }
+            return faces.map(face => ({
+                family: face.family, weight: face.weight,
+                style: face.style, status: face.status,
+            }));
+        }"""
+    )
+    return {
+        (face["family"], str(face["weight"]), face["style"]): face["status"] for face in reported
+    }
+
+
+def _cells(page: Page, sheet_index: int, kind: str) -> list[str]:
+    """Return one sheet's cell card numbers in DOM order, '' for a blank cell."""
+    return page.evaluate(
+        """([index, kind]) => {
+            const sheet = document.querySelectorAll('.sheet')[index];
+            return [...sheet.querySelectorAll('.cell.' + kind)]
+                .map(cell => cell.dataset.card || '');
+        }""",
+        [sheet_index, kind],
+    )
+
+
+def _open_written(page: Page, path: Path) -> None:
+    """Load the written document from ``file://`` at print media."""
+    page.goto(path.as_uri(), wait_until="load")
+    page.emulate_media(media="print")
+
+
+# --------------------------------------------------------------------------- #
+# Case 1: the pure mirroring functions
+# --------------------------------------------------------------------------- #
+
+
+def test_back_cell_mirrors_the_position_on_every_grid() -> None:
+    """For every grid and cell, back_cell(r, c) holds r*C + (C−1−c): a row swap."""
+    renderer = _renderer()
+    seen: dict[str, list[list[int]]] = {}
+    for grid, (rows, capacity) in GRIDS.items():
+        columns = capacity // rows
+        assert columns == 2
+        for row in range(rows):
+            assert [renderer.front_cell(row, column, columns) for column in range(columns)] == [
+                row * columns,
+                row * columns + 1,
+            ]
+            assert [renderer.back_cell(row, column, columns) for column in range(columns)] == [
+                row * columns + 1,
+                row * columns,
+            ]
+        positions = sorted(
+            renderer.back_cell(row, column, columns)
+            for row in range(rows)
+            for column in range(columns)
+        )
+        assert positions == list(range(rows * columns)), "the mirror must be a permutation"
+        seen[grid] = [
+            [renderer.back_cell(row, column, columns) for column in range(columns)]
+            for row in range(rows)
+        ]
+    assert seen["2x2"] == [[1, 0], [3, 2]]
+    assert seen["2x6"] == [[1, 0], [3, 2], [5, 4], [7, 6], [9, 8], [11, 10]]
+    with pytest.raises(renderer.Refusal):
+        renderer.parse_grid("3x4")
+    with pytest.raises(renderer.Refusal):
+        renderer.parse_grid("2x0")
+    assert renderer.parse_grid("2x6") == (2, 6)
+    print("back_cell:", seen)
+
+
+# --------------------------------------------------------------------------- #
+# Case 2: sheets, pages and the blank slots
+# --------------------------------------------------------------------------- #
+
+
+def test_sheets_and_pages_for_four_five_and_nine_cards(tmp_path: Path) -> None:
+    """4, 5 and 9 cards on four slots give 1, 2 and 3 sheets, and the blanks stay empty."""
+    executable = _browser_or_fail()
+    observed: dict[int, tuple[int, int]] = {}
+    for count, sheets in ((4, 1), (5, 2), (9, 3)):
+        deck = _write(tmp_path, _deck(_cards(count)), name=f"cards-{count}")
+        out = tmp_path / f"out-{count}"
+        result = _run(deck, out, browser=executable)
+        assert result.returncode == 0, result.stderr
+        report = _report(out)
+        assert report["sheets"] == sheets
+        assert report["pages"] == sheets * 2
+        pages, boxes = _pdf_boxes(out / f"{deck.stem}.pdf")
+        assert pages == sheets * 2, "a sheet is exactly two pages"
+        assert boxes == [LETTER_PT] * pages
+
+        document = (out / f"{deck.stem}.html").read_text(encoding="utf-8")
+        assert document.count('<div class="cell front-cell"') == sheets * 4
+        assert document.count('<div class="cell back-cell"') == sheets * 4
+        assert document.count("data-card=") == count * 2, "one front and one back cell per card"
+        blank_cells = document.count('<div class="cell back-cell"></div>')
+        assert blank_cells == sheets * 4 - count, "unused cells must be empty"
+        observed[count] = (report["sheets"], report["pages"])
+    print("sheets/pages by card count:", observed)
+
+
+# --------------------------------------------------------------------------- #
+# Case 3: page geometry for every grid and both page sizes
+# --------------------------------------------------------------------------- #
+
+
+def test_page_geometry_for_every_grid_and_page_size(tmp_path: Path) -> None:
+    """Every grid on Letter and A4 prints even pages at the paper's own size, N−1 row cuts."""
+    executable = _browser_or_fail()
+    observed: dict[str, tuple[int, tuple[float, float]]] = {}
+    for page_size, nominal in (("letter", LETTER_PT), ("a4", A4_PT)):
+        for grid, (rows, capacity) in GRIDS.items():
+            name = f"{page_size}-{grid}"
+            deck = _write(
+                tmp_path,
+                _deck(_cards(capacity), page_size=page_size, grid=grid, cards_per_page=capacity),
+                name=name,
+            )
+            out = tmp_path / f"out-{name}"
+            result = _run(deck, out, browser=executable)
+            assert result.returncode == 0, result.stderr
+            report = _report(out)
+            assert (report["grid"], report["page_size"]) == (grid, page_size)
+            assert report["pages"] % 2 == 0
+            pages, boxes = _pdf_boxes(out / f"{name}.pdf")
+            assert pages == report["pages"] == 2
+            for box in boxes:
+                assert box == pytest.approx(nominal, abs=0.5), (
+                    f"{name} page box {box} is not the paper's size {nominal}"
+                )
+            document = (out / f"{name}.html").read_text(encoding="utf-8")
+            assert document.count('<div class="cut-h"') == 2 * (rows - 1), "N−1 row cuts per page"
+            observed[name] = (pages, boxes[0])
+    print("page geometry:", observed)
+
+
+# --------------------------------------------------------------------------- #
+# Case 4 and 5: the fit gate can fail, and can pass
+# --------------------------------------------------------------------------- #
+
+
+def test_an_overflowing_card_fails_the_run_after_writing_both_artefacts(
+    tmp_path: Path,
+) -> None:
+    """An over-long definition measures > 0, sets pass false, and exits 1 with its files."""
+    executable = _browser_or_fail()
+    cards = [
+        _card(1, "plant"),
+        _card(2, "river"),
+        _card(3, "garden"),
+        _card(4, "friend", LONG_DEF, LONG_EX),
+    ]
+    deck = _write(tmp_path, _deck(cards))
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 1, "pass: false is exit 1"
+    report = _report(out)
+    long_entry = next(entry for entry in report["cards"] if entry["n"] == 4)
+    assert long_entry["overflow_px"] == 201, "the reported number is the top-aligned one"
+    assert report["max_overflow_px"] == 201
+    assert report["pass"] is False
+    assert (out / "deck.pdf").is_file(), "the failing sheet is still written"
+    assert (out / "fit_report.json").is_file()
+    print("overflow:", long_entry["overflow_px"], "exit", result.returncode)
+
+
+def test_a_fitting_deck_passes_and_exits_zero(tmp_path: Path) -> None:
+    """A deck that fits reports every overflow 0, pass true and exit 0."""
+    executable = _browser_or_fail()
+    deck = _write(tmp_path, _deck(_cards(4)))
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 0, result.stderr
+    report = _report(out)
+    assert [entry["overflow_px"] for entry in report["cards"]] == [0, 0, 0, 0]
+    assert report["max_overflow_px"] == 0
+    assert report["colophon_overflow_px"] == 0
+    assert report["pass"] is True
+    assert (out / "deck.pdf").is_file() and (out / "deck.html").is_file()
+
+
+# --------------------------------------------------------------------------- #
+# Case 6 and 7: the dark theme refuses print, and previews
+# --------------------------------------------------------------------------- #
+
+
+def test_a_dark_print_run_refuses_and_writes_only_the_html(tmp_path: Path) -> None:
+    """theme: dark exits 2 with the one §5.5 line and leaves exactly the HTML behind."""
+    deck = _write(tmp_path, _deck(_cards(4), theme="dark"))
+    out = tmp_path / "out"
+    result = _run(deck, out)
+    assert result.returncode == 2, "the dark refusal is a usage exit (2)"
+    assert _one_line(result) == DARK_LINE
+    assert "color" in result.stderr and "mono" in result.stderr
+    assert set(os.listdir(out)) == {"deck.html"}, "no PDF and no fit report on a dark run"
+    assert 'class="theme-dark' in (out / "deck.html").read_text(encoding="utf-8")
+
+
+def test_a_dark_preview_writes_its_png_and_no_report(tmp_path: Path) -> None:
+    """A dark preview exits 0, writes the sheet-sized PNG, no report, and records overflow."""
+    executable = _browser_or_fail()
+    cards = _cards(4)
+    cards[1] = _card(2, "river", LONG_DEF, LONG_EX)
+    deck = _write(tmp_path, _deck(cards, theme="dark"))
+    out = tmp_path / "out"
+    result = _run(deck, out, "--preview", "2", browser=executable)
+    assert result.returncode == 0, result.stderr
+    assert not (out / "fit_report.json").exists(), "a preview must not overwrite a print report"
+    assert not (out / "deck.pdf").exists(), "a preview writes no PDF"
+    png = out / "preview-card-2.png"
+    assert png.is_file()
+    with Image.open(png) as image:
+        assert image.size == LETTER_PNG, "the PNG is the whole sheet at device scale 2"
+    entry = json.loads(result.stdout.splitlines()[0])
+    assert entry["n"] == 2 and entry["overflow_px"] > 0, "the preview is the diagnostic path"
+    print("dark preview entry:", entry)
+
+
+# --------------------------------------------------------------------------- #
+# Case 8: the credits, and the colophon's printed fit
+# --------------------------------------------------------------------------- #
+
+
+def test_the_colophon_credits_what_the_deck_uses(tmp_path: Path) -> None:
+    """Only the provenance present is credited, and every mandated string reaches the PDF."""
+    executable = _browser_or_fail()
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext is None:
+        pytest.fail("pdftotext is required by the slice's proof contract and was not found")
+    plain = [_card(index + 1, POOL[index], week=1 if index < 2 else 2) for index in range(4)]
+    mixed = [
+        _card(1, "plant"),
+        _card(2, "river", source="oewn-2026"),
+        _card(3, "garden", source="tatoeba-cc0"),
+        _card(4, "friend"),
+    ]
+    extracted: dict[str, str] = {}
+    for name, cards in (("plain", plain), ("mixed", mixed)):
+        deck = _write(tmp_path, _deck(cards), name=name)
+        out = tmp_path / f"out-{name}"
+        result = _run(deck, out, browser=executable)
+        assert result.returncode == 0, result.stderr
+        assert _report(out)["colophon_overflow_px"] == 0
+        dumped = subprocess.run(
+            [pdftotext, str(out / f"{name}.pdf"), "-"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert dumped.returncode == 0, dumped.stderr
+        extracted[name] = re.sub(r"[ \t]*\n[ \t]*", " ", dumped.stdout)
+
+    mandated = [
+        "VOCABCARD",
+        "Backyard Words",
+        "Weeks 1–2",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "Wiktionary contributors via kaikki.org",
+    ]
+    for needle in mandated:
+        assert needle in extracted["plain"], f"pdftotext lost {needle!r}"
+    assert "Open English WordNet" not in extracted["plain"], "a deck with no OEWN example credits"
+    assert "Tatoeba" not in extracted["plain"], "a deck with no Tatoeba example credits"
+    assert "Open English WordNet team and Princeton WordNet (CC BY 4.0)" in extracted["mixed"]
+    assert "Tatoeba contributors (CC0 1.0)" in extracted["mixed"]
+    print("colophon:", [line for line in extracted["mixed"].splitlines() if "CC BY-SA" in line])
+
+
+def test_an_overlong_colophon_fails_the_run(tmp_path: Path) -> None:
+    """A title that cannot print in the band is measured, never ellipsized, and fails."""
+    executable = _browser_or_fail()
+    title = "Rainforest Animals: " + "an extremely long deck title " * 12
+    deck = _write(tmp_path, _deck(_cards(4), title=title))
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 1
+    report = _report(out)
+    assert report["colophon_overflow_px"] > 0
+    assert report["pass"] is False
+    print("colophon overflow:", report["colophon_overflow_px"])
+
+
+# --------------------------------------------------------------------------- #
+# Case 9: an unapproved card
+# --------------------------------------------------------------------------- #
+
+
+def test_a_null_approval_hash_refuses_print_and_the_preview_renders_it(tmp_path: Path) -> None:
+    """Print refuses the null-hash card by name before writing anything; preview renders it."""
+    executable = _browser_or_fail()
+    cards = _cards(4)
+    cards[2] = _card(3, "garden", approval=None)
+    deck = _write(tmp_path, _deck(cards))
+    out = tmp_path / "out"
+    refused = _run(deck, out, browser=executable)
+    assert refused.returncode == 1
+    line = _one_line(refused)
+    assert "card 3" in line and "approval_hash" in line
+    assert not out.exists(), "an unapproved card writes nothing"
+
+    preview = _run(deck, out, "--preview", "3", browser=executable)
+    assert preview.returncode == 0, preview.stderr
+    assert (out / "preview-card-3.png").is_file()
+    assert json.loads(preview.stdout.splitlines()[0])["n"] == 3
+    print("refusal:", line)
+
+
+def test_a_preview_outside_the_deck_names_the_range(tmp_path: Path) -> None:
+    """--preview n outside the deck's numbers exits 1 naming the range."""
+    deck = _write(tmp_path, _deck(_cards(4)))
+    result = _run(deck, tmp_path / "out", "--preview", "9")
+    assert result.returncode == 1
+    line = _one_line(result)
+    assert "1–4" in line
+    print("preview range:", line)
+
+
+# --------------------------------------------------------------------------- #
+# Case 10: the four-face gate and the undeclared family
+# --------------------------------------------------------------------------- #
+
+
+def test_the_font_gate_refuses_each_missing_face(tmp_path: Path) -> None:
+    """Deleting each of the four faces in turn exits 1 naming that face and its src."""
+    executable = _browser_or_fail()
+    plugin = _plugin_copy(tmp_path)
+    renderer = plugin / "scripts" / "render_duplex.py"
+    deck = _write(tmp_path, _deck(_cards(4)), name="faces")
+    reported: dict[str, str] = {}
+    for key, family, weight, style, relative in _renderer().FACES:
+        font = plugin / "fonts" / relative
+        original = font.read_bytes()
+        font.unlink()
+        try:
+            result = _run(deck, tmp_path / f"out-{key}", browser=executable, renderer=renderer)
+        finally:
+            font.write_bytes(original)
+        assert result.returncode == 1, f"deleting {relative} must refuse the run"
+        line = _one_line(result)
+        assert family in line and str(font.resolve().as_uri()) in line
+        assert not (tmp_path / f"out-{key}" / "fit_report.json").exists()
+        reported[key] = line
+    print("font refusals:", reported)
+
+
+def test_the_width_probe_catches_an_undeclared_family(tmp_path: Path) -> None:
+    """A stylesheet naming a family with no @font-face is caught by the measured width."""
+    executable = _browser_or_fail()
+    plugin = _plugin_copy(tmp_path)
+    renderer = plugin / "scripts" / "render_duplex.py"
+    stylesheet = plugin / "templates" / "styles.css"
+    original = stylesheet.read_text(encoding="utf-8")
+    declared = '--face-back: "Source Serif 4", Georgia, "Times New Roman", serif;'
+    assert declared in original
+    stylesheet.write_text(
+        original.replace(declared, '--face-back: "Source Serif Four", Georgia, serif;'),
+        encoding="utf-8",
+    )
+    try:
+        deck = _write(tmp_path, _deck(_cards(4)), name="undeclared")
+        result = _run(deck, tmp_path / "out", browser=executable, renderer=renderer)
+    finally:
+        stylesheet.write_text(original, encoding="utf-8")
+    assert result.returncode == 1, "an undeclared family must not print in a fallback face"
+    line = _one_line(result)
+    assert "Source Serif Four" in line and "undeclared" in line
+    print("width probe:", line)
+
+
+def test_the_real_tree_loads_all_four_faces(request: pytest.FixtureRequest, tmp_path: Path) -> None:
+    """The four bundled faces report loaded on the written document, on the real tree."""
+    executable = _browser_or_fail()
+    deck = _write(tmp_path, _deck(_cards(4)))
+    out = tmp_path / "out"
+    result = _run(deck, out, "--preview", "1", browser=executable)
+    assert result.returncode == 0, result.stderr
+    browser: Browser = request.getfixturevalue("browser")
+    page = browser.new_page()
+    try:
+        _open_written(page, out / "deck.html")
+        statuses = _font_statuses(page)
+    finally:
+        page.close()
+    expected = {
+        ("Atkinson Hyperlegible", "400", "normal"): "loaded",
+        ("Atkinson Hyperlegible", "700", "normal"): "loaded",
+        ("Source Serif 4", "200 900", "normal"): "loaded",
+        ("Source Serif 4", "200 900", "italic"): "loaded",
+    }
+    assert {key: statuses[key] for key in expected} == expected
+    print("faces:", expected)
+
+
+# --------------------------------------------------------------------------- #
+# Case 11: browser resolution
+# --------------------------------------------------------------------------- #
+
+
+def _fake_build(root: Path, name: str, relative: str) -> Path:
+    """Create a cache entry shaped like a Playwright build with a placeholder binary."""
+    executable = root / name / relative
+    executable.parent.mkdir(parents=True, exist_ok=True)
+    executable.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    executable.chmod(0o755)
+    return executable
+
+
+def test_browser_resolution_orders_builds_as_integers(tmp_path: Path) -> None:
+    """1223 outranks 999, the headless shell wins a tie, and no browser is ever installed."""
+    renderer = _renderer()
+    cache = tmp_path / "ms-playwright"
+    _fake_build(cache, "chromium-999", "chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium")
+    expected = _fake_build(
+        cache, "chromium-1223", "chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium"
+    )
+    resolved, build = renderer.resolve_browser(None, {"PLAYWRIGHT_BROWSERS_PATH": str(cache)})
+    assert resolved == expected.resolve() and build == 1223
+
+    shell = _fake_build(
+        cache,
+        "chromium_headless_shell-1223",
+        "chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    )
+    resolved, build = renderer.resolve_browser(None, {"PLAYWRIGHT_BROWSERS_PATH": str(cache)})
+    assert resolved == shell.resolve() and build == 1223, "the headless shell wins a tie"
+
+    with pytest.raises(renderer.Refusal):
+        renderer.resolve_browser(None, {"PLAYWRIGHT_BROWSERS_PATH": str(tmp_path / "nothing")})
+
+    deck = _write(tmp_path, _deck(_cards(4)), name="browser")
+    bogus = _run(deck, tmp_path / "out", browser=tmp_path / "missing-chromium")
+    assert bogus.returncode == 1
+    assert "Traceback" not in bogus.stderr, "a bad --chromium is one line, not a traceback"
+    assert "is not an executable file" in _one_line(bogus)
+
+    calls = [
+        node
+        for node in ast.walk(ast.parse(RENDERER.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "subprocess"
+    ]
+    assert len(calls) == 1 and calls[0].func.attr == "run", "one subprocess call site"
+    called = ast.dump(calls[0])
+    assert "'--version'" in called and "install" not in called.lower(), "only --version is run"
+    print("resolution: 1223 over 999, shell wins the tie, no install path")
+
+
+# --------------------------------------------------------------------------- #
+# Case 12: the report's shape
+# --------------------------------------------------------------------------- #
+
+
+def test_the_fit_report_is_sorted_and_carries_its_auditable_fields(tmp_path: Path) -> None:
+    """vocabcard.fit/v1: sorted, timestamp-free, with browser, version, digests and positions."""
+    executable = _browser_or_fail()
+    deck = _write(tmp_path, _deck(_cards(4)))
+    out = tmp_path / "out"
+    assert _run(deck, out, browser=executable).returncode == 0
+    raw = (out / "fit_report.json").read_text(encoding="utf-8")
+    report = json.loads(raw)
+    assert raw == json.dumps(report, indent=2, sort_keys=True) + "\n", "keys must be sorted"
+    assert report["schema"] == "vocabcard.fit/v1"
+    assert "timestamp" not in raw.lower() and "date" not in report
+    assert report["browser"].startswith("/") and "1223" in report["browser_version"]
+    assert set(report["fonts"]) == {
+        "atkinson-regular",
+        "atkinson-bold",
+        "source-serif-roman",
+        "source-serif-italic",
+    }
+    assert all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in report["fonts"].values())
+    assert report["split"] == {
+        "floors": {"definition_words": 0, "example_words": 0},
+        "budget_chars": 0,
+        "applied": False,
+    }
+    for entry in report["cards"]:
+        assert set(entry) == {
+            "n",
+            "sheet",
+            "row",
+            "col",
+            "back_row",
+            "back_col",
+            "overflow_px",
+            "definition_chars",
+            "example_chars",
+            "split_violations",
+        }
+        assert entry["split_violations"] == []
+    assert [entry["back_col"] for entry in report["cards"]] == [1, 0, 1, 0]
+    assert [entry["back_row"] for entry in report["cards"]] == [0, 0, 1, 1]
+    print("report:", {key: report[key] for key in ("schema", "pages", "browser_version", "pass")})
+
+
+# --------------------------------------------------------------------------- #
+# Case 13: the parity wiring in the written document
+# --------------------------------------------------------------------------- #
+
+
+def test_the_written_html_mirrors_its_back_cells(
+    request: pytest.FixtureRequest, tmp_path: Path
+) -> None:
+    """Each back page's data-card order is its front page's rows, each row reversed."""
+    executable = _browser_or_fail()
+    cards = _cards(10)
+    deck = _write(tmp_path, _deck(cards, grid="2x4", cards_per_page=8), name="parity")
+    out = tmp_path / "out"
+    assert _run(deck, out, browser=executable).returncode == 0
+    numbers = [str(card["n"]) for card in cards]
+    expected: list[list[str]] = []
+    for sheet in range(2):
+        page_cards = numbers[sheet * 8 : sheet * 8 + 8]
+        front = page_cards + [""] * (8 - len(page_cards))
+        back: list[str] = []
+        for row in range(4):
+            back.extend([front[row * 2 + 1], front[row * 2]])
+        expected.extend([front, back])
+
+    browser: Browser = request.getfixturevalue("browser")
+    page = browser.new_page()
+    try:
+        _open_written(page, out / "parity.html")
+        observed = [
+            _cells(page, index, "front-cell" if index % 2 == 0 else "back-cell")
+            for index in range(4)
+        ]
+    finally:
+        page.close()
+    assert observed == expected, "the back page must mirror only the cell position"
+    print("parity:", observed)
+
+
+# --------------------------------------------------------------------------- #
+# Case 14: A4 geometry
+# --------------------------------------------------------------------------- #
+
+
+def test_a4_pages_and_cells_are_the_paper_asked_for(
+    request: pytest.FixtureRequest, tmp_path: Path
+) -> None:
+    """A4 prints 595.28x841.89pt of page and a 105 x 142.91mm cell, with no re-scaling.
+
+    The page box the pinned Chromium writes is quantised to 1/300in (594.96 x 841.92pt
+    for 210x297mm), so the assertion is to half a point and the observed box is printed.
+    """
+    executable = _browser_or_fail()
+    deck = _write(tmp_path, _deck(_cards(4), page_size="a4"), name="a4")
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 0, result.stderr
+    pages, boxes = _pdf_boxes(out / "a4.pdf")
+    assert pages == 2
+    assert boxes[0] == pytest.approx(A4_PT, abs=0.5), f"observed A4 page box {boxes[0]}"
+
+    browser: Browser = request.getfixturevalue("browser")
+    page = browser.new_page()
+    try:
+        _open_written(page, out / "a4.html")
+        rect = page.eval_on_selector(
+            ".cell",
+            "el => { const r = el.getBoundingClientRect();"
+            " return {width: r.width, height: r.height}; }",
+        )
+    finally:
+        page.close()
+    cell_mm = (rect["width"] / PX_PER_MM, rect["height"] / PX_PER_MM)
+    assert cell_mm[0] == pytest.approx(105.0, abs=0.05)
+    assert cell_mm[1] == pytest.approx(142.91, abs=0.05)
+    print("a4 page box:", boxes[0], "cell mm:", cell_mm)
+
+
+# --------------------------------------------------------------------------- #
+# Case 15: the written document is self-contained
+# --------------------------------------------------------------------------- #
+
+
+def test_the_written_html_is_self_contained(request: pytest.FixtureRequest, tmp_path: Path) -> None:
+    """The written HTML inlines the stylesheet, points at absolute file:// fonts, and loads."""
+    executable = _browser_or_fail()
+    deck = _write(tmp_path, _deck(_cards(4)), name="standalone")
+    out = tmp_path / "out"
+    assert _run(deck, out, browser=executable).returncode == 0
+    document = (out / "standalone.html").read_text(encoding="utf-8")
+    assert "<link" not in document, "the stylesheet must be inlined, not linked"
+    assert "--cell-pad: 0.18in" in document and ".back-cell" in document
+    sources = re.findall(r'url\("([^"]+)"\)', document)
+    assert sources and all(source.startswith("file://") for source in sources), sources
+    assert len(sources) == 8, "four faces on each of the two pages"
+
+    browser: Browser = request.getfixturevalue("browser")
+    page = browser.new_page()
+    try:
+        _open_written(page, out / "standalone.html")
+        statuses = _font_statuses(page)
+    finally:
+        page.close()
+    assert set(statuses.values()) == {"loaded"}, "the written HTML finds its own faces"
+    print("self-contained sources:", sources[0])
+
+
+# --------------------------------------------------------------------------- #
+# R-15: the browser gate fails rather than skips
+# --------------------------------------------------------------------------- #
+
+
+def test_browser_backed_cases_fail_rather_than_skip_without_a_browser(tmp_path: Path) -> None:
+    """With no cached browser each case fails; the opt-out skips it by name."""
+    empty = tmp_path / "empty-cache"
+    empty.mkdir()
+    environment = {
+        key: value
+        for key, value in os.environ.items()
+        if key
+        not in {"VOCABCARD_ALLOW_NO_BROWSER", "PLAYWRIGHT_CHROMIUM", "PLAYWRIGHT_BROWSERS_PATH"}
+    }
+    environment["PLAYWRIGHT_BROWSERS_PATH"] = str(empty)
+    command = [
+        sys.executable,
+        "-m",
+        "pytest",
+        str(Path(__file__).resolve()),
+        "-k",
+        "fitting_deck",
+        "-v",
+        "--no-header",
+        "-p",
+        "no:cacheprovider",
+    ]
+    failed = subprocess.run(command, capture_output=True, text=True, env=environment, check=False)
+    assert failed.returncode != 0, "a missing browser must not let the suite pass"
+    assert "no cached Chromium" in failed.stdout + failed.stderr
+    assert "1 failed" in failed.stdout, "the case must be reported as failed"
+    assert "SKIPPED" not in failed.stdout and "passed" not in failed.stdout.split("deselected")[0]
+
+    environment["VOCABCARD_ALLOW_NO_BROWSER"] = "1"
+    skipped = subprocess.run(command, capture_output=True, text=True, env=environment, check=False)
+    assert skipped.returncode == 0
+    assert "1 skipped" in skipped.stdout
+    assert "test_a_fitting_deck_passes_and_exits_zero" in skipped.stdout, (
+        "the skip report must name the case it silenced"
+    )
+    print("browser gate: fails without a browser, skips by explicit opt-out")
+
+
+# --------------------------------------------------------------------------- #
+# The named preconditions (R-11)
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    ("deck_kwargs", "needle"),
+    [
+        ({"cards": []}, "has no cards"),
+        ({"grid": "3x4"}, "not a 2xN grid"),
+        ({"cards_per_page": 6}, "grid"),
+    ],
+)
+def test_layout_preconditions_refuse_before_writing(
+    tmp_path: Path, deck_kwargs: dict[str, Any], needle: str
+) -> None:
+    """An empty deck, an unparsable grid and an over-full grid each exit 1 with one line."""
+    options = dict(deck_kwargs)
+    cards = options.pop("cards", _cards(4))
+    deck = _write(tmp_path, _deck(cards, **options))
+    out = tmp_path / "out"
+    result = _run(deck, out)
+    assert result.returncode == 1
+    line = _one_line(result)
+    assert needle in line
+    assert not out.exists(), "a refused run writes nothing"
+    print("precondition:", line)
+
+
+def test_an_empty_example_sentence_is_refused(tmp_path: Path) -> None:
+    """A card with no example is a layout guard-rail refusal, named by its number."""
+    cards = _cards(4)
+    cards[1] = _card(2, "river", SHORT_DEF, " ")
+    deck = _write(tmp_path, _deck(cards))
+    out = tmp_path / "out"
+    result = _run(deck, out)
+    assert result.returncode == 1
+    line = _one_line(result)
+    assert "card 2" in line and "example_sentence" in line
+    assert not out.exists()
+    print("precondition:", line)
+
+
+def test_the_deck_is_the_only_source_of_geometry(tmp_path: Path) -> None:
+    """The report's geometry is the deck's, and there is no flag that could override it."""
+    executable = _browser_or_fail()
+    deck = _write(
+        tmp_path, _deck(_cards(6), grid="2x3", cards_per_page=6, scale="large", theme="mono")
+    )
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 0, result.stderr
+    report = _report(out)
+    assert (report["grid"], report["cards_per_page"]) == ("2x3", 6)
+    assert (report["type_scale"], report["theme"]) == ("large", "mono")
+    help_text = subprocess.run(
+        [sys.executable, str(RENDERER), "--help"], capture_output=True, text=True, check=False
+    ).stdout
+    assert "--preview" in help_text and "--chromium" in help_text
+    assert "grid" not in help_text and "page-size" not in help_text
+    document = (out / "deck.html").read_text(encoding="utf-8")
+    assert 'class="theme-mono scale-large"' in document
+    assert html.escape("A short meaning.") in document
