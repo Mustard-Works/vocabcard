@@ -10,7 +10,7 @@ intent: "Put the text-budget rule in lint.py \u2014 the four tests, the per-band
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_linter
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/lint.py, plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py, plugins/vocabcard/skills/vocab-core/data/capacity.json, tests/test_lint.py, tests/test_render_duplex.py]
@@ -54,16 +54,16 @@ US1, US2, US3, US4, US5, US6
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Quote the owner's floor answer with its row id into `PROOF.md`, then write the constants it names.
-- [ ] Densify the five sampled curves into `capacity.json` and record each row's exact minimum paired total.
-- [ ] Add the four tests to `lint.py` with the exported function object and the constant table.
-- [ ] Add `budget_unmeasured` as an error and `budget_page_unmeasured` as a warning; keep 0/1/2.
-- [ ] Wire `render_duplex.py` to the exported function; fill the `split` block in the rule's units.
-- [ ] Write the `test_lint.py` cases, including the tokenizer-parity table and the fixture-pair move.
-- [ ] Write the `test_render_duplex.py` cases, including the object-identity assertion.
-- [ ] Regenerate the evidence log and paste it, with the command and the three denominators.
-- [ ] Run both suites and paste the summaries; run the fixture deck and paste `lint.py` exit 0.
-- [ ] Write the compatibility note and the R-10 carry-forward row.
+- [x] Quote the owner's floor answer with its row id into `PROOF.md`, then write the constants it names.
+- [x] Densify the five sampled curves into `capacity.json` and record each row's exact minimum paired total.
+- [x] Add the four tests to `lint.py` with the exported function object and the constant table.
+- [x] Add `budget_unmeasured` as an error and `budget_page_unmeasured` as a warning; keep 0/1/2.
+- [x] Wire `render_duplex.py` to the exported function; fill the `split` block in the rule's units.
+- [x] Write the `test_lint.py` cases, including the tokenizer-parity table and the fixture-pair move.
+- [x] Write the `test_render_duplex.py` cases, including the object-identity assertion.
+- [x] Regenerate the evidence log and paste it, with the command and the three denominators.
+- [x] Run both suites and paste the summaries; run the fixture deck and paste `lint.py` exit 0.
+- [x] Write the compatibility note and the R-10 carry-forward row.
 
 ## 4. The Negative Space (Constraints)
 
@@ -79,13 +79,13 @@ US1, US2, US3, US4, US5, US6
 
 ## Proof contract
 
-- [ ] The owner's floor answer, verbatim, with its queue row id, at the head of `PROOF.md`.
-- [ ] `python3 -m pytest tests/test_lint.py tests/test_render_duplex.py` — pasted summary, no failures.
-- [ ] A paste of `lint.py` on the fixture deck (exit 0) and on six probe decks: a three-sentence definition, a whitespace-only definition, a three-word definition, a three-word example, a pair one character over its band, and an unmeasured layout — each exit 1 naming its rule.
-- [ ] The regenerated refusal log, with the exact command, the constant set and the predicate behind each denominator, reproducing the mission's §5.2 table — and the 127-excluded / 18,919 / 484 reconciliation run.
-- [ ] The densified `capacity.json` row count and each band's exact minimum paired total, quoted from the file.
-- [ ] `render.split_rule is lint.split_rule` — the assertion, quoted, and its pass.
-- [ ] The compatibility note (US6) and the R-10 carry-forward `qitem` id.
+- [x] The owner's floor answer, verbatim, with its queue row id, at the head of `PROOF.md`.
+- [x] `python3 -m pytest tests/test_lint.py tests/test_render_duplex.py` — pasted summary, no failures.
+- [x] A paste of `lint.py` on the fixture deck (exit 0) and on six probe decks: a three-sentence definition, a whitespace-only definition, a three-word definition, a three-word example, a pair one character over its band, and an unmeasured layout — each exit 1 naming its rule.
+- [x] The regenerated refusal log, with the exact command, the constant set and the predicate behind each denominator, reproducing the mission's §5.2 table — and the 127-excluded / 18,919 / 484 reconciliation run.
+- [x] The densified `capacity.json` row count and each band's exact minimum paired total, quoted from the file.
+- [x] `render.split_rule is lint.split_rule` — the assertion, quoted, and its pass.
+- [x] The compatibility note (US6) and the R-10 carry-forward `qitem` id.
 
 ## Source material
 

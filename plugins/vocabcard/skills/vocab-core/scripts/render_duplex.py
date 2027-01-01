@@ -228,6 +228,64 @@ def validate_module() -> ModuleType:
     return _VALIDATE
 
 
+_LINT: ModuleType | None = None
+_LINT_REFUSAL: str | None = None
+
+
+def lint_module() -> ModuleType:
+    """Import ``lint.py`` by path, so the text-budget rule is one implementation (§5.4).
+
+    The module is registered under ``vocabcard_lint`` before it runs, so every caller that asks
+    for that name — a test, or this module twice — receives one module object and not a second
+    copy of its functions. Importing it registers ``approval_hash``, which imports
+    ``ruamel.yaml`` at module level; that dependency is already the chain's (the seal runs in
+    ``.venv``) and is recorded in the slice's note. A module that cannot be imported, or that
+    exports no ``split_rule``, is a **named refusal**: the gate is never silently skipped.
+    """
+    global _LINT, _LINT_REFUSAL
+    if _LINT is not None:
+        return _LINT
+    if _LINT_REFUSAL is not None:
+        raise Refusal(_LINT_REFUSAL)
+    path = SCRIPT_DIR / "lint.py"
+    created = False
+    try:
+        module = sys.modules.get("vocabcard_lint")
+        if module is None:
+            spec = importlib.util.spec_from_file_location("vocabcard_lint", path)
+            if spec is None or spec.loader is None:  # pragma: no cover - a broken install
+                raise ImportError(f"no loader for {path}")
+            module = importlib.util.module_from_spec(spec)
+            sys.modules["vocabcard_lint"] = module
+            created = True
+            spec.loader.exec_module(module)
+        if not callable(getattr(module, "split_rule", None)):
+            raise ImportError(f"{path} exports no split_rule")
+    except BaseException as error:  # noqa: BLE001 - every failure becomes this one refusal
+        if created:
+            sys.modules.pop("vocabcard_lint", None)
+        _LINT_REFUSAL = (
+            f"cannot import the text-budget rule at {path}: {type(error).__name__}: {error}; "
+            "no split term was applied, so this deck is not renderable"
+        )
+        raise Refusal(_LINT_REFUSAL) from None
+    _LINT = module
+    return module
+
+
+def __getattr__(name: str) -> Any:
+    """Expose ``split_rule`` lazily as the linter's own function object (PEP 562).
+
+    ``render_duplex.split_rule is lint.split_rule`` is the one-implementation assertion: the
+    renderer must gate with the linter's object, never with a copy of its constants. The import
+    is deferred to the first use, so importing this module never depends on the rule module
+    loading and a broken rule module is the named refusal above rather than a traceback.
+    """
+    if name == "split_rule":
+        return lint_module().split_rule
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 def load_deck(path: Path) -> dict[str, Any]:
     """Load a deck through ``validate.load_deck``; a parse error is a named refusal."""
     document, error = validate_module().load_deck(path)
@@ -291,6 +349,33 @@ def read_layout(deck: Mapping[str, Any]) -> Layout:
         type_scale=str(print_block.get("type_scale")),
         theme=str(print_block.get("theme")),
     )
+
+
+def split_block(layout: Layout) -> dict[str, Any]:
+    """Return the report's ``split`` block for one layout, refusing an unmeasured pair (§5.4).
+
+    Every rendered deck carries the rule's number, so ``applied`` is always true and the vacuous
+    ``applied: false`` case is gone (R-11). A pair the capacity table never measured has no
+    number, and the linter makes that an error (R-06), so the renderer refuses rather than
+    reporting a gate it did not apply: an ungated deck must not reach paper.
+    """
+    lint = lint_module()
+    budget = lint.text_budget(layout.grid, layout.type_scale)
+    if budget is None:
+        measured = ", ".join(f"{grid}/{scale}" for grid, scale in lint.BUDGET_CHARS)
+        raise Refusal(
+            f"no text budget measured for {layout.grid}/{layout.type_scale}; the measured pairs "
+            f"are {measured} — the split gate cannot be applied, so this deck is not renderable"
+        )
+    return {
+        "rule": lint.SPLIT_RULE,
+        "applied": True,
+        "budget_chars": budget,
+        "floors": {
+            "definition_chars": lint.DEFINITION_FLOOR_CHARS,
+            "example_words": lint.EXAMPLE_FLOOR_WORDS,
+        },
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -846,9 +931,14 @@ def font_digests() -> dict[str, str]:
 
 
 def card_entry(
-    card: Mapping[str, Any], index: int, layout: Layout, overflow: int
+    card: Mapping[str, Any], index: int, layout: Layout, overflow: int, budget: int
 ) -> dict[str, Any]:
-    """Build one card's report entry, in deck order, with its back position (§5.6)."""
+    """Build one card's report entry, in deck order, with its back position (§5.6).
+
+    ``split_violations`` is the linter's own answer for the card — ``split_rule`` with this
+    deck's budget — so the report names the rule that gated the card, and its absence is the
+    proof the gate ran.
+    """
     sheet, slot = divmod(index, layout.cards_per_page)
     row, column = divmod(slot, layout.columns)
     return {
@@ -861,7 +951,7 @@ def card_entry(
         "overflow_px": overflow,
         "definition_chars": len(str(card.get("definition", ""))),
         "example_chars": len(str(card.get("example_sentence", ""))),
-        "split_violations": [],
+        "split_violations": lint_module().split_rule(dict(card), budget),
     }
 
 
@@ -876,6 +966,7 @@ def build_report(
     entries: Sequence[dict[str, Any]],
     colophon_overflow: int,
     colophon_clearance: float,
+    split: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Build the fit report: deterministic, sorted, and carrying no timestamp (R-09)."""
     pages = sheets * 2
@@ -902,11 +993,7 @@ def build_report(
         "browser": str(executable),
         "browser_version": browser_version(executable, build),
         "fonts": font_digests(),
-        "split": {
-            "floors": {"definition_words": 0, "example_words": 0},
-            "budget_chars": 0,
-            "applied": False,
-        },
+        "split": dict(split),
         "cards": list(entries),
         "max_overflow_px": max((entry["overflow_px"] for entry in entries), default=0),
         "colophon_overflow_px": colophon_overflow,
@@ -949,6 +1036,7 @@ def run_print(
     executable: Path,
     build: int | None,
     html_path: Path,
+    split: Mapping[str, Any],
 ) -> int:
     """Measure the written document, print the duplex PDF and write the fit report."""
     sheets = sheet_count(len(cards), layout.cards_per_page)
@@ -980,7 +1068,7 @@ def run_print(
         finally:
             browser.close()
     entries = [
-        card_entry(card, index, layout, measured.get(str(card.get("n")), 0))
+        card_entry(card, index, layout, measured.get(str(card.get("n")), 0), split["budget_chars"])
         for index, card in enumerate(cards)
     ]
     report = build_report(
@@ -993,6 +1081,7 @@ def run_print(
         entries=entries,
         colophon_overflow=colophon_overflow,
         colophon_clearance=colophon_clearance,
+        split=split,
     )
     write_report(out_dir / "fit_report.json", report)
     print(
@@ -1021,6 +1110,7 @@ def run_preview(
     out_dir: Path,
     executable: Path,
     html_path: Path,
+    split: Mapping[str, Any],
 ) -> int:
     """Render one card at its print cell into a PNG; exit 0 even when it overflows (R-12)."""
     manager = playwright_factory()
@@ -1043,7 +1133,9 @@ def run_preview(
             context.close()
         finally:
             browser.close()
-    entry = card_entry(card, index, layout, measured.get(str(card.get("n")), 0))
+    entry = card_entry(
+        card, index, layout, measured.get(str(card.get("n")), 0), split["budget_chars"]
+    )
     print(json.dumps(entry, sort_keys=True))
     print(
         f"{PROG}: wrote {png_path.name}; overflow_px={entry['overflow_px']} "
@@ -1084,6 +1176,9 @@ def render(args: SimpleNamespace, environ: Mapping[str, str]) -> int:
     deck = load_deck(deck_path)
     cards = require_cards(deck)
     layout = read_layout(deck)
+    # The text-budget gate, before anything is written: an unmeasured pair is a refusal here
+    # (§5.4, R-06), and every deck that is rendered carries the rule's number.
+    split = split_block(layout)
     previewing = args.preview is not None
     if not previewing:
         require_approved(cards)
@@ -1120,6 +1215,7 @@ def render(args: SimpleNamespace, environ: Mapping[str, str]) -> int:
             out_dir=out_dir,
             executable=executable,
             html_path=html_path,
+            split=split,
         )
     return run_print(
         deck_path=deck_path,
@@ -1130,6 +1226,7 @@ def render(args: SimpleNamespace, environ: Mapping[str, str]) -> int:
         executable=executable,
         build=build,
         html_path=html_path,
+        split=split,
     )
 
 

@@ -12,6 +12,9 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 ## Notes
 
 - 2027-01-01 - mission scaffolded.
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) The mission's §5.2 sentence count (218/202) came from the draft's terminator-run counter, which loses the last sentence of any definition not ending in a terminator; §5.1's segment rule refuses 221/205, so k-2's buildable cell is 872 not 871. The linter follows §5.1; the mission table is not this slice's document to edit. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) The five sampled capacity curves were not measurable below definition length 12 in the draft's dense run; measuring 1..11 showed every band flat at its length-1 value (541/527/527/460/432), so the merge could demand agreement with the committed sample instead of deriving the gap from monotonicity. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) Refusing an unmeasured (grid, type_scale) in render_duplex.py makes 20 of the 25 legal pairs unrenderable in v0.6.0, and two renderer test fixtures had to move onto measured pairs (2x4/extra-large -> 2x4/standard, and case 3 per-grid scales); the report's split block therefore always carries a number, but the rule is now a render gate too. anchors: none
 
 ## What went wrong, in order — and how each one was caught
 

@@ -69,7 +69,7 @@ print:
   page_size: "letter"
   grid: "2x2"
   cards_per_page: 4
-  type_scale: "large"
+  type_scale: "extra-large"
   theme: "color"
 source_policy:
   primary_wordlist: "Dolch"
@@ -93,6 +93,8 @@ lint = _load_module("vocabcard_lint", SCRIPT)
 #: The same module names the linter asks for, so the identity cases see one implementation each.
 approval_hash = importlib.import_module("vocabcard_approval_hash")
 validate = importlib.import_module("vocabcard_validate")
+#: The ranker's own token rule, which the floor deliberately does not use (R-04).
+disambiguate = _load_module("vocabcard_disambiguate", PLUGIN / "scripts" / "disambiguate.py")
 
 
 def scalar(value: Any) -> str:
@@ -167,6 +169,26 @@ def write_deck(directory: Path, text: str, name: str = "deck.yaml") -> Path:
     path = directory / name
     path.write_text(text, encoding="utf-8")
     return path
+
+
+def deck_on(
+    text: str,
+    *,
+    grid: str,
+    type_scale: str,
+    page_size: str = "letter",
+    cards_per_page: int = 4,
+) -> str:
+    """Rewrite the fixture header's print block, so a case can name another layout."""
+    for old, new in (
+        ('  page_size: "letter"', f'  page_size: "{page_size}"'),
+        ('  grid: "2x2"', f'  grid: "{grid}"'),
+        ("  cards_per_page: 4", f"  cards_per_page: {cards_per_page}"),
+        ('  type_scale: "extra-large"', f'  type_scale: "{type_scale}"'),
+    ):
+        assert old in text, old
+        text = text.replace(old, new, 1)
+    return text
 
 
 def run(*arguments: Any) -> subprocess.CompletedProcess[str]:
@@ -441,3 +463,260 @@ def test_one_digest_and_one_loader() -> None:
     """Lint calls the seal's digest and the validator's loader, not copies of them."""
     assert lint.digest.__code__ is approval_hash.digest.__code__
     assert lint.load_deck.__code__ is validate.load_deck.__code__
+
+
+# Case 15: the sentence rule counts terminators followed by whitespace or the end.
+def test_three_sentences_fail_and_two_pass(tmp_path: Path) -> None:
+    """A third sentence is one error; two sentences and a trailing stop are silent."""
+    three = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(definition="A plant. It grows. It eats.")))),
+        "three.yaml",
+    )
+    assert lint_deck_of(three) == [
+        "cards[0].definition: 3 sentences, over the 2-sentence maximum (definition_sentences)"
+    ]
+    two = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(definition="A plant. It grows in soil.")))),
+        "two.yaml",
+    )
+    assert run(two).returncode == 0
+    trailing = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(definition="A plant that grows in soil.")))),
+        "trailing.yaml",
+    )
+    assert run(trailing).returncode == 0
+    assert lint_deck_of(trailing) == []
+
+
+# Case 16: an abbreviation followed by whitespace splits — the first named limitation.
+def test_an_abbreviation_followed_by_whitespace_splits(tmp_path: Path) -> None:
+    """``e.g.`` is read as a sentence end, pushing two real sentences over the maximum."""
+    card = make_card(definition="A tool, e.g. a hammer, is used. It is heavy.")
+    path = write_deck(tmp_path, render_deck(stamp(page_of_four(card))))
+    assert lint_deck_of(path) == [
+        "cards[0].definition: 3 sentences, over the 2-sentence maximum (definition_sentences)"
+    ]
+
+
+# Case 17: a terminator before a closing quote does not split — the second named limitation.
+def test_a_terminator_before_a_closing_quote_does_not_split(tmp_path: Path) -> None:
+    """``He said "go." Then he left.`` is one sentence, and the text is accepted."""
+    card = make_card(definition='He said "go." Then he left.')
+    path = write_deck(tmp_path, render_deck(stamp(page_of_four(card))))
+    result = run(path)
+    assert result.returncode == 0, result.stderr
+    assert lint_deck_of(path) == []
+
+
+# Case 18: the definition floor and the definition minimum are two rules, not one (R-01).
+def test_a_two_word_definition_passes_the_floor_and_fails_the_minimum(tmp_path: Path) -> None:
+    """``A language.`` clears ``definition_floor`` and is refused by ``definition_min_words``.
+
+    The two rules are the point of the slice: the floor asks for one non-space character, the
+    owner's minimum for four whitespace words, and a rule that conflated them would pass this
+    text. Both are asserted against the one function object the renderer imports.
+    """
+    card = make_card(definition="A language.")
+    path = write_deck(tmp_path, render_deck(stamp(page_of_four(card))))
+    assert lint_deck_of(path) == [
+        "cards[0].definition: 2 words, under the 4-word minimum (definition_min_words)"
+    ]
+    assert lint.split_rule(dict(card), 369) == ["definition_min_words"]
+    assert "definition_floor" not in lint.split_rule(dict(card), 369)
+
+
+# Case 19: a whitespace-only definition fails the floor, which the schema's minLength admits.
+def test_a_whitespace_only_definition_fails_the_floor(tmp_path: Path) -> None:
+    """A definition of one space names ``definition_floor`` (and, being empty, the minimum)."""
+    card = make_card(definition=" ")
+    path = write_deck(tmp_path, render_deck(stamp(page_of_four(card))))
+    assert lint_deck_of(path) == [
+        "cards[0].definition: 0 words, under the 4-word minimum (definition_min_words)",
+        "cards[0].definition: empty: no character other than whitespace (definition_floor)",
+    ]
+
+
+# Case 20: the owner's four-word definition minimum.
+def test_three_word_definition_fails_and_four_pass(tmp_path: Path) -> None:
+    """Three words is refused naming the minimum; four is accepted."""
+    three = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(definition="A short meaning")))),
+        "three.yaml",
+    )
+    assert lint_deck_of(three) == [
+        "cards[0].definition: 3 words, under the 4-word minimum (definition_min_words)"
+    ]
+    four = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(definition="A short word meaning")))),
+        "four.yaml",
+    )
+    assert run(four).returncode == 0
+    assert lint_deck_of(four) == []
+
+
+# Case 21: the example floor, in the same whitespace words.
+def test_three_word_example_fails_and_four_pass(tmp_path: Path) -> None:
+    """A three-word example is refused naming the floor; a four-word one is accepted."""
+    three = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(example_sentence="The plant grew.")))),
+        "three.yaml",
+    )
+    assert lint_deck_of(three) == [
+        "cards[0].example_sentence: 3 words, under the 4-word minimum (example_floor)"
+    ]
+    four = write_deck(
+        tmp_path,
+        render_deck(stamp(page_of_four(make_card(example_sentence="The plant grew tall.")))),
+        "four.yaml",
+    )
+    assert run(four).returncode == 0
+    assert lint_deck_of(four) == []
+
+
+# Case 22: the floor's count is the 4–18 window's, not the ranker's tokenizer (R-04).
+def test_the_floor_counts_the_windows_words_not_the_tokenizers() -> None:
+    """On hyphen, apostrophe and punctuation cases the floor equals ``len(text.split())``.
+
+    The window at ``disambiguate.py:494`` counts whitespace runs; ``disambiguate.tokenize``
+    counts alphanumeric runs and would split ``well-known`` and ``don't`` in two, which is why
+    the floor is not written with it. Where the two differ, the tokenizer's number is asserted
+    beside the floor's so the difference is pinned rather than assumed.
+    """
+    table = [
+        # text, whitespace words (the window's and the floor's), tokenize runs (the ranker's)
+        ("well-known words in a row", 5, 6),
+        ("don't stop the music now", 5, 6),
+        ("The plant's leaves", 3, 4),
+        ("Wait—what did that mean?", 4, 5),
+        ("Three, four; five.", 3, 3),
+    ]
+    for text, words, runs in table:
+        assert len(text.split()) == words, text
+        assert lint.whitespace_words(text) == words, text
+        assert len(disambiguate.tokenize(text)) == runs, text
+    assert lint.EXAMPLE_FLOOR_WORDS == 4
+    assert lint.DEFINITION_MIN_WORDS == 4
+
+
+# Case 23: the shared budget, at the boundary and one character over.
+def test_a_pair_at_the_budget_passes_and_one_character_over_fails(tmp_path: Path) -> None:
+    """A pair of exactly 369 characters is silent; 370 names the budget and its layout."""
+    budget = lint.BUDGET_CHARS[("2x2", "extra-large")]
+    assert budget == 369
+    definition = "A living organism of the kingdom Plantae that grows."
+    example = "The plant grew by the window."
+
+    def pair(total: int) -> dict[str, Any]:
+        filler = total - len(definition) - len(example)
+        assert filler >= 0
+        return make_card(definition=definition, example_sentence=example + "y" * filler)
+
+    at = write_deck(tmp_path, render_deck(stamp(page_of_four(pair(budget)))), "at.yaml")
+    assert run(at).returncode == 0
+    assert lint_deck_of(at) == []
+    over = write_deck(tmp_path, render_deck(stamp(page_of_four(pair(budget + 1)))), "over.yaml")
+    assert lint_deck_of(over) == [
+        "cards[0]: 370 characters, over the 369-character budget for 2x2/extra-large "
+        "(shared_budget)"
+    ]
+
+
+# Case 24: the number is the layout's, not the deck's or the band's.
+def test_the_same_pair_on_another_layout_gets_that_layouts_number(tmp_path: Path) -> None:
+    """A pair that fits 2x2 / extra-large is refused on 2x3 / large, naming 281."""
+    budget = 369
+    definition = "A living organism of the kingdom Plantae that grows."
+    example = "The plant grew by the window."
+    filler = budget - len(definition) - len(example)
+    cards = stamp(
+        page_of_four(make_card(definition=definition, example_sentence=example + "y" * filler))
+    )
+    text = deck_on(render_deck(cards), grid="2x3", type_scale="large", cards_per_page=4)
+    path = write_deck(tmp_path, text)
+    assert lint_deck_of(path) == [
+        "cards[0]: 369 characters, over the 281-character budget for 2x3/large (shared_budget)"
+    ]
+
+
+# Case 25: the key is the physical pair, not the grade band.
+def test_a_custom_band_on_a_measured_pair_gets_the_number(tmp_path: Path) -> None:
+    """A band the table never heard of, on 2x2 / extra-large, is judged by that pair."""
+    text = render_deck(stamp(page_of_four(make_card()))).replace(
+        'grade_band: "k-2"', 'grade_band: "adult"', 1
+    )
+    path = write_deck(tmp_path, text)
+    result = run(path)
+    assert result.returncode == 0, result.stderr
+    assert lint_deck_of(path) == []
+
+
+# Case 26: an unmeasured pair is one error, and no per-card budget line (R-06).
+def test_an_unmeasured_layout_is_exactly_one_error(tmp_path: Path) -> None:
+    """2x3 / standard was never measured, so the deck is ungated and refused as such."""
+    cards = stamp([make_card(n=number) for number in range(1, 7)])
+    text = deck_on(render_deck(cards), grid="2x3", type_scale="standard", cards_per_page=6)
+    path = write_deck(tmp_path, text)
+    measured = "2x2/extra-large, 2x3/large, 2x4/standard, 2x5/compact-medium, 2x6/compact"
+    assert lint_deck_of(path) == [
+        f"print: no text budget measured for 2x3/standard; the measured pairs are {measured} "
+        "(budget_unmeasured)"
+    ]
+
+
+# Case 27: a page that is not the measured Letter warns, because the number still applies.
+def test_a_page_that_is_not_letter_warns(tmp_path: Path) -> None:
+    """An A4 deck exits 0 with one warning, and exits 3 only under --strict."""
+    text = deck_on(
+        render_deck(stamp(page_of_four(make_card()))),
+        grid="2x2",
+        type_scale="extra-large",
+        page_size="a4",
+    )
+    path = write_deck(tmp_path, text)
+    relaxed = run(path)
+    assert relaxed.returncode == 0
+    assert diagnostic_lines(relaxed) == [
+        "warning: print.page_size: a4 is not the measured page; the budget is measured on "
+        "letter (budget_page_unmeasured)"
+    ]
+    strict = run(path, "--strict")
+    assert strict.returncode == 3
+    assert diagnostic_lines(strict) == diagnostic_lines(relaxed)
+
+
+# Case 28: the rule set is one exported object and one table, which the renderer shares.
+def test_the_rule_set_is_one_function_object_and_one_table() -> None:
+    """``split_rule`` answers every per-card rule, in ``SPLIT_RULES`` order, from one table."""
+    card = {
+        "definition": "A thing. It grows. It eats.",
+        "example_sentence": "Too short.",
+    }
+    assert lint.split_rule(card, 369) == [
+        "definition_sentences",
+        "example_floor",
+    ]
+    clean = {"definition": "A short word meaning", "example_sentence": "The plant grew tall."}
+    assert lint.split_rule(clean, 369) == []
+    assert lint.split_rule(clean, 39) == ["shared_budget"]
+    assert list(lint.BUDGET_CHARS) == [
+        ("2x2", "extra-large"),
+        ("2x3", "large"),
+        ("2x4", "standard"),
+        ("2x5", "compact-medium"),
+        ("2x6", "compact"),
+    ]
+    assert sorted(lint.BUDGET_CHARS.values()) == [278, 281, 293, 309, 369]
+    assert lint.SPLIT_RULE == "text_budget_v1"
+    assert lint.SPLIT_RULES == (
+        "definition_sentences",
+        "definition_floor",
+        "definition_min_words",
+        "example_floor",
+        "shared_budget",
+    )

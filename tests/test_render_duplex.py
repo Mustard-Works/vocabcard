@@ -4,9 +4,11 @@ Part one fills ``templates/card_sheet.html`` and ``templates/styles.css`` direct
 never imports ``render_duplex.py``; every case name there contains ``template``. Part two
 drives ``scripts/render_duplex.py`` as a process, or imports its pure geometry and browser
 resolver by path, and covers cases 1-15 of mission §5.11 plus case 17 (the capacity table,
-added by slice ``03``). Case 16 (the split rule) belongs to slice ``03`` and is gated on the
-owner's shape decision, so ``uv run pytest tests/test_render_duplex.py -k "not split"`` is
-the renderer's oracle and ``-k "split or capacity"`` is the capacity evidence's.
+added by slice ``03``) and case 16, the split rule, written by v0.6.0's slice 1 once the
+owner's shape decision and the four-word definition minimum were in: the renderer's
+``split_violations`` come from ``lint.split_rule``, the report's ``split`` block carries
+the rule's own units, and a deck on an unmeasured layout is refused rather than rendered
+untested.
 
 Every case builds its deck inline in ``tmp_path``; no fixture deck is read. Browser-backed
 cases resolve the cached Chromium and fail rather than skip when it is missing (R-15),
@@ -734,6 +736,16 @@ GRIDS: dict[str, tuple[int, int]] = {
     "2x6": (6, 12),
 }
 
+#: The type scale the capacity table measured for each grid. The split gate has a number for
+#: those five pairs and no other, so a case that renders every grid must name them (R-06).
+MEASURED_SCALE = {
+    "2x2": "extra-large",
+    "2x3": "large",
+    "2x4": "standard",
+    "2x5": "compact-medium",
+    "2x6": "compact",
+}
+
 POOL = [
     "plant",
     "river",
@@ -749,7 +761,7 @@ POOL = [
     "pocket",
 ]
 
-SHORT_DEF = "A short meaning."
+SHORT_DEF = "A short meaning of a word."
 SHORT_EX = "A short example sentence."
 APPROVED = "a" * 64
 
@@ -1052,7 +1064,13 @@ def test_page_geometry_for_every_grid_and_page_size(tmp_path: Path) -> None:
             name = f"{page_size}-{grid}"
             deck = _write(
                 tmp_path,
-                _deck(_cards(capacity), page_size=page_size, grid=grid, cards_per_page=capacity),
+                _deck(
+                    _cards(capacity),
+                    page_size=page_size,
+                    grid=grid,
+                    cards_per_page=capacity,
+                    scale=MEASURED_SCALE[grid],
+                ),
                 name=name,
             )
             out = tmp_path / f"out-{name}"
@@ -1517,9 +1535,10 @@ def test_the_fit_report_is_sorted_and_carries_its_auditable_fields(tmp_path: Pat
     }
     assert all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in report["fonts"].values())
     assert report["split"] == {
-        "floors": {"definition_words": 0, "example_words": 0},
-        "budget_chars": 0,
-        "applied": False,
+        "rule": "text_budget_v1",
+        "applied": True,
+        "budget_chars": 369,
+        "floors": {"definition_chars": 1, "example_words": 4},
     }
     for entry in report["cards"]:
         assert set(entry) == {
@@ -1551,7 +1570,9 @@ def test_the_written_html_mirrors_its_back_cells(
     """Each back page's data-card order is its front page's rows, each row reversed."""
     executable = _browser_or_fail()
     cards = _cards(10)
-    deck = _write(tmp_path, _deck(cards, grid="2x4", cards_per_page=8), name="parity")
+    deck = _write(
+        tmp_path, _deck(cards, grid="2x4", cards_per_page=8, scale="standard"), name="parity"
+    )
     out = tmp_path / "out"
     assert _run(deck, out, browser=executable).returncode == 0
     numbers = [str(card["n"]) for card in cards]
@@ -1752,7 +1773,129 @@ def test_the_deck_is_the_only_source_of_geometry(tmp_path: Path) -> None:
     assert "grid" not in help_text and "page-size" not in help_text
     document = (out / "deck.html").read_text(encoding="utf-8")
     assert 'class="theme-mono scale-large"' in document
-    assert html.escape("A short meaning.") in document
+    assert html.escape(SHORT_DEF) in document
+
+
+# --------------------------------------------------------------------------- #
+# Case 16: the split rule in the report (US2, R-11)
+# --------------------------------------------------------------------------- #
+
+LINT = PLUGIN / "scripts" / "lint.py"
+
+
+def _lint() -> ModuleType:
+    """Return the linter module the renderer itself loaded, asserting it is this file."""
+    module = _renderer().lint_module()
+    assert Path(module.__file__).resolve() == LINT
+    assert importlib.import_module("vocabcard_lint") is module
+    return module
+
+
+def test_the_renderer_gates_with_the_linters_own_function_object() -> None:
+    """Case 16: ``render.split_rule is lint.split_rule`` — identity, not equal constants."""
+    renderer = _renderer()
+    lint = _lint()
+    assert renderer.split_rule is lint.split_rule
+    assert lint.split_rule.__module__ == "vocabcard_lint"
+    assert callable(renderer.split_rule)
+
+
+def test_the_split_block_carries_the_rules_own_units() -> None:
+    """Case 16: the block names the rule, its floors in the rule's units, and the band's B."""
+    renderer = _renderer()
+    lint = _lint()
+    for layout in (
+        renderer.Layout(
+            page_size="letter",
+            page=renderer.PAGE_SIZES["letter"],
+            grid="2x2",
+            columns=2,
+            rows=2,
+            cards_per_page=4,
+            type_scale="extra-large",
+            theme="color",
+        ),
+        renderer.Layout(
+            page_size="letter",
+            page=renderer.PAGE_SIZES["letter"],
+            grid="2x3",
+            columns=2,
+            rows=3,
+            cards_per_page=6,
+            type_scale="large",
+            theme="color",
+        ),
+    ):
+        block = renderer.split_block(layout)
+        assert block == {
+            "rule": lint.SPLIT_RULE,
+            "applied": True,
+            "budget_chars": lint.BUDGET_CHARS[(layout.grid, layout.type_scale)],
+            "floors": {
+                "definition_chars": lint.DEFINITION_FLOOR_CHARS,
+                "example_words": lint.EXAMPLE_FLOOR_WORDS,
+            },
+        }
+        print("split:", layout.grid, layout.type_scale, block["budget_chars"], block["floors"])
+
+
+def test_a_card_over_the_maximum_fails_the_run_and_names_the_rule(tmp_path: Path) -> None:
+    """Case 16: the report's ``pass`` goes false and the card's violation is named."""
+    executable = _browser_or_fail()
+    cards = _cards(4)
+    cards[0] = _card(1, "plant", SHORT_DEF, "yy " * 130)
+    deck = _write(tmp_path, _deck(cards), name="over")
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 1, result.stderr
+    report = _report(out)
+    assert report["pass"] is False
+    assert report["cards"][0]["split_violations"] == ["shared_budget"]
+    assert all(entry["split_violations"] == [] for entry in report["cards"][1:])
+    assert report["split"]["applied"] is True
+    print(
+        "split gate:",
+        report["cards"][0]["split_violations"],
+        "max_overflow_px",
+        report["max_overflow_px"],
+    )
+
+
+def test_an_unmeasured_layout_is_refused_before_anything_is_written(tmp_path: Path) -> None:
+    """Case 16: R-06 in the renderer — no number, no render, one named line and no artefacts."""
+    deck = _write(
+        tmp_path,
+        _deck(_cards(4), grid="2x4", cards_per_page=8, scale="extra-large"),
+        name="unmeasured",
+    )
+    out = tmp_path / "out"
+    result = _run(deck, out)
+    assert result.returncode == 1
+    assert "Traceback" not in result.stderr
+    line = _one_line(result)
+    assert "no text budget measured for 2x4/extra-large" in line
+    assert "2x2/extra-large" in line and "2x6/compact" in line
+    assert not out.exists()
+    print("unmeasured:", line)
+
+
+def test_an_unimportable_rule_module_is_one_named_line(tmp_path: Path) -> None:
+    """Case 16: a broken ``lint.py`` is a refusal naming it, never a traceback."""
+    plugin = _plugin_copy(tmp_path)
+    scripts = plugin / "scripts"
+    (scripts / "lint.py").write_text(
+        "raise ImportError('the rule module is gone')\n", encoding="utf-8"
+    )
+    deck = _write(tmp_path, _deck(_cards(4)), name="broken-rule")
+    out = tmp_path / "out"
+    result = _run(deck, out, renderer=scripts / "render_duplex.py")
+    assert result.returncode == 1
+    assert "Traceback" not in result.stderr
+    line = _one_line(result)
+    assert "cannot import the text-budget rule" in line and "lint.py" in line
+    assert "no split term was applied" in line
+    assert not out.exists()
+    print("broken rule:", line)
 
 
 # --------------------------------------------------------------------------- #
@@ -1760,7 +1903,6 @@ def test_the_deck_is_the_only_source_of_geometry(tmp_path: Path) -> None:
 # --------------------------------------------------------------------------- #
 
 CAPACITY = PLUGIN / "data" / "capacity.json"
-
 # The six band/layout pairs of §5.7: band, grid, type scale, definition pt, example pt.
 CAPACITY_BANDS = {
     "k-2": ("2x2", "extra-large", 20.0, 15.0),
@@ -1773,7 +1915,7 @@ CAPACITY_BANDS = {
 
 
 def test_the_capacity_table_is_six_paired_curves_labelled_evidence_not_a_rule() -> None:
-    """Case 17: six measured rows, k-2 full and five sampled, isolated maxima not a budget."""
+    """Case 17: six measured rows, each full, with its exact minimum paired total as evidence."""
     document = json.loads(CAPACITY.read_text(encoding="utf-8"))
     assert document["schema"] == "vocabcard.capacity/v1"
     rows = document["rows"]
@@ -1806,20 +1948,21 @@ def test_the_capacity_table_is_six_paired_curves_labelled_evidence_not_a_rule() 
 
     full = rows[0]
     assert full["curve"] == "full"
-    assert [point["definition_chars"] for point in full["pairs"]] == list(
-        range(1, full["definition_capacity_chars"] + 1)
-    ), "k-2 is measured at every integer definition length"
-    for row in rows[1:]:
-        prefix = "sampled: "
-        assert row["curve"].startswith(prefix), row["band"]
-        named = [int(value) for value in row["curve"][len(prefix) :].split(",")]
-        assert named == [point["definition_chars"] for point in row["pairs"]]
+    for row in rows:
+        assert row["curve"] == "full", row["band"]
+        lengths = [point["definition_chars"] for point in row["pairs"]]
+        assert lengths == list(range(1, row["definition_capacity_chars"] + 1)), (
+            f"{row['band']} is measured at every integer definition length"
+        )
+        smallest = min(point["definition_chars"] + point["example_chars"] for point in row["pairs"])
+        assert row["exact_min_paired_total"] == smallest, row["band"]
 
     note = document["note"].casefold()
     for phrase in ("physically carry", "do not choose the constants", "stated choice", "no ratio"):
         assert phrase in note, phrase
     assert "not a budget" in note
     assert "not a budget" in document["isolated_maxima"].casefold()
+    assert "exact_min_paired_total" in note
     print(
         "capacity:",
         {
@@ -1827,6 +1970,7 @@ def test_the_capacity_table_is_six_paired_curves_labelled_evidence_not_a_rule() 
                 row["definition_capacity_chars"],
                 row["example_capacity_chars"],
                 len(row["pairs"]),
+                row["exact_min_paired_total"],
             )
             for row in rows
         },

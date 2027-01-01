@@ -273,7 +273,7 @@ nodes:
     summary: reviewed; nothing patched
 - id: deck_linter
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/lint.py
   - tests/test_lint.py
@@ -300,7 +300,7 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.4.0.6
+    last_slice: OPR.0.6.0.1
   review:
     reviewed_at: '2027-01-01T01:29:34+00:00'
     reviewed_by: audit:OPR.0.4.0.6
@@ -380,7 +380,7 @@ nodes:
     summary: reviewed; nothing patched
 - id: duplex_renderer
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
   - tests/test_render_duplex.py
@@ -421,14 +421,14 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.4.0.6
+    last_slice: OPR.0.6.0.1
   review:
     reviewed_at: '2027-01-01T01:29:34+00:00'
     reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
 - id: skill_chain
   dimension: Module
-  status: clean
+  status: needs_review
   files:
   - plugins/vocabcard/skills/vocab-core/SKILL.md
   - plugins/vocabcard/skills/vocab-new/SKILL.md
@@ -458,7 +458,7 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.5.0.7
+    last_slice: OPR.0.6.0.1
   review:
     reviewed_at: '2027-01-01T02:50:28+00:00'
     reviewed_by: audit:OPR.0.5.0.7

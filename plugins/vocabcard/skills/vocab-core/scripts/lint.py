@@ -10,7 +10,11 @@ invariants. This tool asks the questions a schema cannot express:
 * is every required provenance value filled in, and does each licence and id
   match the ``example_source`` it is paired with;
 * does an approved card still hash to its seal;
-* do a card's ``n`` values ascend, and does each teaching week fill its sheets.
+* do a card's ``n`` values ascend, and does each teaching week fill its sheets;
+* does each card's text fit the band's budget with its floors (§5.1 of the v0.6.0
+  mission): at most two sentences, at least one non-space character and at least
+  four whitespace words in the definition, at least four whitespace words in the
+  example, and ``len(definition) + len(example_sentence)`` within the band's ``B``.
 
 Every defect is one line. Errors use ``validate.py``'s ``<json-path>: <message>``
 shape and are sorted by ``(path, message)``; warnings carry a ``warning: ``
@@ -47,6 +51,52 @@ required provenance string empty          ``empty (provenance_incomplete)``
 ``n`` repeats an earlier card             ``duplicate <n> (n_unique)``
 =======================================  =====================================
 
+The text-budget rules, each one error naming the rule (§5.1 of the v0.6.0 mission):
+
+=================================  ==================================================
+rule                               fails when
+=================================  ==================================================
+``definition_sentences``           the definition carries more than two sentences
+``definition_floor``               it has no character other than whitespace
+``definition_min_words``           it carries fewer than four whitespace words
+``example_floor``                  the example carries fewer than four whitespace words
+``shared_budget``                  definition + example exceed the band's ``B``
+``budget_unmeasured``              the deck's ``(grid, type_scale)`` was never measured
+``budget_page_unmeasured``         the page is not the measured Letter (**warning**)
+=================================  ==================================================
+
+The five text-budget rules count exactly as the mission's §5.1 does, and the
+counts are the whole contract:
+
+* **sentences** are the non-empty segments after a run of ``.`` ``!`` ``?`` or
+  ``…`` followed by whitespace or the end of the text; text with no such
+  terminator is one sentence and a trailing terminator opens no empty one. Two
+  limitations are named and pinned by tests: an abbreviation followed by
+  whitespace (``e.g. a tool``) splits, and a terminator followed by a closing
+  quote (``He said "go." Then he left.``) does not. ``1 2 3 4`` passes the
+  example floor while being no sentence at all.
+* **words** are whitespace runs (``str.split()``): ``well-known`` is one word.
+  ``whitespace_words`` is that count — the 4–18 window's own arithmetic at
+  ``disambiguate.py:494``, deliberately **not** ``disambiguate.tokenize``, which
+  counts alphanumeric runs instead and would put the floor at a different
+  number. The definition minimum reuses the same count.
+* **characters** are Unicode code points, spaces included.
+
+``BUDGET_CHARS`` is keyed by the deck's ``(print.grid, print.type_scale)``, the
+physical pair the capacity table measured — never by ``grade_band`` — and holds
+the two-sentence, floor and budget numbers the owner chose on 2027-01-01
+(``definition-floor: "a"``: a four-word definition minimum). The values are a
+**stated choice**, priced against the exact minimum paired total each row of
+``data/capacity.json`` records (369, 281, 309, 309, 293, 278) and never read
+from that file at run time; the curve is evidence, the constants are the rule.
+A layout outside those five pairs has **no** number, so ``budget_unmeasured`` is
+an error rather than a silence: the deck is ungated, not cheap.
+
+``split_rule`` is the one function object that answers the five text-budget
+rules for one card. The linter turns its names into diagnostics and
+``render_duplex.py`` imports it by path to fill each card's
+``split_violations``, so the gate and the message cannot drift apart.
+
 The required-non-empty set is exactly ``definition_source``,
 ``definition_dump_date``, ``definition_url``, ``definition_license``,
 ``example_source`` and ``example_license``. ``example_id`` is paired instead:
@@ -80,6 +130,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -112,6 +163,44 @@ REQUIRED_PROVENANCE = (
     "example_source",
     "example_license",
 )
+
+#: The most sentences a definition may carry (mission §5.1, test 1).
+DEFINITION_MAX_SENTENCES = 2
+#: The definition floor: at least one character that is not whitespace (§5.1, test 2a).
+DEFINITION_FLOOR_CHARS = 1
+#: The owner's definition minimum, in whitespace words (§5.1, test 2c).
+#: Chosen on 2027-01-01, ``definition-floor: "a"`` in row qitem-20270101033638-0f54922a84088905:
+#: the mirror of the example's floor, and the smallest minimum that forbids a three-word
+#: definition beside a long example. Not a maximum, which forbids nothing short.
+DEFINITION_MIN_WORDS = 4
+#: The example floor in whitespace words: the 4-18 window's own lower bound (§5.1, test 2b).
+EXAMPLE_FLOOR_WORDS = 4
+#: The page the capacity table is measured on; a deck on another page is warned, not refused.
+BUDGET_PAGE = "letter"
+#: The name of this rule set, so a fit report says which rule produced its numbers.
+SPLIT_RULE = "text_budget_v1"
+#: The per-layout shared budget ``B`` in characters, spaces included, keyed by the physical
+#: pair ``(print.grid, print.type_scale)`` the capacity table measured — never by grade band.
+#: Each number is the exact minimum paired total ``min(d + ex(d))`` of that row's curve in
+#: ``data/capacity.json`` (369, 281, 309, 309, 293, 278): the curve is evidence, this table is
+#: the stated choice, and the constants are never read from the curve at run time.
+BUDGET_CHARS: dict[tuple[str, str], int] = {
+    ("2x2", "extra-large"): 369,
+    ("2x3", "large"): 281,
+    ("2x4", "standard"): 309,
+    ("2x5", "compact-medium"): 293,
+    ("2x6", "compact"): 278,
+}
+#: Every per-card text-budget rule, in the order its diagnostics are emitted.
+SPLIT_RULES = (
+    "definition_sentences",
+    "definition_floor",
+    "definition_min_words",
+    "example_floor",
+    "shared_budget",
+)
+#: A run of sentence terminators followed by whitespace or the end of the text (§5.1).
+TERMINATOR = re.compile(r"[.!?\u2026]+(?=\s|$)")
 
 Error = tuple[str, str]
 
@@ -162,6 +251,134 @@ def same_licence(value: Any, expected: Any) -> bool:
     if not isinstance(value, str) or not isinstance(expected, str):
         return False
     return value.strip().casefold() == expected.strip().casefold()
+
+
+def whitespace_words(text: str) -> int:
+    """Return the whitespace word count the example window uses (``disambiguate.py:494``).
+
+    This is ``len(text.strip().split())``: runs of non-whitespace, so ``well-known`` is one
+    word and ``don't`` is one word. ``disambiguate.tokenize`` counts maximal alphanumeric runs
+    instead and would call both of them two; that count ranks candidates in the 4-18 window,
+    and the floor reuses the window's own arithmetic rather than inventing a second count.
+    """
+    return len(text.strip().split())
+
+
+def sentence_count(text: str) -> int:
+    """Return how many sentences a definition carries (mission §5.1, test 1).
+
+    Each non-empty segment after a run of ``.`` ``!`` ``?`` or ``…`` followed by whitespace or
+    the end of the text is one sentence; text with no such terminator is one sentence, and a
+    trailing terminator opens no empty one. The two named limitations are pinned by tests: an
+    abbreviation followed by whitespace (``e.g. a tool``) splits, and a terminator followed by a
+    closing quote (``He said "go." Then he left.``) does not.
+    """
+    return sum(1 for segment in TERMINATOR.split(text) if segment.strip())
+
+
+def text_budget(grid: Any, type_scale: Any) -> int | None:
+    """Return the measured budget for one layout, or None when that pair was never measured."""
+    if not isinstance(grid, str) or not isinstance(type_scale, str):
+        return None
+    return BUDGET_CHARS.get((grid, type_scale))
+
+
+def split_rule(card: dict[str, Any], budget_chars: int | None) -> list[str]:
+    """Return the names of every text-budget rule one card fails, in ``SPLIT_RULES`` order.
+
+    The one function object ``render_duplex.py`` imports: the linter turns these names into
+    diagnostic lines and the renderer writes them into a card's ``split_violations``, so the gate
+    cannot drift from the message. ``budget_chars`` is None on an unmeasured layout, where
+    ``shared_budget`` cannot be asked and ``budget_unmeasured`` is the error instead.
+    """
+    definition = card.get("definition")
+    example = card.get("example_sentence")
+    definition = definition if isinstance(definition, str) else ""
+    example = example if isinstance(example, str) else ""
+    failed: list[str] = []
+    if sentence_count(definition) > DEFINITION_MAX_SENTENCES:
+        failed.append("definition_sentences")
+    if len(definition.strip()) < DEFINITION_FLOOR_CHARS:
+        failed.append("definition_floor")
+    if whitespace_words(definition) < DEFINITION_MIN_WORDS:
+        failed.append("definition_min_words")
+    if whitespace_words(example) < EXAMPLE_FLOOR_WORDS:
+        failed.append("example_floor")
+    if budget_chars is not None and len(definition) + len(example) > budget_chars:
+        failed.append("shared_budget")
+    return failed
+
+
+def split_diagnostic(
+    name: str, index: int, card: dict[str, Any], budget: int | None, layout_name: str
+) -> Error:
+    """Return the one diagnostic line for a rule ``split_rule`` named, in the rule's own units."""
+    definition = card.get("definition") if isinstance(card.get("definition"), str) else ""
+    example = card.get("example_sentence") if isinstance(card.get("example_sentence"), str) else ""
+    if name == "definition_sentences":
+        return (
+            f"cards[{index}].definition",
+            f"{sentence_count(definition)} sentences, over the "
+            f"{DEFINITION_MAX_SENTENCES}-sentence maximum (definition_sentences)",
+        )
+    if name == "definition_floor":
+        return (
+            f"cards[{index}].definition",
+            "empty: no character other than whitespace (definition_floor)",
+        )
+    if name == "definition_min_words":
+        return (
+            f"cards[{index}].definition",
+            f"{whitespace_words(definition)} words, under the "
+            f"{DEFINITION_MIN_WORDS}-word minimum (definition_min_words)",
+        )
+    if name == "example_floor":
+        return (
+            f"cards[{index}].example_sentence",
+            f"{whitespace_words(example)} words, under the "
+            f"{EXAMPLE_FLOOR_WORDS}-word minimum (example_floor)",
+        )
+    return (
+        f"cards[{index}]",
+        f"{len(definition) + len(example)} characters, over the {budget}-character budget "
+        f"for {layout_name} (shared_budget)",
+    )
+
+
+def budget_checks(document: Any) -> tuple[int | None, str, list[Error], list[Error]]:
+    """Return the deck's budget, its layout name, and the deck-level errors and warnings.
+
+    An unmeasured ``(grid, type_scale)`` pair is an **error**, not a warning: it is the one pair
+    the capacity table measured, and a deck on another pair is ungated rather than cheap (R-06).
+    A page other than the measured Letter keeps its number — the budget does apply there — so it
+    is a warning, and ``--strict`` is what turns it into exit 3.
+    """
+    print_block = document.get("print") if isinstance(document, dict) else None
+    block = print_block if isinstance(print_block, dict) else {}
+    grid = block.get("grid")
+    type_scale = block.get("type_scale")
+    budget = text_budget(grid, type_scale)
+    errors: list[Error] = []
+    warnings: list[Error] = []
+    if budget is None:
+        measured = ", ".join(f"{pair[0]}/{pair[1]}" for pair in BUDGET_CHARS)
+        errors.append(
+            (
+                "print",
+                f"no text budget measured for {shown(grid)}/{shown(type_scale)}; "
+                f"the measured pairs are {measured} (budget_unmeasured)",
+            )
+        )
+    page = block.get("page_size")
+    if page != BUDGET_PAGE:
+        warnings.append(
+            (
+                "print.page_size",
+                f"{shown(page)} is not the measured page; the budget is measured on "
+                f"{BUDGET_PAGE} (budget_page_unmeasured)",
+            )
+        )
+    return budget, f"{grid}/{type_scale}", errors, warnings
 
 
 def deck_cards(document: Any) -> list[Any] | None:
@@ -270,6 +487,9 @@ def lint_cards(
     """Return ``(errors, warnings)`` for a deck-shaped document."""
     errors: list[Error] = []
     warnings: list[Error] = []
+    budget, layout_name, budget_errors, budget_warnings = budget_checks(document)
+    errors.extend(budget_errors)
+    warnings.extend(budget_warnings)
     licence = deck_licence(document)
     first_seen: dict[int, int] = {}
     previous: int | None = None
@@ -293,6 +513,10 @@ def lint_cards(
                 )
         errors.extend(provenance_errors(index, provenance, licence))
         errors.extend(identifier_errors(index, provenance))
+        errors.extend(
+            split_diagnostic(name, index, card, budget, layout_name)
+            for name in split_rule(card, budget)
+        )
         number = card.get("n")
         if isinstance(number, int) and not isinstance(number, bool):
             if number in first_seen:

@@ -8,7 +8,7 @@
     "source-serif-roman": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
   },
   "isolated_maxima": "secondary \u2014 definition_capacity_chars and example_capacity_chars each render one field with the other absent; they are NOT a budget and are never added",
-  "note": "Every number here is a rendered measurement in the pinned browser, from probes of one .back-cell filled exactly as the sheet fills a back cell: a definition and an example as siblings at this band's definition and example sizes, separated by the --def-gap, with the cell top-aligned and clipped as the fit gate measures it. pairs is the primary evidence: for each recorded definition_chars, the longest example_chars that does not overflow beside it, so the two fields are measured together and what they share \u2014 the cell's height \u2014 is what the curve shows. An example_chars of 0 means no example sits beside that definition at all: a one-character example already overflows, so the example is absent and the point measures the definition alone. The k-2 curve is full, at every integer definition length from 1 to its isolated definition maximum; the other five rows are sampled and name the definition lengths they measured. definition_capacity_chars and example_capacity_chars are a secondary measurement, each field rendered alone with the other absent: they measure one field with the other missing, they are NOT a budget, and they must never be added, because the example re-flows at its own size and wrapping is not additive. The curve and the maxima measure what each layout can physically carry; they do not choose the constants. The floors and the shared budget are a stated choice, cited beside this curve and approved by the owner, not derived from it, and no ratio between definition_capacity_chars and example_capacity_chars is endorsed. The measurement text is a fixed English filler passage per field, so the same character count is always the same text; the consequence run over the real index (see the slice's PROOF.md) is what applies real definitions and examples.",
+  "note": "Every number here is a rendered measurement in the pinned browser, from probes of one .back-cell filled exactly as the sheet fills a back cell: a definition and an example as siblings at this band's definition and example sizes, separated by the --def-gap, with the cell top-aligned and clipped as the fit gate measures it. pairs is the primary evidence: for each recorded definition_chars, the longest example_chars that does not overflow beside it, so the two fields are measured together and what they share \u2014 the cell's height \u2014 is what the curve shows. An example_chars of 0 means no example sits beside that definition at all: a one-character example already overflows, so the example is absent and the point measures the definition alone. Every row is full: measured at every integer definition length from 1 to its isolated definition maximum. definition_capacity_chars and example_capacity_chars are a secondary measurement, each field rendered alone with the other absent: they measure one field with the other missing, they are NOT a budget, and they must never be added, because the example re-flows at its own size and wrapping is not additive. The curve and the maxima measure what each layout can physically carry; they do not choose the constants. The floors and the shared budget are a stated choice, cited beside this curve and approved by the owner, not derived from it, and no ratio between definition_capacity_chars and example_capacity_chars is endorsed. The measurement text is a fixed English filler passage per field, so the same character count is always the same text; the consequence run over the real index (see the slice's PROOF.md) is what applies real definitions and examples. Each row also carries exact_min_paired_total, the exact minimum of definition_chars + example_chars over its whole curve; that number is the evidence the shared budget was chosen above, and the constants themselves are the stated choice in lint.py's BUDGET_CHARS table, never read from this file at run time.",
   "page_size": "letter",
   "rows": [
     {
@@ -18,6 +18,7 @@
       "curve": "full",
       "definition_capacity_chars": 398,
       "definition_pt": 20.0,
+      "exact_min_paired_total": 369,
       "example_capacity_chars": 728,
       "example_pt": 15.0,
       "fonts": {
@@ -1629,9 +1630,10 @@
       "band": "3-5",
       "browser": "/Users/graypouponmustard/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell",
       "browser_version": "build 1223 \u00b7 Google Chrome for Testing 148.0.7778.96",
-      "curve": "sampled: 1, 12, 24, 48, 72, 96, 120, 160, 220, 300, 353",
+      "curve": "full",
       "definition_capacity_chars": 353,
       "definition_pt": 17.0,
+      "exact_min_paired_total": 281,
       "example_capacity_chars": 589,
       "example_pt": 13.0,
       "fonts": {
@@ -1648,7 +1650,91 @@
           "example_chars": 541
         },
         {
+          "definition_chars": 2,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 3,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 4,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 5,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 6,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 7,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 8,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 9,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 10,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 11,
+          "example_chars": 541
+        },
+        {
           "definition_chars": 12,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 13,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 14,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 15,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 16,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 17,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 18,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 19,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 20,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 21,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 22,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 23,
           "example_chars": 541
         },
         {
@@ -1656,7 +1742,191 @@
           "example_chars": 541
         },
         {
+          "definition_chars": 25,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 26,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 27,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 28,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 29,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 30,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 31,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 32,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 33,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 34,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 35,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 36,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 37,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 38,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 39,
+          "example_chars": 541
+        },
+        {
+          "definition_chars": 40,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 41,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 42,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 43,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 44,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 45,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 46,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 47,
+          "example_chars": 443
+        },
+        {
           "definition_chars": 48,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 49,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 50,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 51,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 52,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 53,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 54,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 55,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 56,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 57,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 58,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 59,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 60,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 61,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 62,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 63,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 64,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 65,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 66,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 67,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 68,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 69,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 70,
+          "example_chars": 443
+        },
+        {
+          "definition_chars": 71,
           "example_chars": 443
         },
         {
@@ -1664,23 +1934,1123 @@
           "example_chars": 443
         },
         {
+          "definition_chars": 73,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 74,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 75,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 76,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 77,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 78,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 79,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 80,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 81,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 82,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 83,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 84,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 85,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 86,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 87,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 88,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 89,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 90,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 91,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 92,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 93,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 94,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 95,
+          "example_chars": 397
+        },
+        {
           "definition_chars": 96,
           "example_chars": 397
+        },
+        {
+          "definition_chars": 97,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 98,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 99,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 100,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 101,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 102,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 103,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 104,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 105,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 106,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 107,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 108,
+          "example_chars": 397
+        },
+        {
+          "definition_chars": 109,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 110,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 111,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 112,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 113,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 114,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 115,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 116,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 117,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 118,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 119,
+          "example_chars": 345
         },
         {
           "definition_chars": 120,
           "example_chars": 345
         },
         {
+          "definition_chars": 121,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 122,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 123,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 124,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 125,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 126,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 127,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 128,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 129,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 130,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 131,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 132,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 133,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 134,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 135,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 136,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 137,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 138,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 139,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 140,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 141,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 142,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 143,
+          "example_chars": 345
+        },
+        {
+          "definition_chars": 144,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 145,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 146,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 147,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 148,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 149,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 150,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 151,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 152,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 153,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 154,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 155,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 156,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 157,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 158,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 159,
+          "example_chars": 300
+        },
+        {
           "definition_chars": 160,
           "example_chars": 300
+        },
+        {
+          "definition_chars": 161,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 162,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 163,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 164,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 165,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 166,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 167,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 168,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 169,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 170,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 171,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 172,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 173,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 174,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 175,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 176,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 177,
+          "example_chars": 300
+        },
+        {
+          "definition_chars": 178,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 179,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 180,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 181,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 182,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 183,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 184,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 185,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 186,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 187,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 188,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 189,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 190,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 191,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 192,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 193,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 194,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 195,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 196,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 197,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 198,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 199,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 200,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 201,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 202,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 203,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 204,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 205,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 206,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 207,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 208,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 209,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 210,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 211,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 212,
+          "example_chars": 200
+        },
+        {
+          "definition_chars": 213,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 214,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 215,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 216,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 217,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 218,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 219,
+          "example_chars": 152
         },
         {
           "definition_chars": 220,
           "example_chars": 152
         },
         {
+          "definition_chars": 221,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 222,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 223,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 224,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 225,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 226,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 227,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 228,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 229,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 230,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 231,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 232,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 233,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 234,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 235,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 236,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 237,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 238,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 239,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 240,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 241,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 242,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 243,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 244,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 245,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 246,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 247,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 248,
+          "example_chars": 152
+        },
+        {
+          "definition_chars": 249,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 250,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 251,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 252,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 253,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 254,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 255,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 256,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 257,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 258,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 259,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 260,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 261,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 262,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 263,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 264,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 265,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 266,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 267,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 268,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 269,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 270,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 271,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 272,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 273,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 274,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 275,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 276,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 277,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 278,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 279,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 280,
+          "example_chars": 99
+        },
+        {
+          "definition_chars": 281,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 282,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 283,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 284,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 285,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 286,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 287,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 288,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 289,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 290,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 291,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 292,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 293,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 294,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 295,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 296,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 297,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 298,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 299,
+          "example_chars": 0
+        },
+        {
           "definition_chars": 300,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 301,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 302,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 303,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 304,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 305,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 306,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 307,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 308,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 309,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 310,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 311,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 312,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 313,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 314,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 315,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 316,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 317,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 318,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 319,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 320,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 321,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 322,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 323,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 324,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 325,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 326,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 327,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 328,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 329,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 330,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 331,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 332,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 333,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 334,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 335,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 336,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 337,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 338,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 339,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 340,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 341,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 342,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 343,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 344,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 345,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 346,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 347,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 348,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 349,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 350,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 351,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 352,
           "example_chars": 0
         },
         {
@@ -1695,9 +3065,10 @@
       "band": "6-8",
       "browser": "/Users/graypouponmustard/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell",
       "browser_version": "build 1223 \u00b7 Google Chrome for Testing 148.0.7778.96",
-      "curve": "sampled: 1, 12, 24, 48, 72, 96, 120, 160, 220, 300, 351",
+      "curve": "full",
       "definition_capacity_chars": 351,
       "definition_pt": 14.0,
+      "exact_min_paired_total": 309,
       "example_capacity_chars": 639,
       "example_pt": 11.0,
       "fonts": {
@@ -1714,7 +3085,91 @@
           "example_chars": 527
         },
         {
+          "definition_chars": 2,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 3,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 4,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 5,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 6,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 7,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 8,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 9,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 10,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 11,
+          "example_chars": 527
+        },
+        {
           "definition_chars": 12,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 13,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 14,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 15,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 16,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 17,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 18,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 19,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 20,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 21,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 22,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 23,
           "example_chars": 527
         },
         {
@@ -1722,7 +3177,191 @@
           "example_chars": 527
         },
         {
+          "definition_chars": 25,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 26,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 27,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 28,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 29,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 30,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 31,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 32,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 33,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 34,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 35,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 36,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 37,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 38,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 39,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 40,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 41,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 42,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 43,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 44,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 45,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 46,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 47,
+          "example_chars": 527
+        },
+        {
           "definition_chars": 48,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 49,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 50,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 51,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 52,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 53,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 54,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 55,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 56,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 57,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 58,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 59,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 60,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 61,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 62,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 63,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 64,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 65,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 66,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 67,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 68,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 69,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 70,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 71,
           "example_chars": 411
         },
         {
@@ -1730,7 +3369,191 @@
           "example_chars": 411
         },
         {
+          "definition_chars": 73,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 74,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 75,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 76,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 77,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 78,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 79,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 80,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 81,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 82,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 83,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 84,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 85,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 86,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 87,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 88,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 89,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 90,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 91,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 92,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 93,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 94,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 95,
+          "example_chars": 353
+        },
+        {
           "definition_chars": 96,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 97,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 98,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 99,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 100,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 101,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 102,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 103,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 104,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 105,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 106,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 107,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 108,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 109,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 110,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 111,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 112,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 113,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 114,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 115,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 116,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 117,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 118,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 119,
           "example_chars": 353
         },
         {
@@ -1738,16 +3561,924 @@
           "example_chars": 353
         },
         {
+          "definition_chars": 121,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 122,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 123,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 124,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 125,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 126,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 127,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 128,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 129,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 130,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 131,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 132,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 133,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 134,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 135,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 136,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 137,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 138,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 139,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 140,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 141,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 142,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 143,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 144,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 145,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 146,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 147,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 148,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 149,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 150,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 151,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 152,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 153,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 154,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 155,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 156,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 157,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 158,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 159,
+          "example_chars": 294
+        },
+        {
           "definition_chars": 160,
           "example_chars": 294
+        },
+        {
+          "definition_chars": 161,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 162,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 163,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 164,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 165,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 166,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 167,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 168,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 169,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 170,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 171,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 172,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 173,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 174,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 175,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 176,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 177,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 178,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 179,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 180,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 181,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 182,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 183,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 184,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 185,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 186,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 187,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 188,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 189,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 190,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 191,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 192,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 193,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 194,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 195,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 196,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 197,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 198,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 199,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 200,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 201,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 202,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 203,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 204,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 205,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 206,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 207,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 208,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 209,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 210,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 211,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 212,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 213,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 214,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 215,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 216,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 217,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 218,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 219,
+          "example_chars": 236
         },
         {
           "definition_chars": 220,
           "example_chars": 117
         },
         {
+          "definition_chars": 221,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 222,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 223,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 224,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 225,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 226,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 227,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 228,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 229,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 230,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 231,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 232,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 233,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 234,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 235,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 236,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 237,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 238,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 239,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 240,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 241,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 242,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 243,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 244,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 245,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 246,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 247,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 248,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 249,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 250,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 251,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 252,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 253,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 254,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 255,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 256,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 257,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 258,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 259,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 260,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 261,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 262,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 263,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 264,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 265,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 266,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 267,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 268,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 269,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 270,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 271,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 272,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 273,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 274,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 275,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 276,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 277,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 278,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 279,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 280,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 281,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 282,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 283,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 284,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 285,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 286,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 287,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 288,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 289,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 290,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 291,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 292,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 293,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 294,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 295,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 296,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 297,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 298,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 299,
+          "example_chars": 58
+        },
+        {
           "definition_chars": 300,
           "example_chars": 58
+        },
+        {
+          "definition_chars": 301,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 302,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 303,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 304,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 305,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 306,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 307,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 308,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 309,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 310,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 311,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 312,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 313,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 314,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 315,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 316,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 317,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 318,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 319,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 320,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 321,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 322,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 323,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 324,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 325,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 326,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 327,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 328,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 329,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 330,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 331,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 332,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 333,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 334,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 335,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 336,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 337,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 338,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 339,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 340,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 341,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 342,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 343,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 344,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 345,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 346,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 347,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 348,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 349,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 350,
+          "example_chars": 0
         },
         {
           "definition_chars": 351,
@@ -1761,9 +4492,10 @@
       "band": "9-12",
       "browser": "/Users/graypouponmustard/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell",
       "browser_version": "build 1223 \u00b7 Google Chrome for Testing 148.0.7778.96",
-      "curve": "sampled: 1, 12, 24, 48, 72, 96, 120, 160, 220, 300, 351",
+      "curve": "full",
       "definition_capacity_chars": 351,
       "definition_pt": 14.0,
+      "exact_min_paired_total": 309,
       "example_capacity_chars": 639,
       "example_pt": 11.0,
       "fonts": {
@@ -1780,7 +4512,91 @@
           "example_chars": 527
         },
         {
+          "definition_chars": 2,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 3,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 4,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 5,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 6,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 7,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 8,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 9,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 10,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 11,
+          "example_chars": 527
+        },
+        {
           "definition_chars": 12,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 13,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 14,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 15,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 16,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 17,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 18,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 19,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 20,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 21,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 22,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 23,
           "example_chars": 527
         },
         {
@@ -1788,7 +4604,191 @@
           "example_chars": 527
         },
         {
+          "definition_chars": 25,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 26,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 27,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 28,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 29,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 30,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 31,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 32,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 33,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 34,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 35,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 36,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 37,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 38,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 39,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 40,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 41,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 42,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 43,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 44,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 45,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 46,
+          "example_chars": 527
+        },
+        {
+          "definition_chars": 47,
+          "example_chars": 527
+        },
+        {
           "definition_chars": 48,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 49,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 50,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 51,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 52,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 53,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 54,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 55,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 56,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 57,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 58,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 59,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 60,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 61,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 62,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 63,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 64,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 65,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 66,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 67,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 68,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 69,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 70,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 71,
           "example_chars": 411
         },
         {
@@ -1796,7 +4796,191 @@
           "example_chars": 411
         },
         {
+          "definition_chars": 73,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 74,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 75,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 76,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 77,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 78,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 79,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 80,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 81,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 82,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 83,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 84,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 85,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 86,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 87,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 88,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 89,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 90,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 91,
+          "example_chars": 411
+        },
+        {
+          "definition_chars": 92,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 93,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 94,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 95,
+          "example_chars": 353
+        },
+        {
           "definition_chars": 96,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 97,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 98,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 99,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 100,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 101,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 102,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 103,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 104,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 105,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 106,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 107,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 108,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 109,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 110,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 111,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 112,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 113,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 114,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 115,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 116,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 117,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 118,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 119,
           "example_chars": 353
         },
         {
@@ -1804,16 +4988,924 @@
           "example_chars": 353
         },
         {
+          "definition_chars": 121,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 122,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 123,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 124,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 125,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 126,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 127,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 128,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 129,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 130,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 131,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 132,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 133,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 134,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 135,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 136,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 137,
+          "example_chars": 353
+        },
+        {
+          "definition_chars": 138,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 139,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 140,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 141,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 142,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 143,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 144,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 145,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 146,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 147,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 148,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 149,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 150,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 151,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 152,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 153,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 154,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 155,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 156,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 157,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 158,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 159,
+          "example_chars": 294
+        },
+        {
           "definition_chars": 160,
           "example_chars": 294
+        },
+        {
+          "definition_chars": 161,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 162,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 163,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 164,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 165,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 166,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 167,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 168,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 169,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 170,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 171,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 172,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 173,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 174,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 175,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 176,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 177,
+          "example_chars": 294
+        },
+        {
+          "definition_chars": 178,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 179,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 180,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 181,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 182,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 183,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 184,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 185,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 186,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 187,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 188,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 189,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 190,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 191,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 192,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 193,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 194,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 195,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 196,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 197,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 198,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 199,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 200,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 201,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 202,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 203,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 204,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 205,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 206,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 207,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 208,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 209,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 210,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 211,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 212,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 213,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 214,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 215,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 216,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 217,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 218,
+          "example_chars": 236
+        },
+        {
+          "definition_chars": 219,
+          "example_chars": 236
         },
         {
           "definition_chars": 220,
           "example_chars": 117
         },
         {
+          "definition_chars": 221,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 222,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 223,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 224,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 225,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 226,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 227,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 228,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 229,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 230,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 231,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 232,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 233,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 234,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 235,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 236,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 237,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 238,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 239,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 240,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 241,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 242,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 243,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 244,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 245,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 246,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 247,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 248,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 249,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 250,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 251,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 252,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 253,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 254,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 255,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 256,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 257,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 258,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 259,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 260,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 261,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 262,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 263,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 264,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 265,
+          "example_chars": 117
+        },
+        {
+          "definition_chars": 266,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 267,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 268,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 269,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 270,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 271,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 272,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 273,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 274,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 275,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 276,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 277,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 278,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 279,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 280,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 281,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 282,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 283,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 284,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 285,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 286,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 287,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 288,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 289,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 290,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 291,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 292,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 293,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 294,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 295,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 296,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 297,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 298,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 299,
+          "example_chars": 58
+        },
+        {
           "definition_chars": 300,
           "example_chars": 58
+        },
+        {
+          "definition_chars": 301,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 302,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 303,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 304,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 305,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 306,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 307,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 308,
+          "example_chars": 58
+        },
+        {
+          "definition_chars": 309,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 310,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 311,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 312,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 313,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 314,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 315,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 316,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 317,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 318,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 319,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 320,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 321,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 322,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 323,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 324,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 325,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 326,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 327,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 328,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 329,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 330,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 331,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 332,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 333,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 334,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 335,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 336,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 337,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 338,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 339,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 340,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 341,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 342,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 343,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 344,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 345,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 346,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 347,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 348,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 349,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 350,
+          "example_chars": 0
         },
         {
           "definition_chars": 351,
@@ -1827,9 +5919,10 @@
       "band": "college",
       "browser": "/Users/graypouponmustard/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell",
       "browser_version": "build 1223 \u00b7 Google Chrome for Testing 148.0.7778.96",
-      "curve": "sampled: 1, 12, 24, 48, 72, 96, 120, 160, 220, 300, 390",
+      "curve": "full",
       "definition_capacity_chars": 390,
       "definition_pt": 12.0,
+      "exact_min_paired_total": 293,
       "example_capacity_chars": 592,
       "example_pt": 9.5,
       "fonts": {
@@ -1846,7 +5939,91 @@
           "example_chars": 460
         },
         {
+          "definition_chars": 2,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 3,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 4,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 5,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 6,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 7,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 8,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 9,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 10,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 11,
+          "example_chars": 460
+        },
+        {
           "definition_chars": 12,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 13,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 14,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 15,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 16,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 17,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 18,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 19,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 20,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 21,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 22,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 23,
           "example_chars": 460
         },
         {
@@ -1854,11 +6031,287 @@
           "example_chars": 460
         },
         {
+          "definition_chars": 25,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 26,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 27,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 28,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 29,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 30,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 31,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 32,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 33,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 34,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 35,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 36,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 37,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 38,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 39,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 40,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 41,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 42,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 43,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 44,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 45,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 46,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 47,
+          "example_chars": 460
+        },
+        {
           "definition_chars": 48,
           "example_chars": 460
         },
         {
+          "definition_chars": 49,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 50,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 51,
+          "example_chars": 460
+        },
+        {
+          "definition_chars": 52,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 53,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 54,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 55,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 56,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 57,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 58,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 59,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 60,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 61,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 62,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 63,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 64,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 65,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 66,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 67,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 68,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 69,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 70,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 71,
+          "example_chars": 394
+        },
+        {
           "definition_chars": 72,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 73,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 74,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 75,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 76,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 77,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 78,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 79,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 80,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 81,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 82,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 83,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 84,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 85,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 86,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 87,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 88,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 89,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 90,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 91,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 92,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 93,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 94,
+          "example_chars": 394
+        },
+        {
+          "definition_chars": 95,
           "example_chars": 394
         },
         {
@@ -1866,19 +6319,1175 @@
           "example_chars": 394
         },
         {
+          "definition_chars": 97,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 98,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 99,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 100,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 101,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 102,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 103,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 104,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 105,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 106,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 107,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 108,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 109,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 110,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 111,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 112,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 113,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 114,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 115,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 116,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 117,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 118,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 119,
+          "example_chars": 327
+        },
+        {
           "definition_chars": 120,
           "example_chars": 327
+        },
+        {
+          "definition_chars": 121,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 122,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 123,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 124,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 125,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 126,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 127,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 128,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 129,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 130,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 131,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 132,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 133,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 134,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 135,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 136,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 137,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 138,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 139,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 140,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 141,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 142,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 143,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 144,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 145,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 146,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 147,
+          "example_chars": 327
+        },
+        {
+          "definition_chars": 148,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 149,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 150,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 151,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 152,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 153,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 154,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 155,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 156,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 157,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 158,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 159,
+          "example_chars": 261
         },
         {
           "definition_chars": 160,
           "example_chars": 261
         },
         {
+          "definition_chars": 161,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 162,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 163,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 164,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 165,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 166,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 167,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 168,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 169,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 170,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 171,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 172,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 173,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 174,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 175,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 176,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 177,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 178,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 179,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 180,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 181,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 182,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 183,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 184,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 185,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 186,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 187,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 188,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 189,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 190,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 191,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 192,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 193,
+          "example_chars": 261
+        },
+        {
+          "definition_chars": 194,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 195,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 196,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 197,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 198,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 199,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 200,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 201,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 202,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 203,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 204,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 205,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 206,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 207,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 208,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 209,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 210,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 211,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 212,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 213,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 214,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 215,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 216,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 217,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 218,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 219,
+          "example_chars": 132
+        },
+        {
           "definition_chars": 220,
           "example_chars": 132
         },
         {
+          "definition_chars": 221,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 222,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 223,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 224,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 225,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 226,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 227,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 228,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 229,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 230,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 231,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 232,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 233,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 234,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 235,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 236,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 237,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 238,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 239,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 240,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 241,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 242,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 243,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 244,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 245,
+          "example_chars": 132
+        },
+        {
+          "definition_chars": 246,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 247,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 248,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 249,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 250,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 251,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 252,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 253,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 254,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 255,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 256,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 257,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 258,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 259,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 260,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 261,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 262,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 263,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 264,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 265,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 266,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 267,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 268,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 269,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 270,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 271,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 272,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 273,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 274,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 275,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 276,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 277,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 278,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 279,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 280,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 281,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 282,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 283,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 284,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 285,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 286,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 287,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 288,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 289,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 290,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 291,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 292,
+          "example_chars": 66
+        },
+        {
+          "definition_chars": 293,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 294,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 295,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 296,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 297,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 298,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 299,
+          "example_chars": 0
+        },
+        {
           "definition_chars": 300,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 301,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 302,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 303,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 304,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 305,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 306,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 307,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 308,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 309,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 310,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 311,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 312,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 313,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 314,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 315,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 316,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 317,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 318,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 319,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 320,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 321,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 322,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 323,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 324,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 325,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 326,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 327,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 328,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 329,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 330,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 331,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 332,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 333,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 334,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 335,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 336,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 337,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 338,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 339,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 340,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 341,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 342,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 343,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 344,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 345,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 346,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 347,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 348,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 349,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 350,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 351,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 352,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 353,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 354,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 355,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 356,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 357,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 358,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 359,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 360,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 361,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 362,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 363,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 364,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 365,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 366,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 367,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 368,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 369,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 370,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 371,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 372,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 373,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 374,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 375,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 376,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 377,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 378,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 379,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 380,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 381,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 382,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 383,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 384,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 385,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 386,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 387,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 388,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 389,
           "example_chars": 0
         },
         {
@@ -1893,9 +7502,10 @@
       "band": "gre",
       "browser": "/Users/graypouponmustard/Library/Caches/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-mac-arm64/chrome-headless-shell",
       "browser_version": "build 1223 \u00b7 Google Chrome for Testing 148.0.7778.96",
-      "curve": "sampled: 1, 12, 24, 48, 72, 96, 120, 160, 220, 300, 384",
+      "curve": "full",
       "definition_capacity_chars": 384,
       "definition_pt": 10.5,
+      "exact_min_paired_total": 278,
       "example_capacity_chars": 576,
       "example_pt": 8.5,
       "fonts": {
@@ -1912,7 +7522,91 @@
           "example_chars": 432
         },
         {
+          "definition_chars": 2,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 3,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 4,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 5,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 6,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 7,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 8,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 9,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 10,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 11,
+          "example_chars": 432
+        },
+        {
           "definition_chars": 12,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 13,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 14,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 15,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 16,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 17,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 18,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 19,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 20,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 21,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 22,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 23,
           "example_chars": 432
         },
         {
@@ -1920,11 +7614,287 @@
           "example_chars": 432
         },
         {
+          "definition_chars": 25,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 26,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 27,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 28,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 29,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 30,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 31,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 32,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 33,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 34,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 35,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 36,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 37,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 38,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 39,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 40,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 41,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 42,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 43,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 44,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 45,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 46,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 47,
+          "example_chars": 432
+        },
+        {
           "definition_chars": 48,
           "example_chars": 432
         },
         {
+          "definition_chars": 49,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 50,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 51,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 52,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 53,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 54,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 55,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 56,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 57,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 58,
+          "example_chars": 432
+        },
+        {
+          "definition_chars": 59,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 60,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 61,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 62,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 63,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 64,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 65,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 66,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 67,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 68,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 69,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 70,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 71,
+          "example_chars": 358
+        },
+        {
           "definition_chars": 72,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 73,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 74,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 75,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 76,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 77,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 78,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 79,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 80,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 81,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 82,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 83,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 84,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 85,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 86,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 87,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 88,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 89,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 90,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 91,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 92,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 93,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 94,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 95,
           "example_chars": 358
         },
         {
@@ -1932,7 +7902,255 @@
           "example_chars": 358
         },
         {
+          "definition_chars": 97,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 98,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 99,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 100,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 101,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 102,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 103,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 104,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 105,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 106,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 107,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 108,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 109,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 110,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 111,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 112,
+          "example_chars": 358
+        },
+        {
+          "definition_chars": 113,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 114,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 115,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 116,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 117,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 118,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 119,
+          "example_chars": 288
+        },
+        {
           "definition_chars": 120,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 121,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 122,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 123,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 124,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 125,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 126,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 127,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 128,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 129,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 130,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 131,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 132,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 133,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 134,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 135,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 136,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 137,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 138,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 139,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 140,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 141,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 142,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 143,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 144,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 145,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 146,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 147,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 148,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 149,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 150,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 151,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 152,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 153,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 154,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 155,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 156,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 157,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 158,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 159,
           "example_chars": 288
         },
         {
@@ -1940,11 +8158,895 @@
           "example_chars": 288
         },
         {
+          "definition_chars": 161,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 162,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 163,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 164,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 165,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 166,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 167,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 168,
+          "example_chars": 288
+        },
+        {
+          "definition_chars": 169,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 170,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 171,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 172,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 173,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 174,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 175,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 176,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 177,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 178,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 179,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 180,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 181,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 182,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 183,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 184,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 185,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 186,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 187,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 188,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 189,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 190,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 191,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 192,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 193,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 194,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 195,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 196,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 197,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 198,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 199,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 200,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 201,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 202,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 203,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 204,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 205,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 206,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 207,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 208,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 209,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 210,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 211,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 212,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 213,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 214,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 215,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 216,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 217,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 218,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 219,
+          "example_chars": 215
+        },
+        {
           "definition_chars": 220,
           "example_chars": 215
         },
         {
+          "definition_chars": 221,
+          "example_chars": 215
+        },
+        {
+          "definition_chars": 222,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 223,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 224,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 225,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 226,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 227,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 228,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 229,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 230,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 231,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 232,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 233,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 234,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 235,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 236,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 237,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 238,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 239,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 240,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 241,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 242,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 243,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 244,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 245,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 246,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 247,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 248,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 249,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 250,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 251,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 252,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 253,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 254,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 255,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 256,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 257,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 258,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 259,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 260,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 261,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 262,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 263,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 264,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 265,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 266,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 267,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 268,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 269,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 270,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 271,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 272,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 273,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 274,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 275,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 276,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 277,
+          "example_chars": 74
+        },
+        {
+          "definition_chars": 278,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 279,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 280,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 281,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 282,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 283,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 284,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 285,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 286,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 287,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 288,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 289,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 290,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 291,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 292,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 293,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 294,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 295,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 296,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 297,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 298,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 299,
+          "example_chars": 0
+        },
+        {
           "definition_chars": 300,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 301,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 302,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 303,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 304,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 305,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 306,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 307,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 308,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 309,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 310,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 311,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 312,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 313,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 314,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 315,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 316,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 317,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 318,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 319,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 320,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 321,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 322,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 323,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 324,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 325,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 326,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 327,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 328,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 329,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 330,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 331,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 332,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 333,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 334,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 335,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 336,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 337,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 338,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 339,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 340,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 341,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 342,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 343,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 344,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 345,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 346,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 347,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 348,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 349,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 350,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 351,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 352,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 353,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 354,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 355,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 356,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 357,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 358,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 359,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 360,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 361,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 362,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 363,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 364,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 365,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 366,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 367,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 368,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 369,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 370,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 371,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 372,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 373,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 374,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 375,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 376,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 377,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 378,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 379,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 380,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 381,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 382,
+          "example_chars": 0
+        },
+        {
+          "definition_chars": 383,
           "example_chars": 0
         },
         {
