@@ -55,3 +55,8 @@ corrected in `proof/03-qa.md` §4 and in the deck README, and the requirement it
   not this round's, and are left as resolve wrote them.
 - **No other file changed** (requirement 10): this round's diff is `examples/k-2/**` and the slice's
   own tracking files.
+- **Where the two corrected sentences landed.** They were written in this round's worktree and swept
+  into `0773e20` — spec-resolve's replan commit — before this seat committed, so the README, this
+  file, `proof/03-qa.md` and `proof/03-qa-r2.md` all arrive there rather than in a commit of this
+  seat's own. Nothing about the content is wrong and nothing was rewritten; the attribution is, and
+  the two state events plus this note are what this seat's own commit carries.
