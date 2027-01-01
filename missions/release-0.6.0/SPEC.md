@@ -439,6 +439,12 @@ the `:201` replacement where it belongs, not worked back into a neighbouring sen
 - Order: owner answers → slice 1 (rule) → slice 2 (list + skills) → slices 3–8 in band order, one at
   a time → `/hyper-audit` per slice.
 - Every slice records its `hacf_touches` and pastes its `hacf_oracle` run before audit.
+- **Slice 9 exists because a closed slice cannot be amended.** Slice 02's audited requirement 11 wrote
+  the batch sign-off paragraph, and the sentence it shipped (`vocab-draft/SKILL.md:48–53`,
+  `a0222b3`) presents a sheet the renderer refuses on an unsealed deck. The correction belongs in a
+  successor, not in the record of what was audited: slice 9 rewrites that one paragraph to the order
+  in §5.7. It depends on slices 2 and 3 and its subject is the skill paragraph, not a deck; the lead
+  sequences it.
 - **The inputs are archived.** `spec/archive/20261231_193405_release_0_6_0/` holds this mission's
   `Draft_PRD.md` and `RedTeam_Report_v0.6.0.md`; the `hacf_source` pointer above still names the
   pre-archive path. Build from this SPEC, not from the draft.
@@ -550,6 +556,7 @@ the purpose; one rendered deck per band with `fit_report.json` `pass: true`.
 | OPR.0.6.0.6 | slices/06-deck-9-12 | Build the 9-12 starter deck: 32 words on a 2x4 grid at standard, 8 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
 | OPR.0.6.0.7 | slices/07-deck-college | Build the college starter deck: 40 words on a 2x5 grid at compact-medium, 10 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
 | OPR.0.6.0.8 | slices/08-deck-gre | Build the gre starter deck: 48 words on a 2x6 grid at compact, 12 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.9 | slices/09-batch-sign-off-order | Rewrite vocab-draft's starter-deck batch sign-off paragraph to the order the chain has: previews and reachable provenance before the sign-off, the sheet and its fit_report.json after the seal. |
 <!-- END HACF GENERATED: slices -->
 
 ## Status

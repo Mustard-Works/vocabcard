@@ -35,11 +35,21 @@ the same licence.
 
 ## The batch sign-off
 
-**2027-01-01.** TJ signed the deck off as one batch — every card with its nine provenance fields and
-the twenty rendered previews in front of them — and chose **option B**: the deck as presented, with
-`water` and `hat` re-exampled before the seal. Recorded verbatim as *"Option B"* by
-advisor-lead@kernel against `qitem-20270101042809-766099e3afa14d06` at `2027-01-01T07:48:48Z`
-(Slack ts `1798789723.404419`).
+**2027-01-01.** The batch went to TJ as **text only**: twenty lines of `word — definition — example`
+in `qitem-20270101042809-766099e3afa14d06`. That row carried no preview and no provenance field, so
+the provenance was **not reachable from the presentation** even though it existed — in this deck at
+`c8c2048` and in the builder's hand-back, `qitem-20270101075125-f156bc4e` — and a presentation that
+names neither has shown neither. TJ answered **option B** — the deck as presented, with `water` and
+`hat` re-exampled before the seal — recorded verbatim as *"Option B"* by advisor-lead@kernel against
+the same row at `2027-01-01T07:48:48Z` (Slack ts `1798789723.404419`).
+
+**The previews were rendered and never attached.** Twenty per-card previews existed an hour before
+the answer (`preview-card-1..20.png`, `overflow_px=0` on each), but none was attached to the row or
+named in it. They are **not attachable now either**: they were rendered from the deck *before* the two
+replacements, so `preview.log` still shows `water`'s old 37-character example — they are not the batch
+TJ saw, and showing them as if they were would repeat the same mistake with a different file.
+Requirement 5 was amended after this deck shipped to say exactly this, in these words: *"Reachable is
+not the same as transcribed, and a presentation that points at nothing has shown nothing."*
 
 **The two replacements**, both a *different* example under the same Simple Wiktionary sense the
 card's definition came from — not a punctuated repair, and not a sentence this project wrote:

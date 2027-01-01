@@ -27,14 +27,17 @@ card is a human edit. Each new pair was re-linted at its new total before it was
 | `examples/k-2/README.md`, quoted, with its licence line and its "fits the cell, not k-2 language" sentence | §5, and the file itself |
 
 The order the slice and the mission fix held: the rule before the human (the batch was lint-silent
-when it was shown), the sign-off before the seal, and the seal before G4 and the sheet. Route A — the
-sheet after the seal — was the lead's ruling, and the presentation carried twenty per-card previews
-instead of a sheet because `render_duplex.py` refuses an unsealed deck and requirement 10 forbids
-changing it.
+when it was shown), the sign-off before the seal, and the seal before G4 and the sheet. Route A —
+the sheet after the seal — was the lead's ruling, and the batch went to the owner **as text only**:
+the twenty previews had been rendered but were never attached, and the provenance was in the deck and
+the builder's hand-back rather than reachable from the presentation. That is requirement 5's failure,
+corrected in `proof/03-qa.md` §4 and in the deck README, and the requirement itself was amended at
+`30e3178` to say what a presentation must carry.
 
 ## Artifacts
 
 - proof/03-qa.md - qa PASS: TJ's Option B is quoted verbatim; water and hat take different Simple Wiktionary examples under the same senses, re-linted at 133/369 and 107/369; validate 0, twenty cards sealed with twenty unique hashes all matching, G4 silent, fit_report pass:true on a ten-page sheet with door widest at 201/369.
+- proof/03-qa-r2.md - qa PASS: Iteration 2 corrects two sentences that described a presentation that did not happen: the batch was text only, the provenance was not reachable from it, and the twenty previews were rendered but never attached and came from the pre-replacement deck.
 
 ## Residue / caveats
 
@@ -45,8 +48,10 @@ changing it.
   here.
 - **The budget is a fit claim, not a reading-level claim.** `door`'s definition is thirty words and
   accurate; the deck README says so in the owner-facing sentence.
-- **Task 3's box** ("render the sheet and attach it to the batch presentation") is ticked against the
-  route-A arrangement — previews at the presentation, the sheet after the seal — not against a
-  pre-seal sheet, which the renderer refuses.
+- **Requirement 5 was amended after this deck shipped** (`30e3178`): the batch must carry the cards as
+  text **and** as per-card previews, with the nine provenance fields reachable by naming the deck file
+  and the artefact that prints them. This deck's presentation did neither of the latter two, which is
+  the audit's failure and what this iteration corrects. The slice SPEC's checkboxes are the replan's,
+  not this round's, and are left as resolve wrote them.
 - **No other file changed** (requirement 10): this round's diff is `examples/k-2/**` and the slice's
   own tracking files.
