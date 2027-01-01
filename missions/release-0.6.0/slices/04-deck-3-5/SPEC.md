@@ -10,7 +10,7 @@ intent: "Build the 3-5 starter deck: 24 words on a 2x3 grid at large, 6 cards a 
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executing
+hacf_status: executed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/3-5/**"]

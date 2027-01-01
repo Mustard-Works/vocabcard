@@ -47,8 +47,11 @@ The batch's provenance is reachable from the presentation by path, as requiremen
 
 - **The five flagged cards were replaced, not accepted**: TJ chose A, which on this batch meant fixing
   them, and each fix is a source selection recorded with its sense id in `04-qa-r2.md` and the deck
-  README. `ladder`'s new example is the source's own clause, lowercase without a final stop — quoted as
-  written rather than punctuated by hand.
+  README.
+- **`ladder` is history, not a card.** The A round left it carrying the source's own lowercase clause;
+  that shape is what took the word out of the deck when the owner chose D (`04-qa-r3.md`), because **the
+  index has no complete-sentence example for `ladder` in any sense**. The deck now carries `thunder` in
+  that slot; the clause is recorded here as the finding, not as a card.
 - **The SPEC's seal proof item says "20 cards stamped"** — that is the k-2 count carried into the
   template; this deck has 24 and all 24 were stamped and verified.
 - **The previews are outside the repository** (`~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.4/`): a

@@ -107,6 +107,8 @@ the batch sign-off — which is how the five cards above got replaced rather tha
 ## Printing
 
 The rendered sheet is produced by `render_duplex.py` from this deck: `deck.pdf` and `deck.html` with a
-`fit_report.json` whose `pass` is `true`, `max_overflow_px` `0`, colophon clearance `0.2422in` against
-the `0.18in` floor, and no card's `split_violations` set. The widest card is `weather` at 109 + 91 =
-**200 of 281** characters, a margin of 81.
+`fit_report.json` whose `pass` is `true`, `pages` `8`, `max_overflow_px` `0`, colophon clearance
+**`0.2448in`** against the floor the report itself states, **`colophon_clearance_floor_in: 0.2`**
+(`COLOPHON_CLEARANCE_FLOOR_IN = 0.20` in `render_duplex.py`), and no card's `split_violations` set. The
+widest card is `weather` at 109 + 91 = **200 of 281** characters, a margin of 81. Every figure in this
+paragraph is read out of that `fit_report.json`, not from memory.

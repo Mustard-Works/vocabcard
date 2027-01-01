@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executing
+- hacf_status: executed
 - status: active
-- last event: 2027-01-01T09:52:03+00:00 executing
+- last event: 2027-01-01T09:56:11+00:00 executed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -19,3 +19,4 @@
 - 2027-01-01T09:31:04+00:00 executing - Start: d9375b3 (the presented batch); TJ chose A at 2027-01-01T09:26:09Z on qitem-20270101081147-7b58e00e7f68022c escape_tracking: v1 Round: requirements 6-9 — five flagged cards fixed, then the seal, G4, the sheet and the README.
 - 2027-01-01T09:33:06+00:00 executed
 - 2027-01-01T09:52:03+00:00 executing - Start: 2208156 (the sealed deck; HEAD is 0d23f95, the README prose fix on top of it) escape_tracking: v1 Round: swap ladder for thunder (TJ chose D, 2027-01-01T09:51:40Z, qitem-20270101095147-cef82eaebe028875), move the word list with it, re-approve and re-seal.
+- 2027-01-01T09:56:11+00:00 executed - Start: ffc999a (the swap commit; the audit verified the deck and found three record defects) escape_tracking: v1 Round: iteration 2 — three record corrections: the Printing figures read from the shipped fit report, the residue sentence swept, and this executed event.
