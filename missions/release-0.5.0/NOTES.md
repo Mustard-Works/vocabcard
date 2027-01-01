@@ -15,6 +15,10 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.1) render_duplex.py exit 1 has five causes but only four of them print a stderr line: a fit failure (pass: false) writes fit_report.json and returns 1 at :1011 in silence, so vocab-render must classify it by the artefact and never by a line. anchors: none
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.1) The mission calls it the nine-row mapping (R-11) but §5.6 prints eleven rows — three card-text fields, seven sourcing fields and one pinned pair; nine is the provenance block, not the table, so the reference transcribes all eleven verbatim and keeps the mission name. anchors: none
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.2) vocab-new: data/capacity.json has no row for the custom band, so the intake asks for grid and type_scale and requires an answer there rather than inventing a band default; every other band takes its row. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.3) disambiguate.py exits 1 with a BARE refusal line (no disambiguate.py: prefix) and exits 2 with a prefixed misuse line, so a skill quoting either must check which branch produced it. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.3) render_duplex.py refuses the placeholder deck at require_cards with "card 3 has an empty example_sentence", before require_approved ever runs; the approval line belongs to a deck whose text is complete but unsealed. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.3) lint.py on the unsealed placeholder deck exits 1 for the missing seal and only WARNS about the agent_draft example; it never mentions example_sentence, so it is not a placeholder gate. anchors: none
+- 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.5.0.3) The nine-row mapping names eleven rows and not one of them supplies the word field; the candidate field that does is word_display, which the skill states on its own line rather than adding a twelfth row. anchors: none
 
 ## Lore capture
 

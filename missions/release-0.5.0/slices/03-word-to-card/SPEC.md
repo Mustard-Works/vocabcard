@@ -10,7 +10,7 @@ intent: "Write the fetch skill: one card per resolved word by the nine-row mappi
 depends_on: [OPR.0.5.0.1, OPR.0.5.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-fetch/SKILL.md]
@@ -50,14 +50,14 @@ US2, US3
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the index precondition.
-- [ ] Write the per-word sequence with the exact commands and flags.
-- [ ] Write the nine-row mapping as a table, copied from SuperPRD §5.6.
-- [ ] Write the placeholder rule with its permission condition and its "not yet printable" statement.
-- [ ] Write the two refusal classes, the candidate list with indices, and the exit-2 re-ask.
-- [ ] Write the not-found branch and the `n`/`week` arithmetic.
-- [ ] Run the walk's three words through the sequence and paste the deck it writes, including the placeholder card.
-- [ ] Exercise one content refusal and one `--allow-flagged` misuse, and paste both transcripts.
+- [x] Write the frontmatter and the index precondition.
+- [x] Write the per-word sequence with the exact commands and flags.
+- [x] Write the nine-row mapping as a table, copied from SuperPRD §5.6.
+- [x] Write the placeholder rule with its permission condition and its "not yet printable" statement.
+- [x] Write the two refusal classes, the candidate list with indices, and the exit-2 re-ask.
+- [x] Write the not-found branch and the `n`/`week` arithmetic.
+- [x] Run the walk's three words through the sequence and paste the deck it writes, including the placeholder card.
+- [x] Exercise one content refusal and one `--allow-flagged` misuse, and paste both transcripts.
 
 ## 4. The Negative Space (Constraints)
 
@@ -71,13 +71,13 @@ US2, US3
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] The walk's three-word deck is written and pasted, with one card carrying the placeholder's four values and the other cards carrying the nine-row mapping — pasted.
-- [ ] The placeholder card is shown to fail `validate.py` (exit 1 naming `example_sentence`), proving the "not yet printable" statement — pasted.
-- [ ] One content refusal is pasted with the script's line, the fetch candidate list with indices, and the `--allow-flagged` re-run's result.
-- [ ] One validity refusal is pasted with its line and the drop it forces, showing no override is offered.
-- [ ] One `--allow-flagged` misuse is pasted: exit 2, the message, and the re-ask — no retry with a guessed index.
-- [ ] `n` and `week` are shown for the three cards, and the arithmetic is pasted alongside.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] The walk's three-word deck is written and pasted, with one card carrying the placeholder's four values and the other cards carrying the nine-row mapping — pasted.
+- [x] The placeholder card is shown to fail `validate.py` (exit 1 naming `example_sentence`), proving the "not yet printable" statement — pasted.
+- [x] One content refusal is pasted with the script's line, the fetch candidate list with indices, and the `--allow-flagged` re-run's result.
+- [x] One validity refusal is pasted with its line and the drop it forces, showing no override is offered.
+- [x] One `--allow-flagged` misuse is pasted: exit 2, the message, and the re-ask — no retry with a guessed index.
+- [x] `n` and `week` are shown for the three cards, and the arithmetic is pasted alongside.
 
 ## Source material
 
