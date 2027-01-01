@@ -428,7 +428,7 @@ nodes:
     summary: reviewed; nothing patched
 - id: skill_chain
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/SKILL.md
   - plugins/vocabcard/skills/vocab-new/SKILL.md
@@ -437,7 +437,13 @@ nodes:
   - plugins/vocabcard/skills/vocab-review/SKILL.md
   - plugins/vocabcard/skills/vocab-render/SKILL.md
   - plugins/vocabcard/skills/vocab-restyle/SKILL.md
-  description: ''
+  description: >-
+    The chain's seven skill documents: vocab-core, the shared reference the six step
+    skills cite (scripts and exit codes, paths, the index build, the card mapping,
+    the refusals) and the six steps themselves - vocab-new, vocab-fetch, vocab-draft,
+    vocab-review, vocab-render, vocab-restyle. Documentation only: these files describe
+    the six scripts the chain calls and never run one, so the node carries no code
+    and no runtime artefact; it depends on the modules it documents.
   inputs: []
   outputs: []
   edges:
@@ -453,3 +459,7 @@ nodes:
     - vocabcard
   provenance:
     last_slice: OPR.0.5.0.1
+  review:
+    reviewed_at: '2027-01-01T01:52:26+00:00'
+    reviewed_by: audit:OPR.0.5.0.1
+    summary: patched description

@@ -2,7 +2,7 @@
 id: OPR.0.5.0.1
 slice: 01-core-reference
 mission: release-0.5.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Write the reference skill every step skill points at \u2014 scripts, ex
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/SKILL.md]

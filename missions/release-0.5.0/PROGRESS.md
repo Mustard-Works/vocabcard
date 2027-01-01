@@ -13,7 +13,7 @@
 <!-- BEGIN HACF GENERATED: slice-table -->
 | id | slice | hacf_status | depends_on | last event |
 |---|---|---|---|---|
-| OPR.0.5.0.1 | 01-core-reference | executed |  | 2027-01-01T01:48:55+00:00 executed |
+| OPR.0.5.0.1 | 01-core-reference | audited |  | 2027-01-01T01:53:59+00:00 audited |
 | OPR.0.5.0.2 | 02-intake | compiled | OPR.0.5.0.1 | 2027-01-01T01:44:34+00:00 compiled |
 | OPR.0.5.0.3 | 03-word-to-card | compiled | OPR.0.5.0.1, OPR.0.5.0.2 | 2027-01-01T01:44:34+00:00 compiled |
 | OPR.0.5.0.4 | 04-weekly-draft | compiled | OPR.0.5.0.3 | 2027-01-01T01:44:34+00:00 compiled |
