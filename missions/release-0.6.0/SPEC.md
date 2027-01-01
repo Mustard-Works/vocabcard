@@ -377,8 +377,11 @@ pass the rule.
 
 ### 5.8 The complete inventory (R-03)
 
-The draft listed three skill files. Six assert that no length rule exists; a grep for the sentence
-finds all six:
+The draft listed three skill files. **Seven** assert that no length rule exists, and a grep finds
+all seven — but only if it carries both wordings: five say "no length rule" and two say "no length
+budget". The second wording is what let `vocab-restyle` escape the first pass of this inventory,
+which is R-03 recurring: the inventory was already found incomplete once, for three files and half
+of a fourth.
 
 | File | Line | Change |
 |---|---|---|
@@ -390,7 +393,14 @@ finds all six:
 | `vocab-fetch/SKILL.md` | `:334` | The same replacement — fetch does not ask, and never discards a word for its gloss length |
 | `vocab-new/SKILL.md` | `:205` | The same replacement |
 | `vocab-render/SKILL.md` | `:282–284` ("There is no length rule and no budget here") | Replaced: the rule gates before the renderer; the fit gate remains the physical gate; a card over the budget never arrives |
-| `vocab-review/SKILL.md` | §G4 routing | The five rule classes routed as card text to `vocab-draft`; "a rule line at G4 on a sealed deck is a defect" |
+| `vocab-restyle/SKILL.md` | `:201` ("**There is no length budget and no per-field cap**, here or anywhere in the chain") | Replaced: **the rule exists**, in `lint.py`, and it gates a card's text before the renderer; the fit gate remains the only physical gate; `capacity.json`'s per-field maxima stay a secondary measurement that is never a budget (§2 of that file). Add that a restyle onto a pair the table never measured now makes `lint.py` refuse the deck (`budget_unmeasured`), so a restyle cites a measured pair or expects a refusal |
+| `vocab-review/SKILL.md` | §G4 routing | The four **card-text** classes — `definition_sentences`, `definition_floor`, `example_floor`, `shared_budget` — routed to `vocab-draft`; `budget_unmeasured` routed to `vocab-restyle`, because it is a `print.block` class whose remedy is a measured grid or type scale, not text; "a rule line at G4 on a sealed deck is a defect" |
+
+**Lines 196–199 of `vocab-restyle/SKILL.md` need nothing.** They are about `capacity.json`'s rows —
+"Once a deck moves off its band's row, the row no longer describes that deck … let the preview and
+the fit report answer instead" — and that remains true: the rows still describe only what was
+measured. The rule's own consequence, a restyle onto an unmeasured pair being refused, is stated in
+the `:201` replacement where it belongs, not worked back into a neighbouring sentence for symmetry.
 
 `REUSE.toml` needs **one** new block (`wordlists/**`); `examples/**` is already annotated
 `CC-BY-SA-4.0`.
@@ -401,7 +411,7 @@ finds all six:
 |---|---|---|---|
 | R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Answered: A** (`qitem-20270101033638-0f54922a84088905`, `definition-floor: "a"`). A **four-word minimum** on the definition — the mirror of the example's floor, and the smallest minimum that forbids a three-word definition — cost in §5.2. The 120-character **cap** first offered as the remedy is withdrawn and recorded: a maximum cannot forbid a short definition beside a long example |
 | R-02 | P0 | The rule fires after the seal (§5.9 of the draft), so it cannot gate what the owner approves | **Reordered** (§5.5): `lint --allow-draft` by `vocab-draft` before sign-off, seal after, `lint --strict` at G4 must be silent. Fixed in every deck slice and in both skill edits |
-| R-03 | P1 | The inventory misses three files and half of a fourth | **Complete inventory** in §5.8 (six skills, nine edits, plus the `capacity.json` key) |
+| R-03 | P1 | The inventory misses three files and half of a fourth | **Inventory, twice completed** in §5.8 — seven skills and ten edits, plus the `capacity.json` key; the second pass found `vocab-restyle:201`, which the first grep missed because it says "no length budget" rather than "no length rule" |
 | R-04 | P1 | "Four tokens under `disambiguate.tokenize`" vs the window's `len(text.split())` | **Whitespace words** — the window's own count; the floor is not a new rule. Cost stated (260, not 252). Pinned by a parity test on a fixed table |
 | R-05 | P1 | `tests/test_lint.py:64–81` builds k-2 on `2x2/large`; the measured k-2 pair is `2x2/extra-large`, so `budget_unmeasured` fires on three silence assertions | **Move the fixture** to `2x2 / extra-large` and re-run the suite; the slice's proof quotes the run. The compatibility note names the pair, not a claim |
 | R-06 | P1 | 20 of 25 legal pairs get no text gate; US2 and "the rule gates before print" are true on five pairs only | **`budget_unmeasured` is an error (exit 1)** naming the five measured pairs; A4 stays a warning because the number does apply there. US2 and the metric restated |
@@ -528,7 +538,7 @@ the purpose; one rendered deck per band with `fit_report.json` `pass: true`.
 | id | slice | intent |
 |---|---|---|
 | OPR.0.6.0.1 | slices/01-text-budget-rule | Put the text-budget rule in lint.py — the four tests, the per-band constants keyed by (grid, type_scale) and the counting rules — make the renderer's split term fail from the same function object, and record the densified capacity evidence and the evidence run. |
-| OPR.0.6.0.2 | slices/02-starter-deck-inputs | Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the six skill files that still tell a human no length rule exists — including the order that puts the rule before the seal. |
+| OPR.0.6.0.2 | slices/02-starter-deck-inputs | Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the seven skill files that still tell a human no length rule exists — including the order that puts the rule before the seal. |
 | OPR.0.6.0.3 | slices/03-deck-k-2 | Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 cards a page over 5 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
 | OPR.0.6.0.4 | slices/04-deck-3-5 | Build the 3-5 starter deck: 24 words on a 2x3 grid at large, 6 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
 | OPR.0.6.0.5 | slices/05-deck-6-8 | Build the 6-8 starter deck: 32 words on a 2x4 grid at standard, 8 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |

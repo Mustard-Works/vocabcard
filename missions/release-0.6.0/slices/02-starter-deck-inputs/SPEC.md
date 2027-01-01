@@ -6,14 +6,14 @@ status: active
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
-intent: "Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the six skill files that still tell a human no length rule exists \u2014 including the order that puts the rule before the seal."
+intent: "Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the seven skill files that still tell a human no length rule exists \u2014 including the order that puts the rule before the seal."
 depends_on: [OPR.0.6.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
 hacf_status: audit_failed
 node_id: starter_decks
 parent: vocabcard
-hacf_touches: ["plugins/vocabcard/skills/vocab-core/wordlists/**", plugins/vocabcard/skills/vocab-core/SKILL.md, plugins/vocabcard/skills/vocab-draft/SKILL.md, plugins/vocabcard/skills/vocab-fetch/SKILL.md, plugins/vocabcard/skills/vocab-new/SKILL.md, plugins/vocabcard/skills/vocab-render/SKILL.md, plugins/vocabcard/skills/vocab-review/SKILL.md, REUSE.toml]
+hacf_touches: ["plugins/vocabcard/skills/vocab-core/wordlists/**", plugins/vocabcard/skills/vocab-core/SKILL.md, plugins/vocabcard/skills/vocab-draft/SKILL.md, plugins/vocabcard/skills/vocab-fetch/SKILL.md, plugins/vocabcard/skills/vocab-new/SKILL.md, plugins/vocabcard/skills/vocab-render/SKILL.md, plugins/vocabcard/skills/vocab-review/SKILL.md, plugins/vocabcard/skills/vocab-restyle/SKILL.md, REUSE.toml]
 hacf_oracle: null
 lore_refs: []
 hacf_legacy_source: null
@@ -24,7 +24,7 @@ hacf_legacy_order: null
 
 ## Intent
 
-Author the six-band starter word list the handoff cites but which does not exist, with the licence of every named reference read and recorded before use, and close the six skill files that still tell a human no length rule exists — including the per-deck order that puts the rule before the seal.
+Author the six-band starter word list the handoff cites but which does not exist, with the licence of every named reference read and recorded before use, and close the seven skill files that still tell a human no length rule exists — including the per-deck order that puts the rule before the seal.
 
 ## Covers
 
@@ -38,7 +38,7 @@ US8, US9, US10
 
 1. **Read the licences before writing a word.** For each third-party reference the handoff names — Dolch, NGSL, NAWL, Octanove — read only the licence statement or landing page, and record in `wordlists/README.md`: the reference, what was read, the date, and the verdict. A share-alike, non-commercial or unidentified list is **not** used as a source of text and is not committed; the project's own selection is written from the band's register.
 2. Create `wordlists/vocabcard-example-decks.yaml`: six named bands, one word per entry, the counts 20/24/32/32/40/48, a provenance header saying the selection is project-authored and how it was made.
-3. Deduplicate across bands: each word appears in exactly one band; the three the handoff names (`empirical`, `cogent`, `corroborate`) are assigned once and the README says where.
+3. Deduplicate across bands: each word appears in exactly one band. Of the three the handoff names, **`empirical` and `corroborate`** are in the staged index and are assigned once each; **`cogent` is not** — `disambiguate.py` returns `found: false` for it, verified against `.cache/index.sqlite` (0 rows in `senses`, 0 in `words`) — so it is **dropped once and recorded** in the README with that measurement. It is not replaced here: choosing a substitute is a selection decision, not a paperwork one.
 4. **Lock the list only when all 196 resolve and comply.** For every word, run `fetch_word.py` and `disambiguate.py`, then check the selected gloss and example against the rule at the band's measured layout — `lint.py`'s own function, not a re-description of it. A failing word is replaced and the replacement re-run; a word is never silently dropped. Paste the run summary (196 words, per-band pass counts) into the proof.
 5. State in the README that `disambiguate.py` emits `grade_signal: none`, so the gloss does not vary by band; the band-scoped part of the check is the budget.
 6. `vocab-core/SKILL.md` §7: replace "The definition length is open, and the text budget is unassigned" with the rule — the four tests, the constants table's home in `lint.py`, `budget_unmeasured` as an error, and the exit codes. In §2, document `capacity.json`'s new per-row evidence key beside the curve.
@@ -47,9 +47,11 @@ US8, US9, US10
 9. `vocab-fetch/SKILL.md` `:334` and `vocab-new/SKILL.md` `:205`: replace "That budget is unassigned" with the linter's number as the only gate, adding that fetch never discards a word for the length of its gloss.
 10. `vocab-render/SKILL.md` `:282–284`: replace "There is no length rule and no budget here" with the rule that gates before the renderer, the fit gate as the physical gate, and the statement that a card over the budget never arrives.
 11. Add the **starter-deck batch sign-off** paragraph to `vocab-draft`: for starter decks only, the deck is presented as one batch (every card with its nine provenance fields and the rendered sheet), signed off once, then `validate.py` exit 0 → `lint.py` → `approval_hash.py --write`. Personal decks keep the weekly rounds. State the human-edit licence reading the mission adopts (§5.6) beside the edit path.
-12. `vocab-review/SKILL.md`: route `definition_sentences`, `definition_floor`, `example_floor`, `shared_budget` and `budget_unmeasured` as card text to `vocab-draft`; state that `lint.py --strict` is G4 and that a rule line at G4 on a sealed deck is a defect whose remedy is `--write --re-approve` after a new sign-off.
+12. `vocab-review/SKILL.md`: route the four **card-text** classes — `definition_sentences`, `definition_floor`, `example_floor`, `shared_budget` — to `vocab-draft`; route **`budget_unmeasured` to `vocab-restyle`**, because it is a `print.block` class whose remedy is a measured grid or type scale, not a card's text. State that `lint.py --strict` is G4 and that a rule line at G4 on a sealed deck is a defect whose remedy is `--write --re-approve` after a new sign-off.
 13. `REUSE.toml`: one new block annotating `wordlists/**` as `CC-BY-SA-4.0`. `examples/**` is already annotated; do not duplicate it.
 14. Create the `starter_decks` ledger node through `hyper_ledger.py` covering `plugins/vocabcard/skills/vocab-core/wordlists/**` and `examples/**`, and paste the command and its output.
+
+15. `vocab-restyle/SKILL.md:201` — the **tenth** §5.8 edit, numbered last so the requirement numbers this audit cites keep their meaning. The sentence *"There is no length budget and no per-field cap, here or anywhere in the chain"* is false now: replace it with the rule that exists in `lint.py` and gates a card's text **before** the renderer, with the fit gate as the only physical gate and `capacity.json`'s per-field maxima still a secondary measurement that is never a budget (§2 of that file). Add that a restyle onto a pair the table never measured now makes `lint.py` refuse the deck (`budget_unmeasured`), so a restyle cites a measured pair or expects a refusal. **Do not touch lines 196–199**: they describe `capacity.json`'s rows and remain true.
 
 ## 3. Implementation Plan (Task List)
 
@@ -57,7 +59,8 @@ US8, US9, US10
 - [x] Draft the 196 words band by band and dedupe across bands.
 - [x] Run `fetch_word.py` + `disambiguate.py` + the rule over every word; replace failures and re-run.
 - [x] Paste the per-band pass summary into `PROOF.md`.
-- [x] Edit the five `SKILL.md` files' length sentences (nine edits, §5.8 of the mission).
+- [x] Edit the six `SKILL.md` files' length sentences (nine edits, §5.8 of the mission).
+- [ ] Edit `vocab-restyle/SKILL.md:201` — the tenth §5.8 edit — and re-run the grep with both wordings.
 - [x] Add the starter-deck batch sign-off paragraph and the human-edit licence reading to `vocab-draft`.
 - [x] Add the routing and G4-must-be-silent text to `vocab-review`.
 - [x] Add the `wordlists/**` block to `REUSE.toml` and run `uvx --with charset-normalizer reuse lint`.
@@ -79,8 +82,8 @@ US8, US9, US10
 - [x] The licence table: reference, what was read, date, verdict — and the sentence saying no third-party text was copied.
 - [x] `wordlists/vocabcard-example-decks.yaml` with 196 words in six bands; a count pasted from the file.
 - [x] The per-band resolution run: 20/24/32/32/40/48 passing words, pasted, after the replacements.
-- [x] A grep for "unassigned" and "no length rule" over `plugins/vocabcard/skills/*/SKILL.md` returning nothing the rule contradicts, pasted.
-- [x] The nine quoted edits, before and after, with file and line.
+- [ ] A grep over `plugins/vocabcard/skills/*/SKILL.md` for **all three** wordings — "unassigned", "no length rule" and "no length budget" — returning nothing the rule contradicts, pasted. The earlier run carried only the first two and passed while `vocab-restyle:201` still denied the rule.
+- [ ] The ten quoted edits, before and after, with file and line — including `vocab-restyle:201`.
 - [x] The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it.
 - [x] `reuse lint` output showing the `wordlists/**` block and no finding.
 - [x] The `starter_decks` node creation command and its ledger output.
