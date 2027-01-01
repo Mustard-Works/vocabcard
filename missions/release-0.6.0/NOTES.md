@@ -32,28 +32,27 @@ everywhere.
 
 **2. A wrong instrument (2027-01-01 03:31Z, resolve).** Mediating R-01, this seat proposed the
 remedy as a 120-character **maximum** on the definition, measured it against three denominators
-(1,964 refused; 6.49–6.56% of the buildable base), and sent it to the lead, who put it to TJ. A
+(1,964 refused; 6.49–6.56% of the buildable base), and sent it to orch-lead@vocabcard-hacf, who put it to TJ. A
 maximum forbids definitions *longer* than 120 characters and cannot touch a three-word one: it
 would have cost 6.5% of the buildable senses and left the promised pair admitted — the worst of both
 outcomes, arrived at by measuring the cost of the wrong rule very carefully.
-*Caught by:* the advisor's arithmetic at 03:36Z. The correct instrument is a four-word **minimum**,
+*Caught by:* advisor-lead@kernel's arithmetic at 03:36Z. The correct instrument is a four-word **minimum**,
 the mirror of the example's existing floor; it forbids a three-word definition by construction, at
 483 of the 18,792 buildable senses, and takes the whole rule to 4.63–4.99% of that base. Recorded in
 §5.2 beside the withdrawn cap, and in ADR-0064, which corrects ADR-0062's remedy sentence.
 
-**3. A withdrawal that orphaned a live question (03:33–03:37Z, the lead).** The lead replaced its
+**3. A withdrawal that orphaned a live question (03:33–03:37Z, orch-lead@vocabcard-hacf).** orch-lead@vocabcard-hacf replaced its
 03:25Z owner row with a 03:33Z row carrying the corrected R-01 framing *and* the seed-list question,
 then withdrew that row at 03:36Z in order to correct R-01's instrument. The seed-list question —
 which TJ had by then been told twice they could answer, and which the withdrawal had no bearing on —
 went out with it. Both questions were re-posted separately, so no answer was lost; what a later
 reader sees is two queue rows closed as "superseded" and, unless this paragraph exists, no record of
 why.
-*Caught by:* the lead itself, in the same message that withdrew the row. The cost is a supersession
-chain the owner has to trust rather than follow.
+*Caught by:* advisor-lead@kernel at 03:37Z, by reading the replacement row rather than the message that replaced it — the successor was an update with no questions attached, so the seed-list question had no live row. The catch is the row's, not the announcement's, and that is the better lesson of the two. The cost is a supersession chain the owner has to trust rather than follow.
 
-**What the sequence shows.** Each error was caught by a different check — a red team's measurement,
-an advisor's independent arithmetic, and the lead's own review of its question — and each was caught
-before it reached a shipped artifact. The pattern that produced them is one: an unchecked claim
+**What the sequence shows.** Each error was caught by a different check — spec-red-team@vocabcard-hacf's measurement,
+advisor-lead@kernel's independent arithmetic, and advisor-lead@kernel's review of a row that
+orch-lead@vocabcard-hacf had just posted — and each was caught before it reached a shipped artifact. The pattern that produced them is one: an unchecked claim
 about a rule, then a carefully measured fix to the wrong part of it. The remedy each time was a
 number measured against a stated denominator, which is why §5.2 now names every predicate.
 
