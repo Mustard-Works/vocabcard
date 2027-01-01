@@ -379,7 +379,10 @@ pass the rule.
   with one `cards[N].approval_hash: not approved` line per card, so a sequence that lints between
   `validate.py` and the seal stops at its second step. **Reachable is not transcribed**: a
   presentation that names no artefact has shown nothing, which is how slice 03's batch was signed off
-  with no provenance attached. The sheet cannot precede the seal; the renderer refuses an unapproved
+  with no provenance attached. **The presentation is generated**: it is the stdout of
+  `~/.hacf/vocabcard-hacf/bin/present_deck.py <deck.yaml>`, never text composed by a seat, and the
+  auditor re-runs the script over the committed deck and compares the `sha256` it prints, so a
+  presentation that cannot be regenerated is a defect rather than a stylistic choice. The sheet cannot precede the seal; the renderer refuses an unapproved
   deck. Personal decks keep the weekly rounds.
 - **What the budget does not say.** It expresses "this text fits the cell", not "this is k-2
   language". A 200-character k-2 gloss in two sentences passes. The deck READMEs say so.
