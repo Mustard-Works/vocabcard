@@ -268,10 +268,11 @@ candidate is the only one of the three with `needs_agent_draft: true`, and its s
 ("A beaver is…" / "A vagina.") was excluded by the content floor before ranking, which is why the
 candidate the deck copies is the animal.
 
-## 8. The deck is not admissible yet, and each verifier refuses it for its own reason
+## 8. The deck is not admissible yet, and each verifier stops for its own reason
 
-The written deck is **deliberately not yet printable**, and the three verifiers refuse it for three
-different reasons. Say which, and never merge them into one.
+The written deck is **deliberately not yet printable**, and every verifier that touches it stops for a
+reason of its own. Only the validator stops for the placeholder itself. Say which, and never merge
+them into one.
 
 - **`validate.py` refuses it for the placeholder.** Exit **1**, one line naming the field, and nothing
   else — every other value on the deck, the nine provenance fields included, validates:
