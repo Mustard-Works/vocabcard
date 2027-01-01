@@ -45,10 +45,14 @@ and the deck that carries them inherits the terms its sources allow.
 every card that the dictionary can fix, then one follow-up question covering whatever it cannot.** Not a
 question per card.
 
-**The batch was generated, not composed.** Its presentation is the stdout of
-`~/.hacf/vocabcard-hacf/bin/present_deck.py` over this deck — forty card lines, card count 40, and the
-sha256 `eaf6c99ee1b1630107f778a07ef768f0e2e9ed07241cbb406083e1edf8c72d97` for the deck as it now
-stands. An earlier, hand-typed presentation of this deck was wrong — forty-one lines for forty cards, one
+**The batch was generated, not composed, and each hash belongs to one deck state.** All three are the
+stdout of `~/.hacf/vocabcard-hacf/bin/present_deck.py`, forty card lines and card count 40 each:
+
+| deck state | what it was | sha256 |
+|---|---|---|
+| `c87cf0a` | the batch as presented to TJ | `cd341dfb60a00baf4201d808941c4330186921270080b3d0784feac1bcd12980` |
+| `21943b5` | after the five fixes, sealed | `46629bd240092eac9ebda540faba6aee5bd07a0b1b3eeee5007154369383c4a8` |
+| `31f91d1` | after the nine swaps, sealed — **this deck** | `eaf6c99ee1b1630107f778a07ef768f0e2e9ed07241cbb406083e1edf8c72d97` | An earlier, hand-typed presentation of this deck was wrong — forty-one lines for forty cards, one
 card that does not exist — and was superseded by a generated one; the requirement now says a presentation
 that cannot be regenerated from the deck file is a defect.
 
@@ -61,9 +65,9 @@ was the defect in each. Every string is byte-identical to its source row; `modif
 |---|---|---|---|
 | `derivative` | **44145** (noun, not the mathematics) | "A derivative is something which is based on another." / "No derivative works are permitted." | 86 / 293 |
 | `pragmatic` | **13008** | "If something is pragmatic, it is about pragmatics." / "Pragmatics can be different between groups of people that speak the same language. The rich may not have the same pragmatic rules as the poor." | 192 / 293 |
-| `pedagogy` | **27420** | "Pedagogy is the activities of educating, teaching or instructing." / "Teaching everything at once is bad pedagogy." | 109 / 293 |
+| `pedagogy` | **63609** | "Pedagogy is the activities of educating, teaching or instructing." / "Teaching everything at once is bad pedagogy." | 109 / 293 |
 | `validity` | **4047** (evidence and statements, not a licence) | "The validity of evidence, a statement, a reason, etc. is the level to which it is true or reasonable." / "Due to the doubts about the validity of the evidence presented, the case cannot go forward." | 192 / 293 |
-| `taxonomy` | **47050** | "Taxonomy is dividing things into categories and groups." / "What's the difference between taxonomy and ontology?" | 107 / 293 |
+| `taxonomy` | **31776** | "Taxonomy is dividing things into categories and groups." / "What's the difference between taxonomy and ontology?" | 107 / 293 |
 
 ### Nine cards the dictionary could not fix — swapped, by the owner
 

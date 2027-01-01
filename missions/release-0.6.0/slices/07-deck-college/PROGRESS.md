@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: audit_failed
+- hacf_status: executed
 - status: active
-- last event: 2027-01-01T11:02:45+00:00 audit_failed
+- last event: 2027-01-01T11:05:07+00:00 executed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -21,3 +21,5 @@
 - 2027-01-01T10:58:30+00:00 executing - Start: 21943b5 (sealed, five fixed, nine defects in); TJ answered "A" at 2027-01-01T10:58Z on qitem-20270101105816-d4a766fc3670df69: swap all nine, list in the same commit escape_tracking: v1 Round: the nine swaps, re-approve only the nine, re-seal check, G4, sheet, README and the generated presentation.
 - 2027-01-01T11:00:02+00:00 executed - Start: 21943b5 (sealed, five fixed, nine defects in); TJ answered "A" at 2027-01-01T10:58Z on qitem-20270101105816-d4a766fc3670df69: swap all nine, list in the same commit escape_tracking: v1 Round: the nine swaps, re-approve only the nine, re-seal check, G4, sheet, README and the generated presentation.
 - 2027-01-01T11:02:45+00:00 audit_failed
+- 2027-01-01T11:03:39+00:00 executing - Start: cb8b534 (the audit close-out); citation fix only — two sense ids and the presentation hashes
+- 2027-01-01T11:05:07+00:00 executed - Start: cb8b534 (the audit close-out); citation fix only — two sense ids and the presentation hashes

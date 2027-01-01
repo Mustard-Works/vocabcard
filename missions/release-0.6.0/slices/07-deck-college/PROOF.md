@@ -27,8 +27,10 @@ flagged cards and the blast radius.
 sense ids, the nine named as unfixable by any source row (one follow-up question, not nine), the first seal
 on 40 cards with 40 of 40 matches, G4 silent, and the sheet's own figures: `pass: true`, `pages: 10`,
 `colophon_clearance_in: 0.2422` against the report's `0.2` floor, `empirical` widest at 223 of 293. The batch
-is `present_deck.py`'s stdout — 40 lines, sha256 `46629bd2…` — and supersedes a hand-typed presentation that
-carried 41 lines for 40 cards.
+is `present_deck.py`'s stdout — 40 lines — and supersedes a hand-typed presentation that carried 41 lines
+for 40 cards. **Each hash belongs to one deck state**: `c87cf0a` (the batch) `cd341dfb…`, `21943b5` (after
+the five fixes) `46629bd2…`, `31f91d1` (after the nine swaps, this deck) `eaf6c99e…`; the record round
+corrected an earlier line that attached `46629bd2` to "the batch".
 
 **Round 3 closes the nine.** TJ answered `A` at `2027-01-01T10:58Z` on
 `qitem-20270101105816-d4a766fc3670df69`, and `proof/07-qa-r3.md` carries the nine swaps verified
