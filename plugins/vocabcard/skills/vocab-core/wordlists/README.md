@@ -68,6 +68,22 @@ nothing to select.
 `monsoon` stays out even though its sense 39190 would comply: the ranker selects 39189, whose only example
 is the fragment "Count on the monsoon", and overriding the ranker is a behaviour change no slice has made.
 
+**The college band has moved nine words, by the owner's choice, and the deck moved with it.** At
+`2027-01-01T10:58Z` TJ answered **`A`**, verbatim, on `qitem-20270101105816-d4a766fc3670df69`: swap the nine
+defective college words for the package of replacements, word list and deck in one commit. `underlying` →
+`attribute`, `induction` → `deduction`, `threshold` → `reliability`, `contingent` → `theoretical`,
+`reciprocal` → `coherence`, `replication` → `methodology`, `caveat` → `assess`, `substantiate` →
+`qualitative`, `synthesis` → `analogy`. Each replacement sits in its predecessor's slot in
+`vocabcard-example-decks.yaml`, and `../../examples/college/deck.yaml` carries the same nine.
+
+**This was an editorial decision, not a lookup.** The nine words were chosen deliberately and their only
+dictionary entries are defective — fragments with no final stop, a circular gloss, a part of speech the
+source itself contradicts, or a gloss with no example that illustrates it. Nine words left the band and nine
+entered it; the old nine are **not** rejoinable as unused candidates in the ordinary sense, because the
+reason they left is what they are, not where they sat. Two pool words were passed over on the evidence:
+`correlate` (a noun gloss over a verb example) and `statistical` (a fragment), and `hypothesis` because it is
+already a 9-12 card.
+
 **One word has since moved, by the owner's choice.** On 2027-01-01T09:51:40Z TJ chose **D** on
 `qitem-20270101095147-cef82eaebe028875` — swap `ladder` for another 3-5 pool word, `thunder` ranked
 first — recorded verbatim as **"D"** in the operator terminal. The 3-5 band now carries **`thunder`** in

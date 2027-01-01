@@ -60,25 +60,25 @@ cards:
   week: 1
   word: paradigm
 - approval_hash: 
-    c2735371d4ebccda22c2d9c47497871cf5d596719f43820700fb424762ca27ed
-  definition: A synthesis is the combination of simpler components to form 
-    something more complex.
-  example_sentence: Our chemistry teacher explained us the ammonia synthesis 
-    today.
+    a9b73aede4798cf0f001b11887e261031c92a879d4cd0e20023b4332df023884
+  definition: An analogy is a likeness or a comparison between two things that 
+    have some features that are the same and others which are different.
+  example_sentence: Several quite obvious analogies between the two authors can 
+    be made.
   n: 4
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/synthesis
+    definition_url: https://en.wiktionary.org/wiki/analogy
     example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
-  word: synthesis
+  word: analogy
 - approval_hash: 
     6887c7013e7abde919049dd7deea9502e08314d7bd8f9099253d4b58edfbbd07
   definition: "Autonomy can be independence or freedom, as of the will or one's actions:
@@ -99,24 +99,24 @@ cards:
   week: 1
   word: autonomy
 - approval_hash: 
-    5f16d6b5ee6b6e2182f68a8ba5bbd01ccf1b1beeaac08a294a389c283438d971
-  definition: If the occurrence of something is contingent, it is possible that 
-    it might happen.
-  example_sentence: they had to plan for contingent expenses
+    0e76dc59292c5e07a6074cb2e286ef2eaa4c8855405add5261ce21cc9b43554c
+  definition: Theoretical is about theory rather than its practical application.
+  example_sentence: Entanglement is important but difficult to study, both in 
+    terms of a theoretical understanding and doing experiments.
   n: 6
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/contingent
-    example_id: 01827915-s:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/theoretical
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
-  word: contingent
+  word: theoretical
 - approval_hash: 
     e83cc79b6bc56eab6b6c18b9030cfc6e55a347d441b7648597c71fbcd5d124f5
   definition: A derivative is something which is based on another.
@@ -212,24 +212,24 @@ cards:
   week: 2
   word: pragmatic
 - approval_hash: 
-    a69ff6b00ba3b374a9c7cd0f0e94e9e94700518122b21a3edd1b0ce25e1b0db2
-  definition: When something is a reciprocal of another, they both are the same 
-    in some regard.
-  example_sentence: risk is the reciprocal of safety
+    e76ca0442ff4313b684147dc5d24e2f7e6d5fee7563b213d72bbff22222b311c
+  definition: Coherence is the property of being connected, especially of ideas.
+  example_sentence: Even if the story lacks logical coherence, it is still a fun
+    film to watch.
   n: 12
-  part_of_speech: adj
+  part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/reciprocal
-    example_id: 13865800-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/coherence
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: reciprocal
+  word: coherence
 - approval_hash: 
     58c193667ceaca3b185195b7fc77722b794aab5fbcb5d61d0ee4b2f2f27da244
   definition: If something is robust, it is physically strong.
@@ -268,44 +268,42 @@ cards:
   week: 2
   word: subsequent
 - approval_hash: 
-    c89c46ca24e45a1005803788dc271601476388cd7bd85dbe10aa8eacf5126285
-  definition: A threshold is the bottom part of a door that a person crosses to 
-    enter.
-  example_sentence: on the threshold of manhood
+    da672c82d85167fdd45f904d40a5634b58889aa8cf540df58a39d8cf1e8cd04f
+  definition: Reliability is the quality of being reliable.
+  example_sentence: Trust is built on honesty and reliability.
   n: 15
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/threshold
-    example_id: 15293950-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/reliability
+    example_id: '12767851'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 2
-  word: threshold
+  word: reliability
 - approval_hash: 
-    aefd67d1bbd5ca99dee059752ef1ad96928c330c9929f812a259f9df884a7b59
-  definition: An underlying cause, problem, or assumption, is important but hard
-    to notice.
-  example_sentence: You need to take care of the underlying problem before I can
-    help.
+    28876815f1f765d66d2a004d5a6f1ded22de74256dc9fefea24cb337c782117b
+  definition: An attribute is a part, feature, or characteristic.
+  example_sentence: A good sense of humour is an essential attribute for a 
+    doctor to have.
   n: 16
-  part_of_speech: verb
+  part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/underlying
+    definition_url: https://en.wiktionary.org/wiki/attribute
     example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: underlying
+  word: attribute
 - approval_hash: 
     17b81661a38e020f214b1e7e76aaa8a9a2ba56e2599cbe6ec33b7aeadb2f3a20
   definition: If something is variable, it changes often.
@@ -444,23 +442,25 @@ cards:
   week: 3
   word: incentive
 - approval_hash: 
-    6c0ddd2e374e71065a2b495ab099482009b0fe20d238cbd408f0cbba4049e94e
-  definition: The act of inducting something.
-  example_sentence: the induction of an anesthetic state
+    631558dc04c682b020df52972dc535a0ee42088b069af890268475a57d425359
+  definition: Deduction is the process or result of thinking about information 
+    to find an answer or opinion.
+  example_sentence: A detective must uncover the murderer by logical deduction 
+    from facts.
   n: 24
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/induction
-    example_id: 00239394-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/deduction
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
-  word: induction
+  word: deduction
 - approval_hash: 
     96954e3de5a53f24b1762e06407ed5327c8a786f42552c9e1682afd8aa976e36
   definition: A proposition is a statement or a suggestion.
@@ -500,43 +500,44 @@ cards:
   week: 4
   word: quantitative
 - approval_hash: 
-    50411701f5197caf0f97d48ba1c249a2a98c8f5e75427e424298f1471bd7c4e4
-  definition: Replication is the process of copying or reproducing something.
-  example_sentence: scientists will not believe an experimental result until 
-    they have seen at least one replication
+    070fc271e64075c42154be6329e7ba5c6ca427905c09b47d45162d4ab243fa10
+  definition: Methodology is the study of methods used in a particular field or 
+    activity.
+  example_sentence: Do you understand the methodology?
   n: 27
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/replication
-    example_id: 01251607-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/methodology
+    example_id: '12776898'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 4
-  word: replication
+  word: methodology
 - approval_hash: 
-    80f3354084ad88e41ff589aaf30bb6c80e1b79db09558f203833cc64e9c70525
-  definition: If you substantiate, you verify something by providing evidence.
-  example_sentence: The president's trip will substantiate good relations with 
-    the former enemy country
+    0d34a12bdd9f8a9a967c6027d91381cfe2a8cfea354cf79c44fc5ac14af53389
+  definition: A reason, idea or writing is qualitative if it is about the way 
+    something is, or about the thing's qualities, but not about amounts.
+  example_sentence: I have a qualitative idea of what his work is like, but I 
+    don't know how much work he's done.
   n: 28
-  part_of_speech: verb
+  part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/substantiate
-    example_id: 00221839-v:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/qualitative
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
-  word: substantiate
+  word: qualitative
 - approval_hash: 
     56cd5b82b8e48bb33ac3dbe75c19b6055e56e90d308c4e2b67479241605e4777
   definition: Taxonomy is dividing things into categories and groups.
@@ -596,24 +597,25 @@ cards:
   week: 4
   word: aggregate
 - approval_hash: 
-    e1d38d8da7478129a9681502e4c20ee6d512e414709c9f1e1b4f0d3fa9c25a4d
-  definition: A caveat is a warning or a formal objection.
-  example_sentence: There are several caveats that concerns the validity of the 
-    assessment results.
+    6415a17200e9ade2488d30bc895dad399d7b3ad3c8ac06c421f061d3a63bd118
+  definition: If you assess a person, idea, skill, process, etc., you judge or 
+    measure them.
+  example_sentence: In today's test, we will be assessing your ability to write 
+    clearly.
   n: 32
-  part_of_speech: noun
+  part_of_speech: verb
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/caveat
+    definition_url: https://en.wiktionary.org/wiki/assess
     example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
-  word: caveat
+  word: assess
 - approval_hash: 
     00cbcf5fe06709ac70ea45a39150f7ec58f34055d8eb934f7c4a29d74e11e430
   definition: x is intrinsic to y if x is an important part of y. y must always 

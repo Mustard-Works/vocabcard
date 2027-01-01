@@ -47,10 +47,10 @@ question per card.
 
 **The batch was generated, not composed.** Its presentation is the stdout of
 `~/.hacf/vocabcard-hacf/bin/present_deck.py` over this deck — forty card lines, card count 40, and the
-sha256 `46629bd240092eac9ebda540faba6aee5bd07a0b1b3eeee5007154369383c4a8`. An earlier, hand-typed
-presentation of this deck was wrong — forty-one lines for forty cards, one card that does not exist — and
-was superseded by this one; the requirement now says a presentation that cannot be regenerated from the
-deck file is a defect.
+sha256 `eaf6c99ee1b1630107f778a07ef768f0e2e9ed07241cbb406083e1edf8c72d97` for the deck as it now
+stands. An earlier, hand-typed presentation of this deck was wrong — forty-one lines for forty cards, one
+card that does not exist — and was superseded by a generated one; the requirement now says a presentation
+that cannot be regenerated from the deck file is a defect.
 
 ### Five cards fixed by selection
 
@@ -65,25 +65,34 @@ was the defect in each. Every string is byte-identical to its source row; `modif
 | `validity` | **4047** (evidence and statements, not a licence) | "The validity of evidence, a statement, a reason, etc. is the level to which it is true or reasonable." / "Due to the doubts about the validity of the evidence presented, the case cannot go forward." | 192 / 293 |
 | `taxonomy` | **47050** | "Taxonomy is dividing things into categories and groups." / "What's the difference between taxonomy and ontology?" | 107 / 293 |
 
-### Nine cards the dictionary cannot fix — one question open
+### Nine cards the dictionary could not fix — swapped, by the owner
 
-These are shipped as the source gives them, and **a single follow-up question is with the owner** about
-replacing them, because the only repair available in the index would be writing a sentence:
+A single follow-up question carried these nine, each with its defect and with swap candidates run through
+the chain. **TJ answered `A`**, verbatim, at **`2027-01-01T10:58Z`** on
+`qitem-20270101105816-d4a766fc3670df69`: swap all nine for the package, and move the word list in the same
+commit. The nine replacements are **editorial decisions about what the deck teaches**, taken by TJ — the
+old words were chosen words whose only dictionary entries are defective.
 
-| word | the defect, as shipped | why no source fixes it |
-|---|---|---|
-| `underlying` | tagged `verb` against an adjectival gloss and example | every candidate the source carries for the word is tagged `verb`; the gloss is the source's own |
-| `induction` | the general gloss is circular — "The act of inducting something." — over a lowercase fragment | the other senses carry no usable example, and the ceremony sense's only sentence is a fragment |
-| `threshold` | the example is a lowercase fragment in a figurative sense — "on the threshold of manhood" | every example row for the word is an OEWN fragment; there is no complete sentence to select |
-| `contingent` | the example is a lowercase fragment — "they had to plan for contingent expenses" | every example for the word is an OEWN fragment |
-| `reciprocal` | the example is a lowercase fragment — "risk is the reciprocal of safety" | the candidates' examples are all fragments; the one complete sentence belongs to a sense the chain does not offer |
-| `replication` | the example is a lowercase fragment with no final stop | the repeat-an-experiment sense carries no example at all, and the other's only sentence is that fragment |
-| `caveat` | the example has the source's own grammar error and no final stop — "There are several caveats that concerns…" | one sense, one example, and the word-keyed rows are fragments |
-| `substantiate` | the example is a fragment with no final stop | one sense, one example, and it is the only text the word has |
-| `synthesis` | no sense pairs a gloss with an example that illustrates it | the logic gloss sits over a protein-synthesis sentence, the philosophy gloss over single crystals, the rhetoric gloss over a watercolour |
+| out | in | sense | the new card | example surface |
+|---|---|---|---|---|
+| `underlying` | **`attribute`** | 4372 | "An attribute is a part, feature, or characteristic." / "A good sense of humour is an essential attribute for a doctor to have." | sense row |
+| `induction` | **`deduction`** | 3375 | "Deduction is the process or result of thinking about information to find an answer or opinion." / "A detective must uncover the murderer by logical deduction from facts." | sense row |
+| `threshold` | **`reliability`** | 52058 | "Reliability is the quality of being reliable." / "Trust is built on honesty and reliability." | word-keyed (Tatoeba) |
+| `contingent` | **`theoretical`** | 30350 | "Theoretical is about theory rather than its practical application." / "Entanglement is important but difficult to study, both in terms of a theoretical understanding and doing experiments." | sense row |
+| `reciprocal` | **`coherence`** | 6220 | "Coherence is the property of being connected, especially of ideas." / "Even if the story lacks logical coherence, it is still a fun film to watch." | sense row |
+| `replication` | **`methodology`** | 44346 | "Methodology is the study of methods used in a particular field or activity." / "Do you understand the methodology?" | word-keyed (Tatoeba) |
+| `caveat` | **`assess`** | 2073 | "If you assess a person, idea, skill, process, etc., you judge or measure them." / "In today's test, we will be assessing your ability to write clearly." | sense row |
+| `substantiate` | **`qualitative`** | 5927 | "A reason, idea or writing is qualitative if it is about the way something is, or about the thing's qualities, but not about amounts." / "I have a qualitative idea of what his work is like, but I don't know how much work he's done." | sense row |
+| `synthesis` | **`analogy`** | 28331 | "An analogy is a likeness or a comparison between two things that have some features that are the same and others which are different." / "Several quite obvious analogies between the two authors can be made." | sense row |
 
-The follow-up question offers swap candidates from the college pool for each, run through the chain and
-listed with their gloss, example and pair so the choice is between cards, not labels.
+Each new card keeps the outgoing word's `n` and `week`, so the order and the sheets do not shuffle, and
+`wordlists/vocabcard-example-decks.yaml` carries the same nine in the same slots. Seven examples came from
+the definition's own sense row; `reliability` and `methodology` came from the word-keyed Tatoeba table.
+`correlate` was excluded from the candidates (a noun gloss over a verb example — the `derivative` defect),
+`statistical` (a fragment) and `hypothesis` (already a 9-12 card).
+
+**The five earlier fixes are untouched**, and the re-approval restamped exactly the nine swapped cards: the
+other thirty-one hashes are the ones the first seal wrote.
 
 ## What the budget means, and what it does not
 
@@ -102,8 +111,8 @@ shipped `fit_report.json`** at `~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.7/re
 | `pass` | `true` |
 | `pages` | `10` |
 | `max_overflow_px` | `0` |
-| `colophon_clearance_in` | `0.2422` |
+| `colophon_clearance_in` | `0.2448` |
 | `colophon_clearance_floor_in` | `0.2` |
 
-No card has a `split_violations` entry. The widest card is `empirical` (n=1) at 89 + 134 = **223 of 293**
-characters, a margin of 70.
+No card has a `split_violations` entry. The widest card is `qualitative` (n=28) at 132 + 93 = **225 of 293**
+characters, a margin of 68.

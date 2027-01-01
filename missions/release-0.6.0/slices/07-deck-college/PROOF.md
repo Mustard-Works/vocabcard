@@ -30,10 +30,19 @@ on 40 cards with 40 of 40 matches, G4 silent, and the sheet's own figures: `pass
 is `present_deck.py`'s stdout — 40 lines, sha256 `46629bd2…` — and supersedes a hand-typed presentation that
 carried 41 lines for 40 cards.
 
+**Round 3 closes the nine.** TJ answered `A` at `2027-01-01T10:58Z` on
+`qitem-20270101105816-d4a766fc3670df69`, and `proof/07-qa-r3.md` carries the nine swaps verified
+independently of the dispatch (sense ids, example surfaces, no duplicates), the word list moved in place,
+a **pre-check that proved only the nine `n` values would move before `--re-approve` ran**, the re-seal
+(9 stamped, 31 untouched, 40 verify), G4 silent, the sheet's own figures (`pass: true`, 10 pages,
+`colophon_clearance_in: 0.2448` against the report's `0.2` floor, `qualitative` widest at 225 of 293), and
+the generated presentation — 40 lines, sha256 `eaf6c99e…`.
+
 ## Artifacts
 
 - proof/07-qa.md - qa PASS: Forty college cards through the chain, validate 0 and lint --allow-draft silent at B=293 with empirical widest at 223, forty previews before the sign-off, and every example attributed to its surface - 28 from senses.examples_json, 12 from the word-keyed table, none unattributed. Fourteen odd-reading cards are flagged by shape, from derivative's sense mismatch to induction's circular gloss and four source-grammar defects; nothing sealed.
 - proof/07-qa-r2.md - qa PASS: TJ's 'a' is quoted verbatim; five cards fixed by selection with sense ids 44145/13008/27420/4047/47050, nine named as unfixable by any source row for one follow-up question, a first seal stamping forty cards, forty matches, G4 silent, and a sheet gating true on ten pages with empirical widest at 223/293. The batch is present_deck.py stdout, 40 lines, sha256 46629bd2.
+- proof/07-qa-r3.md - qa PASS: TJ's 'A' is quoted verbatim; nine swaps verified independently of the dispatch with sense ids and example surfaces, the word list moved in place, a pre-check proved only the nine n values would move before --re-approve ran (9 stamped, 31 untouched, 40 verify), G4 silent, the sheet gating true on ten pages with qualitative widest at 225/293, and the batch is present_deck.py stdout, 40 lines, sha256 eaf6c99e.
 
 ## Residue / caveats
 
