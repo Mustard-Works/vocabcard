@@ -2,7 +2,7 @@
 id: OPR.0.5.0.5
 slice: 05-review-routing
 mission: release-0.5.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Write the review skill: validate then lint --strict, no edit ever, fail
 depends_on: [OPR.0.5.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-review/SKILL.md]

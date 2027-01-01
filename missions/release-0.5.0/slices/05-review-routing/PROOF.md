@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/05-qa.md - qa PASS: Review proves it cannot tell a transcription from an edit and says so, then routes every diagnostic to the skill that owns the field class and never repairs the deck.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
