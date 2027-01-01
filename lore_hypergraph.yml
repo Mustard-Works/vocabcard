@@ -1,7 +1,7 @@
 schema: hacf.lore/v1
 id_counters:
   ADR: 50
-  STORY: 4
+  STORY: 10
   CANON: 0
 nodes:
 - id: ADR-0001
@@ -2140,3 +2140,229 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.4.0
+- id: STORY-0005
+  type: story
+  title: Slice OPR.0.3.0.3 gained the sense-dominance grade term on the owner's answer
+    B
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0005-slice-opr-0-3-0-3-gained-the-sense-dominance-grade-term-on-t.md
+  content_sha256: 2871d3460f78ff861298bb0587dc9a01cdb382b69997923d79726560ca123fee
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:01+00:00'
+    source: OPR.0.3.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:01+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.3
+- id: STORY-0006
+  type: story
+  title: Slice OPR.0.3.0.2's proof item 4 was split into two clauses a schema-valid
+    deck can satisfy
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0006-slice-opr-0-3-0-2-s-proof-item-4-was-split-into-two-clauses.md
+  content_sha256: e2ef7c7f5bdf3377b7fd56078dbfe4a41fa2b0a3be84530bc929c8cee727f6a0
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:02+00:00'
+    source: OPR.0.3.0.2
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:02+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.2
+- id: STORY-0007
+  type: story
+  title: Slice OPR.0.3.0.3 dropped the grade claim and shipped the definition-validity
+    filter
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0007-slice-opr-0-3-0-3-dropped-the-grade-claim-and-shipped-the-de.md
+  content_sha256: 977805ef71d99427f5a4ce431b7a5b647a4943bc6a4044be1802a9d98a357133
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0016
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:04+00:00'
+    source: OPR.0.3.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:04+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.3
+- id: STORY-0008
+  type: story
+  title: Slice OPR.0.3.0.3 applied the second pass's findings and left the content
+    gate to the owner
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0008-slice-opr-0-3-0-3-applied-the-second-pass-s-findings-and-lef.md
+  content_sha256: 8a69477cc5c7bd855b2d8a27043f60e034a2bde64e0b30248ddb67a8efa8970f
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0030
+  - ADR-0031
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:09+00:00'
+    source: OPR.0.3.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:09+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.3
+- id: STORY-0009
+  type: story
+  title: Slice OPR.0.3.0.3 implemented the owner's content floor for the school bands
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0009-slice-opr-0-3-0-3-implemented-the-owner-s-content-floor-for.md
+  content_sha256: fc7181ec56ccf707f428210485e9809e80eb4a1335453f56e2b45c9fc8b29b89
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0041
+  - ADR-0026
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:10+00:00'
+    source: OPR.0.3.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:10+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.3
+- id: STORY-0010
+  type: story
+  title: Slice OPR.0.3.0.3's three prose counts were replaced by their measured values
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/STORIES/STORY-0010-slice-opr-0-3-0-3-s-three-prose-counts-were-replaced-by-thei.md
+  content_sha256: 06e670deca2d51186759e1da44edb1b2199bc84a26db21d33fb1bf66b808c299
+  anchors:
+    components: []
+    files: []
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0032
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T00:06:12+00:00'
+    source: OPR.0.3.0.3
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T00:06:12+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.3.0.3

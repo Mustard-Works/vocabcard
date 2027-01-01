@@ -7,63 +7,64 @@ The "Now" of this project: what was just done, what is in progress, and any bloc
 Agents read this file first to see where to pick up, and update it after each task.
 
 ## Current Sprint Goal
-- [ ] v0.2.0 — offline lexical index, provenance-carrying lookup, real-run proof gate
-  (`docs/handoff/v0.2.0.md`, mission `OPR.0.2.0`). **All seven slices are audited PASS and the
-  docs pass is committed; the mission close and the release date are still pending.**
+- [ ] v0.3.0 — sense ranker, deck linter and the ten-field approval seal
+  (`docs/handoff/v0.3.0.md`, mission `OPR.0.3.0`). **All four slices are audited PASS and the docs
+  pass is committed; the mission close and the release date are still pending.**
 
 ## Session State
-- Mission `OPR.0.2.0` lives at `missions/release-0.2.0/` with seven slices, every one audited
-  PASS: `01-preconditions`, `02-index-build`, `03-supplements`, `04-download`,
-  `05-fetch-lookup`, `06-proof-gate-real-run`, `07-supplement-readers-real`. `NOTES.md` carries
-  `- replans: 3` and `- stories: STORY-0002, STORY-0003, STORY-0004`; the lead runs
-  `hyper_spec.py lint --mission missions/release-0.2.0 --mission-close`.
-- v0.2.0 product files now exist: `index_kaikki.py` (build mode, supplement readers, explicit
-  `--download`), `fetch_word.py` (read-only lookup and fallback chain), `tests/test_fetch_word.py`
-  (contract cases plus the fail-closed real-index gate), `pyproject.toml` (pytest scoped to
-  `tests/`), `.gitignore` (`.cache/`, `*.sqlite*`) and `DATA_ATTRIBUTION.md` (the kaikki.org row
-  and the never-committed derived-index row). `uv.lock` is unchanged.
-- `spec/compiled/architecture.yml` holds nine nodes: `vocabcard` (Layer), `plugin_manifests`,
-  `deck_schema`, `deck_validator`, `project_dependencies`, `reuse_licensing`, `lexical_index`,
-  `word_lookup`, `lexical_contract_tests` (all Modules, `member_of: vocabcard`).
-  `deck_validator` depends on `deck_schema`; both are `needs_review` because the edge was read by
-  an LLM (`code_graph.backend: none`). `lexical_contract_tests` carries no file of its own:
-  `tests/test_fetch_word.py` stays owned by `lexical_index`, and the audit named that owed.
-- Lore holds 29 PROPOSED ADRs (`ADR-0001`–`ADR-0029`) and four PROPOSED STORYs
-  (`STORY-0001` for v0.1.0's replan, `STORY-0002`/`0003`/`0004` for v0.2.0's three). No node is
-  CANON and only the person approves lore.
-- Commits are local only on `feature/v0.2.0`. `origin` exists
+- Mission `OPR.0.3.0` lives at `missions/release-0.3.0/` with four slices, every one audited PASS:
+  `01-approval-hash`, `02-deck-linter`, `03-sense-ranker`, `04-attribution-norm-table-scope`.
+  `NOTES.md` carries `- replans: 6` and
+  `- stories: STORY-0005, STORY-0006, STORY-0007, STORY-0008, STORY-0009, STORY-0010`; the lead
+  runs `hyper_spec.py lint --mission missions/release-0.3.0 --mission-close`.
+- v0.3.0 product files now exist: `disambiguate.py` (sense proposal, validity filter, band-scoped
+  content floor, refusal path), `approval_hash.py` (ten-field seal), `lint.py` (provenance,
+  licence, id, seal, ordering, per-week page fill), `data/content_flags.txt` (the 63-entry
+  project-authored content list), `tests/test_disambiguate.py`, `tests/test_approval_hash.py`,
+  `tests/test_lint.py`, and two new `DATA_ATTRIBUTION.md` sections (norm tables, fonts). The deck
+  schema, `validate.py`, `index_kaikki.py`, `fetch_word.py`, `pyproject.toml` and `.gitignore`
+  are unchanged by this version.
+- `spec/compiled/architecture.yml` holds twelve nodes. New this version: `approval_hash` (clean,
+  `depends_on: deck_schema`), `deck_linter` (clean, `depends_on: deck_schema, approval_hash,
+  deck_validator`) and `sense_ranker` (clean, `depends_on: word_lookup`). `vocabcard` and
+  `plugin_manifests` are still `dirty`; `deck_schema` and `deck_validator` are `needs_review`
+  (`code_graph.backend: none`); `lexical_contract_tests` is `dirty` and still owns no file.
+- Lore holds 50 PROPOSED decisions (`ADR-0001`–`ADR-0050`) and ten PROPOSED STORYs. None is CANON
+  and only the person approves lore. `ADR-0030`–`ADR-0041` are this version's ranker, seal, linter
+  and content-floor decisions.
+- Commits are local only on `feature/v0.3.0`; `v0.1.0` and `v0.2.0` are tagged. `origin` exists
   (`https://github.com/Mustard-Works/vocabcard.git`); no seat pushes, and every push waits on TJ.
-- The v0.2.0 real-run proof is in `missions/release-0.2.0/slices/06-proof-gate-real-run/proof/06-qa.md`:
-  index sha256 `76fc1823…0b147`, 73,204 senses, peak RSS 46.7 MiB on the gate, and a rebuild that
-  reproduces the index byte for byte. `.cache/index.sqlite` is built locally and gitignored.
+- v0.4.0 is compiled (`missions/release-0.4.0/`) with four slices, the two OFL fonts, a k-2 mockup
+  and its Draft PRD and red-team reports. None of it is dispatched.
 
 ## Recent Decisions
-- `README.md` now follows the repository's own standard (pitch block, per-version Features,
-  Built/Planned roadmap) after `origin/docs/readme-standard`, made true for v0.2.0. `docs/ROADMAP.md`
-  is new and lists v0.2.0 in Built.
-- `CHANGELOG.md` carries v0.1.0 as `## [0.1.0] - 2026-12-31` and v0.2.0 as an **undated**
-  `## [0.2.0]` below `[Unreleased]`. Dating the release and tagging it are TJ's call, not a
-  seat's; because the section is undated, `hyper_readme.py check` reports the v0.2.0 Built entry
-  as not a released version.
-- The real-run gate is **a floor, not proof of origin**: it stops a fixture, a stub, a checked-in
-  index with no file behind it, and a doctored or stale `sources` row; a fabricated index that
-  copies a real index's `sources` rows and pads past its floors passes it. Do not describe it
-  more strongly.
-- Slice `OPR.0.2.0.3`'s PASS is **fixture-level**. `OPR.0.2.0.7` is where conformance to the
-  published Tatoeba and OEWN archives is proven; 03 alone does not prove the supplements.
+- The ranker is a **proposal engine**: `scoring.grade_signal` is `"none"`. It measures
+  card-readiness, not sense and not grade; on 6,982 of 8,868 rankable words the top score ties and
+  the documented input order decides. Never describe it as grade-aware.
+- The content list is **a floor, not a content clearance**, and it is not a third-party dataset:
+  the project authored it. Its terms live only in the data file, the tests and the rank document's
+  `content.matches` — never in README, CHANGELOG, ROADMAP or a handback.
+- The validity filter refuses rather than falls back; the tag rule keeps its own fallback with a
+  warning. The three eligibility rules have three deliberately different defaults.
+- The real-run gate of v0.2.0 is still **a floor, not proof of origin**, and slice
+  `OPR.0.2.0.3`'s PASS is still fixture-level (`OPR.0.2.0.7` proves the real archives).
+- `CHANGELOG.md` carries an **undated** `## [0.3.0]` below `[Unreleased]`; the release commit dates
+  it and tags the version. Because it is undated, `hyper_readme.py check` reports the v0.3.0 Built
+  entry as not a released version — the same state v0.2.0 was in until its release commit.
 - Documentation-only commits are made locally and never pushed by a seat.
 
 ## Next Steps
-- The lead closes `OPR.0.2.0` and reports to TJ; the release date, the tag and every push wait on
-  him.
-- TJ decides whether OEWN ingestion ships in v0.2.0. The reader ingests the published archive and
-  reports its three document classes, but whether that capability is in this release is open and
-  is not settled in prose.
-- The person approves or rejects the 29 PROPOSED ADRs and the four STORYs with
+- The lead closes `OPR.0.3.0`, dates the CHANGELOG section, tags and reports to TJ.
+- The person approves or rejects the 50 PROPOSED ADRs and the ten STORYs with
   `/hyper-lore-approve`; no seat approves lore.
-- v0.3.0 (grade-band ranking, linter, approval hash) follows.
-- Owed and named, not done: `lexical_contract_tests` still owns no file; the `--oewn` help string
-  does not mention the `.zip` container the code accepts.
+- v0.4.0 (duplex renderer, capacity and split rule) is compiled and waits on dispatch.
+- Held, not dropped: a fixed per-field definition cap. The owner's direction is a shared text
+  budget per band with per-field floors, and v0.4.0 withholds a fixed cap explicitly (`OR-1`,
+  `US10`). Do not add a cap to the schema, the linter or the renderer without that decision.
+- Owed paperwork, recorded in `missions/release-0.3.0/SPEC.md` §5.13 and not done by a seat: the
+  stale "Python 3.9" lines in `SPEC.md` and five `docs/handoff/` files; the `deck.schema.json`
+  `approval_hash` description that predates the ten-field seal; `lexical_contract_tests` owning no
+  file; the `--oewn` help string that omits the `.zip` container the code accepts.
 
 ## Field Notes (legacy)
 `hyper_lore.py note --legacy` appends field notes below this line.

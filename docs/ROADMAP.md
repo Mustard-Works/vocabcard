@@ -15,10 +15,18 @@ its work is merged, not when its draft is written.
   provenance or `needs_agent_draft: true`; `tests/test_fetch_word.py` carries the contract cases
   and the fail-closed real-index gate. All seven slices are audited PASS. Released
   2026-12-31 and tagged `v0.2.0`.
+- v0.3.0: Grade-Level Disambiguation, Linter & Approval Hash
+  What shipped: `disambiguate.py` proposes one sense per word and records the pick, its margin,
+  the tie, every exclusion and the example's match kind — a proposal engine with no grade
+  signal, which refuses a word whose candidates are all non-definitions or all below the school
+  bands' content floor rather than filling it; `approval_hash.py` seals the ten card fields a
+  printed card is built from, and `lint.py` checks the seal, the provenance, the licences and
+  each week's page arithmetic; `DATA_ATTRIBUTION.md` records the norm tables that were dropped
+  for licence reasons and the one that remains unbuilt. All four slices are audited PASS. Built
+  but not yet dated or tagged: the release commit dates the CHANGELOG section.
 
 ## Planned
 
-- v0.3.0: Grade-Level Disambiguation, Linter & Approval Hash
 - v0.4.0: Duplex PDF Renderer & Fit Reporting
 - v0.5.0: Claude Code Plugin Skills Chain
 - v0.6.0: Starter Grade-Band Example Decks

@@ -27,8 +27,10 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.3.0.3) The residual redirection family is not reproducible from the tree: the prose rule plus P2-01's examples measures 57 picks (10 the only eligible candidate) against the slice's 75/19; every pick-level histogram (8,868/3,009, 1,886/6,982, margins, tops, example_match) reproduces exactly, so the difference is the family rule, not the contract. anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.3.0.3) example_match over eligible candidates measures 15,749 exact and 2,818 inflected; the slice says 15,746 exact. The +3 comes from recording the bare token match on examples outside the window, which item 11 requires; pick-level counts are unchanged. anchors: none
 - 2026-12-31 [field-note] (agent:hyper-execute, slice OPR.0.3.0.3) Item 12 orders scoring.band_effects ["edition_warning", "exclusion_eligibility", "content_eligibility"] while the 5.4 sample document sorts it; the build follows item 12's explicit order and leaves the sample as stale prose. anchors: none
+- 2027-01-01 [held-decision] (agent:hyper-document, slice OPR.0.3.0) Held, not forgotten: a fifth slice for a fixed per-field definition cap was planned for v0.3.0 and deliberately not dispatched. The owner's later direction of 2026-12-31 is a shared text budget per band with per-field floors rather than a fixed per-field cap, so the cap question is parked pending that shape; the v0.4.0 mission withholds a fixed cap explicitly (OR-1, US10) and no cap exists in the schema, the linter or the renderer. Nothing was built, nothing was dropped silently. anchors: none
+- 2027-01-01 [record-correction] (agent:hyper-document, slice OPR.0.3.0.2) Slice OPR.0.3.0.2's loop file (~/.hacf/vocabcard-hacf/loops/hacf-loop-02-deck-linter.md) reads 'Iteration: 1 of 5' after one FAIL and one PASS. The protocol increments on FAIL, so the file is the thing that is wrong, not the protocol: the run was the second iteration and the audit continued a count it did not increment. Recorded here so a later reader does not read the slice as having failed once and passed on the same iteration. anchors: none
 
 ## Lore capture
 
-- replans: <filled by the lead at mission close>
-- stories: <STORY ids proposed by the scribe, or none>
+- replans: 6
+- stories: STORY-0005, STORY-0006, STORY-0007, STORY-0008, STORY-0009, STORY-0010

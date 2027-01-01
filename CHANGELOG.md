@@ -6,6 +6,51 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0]
+
+The sense ranker, the deck linter and the approval seal, with the data attribution for the norm
+tables this version does not read. The version is built and every slice is audited PASS; this
+heading is deliberately undated because dating the release and tagging it are the lead's step.
+
+### Added
+
+- **Sense ranker**: `plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py` reads one
+  `vocabcard.fetch/v1` document and proposes one candidate per word for a grade band. It routes
+  by the edition the band expects, excludes a candidate whose first gloss is a grammatical-form
+  redirection or a stub or whose part of speech is `name`, refuses a document none of whose
+  candidates is outside those classes, and applies the content floor below at the school bands.
+  The survivors are scored on one term — whether a clean 4–18-token example contains the headword,
+  exactly or as a regular inflection — and the one `vocabcard.rank/v1` document records the pick,
+  its margin, whether the top score tied, every exclusion with its reason, the edition that was
+  read, and the example's token count and match kind. The ranker carries **no grade signal**:
+  `scoring.grade_signal` is `"none"`, and on most multi-sense words the top score ties and the
+  documented input order decides, so the document calls the pick a proposal.
+- **Content floor**: `plugins/vocabcard/skills/vocab-core/data/content_flags.txt` is a project-authored
+  list of 63 single-token entries in two annotated categories. A whole-token, casefolded match on a
+  candidate's first gloss makes it ineligible for `k-2`, `3-5`, `6-8` and `9-12`, and leaves
+  `college`, `gre` and `custom` untouched. The exclusion is recorded with its category, the list's
+  sha256 is recorded in every rank document, a word whose surviving candidates are all flagged is
+  refused rather than given a fallback, and `--allow-flagged <candidate_index>` allows one named
+  candidate through while recording the override. The list is a floor, not a content clearance, and
+  it changes nothing about the approval seal.
+- **Approval seal**: `plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py` computes the
+  canonical SHA-256 over the ten card fields that decide what a printed card says and credits — the
+  definition, its dump date, URL and licence, the example sentence, its source, id and licence, the
+  part of speech and the word. It prints one line per card, `--write` stamps unapproved cards
+  atomically, and `--re-approve` is required to re-stamp a mismatch. Normalisation is Unicode NFC
+  and nothing else.
+- **Deck linter**: `plugins/vocabcard/skills/vocab-core/scripts/lint.py` runs after `validate.py` and
+  checks that every provenance string is filled, that each licence and example id agrees with its
+  source, that each approved card still hashes to its approval, that `n` is unique, and that each
+  week's card count fills its sheets. Exit 1 is not publishable, exit 3 under `--strict` is
+  publishable but untidy, and a clean deck prints nothing.
+- **Tests**: `tests/test_disambiguate.py`, `tests/test_approval_hash.py` and `tests/test_lint.py`,
+  built from inline data, including the one-character edit that breaks the seal and the
+  cross-module assertion that the linter and the sealer share one hash implementation.
+- **Data attribution**: `DATA_ATTRIBUTION.md` records that two candidate norm tables were dropped
+  because their licence could not be established, and that one age-of-acquisition table is the only
+  remaining opt-in signal — unbuilt, unreachable from this version's command line, and not read.
+
 ## [0.2.0] - 2026-12-31
 
 The offline lexical index and the read-only lookup, with the kaikki.org dump and both

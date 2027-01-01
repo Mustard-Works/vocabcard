@@ -81,6 +81,12 @@ full list: `hyper_lore.py list --status REJECTED`
 - [STORY-0002](STORIES/STORY-0002-slice-opr-0-2-0-1-s-proof-items-4-and-6-were-replanned-to-be.md) Slice OPR.0.2.0.1's proof items 4 and 6 were replanned to be re-runnable
 - [STORY-0003](STORIES/STORY-0003-slice-opr-0-2-0-3-s-proof-item-4-was-reworded-to-the-exact-t.md) Slice OPR.0.2.0.3's proof item 4 was reworded to the exact-token rule and the stale .zip dropped
 - [STORY-0004](STORIES/STORY-0004-slice-opr-0-2-0-7-classifies-oewn-json-documents-by-content.md) Slice OPR.0.2.0.7 classifies OEWN JSON documents by content
+- [STORY-0005](STORIES/STORY-0005-slice-opr-0-3-0-3-gained-the-sense-dominance-grade-term-on-t.md) Slice OPR.0.3.0.3 gained the sense-dominance grade term on the owner's answer B
+- [STORY-0006](STORIES/STORY-0006-slice-opr-0-3-0-2-s-proof-item-4-was-split-into-two-clauses.md) Slice OPR.0.3.0.2's proof item 4 was split into two clauses a schema-valid deck can satisfy
+- [STORY-0007](STORIES/STORY-0007-slice-opr-0-3-0-3-dropped-the-grade-claim-and-shipped-the-de.md) Slice OPR.0.3.0.3 dropped the grade claim and shipped the definition-validity filter
+- [STORY-0008](STORIES/STORY-0008-slice-opr-0-3-0-3-applied-the-second-pass-s-findings-and-lef.md) Slice OPR.0.3.0.3 applied the second pass's findings and left the content gate to the owner
+- [STORY-0009](STORIES/STORY-0009-slice-opr-0-3-0-3-implemented-the-owner-s-content-floor-for.md) Slice OPR.0.3.0.3 implemented the owner's content floor for the school bands
+- [STORY-0010](STORIES/STORY-0010-slice-opr-0-3-0-3-s-three-prose-counts-were-replaced-by-thei.md) Slice OPR.0.3.0.3's three prose counts were replaced by their measured values
 
 ## Where things live
 
