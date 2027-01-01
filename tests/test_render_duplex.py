@@ -3,10 +3,10 @@
 Part one fills ``templates/card_sheet.html`` and ``templates/styles.css`` directly and
 never imports ``render_duplex.py``; every case name there contains ``template``. Part two
 drives ``scripts/render_duplex.py`` as a process, or imports its pure geometry and browser
-resolver by path, and covers cases 1-15 of mission §5.11. Cases 16 (the split rule) and
-17 (the capacity table) belong to slice ``03`` and are gated on the owner's shape
-decision, so ``uv run pytest tests/test_render_duplex.py -k "not split and not capacity"``
-is the renderer's oracle.
+resolver by path, and covers cases 1-15 of mission §5.11 plus case 17 (the capacity table,
+added by slice ``03``). Case 16 (the split rule) belongs to slice ``03`` and is gated on the
+owner's shape decision, so ``uv run pytest tests/test_render_duplex.py -k "not split"`` is
+the renderer's oracle and ``-k "split or capacity"`` is the capacity evidence's.
 
 Every case builds its deck inline in ``tmp_path``; no fixture deck is read. Browser-backed
 cases resolve the cached Chromium and fail rather than skip when it is missing (R-15),
@@ -1752,3 +1752,81 @@ def test_the_deck_is_the_only_source_of_geometry(tmp_path: Path) -> None:
     document = (out / "deck.html").read_text(encoding="utf-8")
     assert 'class="theme-mono scale-large"' in document
     assert html.escape("A short meaning.") in document
+
+
+# --------------------------------------------------------------------------- #
+# Case 17: the capacity table (US10, R-16)
+# --------------------------------------------------------------------------- #
+
+CAPACITY = PLUGIN / "data" / "capacity.json"
+
+# The six band/layout pairs of §5.7: band, grid, type scale, definition pt, example pt.
+CAPACITY_BANDS = {
+    "k-2": ("2x2", "extra-large", 20.0, 15.0),
+    "3-5": ("2x3", "large", 17.0, 13.0),
+    "6-8": ("2x4", "standard", 14.0, 11.0),
+    "9-12": ("2x4", "standard", 14.0, 11.0),
+    "college": ("2x5", "compact-medium", 12.0, 9.5),
+    "gre": ("2x6", "compact", 10.5, 8.5),
+}
+
+
+def test_the_capacity_table_is_six_paired_curves_labelled_evidence_not_a_rule() -> None:
+    """Case 17: six measured rows, k-2 full and five sampled, isolated maxima not a budget."""
+    document = json.loads(CAPACITY.read_text(encoding="utf-8"))
+    assert document["schema"] == "vocabcard.capacity/v1"
+    rows = document["rows"]
+    assert [row["band"] for row in rows] == list(CAPACITY_BANDS)
+
+    faces = {"atkinson-regular", "atkinson-bold", "source-serif-roman", "source-serif-italic"}
+    for row in rows:
+        grid, scale, definition_pt, example_pt = CAPACITY_BANDS[row["band"]]
+        assert (row["grid"], row["type_scale"]) == (grid, scale)
+        assert (row["definition_pt"], row["example_pt"]) == (definition_pt, example_pt)
+        definition_max = row["definition_capacity_chars"]
+        example_max = row["example_capacity_chars"]
+        assert isinstance(definition_max, int) and definition_max > 0
+        assert isinstance(example_max, int) and example_max > 0
+        assert row["browser"].startswith("/") and "build 1223" in row["browser_version"]
+        assert set(row["fonts"]) == faces
+        assert all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in row["fonts"].values())
+        pairs = row["pairs"]
+        assert pairs, f"{row['band']} records no pair"
+        for point in pairs:
+            assert set(point) == {"definition_chars", "example_chars"}
+            assert 1 <= point["definition_chars"] <= definition_max
+            assert 0 <= point["example_chars"] <= example_max
+        lengths = [point["definition_chars"] for point in pairs]
+        assert lengths == sorted(set(lengths)), "definition lengths ascend and are unique"
+        capacities = [point["example_chars"] for point in pairs]
+        assert all(later <= earlier for earlier, later in zip(capacities, capacities[1:])), (
+            "a longer definition can never carry a longer example"
+        )
+
+    full = rows[0]
+    assert full["curve"] == "full"
+    assert [point["definition_chars"] for point in full["pairs"]] == list(
+        range(1, full["definition_capacity_chars"] + 1)
+    ), "k-2 is measured at every integer definition length"
+    for row in rows[1:]:
+        prefix = "sampled: "
+        assert row["curve"].startswith(prefix), row["band"]
+        named = [int(value) for value in row["curve"][len(prefix) :].split(",")]
+        assert named == [point["definition_chars"] for point in row["pairs"]]
+
+    note = document["note"].casefold()
+    for phrase in ("physically carry", "do not choose the constants", "stated choice", "no ratio"):
+        assert phrase in note, phrase
+    assert "not a budget" in note
+    assert "not a budget" in document["isolated_maxima"].casefold()
+    print(
+        "capacity:",
+        {
+            row["band"]: (
+                row["definition_capacity_chars"],
+                row["example_capacity_chars"],
+                len(row["pairs"]),
+            )
+            for row in rows
+        },
+    )

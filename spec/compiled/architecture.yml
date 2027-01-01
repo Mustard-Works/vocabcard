@@ -376,10 +376,11 @@ nodes:
     summary: patched description
 - id: duplex_renderer
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
   - tests/test_render_duplex.py
+  - plugins/vocabcard/skills/vocab-core/data/capacity.json
   description: >-
     The v0.4.0 render engine. render_duplex.py drives one approved deck to a duplex
     sheet: it loads the deck through validate.py's load_deck (imported by path, one
@@ -416,7 +417,7 @@ nodes:
     member_of:
     - vocabcard
   provenance:
-    last_slice: OPR.0.4.0.5
+    last_slice: OPR.0.4.0.3
   review:
     reviewed_at: '2027-01-01T00:56:41+00:00'
     reviewed_by: audit:OPR.0.4.0.5

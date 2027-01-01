@@ -10,7 +10,7 @@ intent: "Measure matched definition/example text pairs per band into a six-row e
 depends_on: [OPR.0.4.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: duplex_renderer
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py, plugins/vocabcard/skills/vocab-core/data/capacity.json, tests/test_render_duplex.py]
