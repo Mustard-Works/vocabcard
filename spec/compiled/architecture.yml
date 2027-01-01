@@ -501,7 +501,7 @@ nodes:
     summary: patched description
 - id: starter_decks
   dimension: Module
-  status: clean
+  status: dirty
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
@@ -543,7 +543,7 @@ nodes:
   spec_refs:
   - OPR.0.6.0.2
   provenance:
-    last_slice: OPR.0.6.0.7
+    last_slice: OPR.0.6.0.8
   review:
     reviewed_at: '2027-01-01T11:27:00+00:00'
     reviewed_by: audit:OPR.0.6.0.7
