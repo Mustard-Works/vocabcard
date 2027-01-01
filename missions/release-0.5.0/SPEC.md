@@ -147,7 +147,7 @@ edited in the product tree.
 
 ## 4. User Stories (Atomic)
 
-- **US1 — One command to start.** As a teacher, I want `vocab-new` to ask everything the deck needs and write a valid header without my editing YAML. **Acceptance:** it asks band, title, words, page size, grid, theme, type scale and one agent-draft permission question; every other header value is written from the stated default table in §5.4; the deck it writes parses as YAML, carries all twelve required header values, and the seven defaults are quoted back to me so I can change any of them. **P0.**
+- **US1 — One command to start.** As a teacher, I want `vocab-new` to ask everything the deck needs and write a valid header without my editing YAML. **Acceptance:** it asks band, title, words, page size, grid, theme, type scale and one agent-draft permission question; every other header value is written from the stated default table in §5.4; the deck it writes parses as YAML, carries all twelve required header values, and every default the product supplied is quoted back to me so I can change any of them. **P0.**
 - **US2 — Cards built from the index, not invented.** As a teacher, I want each card's word, sense, definition and example to come from the index. **Acceptance:** `vocab-fetch` writes one card per resolved word, copying `definition.text`, `pos`, `example.text` and the nine provenance fields from the fetch candidate by the mapping in §5.4; no card text is authored by a skill; the mapping names the source field for every deck field. **P0.**
 - **US3 — A word that cannot become a card is named.** As a teacher, I want to know which words were dropped and why. **Acceptance:** every refused word is reported with its refusal class (validity or content), the script's refusal line verbatim, and the candidate list with indices; a validity refusal offers no override; the deck is written without the word and the report names it. **P0.**
 - **US4 — Approval is a real gate, and an edit can be re-approved.** As a reviewer, I want my sign-off to be per card, week by week, and re-sealable after an edit without a dead loop. **Acceptance:** `vocab-draft` walks one week per round and takes an explicit sign-off per card; it runs `validate.py` and refuses to seal unless it exits 0; the first seal is `--write` and a seal after an edit is `--write --re-approve`, run by draft only, after the sign-off on the new text, with the stderr `re-approved` lines quoted as the record. **P0.**
@@ -204,8 +204,10 @@ The order is fixed; a skill never skips forward and never runs a sibling's scrip
 
 1. **`vocab-new`** — eight answers → `deck.yaml` with the top-level block and `cards: []`, plus
    `words.txt` (one word per line, the format `index_kaikki.py --words` already accepts). No script.
-   A deck in this state is **not admissible** to `validate.py` or `lint.py`: the schema requires at
-   least one card, and the chain says so rather than pretending otherwise.
+   A deck in this state is **not admissible** to `validate.py`: the schema requires at least one card,
+   and the chain says so rather than pretending otherwise. `lint.py` only reads a deck the validator
+   accepted — it runs after `validate.py` and does not repeat it — so on a header-only deck it exits 0
+   in silence rather than refusing it, a division of labour rather than a gap.
 2. **`vocab-fetch`** — per word, in `words.txt` order: `fetch_word.py --word W --db .cache/index.sqlite`
    → the fetch document → `disambiguate.py --fetch - --grade-band B` → the rank document → one card.
    A resolved word whose candidate carries no example is written as the placeholder of §5.4. Writes
@@ -235,8 +237,9 @@ plainly that it is not a step in the chain and names no successor, so a reader c
 (a pasted list, or the band's seed list named as the source — it writes the words either way, so the next
 version's seed lists drop in without changing this skill); page size (`letter`/`a4`); grid
 (`2x2 … 2x6`); theme (`color`/`mono`/`dark`); type scale; and one permission question — may this deck
-carry agent-drafted example sentences? It then writes the header from this table and quotes the seven
-defaults back:
+carry agent-drafted example sentences? It then writes the header from this table and quotes back every
+default it supplied — seven on the default path, five on a `custom` deck, which asks for `grid` and
+`type_scale`:
 
 | Header value | Source |
 |---|---|
@@ -326,7 +329,7 @@ of which it touches.
 
 | Gate | Where | What the human decides | What happens on a refusal |
 |---|---|---|---|
-| G1 | `vocab-new` | The intake answers and the seven defaults | Nothing is written; the skill re-asks |
+| G1 | `vocab-new` | The intake answers and the defaults the product supplied | Nothing is written; the skill re-asks |
 | G2 | `vocab-fetch` | Each refused, missing or exampleless word: drop it, name a candidate index to force, or (exampleless, permission granted) accept a placeholder | The deck is written without that word; the report names it and its class |
 | G3 | `vocab-draft` | Every card's final text, week by week, then the seal — including every agent-drafted sentence | The round loops on the same week; no seal until the last round approves all and `validate.py` exits 0 |
 | G4 | `vocab-review` | Accept a warning, or fix it | A fix re-enters `vocab-draft`; an acceptance re-runs review without `--strict` |
@@ -495,6 +498,13 @@ Every red-team finding and what this mission does with it.
 | R-11 | P2 | **Accepted, with the nine-row mapping table** (§5.6), including `pos` → `part_of_speech` and `example.*` → `example_*`. |
 | R-12 | P2 | **Accepted.** The chain table says `vocab-core` hands to "the user's choice"; US8 says the six step skills name exactly one successor and `vocab-core` names none and says why. |
 | R-13 | P2 | **Accepted, one sentence in §5.9**: the index build already bounds supplement examples to 4–15 words, dump examples are unbounded, and any future budget must say which source it governs. No constant changes and the budget stays unassigned. |
+| R-14 | P2 | **Replan: three prose sentences corrected after the audit's PASS, and their mission restatements with them.** Close-out `263a053`, proof `proof/02-qa.md`; the build is faithful and the three claims are prose that does not survive a run of the script it names. **(1)** The skill's §7 and slice item 8 said a header-only deck is "not admissible to `validate.py` or `lint.py` … the linter refuses it for the same reason". Measured on the §4 deck: `validate.py` exits 1 with `cards: [] should be non-empty`; `lint.py` exits 0 printing nothing, with and without `--strict`, because it runs after the validator and does not repeat it (`lint.py:21`). Both now say `validate.py` refuses it and `lint.py` only reads a deck the validator accepted, and why that division exists. **(2)** "There are exactly seven" is the default path's count: a `custom` deck has the user typing `grid` and `type_scale` (`data/capacity.json`'s six rows carry no `custom` row), leaving five, and a named word list or an offered description lowers it again. The table of seven sources stays; the count is stated as path-dependent in the skill's §5 and slice item 6. **(3)** The skill's §4 called its ten-word example "the walk's `k-2` answers", and the mission's walk (§5.10 check 6, slice 08) is a three-word deck; the example is relabelled a `k-2` intake and the label's copies in slice item 2 and the task list go with it. No ruling is weakened — `custom` still asks and requires both values, and a default is still distinct from a constant. The mission's own copies of the three claims are corrected in the same pass: §5.3's step 1, §5.4's `vocab-new` paragraph, US1's acceptance and the G1 row. Prose only: no script, schema, template or ledger write; slice `02` only, slices 01 and 03–08 untouched. | resolve (replan) | §4 (US1), §5.3, §5.4, §5.5, seed deviations; slice `OPR.0.5.0.2` `## Replan (R-14)`; audit row `qitem-20270101020340-7a16abe5` |
+
+**Seed deviations (replan R-14, 2026-12-31).**
+
+| Row | Slice | Seed field | From | To | Why |
+|---|---|---|---|---|---|
+| R-14 | OPR.0.5.0.2 | `## Mini-requirements` items 6 and 8; the task-list item that ran the intake; `## Proof contract` item 2; a new `## Replan (R-14, 2026-12-31)`; `## Source material`; `## Status` | item 6: quote "the seven" values back; item 8: a header-only deck is not admissible to `validate.py` or `lint.py`; proof item 2: the walk's `k-2` answers with the seven defaults quoted back; the task-list item ran the intake against the walk's answers | item 6: the count is the default path's (seven there, five on `custom`); item 8: `validate.py` refuses it and `lint.py` only reads a deck the validator accepted; proof item 2: a `k-2` intake, seven defaults on this path; the task-list item runs the intake on a `k-2` example | The audit of the build PASSed (`263a053`, `proof/02-qa.md`) and measured the three claims false: `lint.py` exits 0 on that deck, `data/capacity.json` has no `custom` row so a `custom` deck leaves five defaults, and the mission's walk is three words where the example is ten. Only an audited slice's prose changed; its id, `depends_on` (`OPR.0.5.0.1`), `hacf_touches`, `hacf_oracle` and its build are unchanged |
 
 ### 5.12 Blast radius, ledger and execution checklist
 

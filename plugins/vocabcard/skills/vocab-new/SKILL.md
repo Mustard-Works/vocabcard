@@ -7,7 +7,7 @@ description: The intake that opens a deck — eight answers plus the stated head
 
 This is gate **G1** of the chain, and the only step that runs before any word is looked up. It asks eight
 questions, writes `deck.yaml` and `words.txt` from a table in which every header value has a named source,
-and quotes the seven derived or defaulted values back so the user can change any of them.
+and quotes the derived or defaulted values back so the user can change any of them.
 
 **No script runs in this skill.** Nothing here reads the index, validates, lints, seals or renders;
 `vocab-new` writes two text files and stops. Scripts, paths, exit codes, the card mapping and the refusals
@@ -98,8 +98,8 @@ leaving the number unexplained. Never raise it above the capacity: the validator
 
 Two files, and nothing else. `deck.yaml` is the header block with `cards: []`; `words.txt` is the words,
 one per line, in the order given — the format `index_kaikki.py --words` accepts
-(`../vocab-core/SKILL.md` §3). For the walk's `k-2` answers — title "Spring Words — Grade 1", ten pasted
-words, and every default accepted, with the permission answered `yes` — the intake writes exactly this:
+(`../vocab-core/SKILL.md` §3). For a `k-2` intake — title "Spring Words — Grade 1", ten pasted words,
+and every default accepted, with the permission answered `yes` — the intake writes exactly this:
 
 ```yaml
 grade_band: k-2
@@ -132,13 +132,18 @@ harvest
 patient
 ```
 
-`cards_per_page: 4` is `grid: 2x2`'s capacity, 2 × 2 — derived, not chosen. This example is the shape the
-table produces; the deck a user gets carries their title, their words and their answers.
+`cards_per_page: 4` is `grid: 2x2`'s capacity, 2 × 2 — derived, not chosen. This example is an
+illustration of the format, not a record of the chain's walk: a ten-word list and a three-word one
+produce the same header and differ only in `words.txt`, which keeps the order it is given. The deck a
+user gets carries their title, their words and their answers.
 
-## 5. Quote the seven defaults back
+## 5. Quote the defaults back
 
-Before handoff, quote back every value the user did not type. There are exactly seven, and each is shown
-with the source of its value so none of them is invisible:
+Before handoff, quote back every value the user did not type. On the default path there are seven, but
+the count is a property of the path, not of the product: a `custom` deck has five, because the user
+types `grid` and `type_scale`, and offering a description or naming a word list lowers it again. The
+table below names every value that can be defaulted, each with the source of its value, so none of them
+is invisible:
 
 | Value written | Where it came from |
 |---|---|
@@ -150,9 +155,9 @@ with the source of its value so none of them is invisible:
 | `print.cards_per_page` | derived from the grid: 2 × N |
 | `source_policy.primary_wordlist` | `user-supplied`, because the words were pasted |
 
-Offer to change any of the seven, and re-state the deck if one changes.
+Offer to change any of them, and re-state the deck if one changes.
 
-**A default is a choice the product makes for the user, and the user may override it.** Those seven are
+**A default is a choice the product makes for the user, and the user may override it.** Those are
 defaults, which is why they are quoted back with an offer to change them.
 
 **A constant is not a choice at all.** Two further header values follow from the source the deck is built
@@ -172,16 +177,19 @@ The refusal belongs at intake, not only at the renderer — this is the cheapest
 
 ## 7. The deck it writes is not admissible yet, and that is expected
 
-A header-only deck is **not admissible** to `validate.py` or `lint.py`: the schema requires at least one
-card, so the validator exits **1** with `cards: [] should be non-empty` and the linter refuses it for the
-same reason. Say this plainly when the files are written, so the first refusal is not a surprise:
-`vocab-fetch` fills `cards` from the index, and only then does the deck become admissible to the rest of
-the chain. Until then the deck carries no seal, no fit report and no PDF, and the chain produces none of
-them from it.
+A header-only deck is **not admissible** to `validate.py`: the schema requires at least one card, so the
+validator exits **1** with `cards: [] should be non-empty`. `lint.py` stays silent and exits **0** on the
+same deck — not because it accepts it, but because it runs *after* the validator and does not repeat it,
+so it only reads a deck the validator has already let through. The division is deliberate: the validator
+owns the schema and its four invariants, and the linter owns the questions a schema cannot express
+(provenance, the seal, `n` order, a week's page fill). Say this plainly when the files are written, so
+the first refusal is not a surprise and the linter's silence is not read as a bug: `vocab-fetch` fills
+`cards` from the index, and only then does the deck become admissible to the rest of the chain. Until
+then the deck carries no seal, no fit report and no PDF, and the chain produces none of them from it.
 
 ## 8. Handoff
 
-Write the two files, quote the seven defaults back, and hand to **`vocab-fetch`**, which is this skill's
+Write the two files, quote the defaults back, and hand to **`vocab-fetch`**, which is this skill's
 only successor. It refuses to start without `.cache/index.sqlite` and names the path it looked for.
 
 ## 9. What this skill never does
