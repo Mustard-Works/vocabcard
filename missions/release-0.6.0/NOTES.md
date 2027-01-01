@@ -56,6 +56,21 @@ orch-lead@vocabcard-hacf had just posted — and each was caught before it reach
 about a rule, then a carefully measured fix to the wrong part of it. The remedy each time was a
 number measured against a stated denominator, which is why §5.2 now names every predicate.
 
+## The branch the mission was committed on
+
+The first three mission commits — `25408dc` (the mission and its slices), `080a981` (the R-01
+remedy correction) and `3803507` (the denominator pin and this record), plus the scribe's
+`78354cb` — were made on **`feature/v0.5.0`**, because the dispatch instruction said "the current
+branch" and the current branch was the released v0.5.0 line. `feature/v0.6.0` was then
+fast-forwarded to them from `25408dc`, and the amendment that records the owner's two answers
+(`2111c07`) sits on top of it.
+
+**`feature/v0.5.0` was left where it is, by the lead's ruling of 2027-01-01 03:48Z:** a branch name
+is not a release surface — the tag is — and moving a released branch pointer would be a force-push.
+Verified before relying on it: `git rev-parse v0.5.0^{commit}` returns `db47e51`, so the tag peels
+to the release commit and the branch pointer's extra commits are a label anomaly, not a release of
+anything. Nothing in this mission has been pushed.
+
 ## Lore capture
 
 - replans: <filled by the lead at mission close>
