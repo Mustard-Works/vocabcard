@@ -10,7 +10,7 @@ intent: "Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 ca
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executing
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/k-2/**"]
@@ -49,8 +49,8 @@ US7, US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Fetch and rank the 20 words; paste the per-band sense and example counts.
-- [ ] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
+- [x] Fetch and rank the 20 words; paste the per-band sense and example counts.
+- [x] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
 - [ ] Render the sheet and attach it to the batch presentation.
 - [ ] Present the batch and record the owner's sign-off verbatim.
 - [ ] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
@@ -69,7 +69,7 @@ US7, US9
 
 ## Proof contract
 
-- [ ] `validate.py examples/k-2/deck.yaml` exit 0, pasted.
+- [x] `validate.py examples/k-2/deck.yaml` exit 0, pasted.
 - [ ] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
 - [ ] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference.
 - [ ] `approval_hash.py --write` output: 20 cards stamped, and the verify run showing 20 non-null hashes.
