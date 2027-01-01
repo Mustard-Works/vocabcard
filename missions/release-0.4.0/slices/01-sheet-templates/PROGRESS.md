@@ -6,11 +6,13 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: compiled
+- hacf_status: executed
 - status: active
-- last event: 2026-12-31T23:57:51+00:00 compiled
+- last event: 2027-01-01T00:17:38+00:00 executed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
 
 - 2026-12-31T23:57:51+00:00 compiled - created by hyper_scope.py slice create
+- 2027-01-01T00:17:38+00:00 executing - escape_tracking: v1 run=manual rc=0 uv run pytest tests/test_render_duplex.py -k template (9 passed)
+- 2027-01-01T00:17:38+00:00 executed - run=manual rc=0 uv run pytest tests/test_render_duplex.py -k template (9 passed) run=manual rc=0 uv run pytest (183 passed, 1 skipped)

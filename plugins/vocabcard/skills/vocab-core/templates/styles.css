@@ -1,0 +1,295 @@
+/*
+ * VocabCard v0.4.0 sheet stylesheet.
+ *
+ * The sheet is a fixed page: card area above a colophon band, one dashed stroke
+ * between cells and on the band's top edge, and nothing drawn on the paper edge.
+ * Every geometry value below is a named token from the mission's §5.5 table so the
+ * sheet is derivable from the contract, not only from the mockup (R-10).
+ *
+ * The four @font-face blocks live in card_sheet.html, because each `src` is built
+ * from the renderer's absolute `$font_base` (R-06). This file stays static.
+ */
+
+:root {
+  /* ---------- the §5.5 token table ---------- */
+  --cell-pad: 0.18in;              /* every cell's inner padding */
+  --band-h: 0.44in;                /* colophon band: page furniture, never cut */
+  --def-gap: 0.13in;               /* gap between a definition and its example */
+  --word-tracking: -0.02em;        /* the headword's letter-spacing */
+  --front-wrap: anywhere;          /* the headword's overflow-wrap */
+  --colophon-pad: 0.02in 0.18in 0; /* the colophon's padding */
+  --colophon-lh: 1.15;             /* the colophon's line-height (may tighten to 1.0) */
+  --colophon-align: flex-start;    /* the colophon's cross-axis alignment */
+  --hair: 1px;                     /* the cut stroke: 0.75pt at 96dpi */
+
+  /* ---------- page (§5.3); the renderer sets these from the deck ---------- */
+  --page-w: 8.5in;
+  --page-h: 11in;
+
+  /* ---------- grid shape; the renderer sets these from print.grid ---------- */
+  --cols: 2;
+  --rows: 2;
+
+  /* ---------- colour theme: `color` (§5.5) ---------- */
+  --paper: #fffdf7;
+  --ink: #1b1b1b;
+  --muted: #6d6459;
+  --cut: #b9b1a6;
+  --accent: #24604f;
+
+  /* ---------- faces (§5.1, §5.5) ---------- */
+  --face-front: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --face-back: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* ---------- type scale: `extra-large` (§5.5); the deck selects a class ---------- */
+  --word-size: 64pt;
+  --def-size: 20pt;
+  --ex-size: 15pt;
+  --colophon-size: 6pt;
+}
+
+/* ---------- themes: body-level classes (§5.5) ---------- */
+
+.theme-color {
+  --paper: #fffdf7;
+  --ink: #1b1b1b;
+  --muted: #6d6459;
+  --cut: #b9b1a6;
+  --accent: #24604f;
+}
+
+/* A dashed grey survives a mono laser; no accent, so the wordmark is plain black. */
+.theme-mono {
+  --paper: #ffffff;
+  --ink: #000000;
+  --muted: #000000;
+  --cut: rgba(0, 0, 0, 0.4);
+  --accent: #000000;
+}
+
+/*
+ * `dark` is screen-only (§5.5, R-03): the renderer refuses a print run for it and
+ * emits the self-contained HTML instead. This palette is the screen reading; it is
+ * never used to make ink.
+ */
+.theme-dark {
+  --paper: #121212;
+  --ink: #ece6da;
+  --muted: #a79e90;
+  --cut: #4a443b;
+  --accent: #7fc7ae;
+}
+
+/* ---------- type scales: body-level classes (§5.5 table) ---------- */
+
+.scale-extra-large {
+  --word-size: 64pt;
+  --def-size: 20pt;
+  --ex-size: 15pt;
+}
+
+.scale-large {
+  --word-size: 52pt;
+  --def-size: 17pt;
+  --ex-size: 13pt;
+}
+
+.scale-standard {
+  --word-size: 44pt;
+  --def-size: 14pt;
+  --ex-size: 11pt;
+}
+
+.scale-compact-medium {
+  --word-size: 36pt;
+  --def-size: 12pt;
+  --ex-size: 9.5pt;
+}
+
+.scale-compact {
+  --word-size: 30pt;
+  --def-size: 10.5pt;
+  --ex-size: 8.5pt;
+}
+
+/* ---------- the sheet ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face-front);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* The card area is the page minus the band; the grid fills it exactly. */
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: var(--band-h);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
+
+.cell {
+  padding: var(--cell-pad);
+  overflow: hidden; /* a real print clips; the fit report is what names it */
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- cut lines: one stroke between cells, none on the paper edge ---------- */
+
+.cut-v,
+.cut-h,
+.cut-band {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cut-v {
+  top: 0;
+  bottom: var(--band-h);
+  left: 50%;
+  border-left: var(--hair) dashed var(--cut);
+}
+
+/*
+ * The renderer positions each `.cut-h` at y = k·H/N for k = 1 … N−1, where H is the
+ * card-area height and N the row count, so nothing here guesses a row height.
+ */
+.cut-h {
+  left: 0;
+  right: 0;
+  border-top: var(--hair) dashed var(--cut);
+}
+
+/* The band's top edge carries this dashed stroke and no second, solid one (R-10). */
+.cut-band {
+  left: 0;
+  right: 0;
+  bottom: var(--band-h);
+  border-top: var(--hair) dashed var(--cut);
+}
+
+/* ---------- front: the word only ---------- */
+
+.front-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.word {
+  font-family: var(--face-front);
+  font-weight: 700;
+  font-size: var(--word-size);
+  line-height: 1;
+  letter-spacing: var(--word-tracking);
+  text-align: center;
+  overflow-wrap: var(--front-wrap);
+}
+
+/* ---------- back: definition and example ---------- */
+
+.back-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--def-gap);
+}
+
+/* A card that does not fit is top-aligned, so the clip falls on the tail. */
+.back-cell.overlong {
+  justify-content: flex-start;
+}
+
+.def {
+  font-family: var(--face-back);
+  font-size: var(--def-size);
+  line-height: 1.32;
+  font-optical-sizing: auto;
+  margin: 0;
+  hyphens: auto;
+}
+
+.ex {
+  font-family: var(--face-back);
+  font-style: italic;
+  font-size: var(--ex-size);
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ---------- colophon: two fixed zones, page furniture, never mirrored ---------- */
+
+/*
+ * The band clips, so it can never print past its 0.44in strip; the fit gate measures
+ * the clipped content and fails the run, so the clip is a safety net, not a licence
+ * to lose text. Vertical alignment and padding are the §5.5 tokens.
+ */
+.colophon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band-h);
+  display: flex;
+  align-items: var(--colophon-align);
+  justify-content: space-between;
+  gap: 0.2in;
+  padding: var(--colophon-pad);
+  font-family: var(--face-front);
+  font-size: var(--colophon-size);
+  line-height: var(--colophon-lh);
+  color: var(--muted);
+  overflow: hidden;
+}
+
+/*
+ * The identification zone is reserved: it never shrinks, never wraps and carries no
+ * overflow rule or ellipsis, so no title can be traded away for the credits (R-02).
+ */
+.colophon .left {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The credit zone takes the remaining width and wraps inside the band (R-02, R-05). */
+.colophon .right {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  text-align: right;
+}
+
+.colophon b {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}

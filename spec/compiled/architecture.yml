@@ -344,3 +344,29 @@ nodes:
     reviewed_at: '2026-12-31T23:57:30+00:00'
     reviewed_by: audit:OPR.0.3.0.3
     summary: patched description
+- id: render_templates
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
+  - plugins/vocabcard/skills/vocab-core/templates/styles.css
+  - tests/test_render_duplex.py
+  description: >-
+    The duplex sheet's DOM and stylesheet. `card_sheet.html` is a one-page string.Template
+    fragment: the grid container, the front/back cell hooks the renderer fills, the
+    .cut-v / .cut-h / .cut-band elements, the four bundled @font-face blocks built
+    from the renderer's file:// base, and the two-zone colophon whose identification
+    zone is reserved and never ellipsized. `styles.css` carries the §5.5 token table,
+    page and cell geometry, the single dashed cut stroke, three themes, five type
+    scales, the card type, and the colophon band that wraps the credit set inside
+    0.44in. The template contract tests are the template_* cases in tests/test_render_duplex.py.
+  inputs: []
+  outputs: []
+  edges:
+    depends_on:
+    - deck_schema
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.4.0.1

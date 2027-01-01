@@ -10,7 +10,7 @@ intent: "Build the sheet DOM and stylesheet: page and cell geometry, N-row cut l
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: render_templates
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/templates/card_sheet.html, plugins/vocabcard/skills/vocab-core/templates/styles.css, tests/test_render_duplex.py]
