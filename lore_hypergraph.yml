@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 50
+  ADR: 57
   STORY: 12
   CANON: 0
 nodes:
@@ -2440,3 +2440,306 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.4.0.4
+- id: ADR-0051
+  type: decision
+  title: The seal is re-made by --write --re-approve, by vocab-draft only, after G3
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0051-the-seal-is-re-made-by-write-re-approve-by-vocab-draft-only.md
+  content_sha256: f565165c1164d16a76de6fae44e518652e19af41164b53c78e9bd81d004ba3c5
+  anchors:
+    components:
+    - approval_hash
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-draft/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:14+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:14+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0052
+  type: decision
+  title: A resolved word with no example is an in-deck placeholder, and the seal is
+    fail-closed on validate
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0052-a-resolved-word-with-no-example-is-an-in-deck-placeholder-an.md
+  content_sha256: 759af0f5691a091a577715e59067d4da25249617d71aa182d2ae37c8f6c0d3b7
+  anchors:
+    components:
+    - deck_schema
+    - deck_validator
+    - approval_hash
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-fetch/SKILL.md
+    - plugins/vocabcard/skills/vocab-draft/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:15+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:15+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0053
+  type: decision
+  title: The intake asks eight questions and derives the rest from a stated header
+    table
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0053-the-intake-asks-eight-questions-and-derives-the-rest-from-a.md
+  content_sha256: 0cd00c42be521f0d923a05e16e9a63cef12dee29c9199b3ae09887225d33a338
+  anchors:
+    components:
+    - deck_schema
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/data/capacity.json
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-new/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:16+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:16+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0054
+  type: decision
+  title: Refusals route by artefact and field class, never by history
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0054-refusals-route-by-artefact-and-field-class-never-by-history.md
+  content_sha256: bd3ec50da42486da29379b72da7a97372a87ae34566d68b4bd301adb38f954c5
+  anchors:
+    components:
+    - deck_validator
+    - deck_linter
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/validate.py
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-review/SKILL.md
+    - plugins/vocabcard/skills/vocab-fetch/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:18+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:18+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0055
+  type: decision
+  title: The exit-code table is the routing contract, and exit 3 is the normal end
+    state
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0055-the-exit-code-table-is-the-routing-contract-and-exit-3-is-th.md
+  content_sha256: 2308d8b0dacf94bf071d1f27b33765aa68b25cfc21e78f63b2c322dc18922d1c
+  anchors:
+    components:
+    - deck_linter
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-review/SKILL.md
+    - plugins/vocabcard/skills/vocab-render/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:19+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:19+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0056
+  type: decision
+  title: The chain writes text in exactly three categories, the third one agent-authored
+    example
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0056-the-chain-writes-text-in-exactly-three-categories-the-third.md
+  content_sha256: f4a06f16da13ff75aa8755444e896f896f0d79ef5d017fbcaba385461ab3b1b4
+  anchors:
+    components:
+    - deck_schema
+    - deck_validator
+    files:
+    - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
+    - plugins/vocabcard/skills/vocab-core/scripts/fetch_word.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-fetch/SKILL.md
+    - plugins/vocabcard/skills/vocab-draft/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:21+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:21+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
+- id: ADR-0057
+  type: decision
+  title: A reference skill names no successor, and the index build already bounds
+    one example source
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0057-a-reference-skill-names-no-successor-and-the-index-build-alr.md
+  content_sha256: 7681b202fe53d14e9887dfc60e4fa1ae2a53703786d4f9dbf27faf707e2b5e3b
+  anchors:
+    components:
+    - lexical_index
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/index_kaikki.py
+    symbols: []
+  planned:
+    components:
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-core/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T01:45:22+00:00'
+    source: OPR.0.5.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T01:45:22+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.5.0
