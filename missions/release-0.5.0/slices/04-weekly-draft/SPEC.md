@@ -10,7 +10,7 @@ intent: "Write the human gate: weekly rounds with per-card sign-off, the one age
 depends_on: [OPR.0.5.0.3]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-draft/SKILL.md]
@@ -49,15 +49,15 @@ US4
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the round structure.
-- [ ] Write the card presentation, including the tie and margin.
-- [ ] Write the edit rules and the agent-draft sentence rule.
-- [ ] Write the seal gate with its fail-closed list and the quoting rule.
-- [ ] Write the two seal invocations and their moments.
-- [ ] Write the parsing contract and the 0-based/1-based note.
-- [ ] Write the enforcement-gap paragraph.
-- [ ] Run the walk's draft round and paste the sign-off transcript, the gate's outcome and the seal's output.
-- [ ] Exercise the three refusals the proof contract names and paste each transcript.
+- [x] Write the frontmatter and the round structure.
+- [x] Write the card presentation, including the tie and margin.
+- [x] Write the edit rules and the agent-draft sentence rule.
+- [x] Write the seal gate with its fail-closed list and the quoting rule.
+- [x] Write the two seal invocations and their moments.
+- [x] Write the parsing contract and the 0-based/1-based note.
+- [x] Write the enforcement-gap paragraph.
+- [x] Run the walk's draft round and paste the sign-off transcript, the gate's outcome and the seal's output.
+- [x] Exercise the three refusals the proof contract names and paste each transcript.
 
 ## 4. The Negative Space (Constraints)
 
@@ -71,13 +71,13 @@ US4
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] The walk's draft round is pasted: the per-card presentation, the sign-offs, the `validate.py` run and its exit code, then the first seal's `--write` output.
-- [ ] **The unsealable case is pasted as output, not as a sentence**: a deck carrying an unfilled placeholder, the gate's refusal of `approval_hash.py --write` with the invocation, its exit code and the message quoted from the transcript.
-- [ ] The gate's fail-closed path is pasted once: a `validate.py` invocation that cannot run (a missing path), the refusal, the exit code and the message.
-- [ ] `approval_hash.py --write` run directly on that placeholder deck exits 0 and stamps it — pasted, showing the gap the mission records.
-- [ ] A sealed deck with one edited definition: `--write` exits 1 and writes nothing; after the sign-off, `--write --re-approve` exits 0 and stderr's `re-approved <old> -> <new>` line is pasted.
-- [ ] `--re-approve` without `--write` is shown as exit 2 — pasted.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] The walk's draft round is pasted: the per-card presentation, the sign-offs, the `validate.py` run and its exit code, then the first seal's `--write` output.
+- [x] **The unsealable case is pasted as output, not as a sentence**: a deck carrying an unfilled placeholder, the gate's refusal of `approval_hash.py --write` with the invocation, its exit code and the message quoted from the transcript.
+- [x] The gate's fail-closed path is pasted once: a `validate.py` invocation that cannot run (a missing path), the refusal, the exit code and the message.
+- [x] `approval_hash.py --write` run directly on that placeholder deck exits 0 and stamps it — pasted, showing the gap the mission records.
+- [x] A sealed deck with one edited definition: `--write` exits 1 and writes nothing; after the sign-off, `--write --re-approve` exits 0 and stderr's `re-approved <old> -> <new>` line is pasted.
+- [x] `--re-approve` without `--write` is shown as exit 2 — pasted.
 
 ## Source material
 
