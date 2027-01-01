@@ -387,6 +387,8 @@ The walk changed no product file. Its decks, PDFs and build directories live und
   this commit), not copied by hand.
 - `proof/08-static-checks.md` — the output of
   `~/.hacf/vocabcard-hacf/data/proof/OPR.0.5.0.8/static_checks.py ea179c9`: §5.10 checks 1–5 and 10.
+- proof/08-qa.md - qa PASS: The chain walks end to end: an independent re-run reproduces all 30 exit codes, the three seal hashes, the fit report and the PDF MediaBox, and the refusals and seal gate were taken for real.
+- proof/08-licence.md - qa PASS: Licence gate: 494/494 files carry both SPDX fields, no MISSING COPYRIGHT section, only the three allow-listed texts unused; exit 1 is the amended gate, read from the counts.
 
 ## Residue / caveats
 
