@@ -13,9 +13,16 @@ the five flagged cards fixed before the seal. `proof/04-qa.md` covers the build 
 
 The five were fixed by **selection**, never authored: two take a different source sense (`shadow` from
 the political adjective sense to noun sense 8810; `travel` from the circular "The act of traveling" to
-verb sense 7173), three take a different source example under the same sense (`bucket` 1898, `ladder`
-26228, `curious` 23411). Every string is byte-identical to the source row, so `modified` is `false` and
+verb sense 7173), and two take a different source example for the card's definition sense (`bucket`
+1898, `curious` 23411). Every string is byte-identical to the source row, so `modified` is `false` and
 no licence claim rests on text a seat wrote.
+
+**The fifth, `ladder`, left the deck.** No complete-sentence example exists for it in any sense — sense
+26228's `examples_json` is empty and every word-keyed row is a lowercase Open English WordNet clause —
+so the owner chose **D** at `2027-01-01T09:51:40Z` on `qitem-20270101095147-cef82eaebe028875`: swap the
+word, not the shape. `thunder` (sense 1049, 72 of 281) took `ladder`'s slot in the deck and in the
+locked list, the card was re-approved with `--write --re-approve`, and the sheet re-rendered.
+`proof/04-qa-r3.md` carries that round.
 
 | Proof contract item | State |
 |---|---|
@@ -34,6 +41,7 @@ The batch's provenance is reachable from the presentation by path, as requiremen
 
 - proof/04-qa.md - qa PASS: Twenty-four 3-5 cards built through the chain, validate 0 and lint --allow-draft silent at B=281 with weather widest at 200, twenty-four previews rendered before the sign-off, provenance reachable by path, five odd-reading cards flagged, and the radius flagged on starter_decks - nothing sealed.
 - proof/04-qa-r2.md - qa PASS: TJ's A is quoted verbatim; five flagged cards reselected from source rows - two different senses, three different examples - each re-linted at 281, then validate 0, twenty-four cards sealed with twenty-four unique hashes all matching, G4 silent, fit_report pass:true on eight pages with weather widest at 200/281.
+- proof/04-qa-r3.md - qa PASS: TJ's D is quoted verbatim; ladder leaves for thunder (sense 1049) through the chain at 72/281, the word list moves with it and the pool exchange is recorded both ways, then a re-approval stamping card 12, twenty-four of twenty-four hashes matching, G4 silent and a re-rendered sheet passing true with weather still widest at 200/281.
 
 ## Residue / caveats
 

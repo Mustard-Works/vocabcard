@@ -51,6 +51,20 @@ layout and `budget_chars` per band beside the words.
 
 ## What the lock means
 
+**One word has since moved, by the owner's choice.** On 2027-01-01T09:51:40Z TJ chose **D** on
+`qitem-20270101095147-cef82eaebe028875` — swap `ladder` for another 3-5 pool word, `thunder` ranked
+first — recorded verbatim as **"D"** in the operator terminal. The 3-5 band now carries **`thunder`** in
+`ladder`'s slot (staged-index sense id **1049**: "Thunder is the sound made by lightning."), and the
+deck at `../../examples/3-5/deck.yaml` carries the same word. The reason `ladder` left is a finding, not
+a preference: **the index has no complete-sentence example for `ladder` in any sense** — sense 26228's
+`examples_json` is empty and every word-keyed row is a lowercase Open English WordNet clause.
+
+**The unused pool, both ways.** `thunder` **leaves** the unused 3-5 candidates (it is a card now) and
+`ladder` **rejoins** them as an unused candidate — named here so a later slice sees the exchange rather
+than only the arrival. A swap back is an owner decision, not a build one. `curiosity` stays out of any
+swap: it repeats the deck's own `curious` and its examples are the wrong register. `blanket` stays out as
+a card for the ranker's selected sense, whose definition is three words and fails `definition_min_words`.
+
 The counts are locked and every word passed the chain on 2027-01-01. The same scripts run again at
 build time and choose the gloss and example again; the rule gates them then, and a word that has
 stopped complying is a build-time replacement, not a licence to shorten a definition by hand.

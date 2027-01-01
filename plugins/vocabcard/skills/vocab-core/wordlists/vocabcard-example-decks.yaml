@@ -1,265 +1,237 @@
-# SPDX-FileCopyrightText: 2027 VocabCard contributors
-# SPDX-License-Identifier: CC-BY-SA-4.0
-#
-# The six starter word lists of v0.6.0 (mission OPR.0.6.0 §5.7).
-#
-# PROVENANCE. The selection is project-authored: this project wrote the words of each band
-# from that band's register, and copied no text from any third-party list. The four references
-# the handoff names (Dolch, NGSL, NAWL, Octanove) were read at their licence statement or
-# landing page only, never at their lists; three carry a share-alike licence and one carries no
-# statement at all, so none is a source of text here. The reads, their dates and their verdicts
-# are recorded in README.md beside this file.
-#
-# HOW THE LIST WAS MADE. Every candidate was put through the chain the project ships —
-# fetch_word.py against the staged .cache/index.sqlite, then disambiguate.py for the band — and
-# the selected definition and example were then checked with lint.py's own split_rule at the
-# band's measured budget. A candidate that did not resolve, carried no example, or failed the
-# rule was replaced by the next one and the replacement re-run; every replacement is named in
-# the slice's proof (missions/release-0.6.0/slices/02-starter-deck-inputs/proof/02-qa.md). No
-# word is dropped silently, and no word appears in two bands.
-#
-# The list is a list of WORDS, not of cards: the gloss and example a card will carry are chosen
-# again at build time by the same two scripts, and the rule gates them then. The counts are
-# locked; the order within a band is the authoring order that resolved.
-
+bands:
+  3-5:
+    budget_chars: 281
+    count: 24
+    grid: 2x3
+    type_scale: large
+    words:
+    - bridge
+    - island
+    - forest
+    - mountain
+    - promise
+    - quiet
+    - gather
+    - curious
+    - borrow
+    - travel
+    - kitchen
+    - thunder
+    - market
+    - neighbour
+    - weather
+    - whistle
+    - shadow
+    - bucket
+    - village
+    - ocean
+    - pencil
+    - harbour
+    - meadow
+    - lantern
+  6-8:
+    budget_chars: 309
+    count: 32
+    grid: 2x4
+    type_scale: standard
+    words:
+    - observe
+    - compare
+    - predict
+    - ancient
+    - fragile
+    - migrate
+    - glacier
+    - orbit
+    - diagram
+    - century
+    - persuade
+    - generous
+    - reluctant
+    - tremble
+    - horizon
+    - habitat
+    - molecule
+    - ancestor
+    - festival
+    - courage
+    - whisper
+    - sturdy
+    - vanish
+    - climate
+    - voyage
+    - pebble
+    - compass
+    - mosaic
+    - sediment
+    - latitude
+    - predator
+    - vaccine
+  9-12:
+    budget_chars: 309
+    count: 32
+    grid: 2x4
+    type_scale: standard
+    words:
+    - analyze
+    - hypothesis
+    - ambiguous
+    - prevalent
+    - undermine
+    - nuance
+    - credible
+    - resilient
+    - paradox
+    - sustain
+    - contrast
+    - imply
+    - interpret
+    - motive
+    - neutral
+    - precise
+    - scarce
+    - transform
+    - verify
+    - bias
+    - cite
+    - context
+    - ethical
+    - framework
+    - inherit
+    - justify
+    - literal
+    - manipulate
+    - rhetoric
+    - stimulus
+    - thesis
+    - velocity
+  college:
+    budget_chars: 293
+    count: 40
+    grid: 2x5
+    type_scale: compact-medium
+    words:
+    - empirical
+    - corroborate
+    - paradigm
+    - synthesis
+    - autonomy
+    - contingent
+    - derivative
+    - facilitate
+    - implicit
+    - pedagogy
+    - pragmatic
+    - reciprocal
+    - robust
+    - subsequent
+    - threshold
+    - underlying
+    - variable
+    - abstraction
+    - consensus
+    - criterion
+    - explicit
+    - feasible
+    - incentive
+    - induction
+    - proposition
+    - quantitative
+    - replication
+    - substantiate
+    - taxonomy
+    - validity
+    - aggregate
+    - caveat
+    - intrinsic
+    - marginal
+    - nominal
+    - ontology
+    - abstract
+    - accuracy
+    - adjacent
+    - advocate
+  gre:
+    budget_chars: 278
+    count: 48
+    grid: 2x6
+    type_scale: compact
+    words:
+    - abstruse
+    - laconic
+    - ephemeral
+    - ubiquitous
+    - taciturn
+    - magnanimous
+    - pernicious
+    - recalcitrant
+    - banal
+    - capricious
+    - gregarious
+    - hackneyed
+    - impassive
+    - juxtapose
+    - lucid
+    - malleable
+    - ostentatious
+    - quell
+    - wary
+    - abate
+    - dilute
+    - fervent
+    - assiduous
+    - belligerent
+    - fastidious
+    - hiatus
+    - ignominious
+    - obfuscate
+    - abundant
+    - adhere
+    - aesthetic
+    - alleviate
+    - amplify
+    - apathy
+    - articulate
+    - authentic
+    - benign
+    - cautious
+    - complacent
+    - conjecture
+    - conspicuous
+    - conventional
+    - cynical
+    - decisive
+    - deliberate
+    - denounce
+    - depict
+    - deprive
+  k-2:
+    budget_chars: 369
+    count: 20
+    grid: 2x2
+    type_scale: extra-large
+    words:
+    - apple
+    - dog
+    - house
+    - water
+    - tree
+    - rabbit
+    - chair
+    - window
+    - bread
+    - milk
+    - bird
+    - shoe
+    - hat
+    - bed
+    - door
+    - star
+    - egg
+    - cake
+    - farm
+    - river
+lock: checked through fetch_word.py, disambiguate.py and lint.split_rule on 
+  2027-01-01
 schema: vocabcard.wordlists/v1
 source: project-authored
-lock: "checked through fetch_word.py, disambiguate.py and lint.split_rule on 2027-01-01"
-bands:
-  k-2:
-    count: 20
-    grid: "2x2"
-    type_scale: "extra-large"
-    budget_chars: 369
-    words:
-      - apple
-      - dog
-      - house
-      - water
-      - tree
-      - rabbit
-      - chair
-      - window
-      - bread
-      - milk
-      - bird
-      - shoe
-      - hat
-      - bed
-      - door
-      - star
-      - egg
-      - cake
-      - farm
-      - river
-
-  3-5:
-    count: 24
-    grid: "2x3"
-    type_scale: "large"
-    budget_chars: 281
-    words:
-      - bridge
-      - island
-      - forest
-      - mountain
-      - promise
-      - quiet
-      - gather
-      - curious
-      - borrow
-      - travel
-      - kitchen
-      - ladder
-      - market
-      - neighbour
-      - weather
-      - whistle
-      - shadow
-      - bucket
-      - village
-      - ocean
-      - pencil
-      - harbour
-      - meadow
-      - lantern
-
-  6-8:
-    count: 32
-    grid: "2x4"
-    type_scale: "standard"
-    budget_chars: 309
-    words:
-      - observe
-      - compare
-      - predict
-      - ancient
-      - fragile
-      - migrate
-      - glacier
-      - orbit
-      - diagram
-      - century
-      - persuade
-      - generous
-      - reluctant
-      - tremble
-      - horizon
-      - habitat
-      - molecule
-      - ancestor
-      - festival
-      - courage
-      - whisper
-      - sturdy
-      - vanish
-      - climate
-      - voyage
-      - pebble
-      - compass
-      - mosaic
-      - sediment
-      - latitude
-      - predator
-      - vaccine
-
-  9-12:
-    count: 32
-    grid: "2x4"
-    type_scale: "standard"
-    budget_chars: 309
-    words:
-      - analyze
-      - hypothesis
-      - ambiguous
-      - prevalent
-      - undermine
-      - nuance
-      - credible
-      - resilient
-      - paradox
-      - sustain
-      - contrast
-      - imply
-      - interpret
-      - motive
-      - neutral
-      - precise
-      - scarce
-      - transform
-      - verify
-      - bias
-      - cite
-      - context
-      - ethical
-      - framework
-      - inherit
-      - justify
-      - literal
-      - manipulate
-      - rhetoric
-      - stimulus
-      - thesis
-      - velocity
-
-  college:
-    count: 40
-    grid: "2x5"
-    type_scale: "compact-medium"
-    budget_chars: 293
-    words:
-      - empirical
-      - corroborate
-      - paradigm
-      - synthesis
-      - autonomy
-      - contingent
-      - derivative
-      - facilitate
-      - implicit
-      - pedagogy
-      - pragmatic
-      - reciprocal
-      - robust
-      - subsequent
-      - threshold
-      - underlying
-      - variable
-      - abstraction
-      - consensus
-      - criterion
-      - explicit
-      - feasible
-      - incentive
-      - induction
-      - proposition
-      - quantitative
-      - replication
-      - substantiate
-      - taxonomy
-      - validity
-      - aggregate
-      - caveat
-      - intrinsic
-      - marginal
-      - nominal
-      - ontology
-      - abstract
-      - accuracy
-      - adjacent
-      - advocate
-
-  gre:
-    count: 48
-    grid: "2x6"
-    type_scale: "compact"
-    budget_chars: 278
-    words:
-      - abstruse
-      - laconic
-      - ephemeral
-      - ubiquitous
-      - taciturn
-      - magnanimous
-      - pernicious
-      - recalcitrant
-      - banal
-      - capricious
-      - gregarious
-      - hackneyed
-      - impassive
-      - juxtapose
-      - lucid
-      - malleable
-      - ostentatious
-      - quell
-      - wary
-      - abate
-      - dilute
-      - fervent
-      - assiduous
-      - belligerent
-      - fastidious
-      - hiatus
-      - ignominious
-      - obfuscate
-      - abundant
-      - adhere
-      - aesthetic
-      - alleviate
-      - amplify
-      - apathy
-      - articulate
-      - authentic
-      - benign
-      - cautious
-      - complacent
-      - conjecture
-      - conspicuous
-      - conventional
-      - cynical
-      - decisive
-      - deliberate
-      - denounce
-      - depict
-      - deprive

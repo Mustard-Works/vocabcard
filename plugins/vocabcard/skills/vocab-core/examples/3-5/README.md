@@ -35,6 +35,36 @@ That is not a preference: the definitions and examples are third-party text unde
 and CC BY 4.0, and the deck that carries them inherits the terms its sources allow. The rendered sheet
 and the PDF carry the same text and the same licence.
 
+## The `ladder` swap — TJ's D
+
+**2027-01-01T09:51:40Z.** TJ chose **D** — swap `ladder` for another 3-5 pool word, `thunder` ranked
+first — recorded verbatim as **"D"** on `qitem-20270101095147-cef82eaebe028875`, in the operator
+terminal. The reading taken: the word is **`thunder`**, staged-index sense id **1049**.
+
+**Why `ladder` left.** Not because its clause was unwanted — because **the index carries no
+complete-sentence example for `ladder` in any sense.** Sense `26228`'s `examples_json` is empty, and
+every word-keyed row for the word is a lowercase Open English WordNet clause with no final full stop;
+the only capitalised sentences containing the substring are `gallbladder` false positives. The batch
+signed off at 09:26 kept the source's clause as it stood; the owner then chose to swap the word, which
+removes the question rather than answering it again.
+
+**What arrived.** `thunder`, through the same chain: `fetch_word.py` → `disambiguate.py --grade-band 3-5`
+→ `lint.split_rule` at B=281. Sense **1049**, *"Thunder is the sound made by lightning."*, example *"He
+heard thunder in the distance."* — a complete sentence, **pair 72 of 281**, margin 209. The card keeps
+`ladder`'s position: `n` 12, week 2, so the order and the sheets do not shuffle.
+
+**The list moved with it.** `../../wordlists/vocabcard-example-decks.yaml`'s 3-5 band carries `thunder`
+in `ladder`'s slot, and `../../wordlists/README.md` records the swap with the same row and time. A deck
+that disagrees with the list is worse than either state alone.
+
+**The pool, both ways.** `thunder` **leaves** the unused 3-5 pool (it is a card now), and `ladder`
+**rejoins** it as an unused candidate — not deleted, and not available for a swap back without another
+owner decision, because its example shape is the finding above.
+
+**One record this document does not cite.** A "09:44 A" appears in the working messages about
+`ladder`; it has no durable record and was withdrawn, so nothing here or in the proof cites it. The two
+decisions recorded in this deck are the batch sign-off below and D above.
+
 ## The batch sign-off
 
 **2027-01-01.** TJ answered **A**, verbatim, on `qitem-20270101081147-7b58e00e7f68022c` — transition
@@ -49,7 +79,7 @@ for that definition by its **content**. The index keeps no recorded example→se
 table is keyed by `word` and has no sense column, and for this deck's words the sense rows carry
 `examples_json: []` — so reading a sense id as the example's would believe a provenance that is not
 stored. For `shadow` and `travel` the definition *and* the example come from the same sense's dump
-line; for `bucket`, `ladder` and `curious` the definition is the sense's and the example is the word's,
+line; for `bucket` and `curious` the definition is the sense's and the example is the word's,
 matched by content.
 
 | word | was | now | where it came from |
@@ -57,13 +87,11 @@ matched by content.
 | `shadow` | "A shadow politician is someone who is the counterpart of minister or a ministry." / "He moves like a shadow." | "A shadow is the dark area that is made when something blocks light, and that is shaped like the thing blocking the light." / "I saw your shadow against the wall." | a **different sense**, definition *and* example from it: sense id **8810** (noun), `https://en.wiktionary.org/wiki/shadow`, Simple Wiktionary |
 | `travel` | "The act of traveling." / "Astronauts do space travel." | "When you travel, you visit some place; you go on a journey or adventure." / "I traveled to Mexico for a vacation and to visit my cousin." | a **different sense**, definition *and* example from it: sense id **7173** (verb — the part of speech follows the sense), `https://en.wiktionary.org/wiki/travel`, Simple Wiktionary |
 | `bucket` | … / "Tom has just kicked the bucket." | … / "Tom brought a bucket of fried chicken to the potluck." | the **definition's sense** is id **1898**; the example is a different source text for the word, matched by content: Tatoeba `12381035`, `CC0-1.0` |
-| `ladder` | … / "go up a ladder" | … / "he was halfway down the ladder when he fell" | the **definition's sense** is id **26228**; the example is a different source text for the word, matched by content: Open English WordNet 2026 `00256895-r:0`, `CC-BY-4.0` |
+| `ladder` | … / "go up a ladder" | **left the deck** — `thunder` took its slot (§ The `ladder` swap) | no complete-sentence example exists for `ladder` in any sense, so the word went rather than the card being padded |
 | `curious` | … / "Money is a curious thing." | … / "He encourages others to be curious." | the **definition's sense** is id **23411** (the *asking questions* sense); the example is a different source text for the word, matched by content: Tatoeba `12776190`, `CC0-1.0` |
 
 Each new pair was put back through the whole rule at its new total — `shadow` 156 of 281, `travel` 131,
-`bucket` 121, `ladder` 181, `curious` 114 — and each passed every rule. `ladder`'s new example is the
-source's own clause, lowercase and without a final full stop, because that is how Open English WordNet
-writes its examples; it is quoted as it is rather than punctuated by hand.
+`bucket` 121, `curious` 114 — and each passed every rule.
 
 The deck was then validated (`validate.py`, exit 0), sealed (`approval_hash.py --write`, twenty-four
 cards stamped, twenty-four unique hashes, all verifying), and re-run at G4 under `lint.py --strict`,

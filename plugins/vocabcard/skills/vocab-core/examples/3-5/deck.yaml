@@ -211,25 +211,23 @@ cards:
   week: 2
   word: kitchen
 - approval_hash: 
-    d612782e0754b6da4e1347f807269dc5284040db8d96ea786754ef59cd4fdaec
-  definition: A ladder is something you walk up use to get to a higher (or 
-    lower) position. There are two parallel sides and steps (rungs) between 
-    them.
-  example_sentence: he was halfway down the ladder when he fell
+    86ba7c406e1224e99fb1fd211db71036e1db3b5e227051d5056abce40aa28a37
+  definition: Thunder is the sound made by lightning.
+  example_sentence: He heard thunder in the distance.
   n: 12
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/ladder
-    example_id: 00256895-r:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/thunder
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: ladder
+  word: thunder
 - approval_hash: 
     dd55199605380e37c81c7d52ce17bcc0fdd41f1cff4f4f66f6ba0d36dc489c2d
   definition: A market is a place where many people come to buy and sell things.

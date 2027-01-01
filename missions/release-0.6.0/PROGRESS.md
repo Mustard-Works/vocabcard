@@ -16,7 +16,7 @@
 | OPR.0.6.0.1 | 01-text-budget-rule | audited |  | 2027-01-01T04:03:39+00:00 audited |
 | OPR.0.6.0.2 | 02-starter-deck-inputs | audited | OPR.0.6.0.1 | 2027-01-01T04:25:06+00:00 audited |
 | OPR.0.6.0.3 | 03-deck-k-2 | audited | OPR.0.6.0.2 | 2027-01-01T08:04:12+00:00 audited |
-| OPR.0.6.0.4 | 04-deck-3-5 | executed | OPR.0.6.0.2 | 2027-01-01T09:33:06+00:00 executed |
+| OPR.0.6.0.4 | 04-deck-3-5 | executing | OPR.0.6.0.2 | 2027-01-01T09:52:03+00:00 executing |
 | OPR.0.6.0.5 | 05-deck-6-8 | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:32+00:00 compiled |
 | OPR.0.6.0.6 | 06-deck-9-12 | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:37+00:00 compiled |
 | OPR.0.6.0.7 | 07-deck-college | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:37+00:00 compiled |
