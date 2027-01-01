@@ -21,17 +21,28 @@ flagged for reading oddly, and the blast radius.
 | `fit_report.json` `pass: true`, with the widest card's character total beside B=309 | **pending** — after the seal; the widest today is `context` at 223 of 309 |
 | `examples/9-12/README.md`, quoted, with its licence line and its "fits the cell, not 9-12 language" sentence | **pending** — requirement 9 |
 
+**Round 2 closes the slice.** TJ answered with the fourth option at `2027-01-01T10:44:17Z` on
+`qitem-20270101104423-8224c78f70453d9b` — *"Fix the five, seal the four as they stand"* — and
+`proof/06-qa-r2.md` carries the five reselections with their sense ids, `bias`'s political constraint
+recorded as a constraint, the four source defects named as shipped, the first seal on 32 cards with 32 of 32
+matches, G4 silent, and the sheet's own figures: `pass: true`, `pages: 8`, `colophon_clearance_in: 0.2448`
+against the report's `0.2` floor, `cite` widest at 222 of 309.
+
 ## Artifacts
 
 - proof/06-qa.md - qa PASS: Thirty-two 9-12 cards through the chain, validate 0 and lint --allow-draft silent at B=309 with context widest at 223, thirty-two previews before the sign-off, provenance reachable by path with definition sense ids kept apart from the example content match, and nine odd-reading cards flagged - stimulus a sense mismatch, paradox a dialogue, motive and bias heavy register, plus clumsy source grammar - nothing sealed.
+- proof/06-qa-r2.md - qa PASS: TJ's fourth-option answer is quoted verbatim; five cards reselected from source rows - stimulus at sense 37711, motive 3459, context 2185, resilient Tatoeba 9988290, bias 6132 with its political constraint recorded - then a first seal stamping thirty-two cards, thirty-two matches, G4 silent, and a sheet gating true on eight pages with cite widest at 222/309; four source defects are named as shipped.
 
 ## Residue / caveats
 
-- **Nine cards pass the rule and read oddly**: `stimulus` (definition technical, example economic — a sense
-  mismatch), `paradox` (a two-speaker dialogue), `motive` and `bias` (a killing; capital punishment and
-  race), `inherit` (a definition that is not a sentence), `prevalent` and `scarce` (clumsy source grammar),
-  `context` (a long example with the source's typo), `resilient` (a four-word example). The sign-off is
-  where a replacement is chosen, as on slices 03–05.
+- **Five of the nine flagged cards were fixed by selection** (`06-qa-r2.md`): `stimulus` (sense 37711),
+  `motive` (3459), `context` (2185), `resilient` (Tatoeba `9988290`) and `bias` (6132).
+- **`bias` still carries a political register, by recorded choice**: every source sentence for the word is
+  political, the international-centre sentence is the mildest, and the owner chose to ship it rather than
+  lose the word. The README states that plainly.
+- **Four ship with their defects named**, because the only repair would be authoring: `paradox` (a
+  two-speaker argument as the example), `inherit` (a fragment gloss), `prevalent` ("at" for "in"),
+  `scarce` (a clumsy gloss).
 - **The sense ids recorded are the definitions'**; an example's sense is matched by content, because the
   `examples` table is keyed by the word and has no sense column.
 - **The previews are outside the repository** (`~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.6/`): a rendered

@@ -1,5 +1,6 @@
 cards:
-- approval_hash: null
+- approval_hash: 
+    8d4125da1f4326a929bb8cf0b7c700b589b2a005aea5d18018e183a333aea617
   definition: If you analyze something, you study it carefully to understand it,
     often to see what it is made of.
   example_sentence: They can make up questions, collect field data, and analyze 
@@ -11,14 +12,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/analyze
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: analyze
-- approval_hash: null
+- approval_hash: 
+    ec79d948df789c5c30d98c5600e4d6b18eace3b7c3672bebf17e86aa1fadf99c
   definition: A hypothesis is a guess about what will happen, usually in 
     scientific experiments.
   example_sentence: We will test the hypothesis that the change will have no 
@@ -30,14 +32,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/hypothesis
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: hypothesis
-- approval_hash: null
+- approval_hash: 
+    fa7af719cc80920c7b49177f4bfadcf98b2cf83957642ed2c99c46a1c053fc7e
   definition: If something is ambiguous, it has more than one possible meaning, 
     state, or explanation.
   example_sentence: I think he fills his speeches with ambiguous words on 
@@ -49,14 +52,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ambiguous
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: ambiguous
-- approval_hash: null
+- approval_hash: 
+    4ef2a61d9f33111a5d42a12114f1c3655ef1684fe78276af828d0b0436568627
   definition: If something is prevalent, it is widespread at a certain area and 
     time.
   example_sentence: This was a very prevalent issue at the time.
@@ -74,7 +78,8 @@ cards:
     modified: false
   week: 1
   word: prevalent
-- approval_hash: null
+- approval_hash: 
+    37a184526fb62e02a6cfc0eb507c3948a6d98714fc1039a8ff92c8f9be83323a
   definition: Someone or something undermines something when they make it 
     difficult for it to happen.
   example_sentence: When you yell at people, it undermines our attempt to get 
@@ -86,14 +91,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/undermine
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: undermine
-- approval_hash: null
+- approval_hash: 
+    30e2fad9fb70df6c0d8f9f07eef03f6f946aca15e369456c4e86495dec8b5e65
   definition: A nuance is a minor difference.
   example_sentence: Some things should be simplified; others need more nuance.
   n: 6
@@ -110,7 +116,8 @@ cards:
     modified: false
   week: 1
   word: nuance
-- approval_hash: null
+- approval_hash: 
+    6244130f9941755dfca4231361e8274215dffe4a72717299c42af7a473764aba
   definition: If someone or something is credible, then it can be believed.
   example_sentence: The jury decided that the witness' evidence was credible.
   n: 7
@@ -120,17 +127,19 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/credible
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: credible
-- approval_hash: null
+- approval_hash: 
+    1ac72d54e46f744b1e3c18e551e7907c546939b9d92f45f92c7176c2e642c9fd
   definition: A resilient person is someone who is able to recover quickly from 
     difficulties or challenges.
-  example_sentence: People are very resilient.
+  example_sentence: The Kabyle people are resilient; when they want, they harden
+    more than granite.
   n: 8
   part_of_speech: adj
   provenance:
@@ -138,14 +147,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/resilient
-    example_id: '12188727'
+    example_id: '9988290'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 1
   word: resilient
-- approval_hash: null
+- approval_hash: 
+    999271af8f3553c084a9b90f63eefc5cd063b05be06f7aa19f79a2a023f3f670
   definition: A paradox is a statement that contradicts itself, which can only 
     be true if it is false, and vice versa.
   example_sentence: "\"That's a tautology.\" \"No it's not. It's a paradox.\""
@@ -163,7 +173,8 @@ cards:
     modified: false
   week: 2
   word: paradox
-- approval_hash: null
+- approval_hash: 
+    13ad3ddaeedb5820f6eeebff14d44fa40160c45c18c7b680a5908d8bc4e8f80b
   definition: If something is sustained, it is maintained.
   example_sentence: I tried to sustain the energy level of the party by playing 
     some rock music.
@@ -174,14 +185,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/sustain
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: sustain
-- approval_hash: null
+- approval_hash: 
+    4ca79d5b7e6b57db7d0d20e728edad5f18d138af8a77b962067749ddbccae94f
   definition: Contrasts are the differences you find when you compare something 
     or someone.
   example_sentence: When comparing English and Japanese, there are many 
@@ -193,14 +205,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/contrast
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: contrast
-- approval_hash: null
+- approval_hash: 
+    6c16b66e0ee7c73ec5eb2a318137feb34506d14440c0093dfeb476f767f5c3ab
   definition: If you imply something, you mean it, but you don't say it 
     directly.
   example_sentence: By saying I should exercise more, she implied that I'm fat.
@@ -211,14 +224,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/imply
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: imply
-- approval_hash: null
+- approval_hash: 
+    cdee9cdeec11f16184cf44b43eef055f24eeeaf687af5deb3b7a5a1d521759b1
   definition: If you interpret something, you understand a particular meaning in
     it, and may explain that meaning to others.
   example_sentence: Children's behaviour can often be difficult to interpret.
@@ -229,16 +243,17 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/interpret
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: interpret
-- approval_hash: null
+- approval_hash: 
+    9266cc0c5c42fd901170ccae85b627094c7667366f91247c96e6661b59265ed6
   definition: A motive is a reason to do something.
-  example_sentence: The man says he has no motive for killing his wife.
+  example_sentence: What are the motives behind this change?
   n: 14
   part_of_speech: noun
   provenance:
@@ -246,14 +261,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/motive
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: motive
-- approval_hash: null
+- approval_hash: 
+    9f979915598b5594dfcebd9ccae56feabe3098aedfa90ccd9d0badfe7a48fcaf
   definition: Treating both sides equally.
   example_sentence: A judge in a trial must be neutral.
   n: 15
@@ -263,14 +279,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/neutral
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: neutral
-- approval_hash: null
+- approval_hash: 
+    6440b8cfd2b3f51fe5d00325a73667749e0fceae21c0c88bcbe4ff3cc0eacc20
   definition: If something is precise it is correct and exact.
   example_sentence: Young children are often unable to give a precise definition
     for words they know very well.
@@ -281,14 +298,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/precise
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: precise
-- approval_hash: null
+- approval_hash: 
+    862d2fdc6bcfbd34cf3853295006427284c5b509074956fdb73835511cf8bff9
   definition: If something is scarce, then there is almost nothing to very 
     little left.
   example_sentence: Scientists predict that there will be a scarce supply of oil
@@ -300,14 +318,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/scarce
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: scarce
-- approval_hash: null
+- approval_hash: 
+    60f72019bc4d06c41f2ead445d3b2d21531961a702a7f4d64e49df8d78f1f94f
   definition: When you transform something, you change it into a different thing
     totally.
   example_sentence: The powerful magician transformed the hamster into a rabbit.
@@ -318,14 +337,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/transform
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: transform
-- approval_hash: null
+- approval_hash: 
+    3953cbb7f1cd85dcd5abae7de60f4a0458c33c3e5251979afa04cf99675f1f90
   definition: To verify something is to get evidence to show that it is true.
   example_sentence: My receipts verified that I had always paid my telephone 
     bills.
@@ -336,17 +356,18 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/verify
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: verify
-- approval_hash: null
+- approval_hash: 
+    37c89b1bc22d3348efb2548512a47b80aee2019d12eaabfd1b9b9a637ce8b8da
   definition: A bias is a preference in one direction that makes things unequal.
-  example_sentence: There is strong evidence of a bias towards the death penalty
-    for black rather than white murderers.
+  example_sentence: They had plans for an international centre, with a strong 
+    political bias.
   n: 20
   part_of_speech: noun
   provenance:
@@ -354,14 +375,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bias
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: bias
-- approval_hash: null
+- approval_hash: 
+    0c7f89ffcc6f39cba1f60d967c9897326b5094592e4c522ff8bb8aa78d590199
   definition: If you cite people or facts, you write or talk about them to 
     support your point or show where you got your information.
   example_sentence: Larkin (1979) cites cases of families who have moved out of 
@@ -373,18 +395,18 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/cite
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: cite
-- approval_hash: null
+- approval_hash: 
+    b67bc678376c192ce573bac74ace2fb3ef2d619cda51df2294afe58a1dde6275
   definition: Something's context is the situation that it happens in.
-  example_sentence: Sometime, we can't read someone's writing, but the message 
-    can be understood in context because human readers use their knowledge of 
-    language and the world to help us.
+  example_sentence: The actions of a business cannot be fully understood except 
+    in the context of a particular organisation.
   n: 22
   part_of_speech: noun
   provenance:
@@ -392,14 +414,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/context
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: context
-- approval_hash: null
+- approval_hash: 
+    ed4eb95de25b82ae7eefe72776dac48f454f11b56835478825dbe2fbccd8771f
   definition: An ethical issue, problem, etc. relates to questions of good or 
     bad, right or wrong.
   example_sentence: Doctors have to think about both the medical and ethical 
@@ -411,14 +434,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ethical
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: ethical
-- approval_hash: null
+- approval_hash: 
+    b8dea110f51b4856001e3df2bf37eff6f458289ceb6cb9add352f8a4452b12df
   definition: A framework is the structural supports that a building, vehicle, 
     etc. is built around.
   example_sentence: Very large iron and steel beams provide the framework for 
@@ -430,14 +454,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/framework
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: framework
-- approval_hash: null
+- approval_hash: 
+    d456d2ba97a0b18cb9f8095c8464325ceba147919a1e36ea011b17fd86600983
   definition: Getting the characteristics of its parents.
   example_sentence: He inherited the double eyelids of his mother.
   n: 25
@@ -447,14 +472,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/inherit
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: inherit
-- approval_hash: null
+- approval_hash: 
+    816efc59dc8a658fbbea389eb92bdaf7bc1b87e142cd4361414f0e153a731da6
   definition: If you justify something that people think is bad, you explain why
     it was good or why it had to happen that way.
   example_sentence: One problem in music education is always having to justify 
@@ -466,14 +492,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/justify
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: justify
-- approval_hash: null
+- approval_hash: 
+    726b46e1bb111f07ab1f60e8df0e49111c937013f2d6e481e74c8eeb6930245e
   definition: 'The literal meaning of a word or phrase is the plain meaning: exactly
     what it says.'
   example_sentence: It is not enough to understand the literal meaning of 
@@ -485,14 +512,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/literal
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: literal
-- approval_hash: null
+- approval_hash: 
+    c32e46e77b3e3947866b900ec41016f4a8824c1f0d7a8839b9031b260405fbcf
   definition: When you manipulate something, you operate or control it, usually 
     with your hands.
   example_sentence: Humans have the ability to manipulate words, ideas, and 
@@ -504,14 +532,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/manipulate
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: manipulate
-- approval_hash: null
+- approval_hash: 
+    fcb00f5121e3682248dab2400f3e6aecbfb0d8f2b3c01a10ae9f8bd922433c76
   definition: Rhetoric is the art of trying to get someone to agree with you on 
     an issue by speaking or writing in a convincing way.
   example_sentence: Tom is known for his incendiary rhetoric.
@@ -529,11 +558,10 @@ cards:
     modified: false
   week: 4
   word: rhetoric
-- approval_hash: null
-  definition: A stimulus is an event that causes a system to change its output 
-    or behavior.
-  example_sentence: The primary goal of the $31 billion economic stimulus 
-    package was to increase job growth.
+- approval_hash: 
+    3606b8d04d591c5593665954aa0ef0e4547daa919dd0b6c1ea085b69ae0d4502
+  definition: A stimulus is something that is noticed by the senses.
+  example_sentence: The mice responded with fear to the painful stimulus.
   n: 30
   part_of_speech: noun
   provenance:
@@ -541,14 +569,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/stimulus
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: stimulus
-- approval_hash: null
+- approval_hash: 
+    565cb62c9ebaa278577a5a59ba18cba36e2d44fd1b70ea182b2a20510e639b1c
   definition: A thesis is a long paper that university students at the masters 
     or doctoral level write.
   example_sentence: I finished my coursework and have been working on my thesis 
@@ -560,14 +589,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/thesis
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: thesis
-- approval_hash: null
+- approval_hash: 
+    28a863afc7cb1c29641b7637b1db823a44cc0920d9c05368191a22c47d43b7f3
   definition: Something's velocity is how fast it is moving.
   example_sentence: The bullet comes out of a gun at a high velocity.
   n: 32
@@ -577,7 +607,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/velocity
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
