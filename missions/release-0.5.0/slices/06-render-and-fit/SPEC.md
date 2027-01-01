@@ -2,7 +2,7 @@
 id: OPR.0.5.0.6
 slice: 06-render-and-fit
 mission: release-0.5.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Write the render skill: run the renderer, classify all five exit-1 caus
 depends_on: [OPR.0.5.0.5]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-render/SKILL.md]

@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/06-qa.md - qa PASS: Render classifies all five exit-1 causes by report existence and the stderr line, routes each refusal to the skill or operator that owns it, and refuses a dark deck rather than substituting a print theme.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
