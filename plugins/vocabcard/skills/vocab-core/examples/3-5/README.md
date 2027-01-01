@@ -42,16 +42,23 @@ and the PDF carry the same text and the same licence.
 operator terminal. A meant: the deck is signed off as compliant **and the five cards flagged at the
 batch are fixed before the seal**.
 
-**The five, and where each replacement came from.** Every one is a *selection* — a different source
-sense, or a different source example under the same sense — and none is authored text:
+**The five, and where each replacement came from.** Every one is a *selection*, and none is authored
+text. **Two things are stated separately below, because the index does not join them:** a sense id is
+the id of the **definition's** sense, and an example is the source's own text for the **word**, chosen
+for that definition by its **content**. The index keeps no recorded example→sense link — its `examples`
+table is keyed by `word` and has no sense column, and for this deck's words the sense rows carry
+`examples_json: []` — so reading a sense id as the example's would believe a provenance that is not
+stored. For `shadow` and `travel` the definition *and* the example come from the same sense's dump
+line; for `bucket`, `ladder` and `curious` the definition is the sense's and the example is the word's,
+matched by content.
 
 | word | was | now | where it came from |
 |---|---|---|---|
-| `shadow` | "A shadow politician is someone who is the counterpart of minister or a ministry." / "He moves like a shadow." | "A shadow is the dark area that is made when something blocks light, and that is shaped like the thing blocking the light." / "I saw your shadow against the wall." | a **different sense**: staged-index sense id **8810** (noun), `https://en.wiktionary.org/wiki/shadow`, Simple Wiktionary |
-| `travel` | "The act of traveling." / "Astronauts do space travel." | "When you travel, you visit some place; you go on a journey or adventure." / "I traveled to Mexico for a vacation and to visit my cousin." | a **different sense**: sense id **7173** (verb — the part of speech follows the sense), `https://en.wiktionary.org/wiki/travel`, Simple Wiktionary |
-| `bucket` | … / "Tom has just kicked the bucket." | … / "Tom brought a bucket of fried chicken to the potluck." | the **same sense** (id **1898**), a different source example: Tatoeba `12381035`, `CC0-1.0` |
-| `ladder` | … / "go up a ladder" | … / "he was halfway down the ladder when he fell" | the **same sense** (id **26228**), a different source example: Open English WordNet 2026 `00256895-r:0`, `CC-BY-4.0` |
-| `curious` | … / "Money is a curious thing." | … / "He encourages others to be curious." | the **same sense** (id **23411**, the *asking questions* sense), a different source example: Tatoeba `12776190`, `CC0-1.0` |
+| `shadow` | "A shadow politician is someone who is the counterpart of minister or a ministry." / "He moves like a shadow." | "A shadow is the dark area that is made when something blocks light, and that is shaped like the thing blocking the light." / "I saw your shadow against the wall." | a **different sense**, definition *and* example from it: sense id **8810** (noun), `https://en.wiktionary.org/wiki/shadow`, Simple Wiktionary |
+| `travel` | "The act of traveling." / "Astronauts do space travel." | "When you travel, you visit some place; you go on a journey or adventure." / "I traveled to Mexico for a vacation and to visit my cousin." | a **different sense**, definition *and* example from it: sense id **7173** (verb — the part of speech follows the sense), `https://en.wiktionary.org/wiki/travel`, Simple Wiktionary |
+| `bucket` | … / "Tom has just kicked the bucket." | … / "Tom brought a bucket of fried chicken to the potluck." | the **definition's sense** is id **1898**; the example is a different source text for the word, matched by content: Tatoeba `12381035`, `CC0-1.0` |
+| `ladder` | … / "go up a ladder" | … / "he was halfway down the ladder when he fell" | the **definition's sense** is id **26228**; the example is a different source text for the word, matched by content: Open English WordNet 2026 `00256895-r:0`, `CC-BY-4.0` |
+| `curious` | … / "Money is a curious thing." | … / "He encourages others to be curious." | the **definition's sense** is id **23411** (the *asking questions* sense); the example is a different source text for the word, matched by content: Tatoeba `12776190`, `CC0-1.0` |
 
 Each new pair was put back through the whole rule at its new total — `shadow` 156 of 281, `travel` 131,
 `bucket` 121, `ladder` 181, `curious` 114 — and each passed every rule. `ladder`'s new example is the
