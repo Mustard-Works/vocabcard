@@ -10,7 +10,7 @@ intent: "Write the review skill: validate then lint --strict, no edit ever, fail
 depends_on: [OPR.0.5.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-review/SKILL.md]
@@ -49,13 +49,13 @@ US5
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the "nothing is written here" statement.
-- [ ] Write the validate-then-lint order with both invocations.
-- [ ] Write the field-class routing table for `validate.py` diagnostics.
-- [ ] Write the corrected lint exit-1 and exit-3 tables with their three warnings.
-- [ ] Write the G4 decision and what "recorded" means.
-- [ ] Write the two handoffs.
-- [ ] Run review on the walk's deck at three moments — a clean deck, a deck with an edited sealed card, a deck with a short last week — and paste all three transcripts.
+- [x] Write the frontmatter and the "nothing is written here" statement.
+- [x] Write the validate-then-lint order with both invocations.
+- [x] Write the field-class routing table for `validate.py` diagnostics.
+- [x] Write the corrected lint exit-1 and exit-3 tables with their three warnings.
+- [x] Write the G4 decision and what "recorded" means.
+- [x] Write the two handoffs.
+- [x] Run review on the walk's deck at three moments — a clean deck, a deck with an edited sealed card, a deck with a short last week — and paste all three transcripts.
 
 ## 4. The Negative Space (Constraints)
 
@@ -68,12 +68,12 @@ US5
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] A clean deck's review run is pasted with both exit codes.
-- [ ] A `provenance.*` error and a card text error are shown routed to different skills from their paths alone — both diagnostics and both routes pasted.
-- [ ] A sealed deck with one edited definition produces `lint.py --strict` exit 1 (`hash_mismatch`) routed to `vocab-draft` — pasted.
-- [ ] The walk's short last week produces `lint.py --strict` exit 3 with the page-fill warning, presented as a G4 decision and re-run without `--strict` to exit 0 — pasted.
-- [ ] `n` out of order is shown as a warning (`n_ascending`), not an error — pasted.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] A clean deck's review run is pasted with both exit codes.
+- [x] A `provenance.*` error and a card text error are shown routed to different skills from their paths alone — both diagnostics and both routes pasted.
+- [x] A sealed deck with one edited definition produces `lint.py --strict` exit 1 (`hash_mismatch`) routed to `vocab-draft` — pasted.
+- [x] The walk's short last week produces `lint.py --strict` exit 3 with the page-fill warning, presented as a G4 decision and re-run without `--strict` to exit 0 — pasted.
+- [x] `n` out of order is shown as a warning (`n_ascending`), not an error — pasted.
 
 ## Source material
 
