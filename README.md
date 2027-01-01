@@ -1,7 +1,8 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
 The per-version detail lives in CHANGELOG.md. The four lists below — the pitch, Features, and both
-Built lists — name the same six released versions, oldest first, one line each. v0.6.0 is tagged.
+Built lists — name the same six released versions, oldest first, one line each. All six are tagged;
+v0.6.0 was released on 2027-01-01 with the v0.5.0 librarian report in its tag.
 -->
 
 <div align="center">
@@ -84,9 +85,11 @@ VocabCard is at version 0.6.0, released and tagged. What is true today:
   each `fit_report.json` reads `pass: true`.
 - **The `claude plugin install` path is expected but unproven.** Both manifests parse, but nobody has
   walked an install end to end, so treat marketplace installation as untested.
-- **The version fields in both manifests still read `0.1.0`** while the tags run to `v0.6.0`. Nothing
-  depends on them — the git tags are the record of what shipped — but a plugin installed today would
-  describe itself as 0.1.0. This is a known discrepancy, not a plan.
+- **Both manifests now read `0.6.0`**, matching the version that shipped, and every release from here bumps
+  them to the version it releases. Two facts about history are recorded rather than rewritten: the `v0.6.0`
+  tag itself was cut before the bump, so its tree still reads `0.1.0`; and the `v0.3.0`–`v0.5.0` tags also
+  carry `0.1.0` in their trees. Published tags are immutable — the manifest is a claim about the release, and
+  the tag is the release.
 - The text-budget rule and the six decks are v0.6.0. After v0.6.0, **nothing ships until TJ says so**;
   the versions between 0.6.0 and 1.0.0 are TJ's to define, and v1.0.0 is not assumed to be next.
 - The extending guides and the hand-edit guide are in [`docs/`](docs/README.md).
