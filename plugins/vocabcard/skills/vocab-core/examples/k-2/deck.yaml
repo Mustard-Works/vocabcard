@@ -1,5 +1,6 @@
 cards:
-- approval_hash: null
+- approval_hash: 
+    8bb8a9da91b6d45146b561b0755c22ac658650439deacf96953db97923bc7b20
   definition: An apple is a sweet, red, yellow or green fruit.
   example_sentence: I gave my teacher an apple.
   n: 1
@@ -9,14 +10,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/apple
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: apple
-- approval_hash: null
+- approval_hash: 
+    78e266249111ebb74b39d682e9edaab13bfad31a9c98a7eb8cb4f9515be6026c
   definition: A dog is a domestic mammal, related to wolves and foxes, that is 
     often kept as a pet.
   example_sentence: My pet dog is called "Rover".
@@ -27,14 +29,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/dog
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: dog
-- approval_hash: null
+- approval_hash: 
+    43159ae117d66f95d5bfd1e05f66298f8688e10f9305dd5dfd4eb086aad5fcb1
   definition: A house is a building that one family lives in.
   example_sentence: The president lives in a house in Washington, called The 
     White House.
@@ -45,17 +48,18 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/house
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: house
-- approval_hash: null
+- approval_hash: 
+    498aa583e71d5015430e970b7e33fe64158c1f4ea3b89260ea1bc188794b4f8a
   definition: Water is a clear liquid of the chemical compound H₂O that all 
     living things need in order to live.
-  example_sentence: The dog drank the water from his dish
+  example_sentence: Can I please have a glass of water?
   n: 4
   part_of_speech: noun
   provenance:
@@ -63,14 +67,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/water
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: water
-- approval_hash: null
+- approval_hash: 
+    dd98d75fcb6855a1b3e3d2ad70ab295be1d3b37d340032c463fbe2e194f77512
   definition: A tree is a tall plant of wood.
   example_sentence: I'm going to climb a tree.
   n: 5
@@ -80,14 +85,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/tree
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: tree
-- approval_hash: null
+- approval_hash: 
+    9e4d6dfa00f1eab5f34d4c602bb0fbdb7b6f152f08c83efde7a9c130d5c050c9
   definition: A mammal with long ears.
   example_sentence: Our pet rabbit liked vegetables and could run very fast.
   n: 6
@@ -97,14 +103,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/rabbit
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: rabbit
-- approval_hash: null
+- approval_hash: 
+    1c4ac99509ef99ee8d9173b0a46b0fd5bdfba7aa4107f9527de436fe5c9d439b
   definition: A chair is a piece of furniture for one person to sit on.
   example_sentence: Please, pull up a chair and sit down.
   n: 7
@@ -114,14 +121,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/chair
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: chair
-- approval_hash: null
+- approval_hash: 
+    047fd60bc80dace3e7b9b8797e8354cad9879e659a742c050595b8f8029e47eb
   definition: A piece of glass in a wall to let people see through it.
   example_sentence: He looked out the window.
   n: 8
@@ -131,14 +139,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/window
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: window
-- approval_hash: null
+- approval_hash: 
+    9c5e6182c900538c95c5262151cbcb43157bdc780822d8f30c4a2f4f7dfe43d1
   definition: Bread is food made from mixing flour, water, and yeast.
   example_sentence: Small children love eating bread and butter.
   n: 9
@@ -148,14 +157,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bread
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: bread
-- approval_hash: null
+- approval_hash: 
+    540ed3cab41f4803f37d590dbaa4d9dca6b1a32deaf2bc7da58123229d0516aa
   definition: Milk is a white liquid some animals make for their babies to 
     drink. People often drink cow's milk.
   example_sentence: The boy had some fresh goat milk.
@@ -166,14 +176,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/milk
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: milk
-- approval_hash: null
+- approval_hash: 
+    d7526b25289296c4073008b1b72a5768475a4c36f04fdd4f2e9bf38245e2d061
   definition: A bird is a warm-blooded animal that has feathers and wings and 
     lays eggs. Most birds can fly.
   example_sentence: A sparrow is a bird and so is a penguin, even though it 
@@ -185,14 +196,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bird
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: bird
-- approval_hash: null
+- approval_hash: 
+    db55da21d3ad648fc26a7988f4e4523880cc0653b6ccc361dcb14ef1342357cd
   definition: Two shoes are two things that someone wears on their feet. Shoes 
     have a hard, flat bottom.
   example_sentence: I lost my shoe.
@@ -210,10 +222,10 @@ cards:
     modified: false
   week: 3
   word: shoe
-- approval_hash: null
+- approval_hash: 
+    1b73f2da6b662cc9c31260b635ef111b2ba78589d090fabbdc259fd902254bc4
   definition: A hat is a piece of clothing that you wear on your head.
-  example_sentence: A poke bonnet is an old-fashioned woman's hat that covers 
-    the hair and shades the face with a rim.
+  example_sentence: Please take off your hat when you enter the church.
   n: 13
   part_of_speech: noun
   provenance:
@@ -221,14 +233,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/hat
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: hat
-- approval_hash: null
+- approval_hash: 
+    151e5fe536349f65b20b86a59fdcbefaf4f9b41ee6b5a72125dab705c8dd5022
   definition: A piece of furniture to sleep on.
   example_sentence: At night, I go to bed.
   n: 14
@@ -238,14 +251,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bed
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: bed
-- approval_hash: null
+- approval_hash: 
+    24b30cf8e0a8115855a391870a5749c617b7cb674437040f86e25586fd2df17c
   definition: A piece of a wall that can be opened (leaving a hole in the wall 
     to walk through) or closed (covering the hole). Some doors are on hinges; 
     others slide.
@@ -257,14 +271,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/door
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: door
-- approval_hash: null
+- approval_hash: 
+    def3183664487457a4dc7619daaee618ad4309f4c89db5437beff2c29a2e5944
   definition: A star is a bright thing in the sky at night. The sun is also one 
     of stars.
   example_sentence: Stars seem little, but they are big and far away.
@@ -275,14 +290,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/star
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: star
-- approval_hash: null
+- approval_hash: 
+    de88d6d05822a71b77b3e014dad8e20b0e5af39eed96c0383016f8285ea2a232
   definition: An egg is a common food that is ball-shaped and can have a baby 
     animal inside, such as a chicken, a fish, a snake, etc.
   example_sentence: I had a boiled egg for breakfast.
@@ -293,14 +309,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/egg
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 5
   word: egg
-- approval_hash: null
+- approval_hash: 
+    1d6c1d888b052c98aeb17b7eddb92809fdad433a206c0b83b155163baa7e5a24
   definition: A cake is a sweet baked food.
   example_sentence: Natasha's mum baked her a cake for her birthday.
   n: 18
@@ -310,14 +327,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/cake
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 5
   word: cake
-- approval_hash: null
+- approval_hash: 
+    5da8567993f9af3d064ecdc8f8bb21f2acde4561273a00a321da7db016ed573e
   definition: A piece of land where people work growing plants and animals. 
     Usually, a farm makes food for its owners to eat or sell.
   example_sentence: We grow cows and apples on our farm.
@@ -328,14 +346,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/farm
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 5
   word: farm
-- approval_hash: null
+- approval_hash: 
+    61c1478a39e381679dc7fd2df9c57416e20350cb5d9d2f03562814f78978bf08
   definition: A channel of water.
   example_sentence: We go swimming in the river.
   n: 20
@@ -345,7 +364,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/river
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''

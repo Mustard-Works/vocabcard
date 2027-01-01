@@ -10,7 +10,7 @@ intent: "Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 ca
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executing
+hacf_status: executed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/k-2/**"]
@@ -51,12 +51,12 @@ US7, US9
 
 - [x] Fetch and rank the 20 words; paste the per-band sense and example counts.
 - [x] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
-- [ ] Render the sheet and attach it to the batch presentation.
-- [ ] Present the batch and record the owner's sign-off verbatim.
-- [ ] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
-- [ ] Run `lint.py --strict` at G4; paste the silent run.
-- [ ] Render at 100%; paste `fit_report.json`'s `pass` and the per-card margins.
-- [ ] Write `examples/k-2/README.md`.
+- [x] Render the sheet and attach it to the batch presentation.
+- [x] Present the batch and record the owner's sign-off verbatim.
+- [x] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
+- [x] Run `lint.py --strict` at G4; paste the silent run.
+- [x] Render at 100%; paste `fit_report.json`'s `pass` and the per-card margins.
+- [x] Write `examples/k-2/README.md`.
 
 ## 4. The Negative Space (Constraints)
 
@@ -70,11 +70,11 @@ US7, US9
 ## Proof contract
 
 - [x] `validate.py examples/k-2/deck.yaml` exit 0, pasted.
-- [ ] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
-- [ ] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference.
-- [ ] `approval_hash.py --write` output: 20 cards stamped, and the verify run showing 20 non-null hashes.
-- [ ] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=369.
-- [ ] `examples/k-2/README.md`, quoted, with its licence line and its "fits the cell, not k-2 language" sentence.
+- [x] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
+- [x] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference.
+- [x] `approval_hash.py --write` output: 20 cards stamped, and the verify run showing 20 non-null hashes.
+- [x] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=369.
+- [x] `examples/k-2/README.md`, quoted, with its licence line and its "fits the cell, not k-2 language" sentence.
 
 ## Source material
 
