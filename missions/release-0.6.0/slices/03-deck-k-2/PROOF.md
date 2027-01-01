@@ -36,7 +36,7 @@ corrected in `proof/03-qa.md` §4 and in the deck README, and the requirement it
 
 ## Withdrawn for this slice
 
-Mirrored from `SPEC.md:56` and `SPEC.md:76` (`b91fac8`) so the two documents can be checked against
+Mirrored from `SPEC.md:56` and `SPEC.md:76` (`b91fac8`, the second reason restated at `fcd5bb5`) so the two documents can be checked against
 each other by eye: struck through, unticked, the same reason and the same tail, binding from slice 04.
 
 - [ ] ~~Render the per-card previews before the sign-off and attach them to the batch presentation;
@@ -45,13 +45,14 @@ each other by eye: struck through, unticked, the same reason and the same tail, 
   `proof/03-qa.md` §4; binding from slice 04.
 - [ ] ~~The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the
   previews that preceded it, by path.~~ **withdrawn for this slice** — the sign-off itself is in
-  `PROOF.md`; the previews this item now also requires did not exist before the amendment; binding
-  from slice 04.
+  `PROOF.md`; the previews existed, rendered at `2026-12-31T20:26:21-0800` and before the `23:48:48`
+  answer, and what the amendment added was the **requirement to attach them**; binding from slice 04.
 
 ## Artifacts
 
 - proof/03-qa.md - qa PASS: TJ's Option B is quoted verbatim; water and hat take different Simple Wiktionary examples under the same senses, re-linted at 133/369 and 107/369; validate 0, twenty cards sealed with twenty unique hashes all matching, G4 silent, fit_report pass:true on a ten-page sheet with door widest at 201/369.
 - proof/03-qa-r2.md - qa PASS: Iteration 2 corrects two sentences that described a presentation that did not happen: the batch was text only, the provenance was not reachable from it, and the twenty previews were rendered but never attached and came from the pre-replacement deck.
+- proof/03-qa-r3.md - qa PASS: Iteration 3 fixes three checked facts: the interval is three and a half hours with both stamps, the provenance citation moves to the batch checkpoint row b03aff74 and the hand-off file, and the withdrawn box's reason matches SPEC.md:76 word for word.
 
 ## Residue / caveats
 

@@ -38,13 +38,17 @@ the same licence.
 **2027-01-01.** The batch went to TJ as **text only**: twenty lines of `word — definition — example`
 in `qitem-20270101042809-766099e3afa14d06`. That row carried no preview and no provenance field, so
 the provenance was **not reachable from the presentation** even though it existed — in this deck at
-`c8c2048` and in the builder's hand-back, `qitem-20270101075125-f156bc4e` — and a presentation that
-names neither has shown neither. TJ answered **option B** — the deck as presented, with `water` and
+`c8c2048`, in the hand-off file
+`~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.3/handoff.md` under "PROVENANCE, keyed by word", and in
+the batch checkpoint row `qitem-20270101042752-b03aff74` (read with `rig queue show --full`; its
+stored body is longer than `--json` returns) — and a presentation that names none of them has shown
+nothing. TJ answered **option B** — the deck as presented, with `water` and
 `hat` re-exampled before the seal — recorded verbatim as *"Option B"* by advisor-lead@kernel against
 the same row at `2027-01-01T07:48:48Z` (Slack ts `1798789723.404419`).
 
-**The previews were rendered and never attached.** Twenty per-card previews existed an hour before
-the answer (`preview-card-1..20.png`, `overflow_px=0` on each), but none was attached to the row or
+**The previews were rendered and never attached.** Twenty per-card previews were written at
+`2026-12-31T20:26:21-0800` (`preview-card-1..20.png`, `overflow_px=0` on each) and TJ's answer came
+at `2026-12-31T23:48:48-0800` — three and a half hours later — but none was attached to the row or
 named in it. They are **not attachable now either**: they were rendered from the deck *before* the two
 replacements, so `preview.log` still shows `water`'s old 37-character example — they are not the batch
 TJ saw, and showing them as if they were would repeat the same mistake with a different file.
