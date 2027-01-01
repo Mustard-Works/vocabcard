@@ -10,7 +10,7 @@ intent: "Write the restyle skill: the print block is the only thing it may chang
 depends_on: [OPR.0.5.0.6]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-restyle/SKILL.md]
@@ -48,13 +48,13 @@ US7
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Write the frontmatter and the five editable keys.
-- [ ] Write the preview-first rule with its exit-0 note.
-- [ ] Write the re-entry path through review and render.
-- [ ] Write the no-re-approval statement and its reason.
-- [ ] Write the print-block refusal's return path.
-- [ ] Write the page-fill re-ask rule.
-- [ ] Exercise a size change and a grid change on the walk's deck, and paste both transcripts.
+- [x] Write the frontmatter and the five editable keys.
+- [x] Write the preview-first rule with its exit-0 note.
+- [x] Write the re-entry path through review and render.
+- [x] Write the no-re-approval statement and its reason.
+- [x] Write the print-block refusal's return path.
+- [x] Write the page-fill re-ask rule.
+- [x] Exercise a size change and a grid change on the walk's deck, and paste both transcripts.
 
 ## 4. The Negative Space (Constraints)
 
@@ -67,12 +67,12 @@ US7
 
 ## Proof contract
 
-- [ ] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
-- [ ] A page-size change is applied to the walk's deck, the preview is pasted with its exit code, and the `print` block is shown before and after with every card field unchanged — pasted.
-- [ ] A grid change that breaks `cards_per_page` is pasted: the renderer's exit 1 with no `fit_report.json`, the return to this skill, the corrected print block, and the successful re-render.
-- [ ] The preview on an over-long card is shown exiting 0, proving it did not gate — pasted.
-- [ ] A `git diff` over the deck shows changes confined to the `print` block — pasted.
-- [ ] The review re-entry is pasted with its exit code.
+- [x] The frontmatter parses, `name` matches the directory, `description` is non-empty — pasted.
+- [x] A page-size change is applied to the walk's deck, the preview is pasted with its exit code, and the `print` block is shown before and after with every card field unchanged — pasted.
+- [x] A grid change that breaks `cards_per_page` is pasted: the renderer's exit 1 with no `fit_report.json`, the return to this skill, the corrected print block, and the successful re-render.
+- [x] The preview on an over-long card is shown exiting 0, proving it did not gate — pasted.
+- [x] A `git diff` over the deck shows changes confined to the `print` block — pasted.
+- [x] The review re-entry is pasted with its exit code.
 
 ## Source material
 
