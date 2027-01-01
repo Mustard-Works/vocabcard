@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 63
+  ADR: 64
   STORY: 14
   CANON: 0
 nodes:
@@ -3070,6 +3070,52 @@ nodes:
   approval: null
   history:
   - at: '2027-01-01T03:33:58+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0064
+  type: decision
+  title: A definition minimum, not a definition maximum, forbids a short definition
+    beside a long example
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0064-a-definition-minimum-not-a-definition-maximum-forbids-a-shor.md
+  content_sha256: 568ad5725900519a60d5d1ea247f7542a83a57d431f55e760661aa8f4b408063
+  anchors:
+    components:
+    - deck_linter
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+    symbols: []
+  planned:
+    components: []
+    files:
+    - tests/test_lint.py
+    - plugins/vocabcard/skills/vocab-core/SKILL.md
+  relates_to:
+  - ADR-0062
+  - ADR-0060
+  - ADR-0050
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:36:55+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:36:55+00:00'
     from: null
     to: PROPOSED
     by: agent

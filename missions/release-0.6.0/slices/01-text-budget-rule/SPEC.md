@@ -32,16 +32,16 @@ US1, US2, US3, US4, US5, US6
 
 ## 1. The Confidence Mandate
 
-**Score: 9/10.** The rule's units, thresholds, evidence and cost are measured and decided (§5.1–§5.3 of the mission), and the renderer's contract is pinned by an identity test rather than a claim. The withheld point is the owner's R-01 and number answers, which are not this slice's to supply: task 1 records them, and if the answer adds a definition-only cap, task 6 adds a fourth test with the owner's constant. A slice that writes `368`, `280`, `308` or any other number of its own choosing is out of contract.
+**Score: 9/10.** The rule's units, thresholds, evidence and cost are measured and decided (§5.1–§5.3 of the mission), and the renderer's contract is pinned by an identity test rather than a claim. The withheld point is the owner's R-01 and seed-list answers, which are not this slice's to supply: task 1 records them, and if the answer adds a definition **minimum**, task 6 adds a fourth test with the owner's constant. A slice that writes `368`, `280`, `308` or any other number of its own choosing is out of contract.
 
 ## Mini-requirements
 
-1. **Record the owner's answer first.** Read the queue rows for the number question and the R-01 shape question; write both answers, verbatim, into `PROOF.md` before the first line of code. If either is unanswered, stop and hand back — the constants are not this slice's to invent.
+1. **Record the owner's answer first.** Read the live queue row carrying the R-01 shape question and the seed-list question, and write both answers, verbatim, into `PROOF.md` before the first line of code. The six maxima are not a separate choice — they are the measured minima and apply either way. If either answer is missing, stop and hand back: the constants are not this slice's to invent.
 2. `lint.py` gains `definition_sentences`: split on runs of `.` `!` `?` `…` followed by whitespace or end of text; every non-empty segment is one sentence; no terminator is one sentence; a trailing terminator creates no empty sentence; more than two is an error.
 3. `lint.py` gains `definition_floor`: `definition.strip()` must carry at least one character; a whitespace-only definition is an error (the schema's `minLength: 1` admits `" "`).
 4. `lint.py` gains `example_floor`: `len(example_sentence.strip().split()) < 4` is an error — whitespace words, the count `disambiguate.py:494` uses for the 4–18 window, **not** `disambiguate.tokenize`; a comment names the two counts and why the floor uses the window's.
 5. `lint.py` gains `shared_budget`: `len(definition) + len(example_sentence) > B` is an error naming the band's maximum, where `B` is looked up by the deck's `(print.grid, print.type_scale)` in one exported table — k-2 369, 3-5 281, 6-8 309, 9-12 309, college 293, gre 278 (the exact minima of the dense curves, recorded in `capacity.json` as evidence).
-6. **Only if the owner's R-01 answer adds one:** `lint.py` gains `definition_cap` with the owner's constant (120 characters or 20 words), as a fourth test beside the other three.
+6. **Only if the owner's R-01 answer adds one:** `lint.py` gains `definition_min_words` — a **minimum** on the definition, counted in whitespace words like `example_floor`, with the owner's constant. Four is the smallest that forbids a three-word definition; a definition **maximum** is not the remedy (a maximum cannot forbid a short definition beside a long example) and must not be built in its place.
 7. `lint.py` gains `budget_unmeasured` as an **error** (exit 1) when the deck's `(grid, type_scale)` names no measured pair, with a message naming the five measured pairs; and `budget_page_unmeasured` as a **warning** when `page_size` is not the measured Letter. The exit code stays 0 / 1 / 2 as today.
 8. `lint.py` exports one function object (`split_rule`) that returns the rule failures for one card, plus the constant table, and documents the counting rules in the module docstring and in the rule table.
 9. `render_duplex.py` imports `lint.py` by path (the `validate.py` pattern), fills each card's `split_violations` from `lint.split_rule`, and writes `split.applied: true`, `split.budget_chars: B`, `split.floors: {"definition_chars": 1, "example_words": 4}` and `split.rule: "text_budget_v1"`; the pass-gate term at line 890 can now fail.
@@ -74,6 +74,7 @@ US1, US2, US3, US4, US5, US6
 - **DO NOT** tighten the sentence regex for the closing-quote case; it is a named limitation.
 - **DO NOT** derive the constants from `capacity.json` at run time.
 - **DO NOT** change `deck.schema.json`, `print.type_scale` or the theme.
+- **DO NOT** build a definition **maximum** as the R-01 remedy; only a minimum touches a three-word definition beside a long example.
 - **DO NOT** edit `tests/test_render_duplex.py`'s never-truncate assertion or any passing assertion outside the fixture header.
 
 ## Proof contract

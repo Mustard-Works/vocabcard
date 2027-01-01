@@ -50,9 +50,10 @@ decision for every one of them** — §5.9. Two of those decisions change what t
 **One question is open and it is the owner's** (R-01): the shape A they approved was described by a
 guarantee that shape A does not deliver — *"it can never produce a three-word definition beside a
 two-hundred-character example"*. Shape A admits that pair in every band. The question offers the
-definition-only bound that would deliver it, with its measured cost, against dropping the promise.
-It is posted through `orch-lead`; until it is answered the constants are **proposed**, and slice 1
-records the answer before it writes a number into `lint.py`.
+bound that would deliver it — a **minimum on the definition**, mirroring the example's four-word
+floor, measured in §5.2 — against dropping the promise. It is posted through `orch-lead`; until it
+is answered the constants are **proposed**, and slice 1 records the answer before it writes a number
+into `lint.py`.
 
 **Deliberate absence.** No schema change (deck schema stays `0.1.0`), no new text category, no
 agent-authored definition, no truncation, no type scaling, no A4 measurement, and no edit to the
@@ -62,18 +63,20 @@ closed missions `release-0.4.0` / `release-0.5.0`.
 
 **Settled by measurement (this pass, read-only over `.cache/index.sqlite`, 73,204 senses):** the six
 exact minima; the refusal cost of the rule on three named denominators; the cost of the
-definition-only cap the open question offers; the fact that the example floor's own count is
-`len(text.split())`, not `disambiguate.tokenize` (R-04), which moves the example-floor refusals from
-252 to 260 of 18,792.
+**definition minimum** the open question offers, at two, three, four and five words; the fact that
+the example floor's own count is `len(text.split())`, not `disambiguate.tokenize` (R-04), which
+moves the example-floor refusals from 252 to 260 of 18,792.
 
 **Settled by this resolution:** the per-deck order (R-02), the severity of an unmeasured layout
 (R-06), the counting units (R-04), the fixture pair (R-05), the evidence run (R-07), the
 denominators (R-08), the guarantee's wording (R-09), the human-edit licence reading (R-10), the
 report contract (R-11), and the inventory (R-03). Each is in §5.9 with its reason.
 
-**Still open, and it blocks the constants, not the compile:** the owner's answer to the R-01 shape
-question, and the answer to the number question already on the queue. Slice 1's first task is to
-record both; a slice that writes a constant before they land is out of contract.
+**Still open, and it blocks the constants, not the compile:** the owner's answers to the two
+questions on the live row — the R-01 shape question (a four-word definition minimum, or withdraw the
+promise) and who authors the 196 words. The six maxima are not a third question: they are the
+measured minima and apply either way. Slice 1's first task is to record both answers; a slice that
+writes a constant before they land is out of contract.
 
 **Named limits, not gaps to be fixed here:** the guarantee holds for text whose wrapping behaves
 like the measured filler (the fit gate is the only absolute gate); the sentence counter misses a
@@ -102,8 +105,8 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 ### Out of scope
 
 - Any schema change, any new text category, any agent-authored definition.
-- Truncation, type scaling, dropping an example, a fixed split or separate per-field caps **unless
-  the owner's R-01 answer adds a definition-only cap**.
+- Truncation, type scaling, dropping an example, a fixed split or separate per-field **maximums**
+  unless the owner's R-01 answer adds a definition **minimum**.
 - A4 capacity rows (the number applies; the guarantee is Letter-only; the fit gate governs).
 - v1.0.0 items (CI, README, CHANGELOG, tag, physical print verification).
 - Any edit to `missions/release-0.4.0/` or `missions/release-0.5.0/`.
@@ -123,7 +126,7 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 - **US3 — short definitions pass, collapsed fields do not.** As a teacher, I want a concise
   definition allowed and a collapsed field refused. Acceptance: "A language." passes the definition
   floor; an empty or whitespace-only definition fails `definition_floor`; an example under four
-  words fails `example_floor`; no definition-only cap applies unless the owner chose one, so a
+  words fails `example_floor`; no definition minimum applies unless the owner chose one, so a
   definition may spend up to `B − (four words)` characters.
 - **US4 — a failure shortens text, never type.** As a user, I want a failure to change the text.
   Acceptance: the refusal routes to a shorter gloss of the same sense, a human edit, or a different
@@ -164,7 +167,7 @@ true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17
 | 2a | `definition_floor` | `definition.strip()` — at least one non-space character | ≥ 1 |
 | 2b | `example_floor` | `len(example.strip().split())` — **whitespace words**, the same count `disambiguate.py:494` uses for the 4–18 window (R-04) | ≥ 4 |
 | 3 | `shared_budget` | `len(definition) + len(example_sentence)` — Unicode code points, spaces included | ≤ B for the deck's `(grid, type_scale)` |
-| 4 (only if the owner chooses it) | `definition_cap` | `len(definition)` or `len(definition.split())` | the owner's constant |
+| 4 (only if the owner chooses it) | `definition_min_words` | `len(definition.split())` — whitespace words, the same count as `example_floor` | ≥ the owner's minimum; **4** is the smallest that delivers the R-01 guarantee |
 | — | `budget_unmeasured` | the deck's `(grid, type_scale)` is not one of the five measured pairs | **error, exit 1** (R-06) |
 | — | `budget_page_unmeasured` | `page_size` is not the measured Letter | warning (exit 3 under `--strict`) |
 
@@ -196,10 +199,20 @@ example floor refuses **260** of the 18,792 carrying an example (252 if the floo
 example. On the buildable base the rule costs **13–21×** that floor (k-2 21.0×, gre 13.3×), not the
 13–15× the draft printed against 73,204 (R-08).
 
-**The definition-only cap the open question offers**, measured the same way: 120 characters refuses
-1,964 (2.68% of 73,204; 1,852 valid; **945 of the 18,792 buildable, 5.03%**); 20 words refuses 2,744
-(3.75%; 2,623 valid; **1,398 buildable, 7.44%**). With the cap on top of the shared budget the whole
-rule refuses **6.49–6.56%** of the buildable base at 120 characters, **8.83–8.90%** at 20 words.
+**The definition minimum the open question offers**, measured the same way (whitespace words — the
+same count `example_floor` uses): a **two**-word minimum refuses 161 (0.22% of 73,204; 159 valid; 87
+buildable); **three** words 414 (0.57%; 401 valid; 234 buildable); **four** words — the smallest
+minimum that forbids a three-word definition at all, and therefore the smallest that delivers the
+shape-A promise — **836 (1.14%; 817 valid; 483 of the 18,792 buildable, 2.57%)**; **five** words
+2,056 (2.81%; 1,341 valid; 777 buildable). With a four-word minimum on top of the shared budget the
+whole rule refuses **4.63–4.99%** of the buildable base (871–938 senses), against 2.12–2.49% today.
+
+**Withdrawn, and recorded because it was briefly put to the owner.** The first pass of this document
+offered a 120-character **maximum** on the definition as the remedy. It cannot be one: a maximum
+forbids definitions longer than 120 characters and does nothing about a three-word definition beside
+a 200-character example, which totals 220 characters and is admitted under all six maxima. It would
+have cost 6.49–6.56% of the buildable base (1,964 senses refused by the cap alone) and delivered
+nothing. Only a **minimum** touches the pair — which is why the example already carries one.
 
 ### 5.3 The guarantee, stated soundly
 
@@ -326,7 +339,7 @@ finds all six:
 
 | # | Sev | Finding (abridged) | Resolution |
 |---|---|---|---|
-| R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Owner question, through the lead.** One lettered ask: (A) add the definition-only bound so the guarantee holds — 120 chars or 20 words, cost §5.2 — or (B) accept shape A and drop the promise in the product's own words. Slice 1 records the answer; no constant is written before it |
+| R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Owner question, through the lead.** One lettered ask: (A) add a four-word **minimum** on the definition — the mirror of the example's floor, and the smallest minimum that forbids a three-word definition, cost §5.2 — or (B) accept shape A and drop the promise in the product's own words. The 120-character **cap** first offered as the remedy is withdrawn: a maximum cannot forbid a short definition beside a long example. Slice 1 records the answer; no constant is written before it |
 | R-02 | P0 | The rule fires after the seal (§5.9 of the draft), so it cannot gate what the owner approves | **Reordered** (§5.5): `lint --allow-draft` by `vocab-draft` before sign-off, seal after, `lint --strict` at G4 must be silent. Fixed in every deck slice and in both skill edits |
 | R-03 | P1 | The inventory misses three files and half of a fourth | **Complete inventory** in §5.8 (six skills, nine edits, plus the `capacity.json` key) |
 | R-04 | P1 | "Four tokens under `disambiguate.tokenize`" vs the window's `len(text.split())` | **Whitespace words** — the window's own count; the floor is not a new rule. Cost stated (260, not 252). Pinned by a parity test on a fixed table |
@@ -383,8 +396,9 @@ band with `fit_report.json` `pass: true`.
 - **DO NOT** change `print.type_scale`, the theme, the grid or the page size in response to a rule
   failure. The type is not the lever; the text is.
 - **DO NOT** add a per-field character cap to `deck.schema.json`, or to the renderer and linter, for
-  the built shape. A definition-only cap exists only if the owner's R-01 answer adds one, and then
-  it is a linter test with the owner's constant.
+  the built shape. A definition **minimum** exists only if the owner's R-01 answer adds one, and
+  then it is a linter test with the owner's constant; a definition maximum is not the remedy for
+  R-01 and must not be built in its place.
 - **DO NOT** derive the constants from `capacity.json` at run time, or present the measured curve as
   the rule.
 - **DO NOT** present `budget_unmeasured` as a pass, or let a deck with no measured number print
@@ -419,7 +433,7 @@ band with `fit_report.json` `pass: true`.
 
 | Metric | Target |
 |---|---|
-| The rule ships with an owner-approved shape | The R-01 and number answers are on their queue rows; `lint.py` carries the approved constants and, if chosen, the definition cap |
+| The rule ships with an owner-approved shape | The R-01 and seed-list answers are on their queue rows; `lint.py` carries the six approved maxima and, if chosen, the definition minimum |
 | The rule gates before print | A 3-sentence definition, a whitespace-only definition, a 3-word example, an over-`B` pair and an unmeasured layout each exit 1 from `lint.py` naming the rule |
 | The rule gates before the seal | The deck slices' order is `lint --allow-draft` → sign-off → `validate` → seal → `lint --strict` silent; `vocab-draft`'s constraint amended |
 | The renderer's split term can fail | A violating deck makes `fit_report.json` `pass: false`, with a test; `split.floors` is in the rule's units |
