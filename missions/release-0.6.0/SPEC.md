@@ -380,8 +380,10 @@ pass the rule.
   `validate.py` and the seal stops at its second step. **Reachable is not transcribed**: a
   presentation that names no artefact has shown nothing, which is how slice 03's batch was signed off
   with no provenance attached. **The presentation is generated**: it is the stdout of
-  `~/.hacf/vocabcard-hacf/bin/present_deck.py <deck.yaml>`, never text composed by a seat, and the
-  auditor re-runs the script over the committed deck and compares the `sha256` it prints, so a
+  `.venv/bin/python3 ~/.hacf/vocabcard-hacf/bin/present_deck.py <deck.yaml>` — the project venv, because
+  the script's `ruamel` import exits 3 on system python and a bare interpreter would read as a false
+  defect — never text composed by a seat; the `sha256` it prints is over `"\n".join(lines)` with no
+  trailing newline; and the auditor re-runs the script over the committed deck and compares it, so a
   presentation that cannot be regenerated is a defect rather than a stylistic choice. The sheet cannot precede the seal; the renderer refuses an unapproved
   deck. Personal decks keep the weekly rounds.
 - **What the budget does not say.** It expresses "this text fits the cell", not "this is k-2
