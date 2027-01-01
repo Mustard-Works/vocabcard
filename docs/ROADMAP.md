@@ -34,10 +34,9 @@ its work is merged, not when its draft is written.
   calls for, and is gated on the measured painted ink at a stated 0.20in floor. `data/capacity.json`
   records the six band/layout rows as a paired curve: on `k-2` the summed isolated maxima (1,126)
   overstate what the pair carries (643 example characters, 677 in total) by 75%, so the file labels
-  the maxima not a budget. The text-budget rule the curve would feed is not built — its shape waits
-  on the owner's open decision — and the schema grid prose now states the direction in numbers,
-  pinned in both suites. All six slices are audited PASS. Built but not yet dated or tagged: the
-  tag waits on that decision, and the release commit dates the CHANGELOG section.
+  the maxima not a budget. The text-budget rule the curve would feed was **not built here**; v0.6.0
+  builds it, and the schema grid prose now states the direction in numbers,
+  pinned in both suites. All six slices are audited PASS. Released 2026-12-31 and tagged `v0.4.0`.
 - v0.5.0: Claude Code Plugin Skills Chain
   What shipped: seven `SKILL.md` files and one ledger node, with no product code — `vocab-core` is a
   reference nothing invokes, and the six steps run intake (`vocab-new`), words to cards
@@ -54,10 +53,28 @@ its work is merged, not when its draft is written.
   a transcription from an edit and says so; the chain cannot rescue an over-long definition by
   shrinking type; and a `dark` deck is screen-only. The proof is a walk of the whole chain — three
   `k-2` words, one of them a placeholder — reaching a PDF with `pass: true`, zero overflow and the
-  refusals and re-seal recorded. All eight slices are audited PASS. Built but not yet dated or
-  tagged: no tag is decided, and the release commit dates the CHANGELOG section.
+  refusals and re-seal recorded. All eight slices are audited PASS. Released 2026-12-31 and tagged
+  `v0.5.0`.
+- v0.6.0: Starter Grade-Band Example Decks
+  What shipped: the six starter decks and the text-budget rule that keeps their text printable.
+  `lint.py` carries four tests — at most two sentences, a non-empty definition, a four-word example
+  floor and a four-word definition minimum — plus one shared per-band maximum in characters on the
+  definition and the example together: **369 / 281 / 309 / 309 / 293 / 278** for k-2 / 3-5 / 6-8 /
+  9-12 / college / gre, keyed by the deck's `(grid, type_scale)`, the pair the capacity curve
+  measured. The rule refuses 4.64–4.99% of the 18,792 buildable senses and gates **before** the seal,
+  so a human approves text that already complies; a layout with no measured number is an **error**
+  (`budget_unmeasured`), so no deck prints under a rule that silently did not apply. The renderer's
+  split term now fails from the same function object. The six decks are **196 cards** — 20 / 24 / 32 /
+  32 / 40 / 48 — every card a source text with `modified: false`, every deck sealed, `validate.py`
+  exit 0, G4 silent, and each `fit_report.json` `pass: true` with `max_overflow_px: 0` and no empty
+  cell. The words are the project's own: the four references the handoff named were read at their
+  licence statements and none is usable as a source of text. Stated limits, not gaps to be found: the
+  rule refuses and never shortens; the maximum says "this fits the cell", not "this is k-2 language";
+  the guarantee is soundness, not completeness; the sentence counter misses a terminator before a
+  closing quote; `split.floors` does not disclose the definition minimum; and the seal does not
+  enforce the order. All nine slices are audited PASS. Built but not yet dated or tagged: dating the
+  section and cutting the tag are the lead's, and after this release nothing ships until TJ says so.
 
 ## Planned
 
-- v0.6.0: Starter Grade-Band Example Decks
 - v1.0.0: Production Release & CI Integration

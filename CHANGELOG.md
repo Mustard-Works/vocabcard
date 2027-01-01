@@ -6,6 +6,84 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0]
+
+The six starter grade-band decks, and the text-budget rule that keeps their card text printable. The
+rule is four tests in `lint.py` — at most two sentences, a non-empty definition, a four-word example
+floor, a four-word definition minimum — plus one shared per-band maximum in characters on the
+definition and the example together. It gates **before** the seal, so a human approves text that
+already complies. The six decks are 196 cards, every one a source text with `modified: false`, every
+one sealed, silent at G4, and rendering `pass: true` with no overflow and no empty cell. All nine
+slices are audited PASS; the lead dates this section and cuts the tag.
+
+The rule's own limits are stated rather than left to be found. It **refuses; it never shortens** — a
+failing card routes to another gloss of the same sense, a human edit or a different word, and no code
+path truncates a string, empties a field or moves `type_scale`. The maximum expresses "this text fits
+the cell", **not** "this is k-2 language": a 200-character k-2 gloss in two sentences passes, and the
+deck READMEs say so. The guarantee is **soundness, not completeness** — the minimum paired total is
+attained at an empty example, so the fit gate stays the only absolute physical gate. Twenty of the
+twenty-five legal grid/type-scale pairs have no measured number and are **refused**
+(`budget_unmeasured`), not silently ungated. The sentence counter misses a terminator that a closing
+quote follows, and a report reader is not told the definition minimum: `split.floors` is still
+`{"definition_chars": 1, "example_words": 4}`. And the seal does not enforce the rule — measured,
+`approval_hash.py --write` seals two-word definitions and exits 0 — so the order is a discipline of
+the chain, not a property of the seal.
+
+### Added
+
+- **The text-budget rule** in `lint.py`: `definition_sentences` (≤ 2), `definition_floor` (non-empty
+  after `strip()`), `example_floor` (≥ 4 whitespace words, the window's own count), `shared_budget`
+  (`len(definition) + len(example_sentence)` ≤ `B`) and the owner's `definition_min_words` (≥ 4). `B`
+  is keyed by `(print.grid, print.type_scale)` — the pair the table measured, not the grade band — at
+  **369 / 281 / 309 / 309 / 293 / 278** for k-2 / 3-5 / 6-8 / 9-12 / college / gre. Every failure is
+  one `<json-path>: <message>` line naming the card, the field and the rule, exiting 1.
+- **`budget_unmeasured`**, an error rather than a warning: a deck on one of the twenty unmeasured
+  pairs fails and names the five that are measured. A4 is a warning (`budget_page_unmeasured`)
+  because the number does apply there; the guarantee itself is Letter-only.
+- **Six starter decks**, `plugins/vocabcard/skills/vocab-core/examples/<band>/deck.yaml`: 196 cards —
+  20 / 24 / 32 / 32 / 40 / 48 — on the handoff's grids and weeks (k-2 2x2 `extra-large` over five
+  weeks, `3-5` 2x3 `large`, `6-8` and `9-12` 2x4 `standard`, `college` 2x5 `compact-medium`, `gre`
+  2x6 `compact`, four weeks each). Each deck is sealed once, `validate.py` exits 0, `lint.py
+  --strict` is silent at G4, and each one's `fit_report.json` reads `pass: true`, `max_overflow_px: 0`
+  and no empty cell. Every card is a complete source text: `provenance.modified` is `false` on all
+  196, and a variant that would have kept two gre words by adding punctuation to their source
+  definitions was declined.
+- **A project-authored word list**, `wordlists/vocabcard-example-decks.yaml`, with
+  `wordlists/README.md` recording the selection method and the licence read behind every reference
+  the handoff named — **Dolch, NGSL, NAWL and the Octanove profile**. None is usable as a source of
+  text: NGSL, NAWL and Octanove are CC BY-SA 4.0 (share-alike, or unstated for NAWL) and Dolch has no
+  licence or public-domain statement readable anywhere, so no third-party list text is committed and
+  the 196 words are the project's own. `REUSE.toml` annotates `wordlists/**` `CC-BY-SA-4.0` beside
+  `examples/**`.
+- **A generated batch presentation**: a starter deck is presented as the stdout of
+  `~/.hacf/vocabcard-hacf/bin/present_deck.py <deck.yaml>` under the project venv, never text
+  composed by a seat, with the `sha256` it prints over `"\n".join(lines)`; the auditor re-runs it over
+  the committed deck, so a presentation that cannot be regenerated is a defect.
+- **Ledger node `starter_decks`**, covering the word list and the six examples directories, with each
+  deck's division, owner decisions and seal in its description.
+
+### Changed
+
+- **The rule gates before the seal** (R-02), in three places: mission §5.5/§5.7, `vocab-draft`'s
+  starter-deck batch paragraph — text, per-card previews and **reachable** provenance before the
+  sign-off; `validate.py` and `approval_hash.py --write` after it; the sheet and its
+  `fit_report.json` only after the seal — and the `skill_chain` ledger description. `vocab-draft` now
+  runs `lint.py --allow-draft` before each sign-off, which its own negative constraint used to forbid.
+- **`render_duplex.py`'s split term can fail**: `split_violations` is filled from the same function
+  object `lint.py` exports (`render.split_rule is lint.split_rule`, asserted by identity),
+  `split.applied` is `true` on every rendered deck, and the pass gate goes false on a violating deck.
+- **Seven `SKILL.md` files** no longer tell a human that no length rule exists — ten edits in all,
+  including the five error classes routed by `vocab-review` (`budget_unmeasured` to `vocab-restyle`,
+  because its remedy is a measured pair rather than text) and the restyle note that a move onto an
+  unmeasured pair now refuses.
+- **The measured curves are densified.** `data/capacity.json` records every integer definition length
+  for the five sampled bands and carries each row's exact minimum paired total as evidence; the
+  constants stay a stated choice in `lint.py`, cited beside the curve and never derived from it.
+- **Compatibility, stated**: five new error classes and no schema change — the deck schema stays
+  `0.1.0`. A deck on an unmeasured pair now fails; the test fixture moved from `2x2 / large` to the
+  measured `2x2 / extra-large`; and a sealed deck re-gated by a future constant change is a defect at
+  G4 whose remedy is a named re-approval, not a silent edit.
+
 ## [0.5.0] - 2026-12-31
 
 The seven-skill chain: one guided path from a word list to a printed duplex sheet. Each skill is a thin
@@ -13,7 +91,7 @@ contract over the scripts the earlier versions shipped — it reads one artefact
 refuses what the product refuses, and hands to exactly one next skill. **This version adds no product
 code**: every script, the deck schema, the templates, the fonts and the mockup are untouched, and the
 version's proof is a walk of the whole chain on the real index rather than a unit test. All eight
-slices are audited PASS; the lead dates this section and tags the version, and no tag is decided yet.
+slices are audited PASS; the section is dated and the version is tagged `v0.5.0`.
 
 Three limits are stated in the skills rather than left to be discovered. **`vocab-review` cannot tell a
 transcription from an edit, and says so** — the deck carries no such record, `provenance.modified` stays
@@ -91,10 +169,10 @@ one.
 ## [0.4.0] - 2026-12-31
 
 The duplex renderer: one approved deck becomes a print-ready sheet, a self-contained HTML and a fit
-report that decides whether the run is printable. Every slice is audited PASS; the lead dates this
-section and tags the version. **One half of one slice is deliberately unbuilt** — the text-budget
-rule is gated on the owner's open purpose question and does not exist in the product. The renderer
-enforces the **fit gate**, not a text budget.
+report that decides whether the run is printable. Every slice is audited PASS; the section is dated and
+the version is tagged `v0.4.0`. **One half of one slice is deliberately unbuilt** — the text-budget
+rule was gated on the owner's open purpose question and did not exist in the product at this version;
+v0.6.0 builds it. The renderer enforces the **fit gate**, not a text budget.
 
 ### Added
 

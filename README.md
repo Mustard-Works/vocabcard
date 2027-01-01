@@ -1,10 +1,9 @@
 <!--
 README standard. `python3 .agents/scripts/hyper_readme.py check` reads this file.
-v0.1.0, v0.2.0 and v0.3.0 are dated in CHANGELOG.md and tagged. v0.4.0 and v0.5.0 are built and every
-slice of each is audited PASS, but both CHANGELOG sections are deliberately undated and neither has a
-tag — v0.4.0's waits on the owner's open text-budget question and v0.5.0's is simply not decided — so
-the check reports each Built entry as not a released version until the release commit dates its
-section.
+v0.1.0 through v0.5.0 are dated in CHANGELOG.md and tagged. v0.6.0 is built and every slice is audited
+PASS, but its CHANGELOG section is deliberately undated and it has no tag — the lead dates the section
+and cuts the tag — so the check reports the v0.6.0 Built entry as not a released version until that
+release commit lands.
 -->
 
 <div align="center">
@@ -27,11 +26,12 @@ section.
 - A local lexical index built once from a kaikki.org Wiktextract dump, and a read-only lookup that returns each sense with its definition and example provenance (v0.2.0);
 - A deterministic sense ranker that proposes one sense per word and records its margin and any tie, a deck linter, and a ten-field approval seal (v0.3.0);
 - A duplex renderer that turns a sealed deck into a printable two-page-per-sheet PDF, with a fit report that refuses a card that would be clipped before any ink (v0.4.0);
-- Seven Claude Code skills that walk one deck from intake to printed sheet, with the human gates at the three places judgment is needed and nowhere else (v0.5.0).
+- Seven Claude Code skills that walk one deck from intake to printed sheet, with the human gates at the three places judgment is needed and nowhere else (v0.5.0);
+- A text-budget rule in the linter that refuses a card whose definition or example cannot print, and six starter decks — 196 cards, every one sealed — that pass it (v0.6.0).
 <!-- /hacf:pitch -->
 
 <p align="center">
-    <a href="https://github.com/Mustard-Works/vocabcard/commits/main"><img src="https://img.shields.io/badge/built-v0.5.0-blue" alt="Built"/></a>
+    <a href="https://github.com/Mustard-Works/vocabcard/commits/main"><img src="https://img.shields.io/badge/built-v0.6.0-blue" alt="Built"/></a>
     <a href="https://github.com/Mustard-Works/vocabcard/stargazers"><img src="https://img.shields.io/github/stars/Mustard-Works/vocabcard?style=social" alt="GitHub stars"/></a>
     <a href="https://github.com/Mustard-Works/vocabcard/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Mustard-Works/vocabcard" alt="License"/></a>
 </p>
@@ -118,6 +118,17 @@ built, because its shape is the owner's still-open decision.
 - **`vocab-render`** prints the sheet and reports the page size and the print instructions. Each of the renderer's five exit-1 causes is classified by two facts only — whether `fit_report.json` exists and what the stderr line says — and routed to the skill or operator that owns it. The five refusals are the renderer's: no cards, a grid that is not `2xN`, a `cards_per_page` above the grid's capacity, an empty example, and a card with no approval. A `dark` deck exits 2 as a screen-only theme and leaves its HTML behind.
 - **`vocab-restyle`** changes only the `print` block, previews one card first, and then re-enters review and render. It never needs a re-approval, because the seal covers ten text and provenance fields it does not touch — and it cannot rescue an over-long card, because shrinking the type is not a thing the renderer does.
 - **Proved by a walk, not a unit test**: three `k-2` words — one of them the placeholder — ran `new → fetch → draft → review → render` on a real index and printed with `pass: true`, zero overflow and the colophon clearing 0.3255in; the refusals and the re-seal were walked too.
+
+### Text-Budget Rule & Six Starter Decks (v0.6.0)
+- **One rule, four tests, in `lint.py`**: a definition carries at most **two sentences**, is non-empty after `strip()`, and carries at least **four words**; an example carries at least **four words**; and the two fields together carry at most the band's **shared maximum** in characters, spaces included. Every failure is one `<json-path>: <message>` line naming the card, the field and the rule, exiting 1.
+- **The maximum is measured, not chosen**: `B` = **369 / 281 / 309 / 309 / 293 / 278** characters for `k-2` / `3-5` / `6-8` / `9-12` / `college` / `gre`, keyed by the deck's `(grid, type_scale)` — the physical pair the capacity curve measured — rather than by the grade band. The whole rule refuses **4.64–4.99%** of the 18,792 senses that can carry a card, and the four-word definition minimum is the owner's decision that delivers shape A's promise by construction.
+- **An unmeasured layout is refused, not quietly ungated.** Twenty of the twenty-five legal grid/type-scale pairs have no measured number, so a deck on one of them fails `budget_unmeasured` and names the five that are measured. A4 is a warning, because the number does apply there; the guarantee itself is Letter-only.
+- **The rule gates before the seal.** `vocab-draft` runs `lint.py --allow-draft` before each sign-off, so the human approves text that already complies; the seal follows `validate.py`, and `vocab-review`'s `lint.py --strict` at G4 must be **silent** on a sealed deck. A rule line arriving at G4 is a defect, not the expected path.
+- **The renderer's split term can fail**: `render_duplex.py` fills `split_violations` from the same function object `lint.py` exports, asserted by identity, so one implementation decides both and a violating deck makes `pass` false.
+- **A failure shortens text, never type.** The routes are a shorter gloss of the same sense, a human edit, or a different word; no code path truncates a string, empties a field or moves `type_scale`.
+- **Six starter decks, 196 cards**: 20 / 24 / 32 / 32 / 40 / 48 across the six bands, on the handoff's grids and weeks. Each deck is sealed once, `validate.py` exits 0, G4 is silent, and each `fit_report.json` reads `pass: true` with `max_overflow_px: 0` and no empty cell. Every card is source text — `provenance.modified` is `false` on all 196, and a variant that would have added punctuation to two gre definitions was declined.
+- **A word list the project owns**: 196 project-authored words in `wordlists/`, with every reference the handoff named — Dolch, NGSL, NAWL and the Octanove profile — read at its licence statement first. None is usable as a source of text: three are share-alike and Dolch has no licence or public-domain statement readable anywhere, so no third-party list text is committed.
+- **A batch is presented by a script, not composed by a seat**: cards as text, per-card previews and reachable provenance before the sign-off, the sheet after the seal, and the presentation is the stdout of `present_deck.py` with a `sha256` the auditor re-runs.
 
 ## ⚡ Get Started
 
@@ -253,12 +264,20 @@ Grade bands set the grid and the weekly word count: k-2 2x2 and 4 words, 3-5 2x3
 and 8, college 2x5 and 10, gre 2x6 and 12. A grid is stated in numbers — a `2xN` value means 2 columns by
 N rows — and US Letter is the default paper size; A4 is available.
 
+One text-budget rule sits above the layout and below the seal: `lint.py` measures a card's definition and
+example against a per-layout maximum in characters, a two-sentence limit, a four-word example floor and a
+four-word definition minimum, and refuses a card that fails any of them before any human signs it. The
+maximum is the exact minimum of that layout's measured capacity curve; a layout with no measured number is
+refused rather than left ungated. The six starter decks under `examples/` are the rule's own examples: 196
+cards, every one of them untouched source text.
+
 ## 📂 Directory Structure
 
 - `plugins/vocabcard/` - the plugin: its manifest, the seven skills under `skills/` (`vocab-core` holds
   the deck schema, the scripts — index builder, lookup, ranker, sealer, linter, validator and duplex
-  renderer — the sheet templates, the content list and the measured capacity under `data/`, and the
-  bundled fonts; the other six are the chain's steps) and its licence annotations.
+  renderer — the sheet templates, the content list, the measured capacity, the six-band word list and the
+  six starter decks under `examples/`, and the bundled fonts; the other six are the chain's steps) and its
+  licence annotations.
 - `missions/` - the mission and slice records for the versions in the roadmap.
 - `spec/` - the compiled specification the missions are built from.
 - `lore/` and `lore_hypergraph.yml` - the project's decision and fact records.
@@ -301,15 +320,15 @@ The plan is kept in [docs/ROADMAP.md](docs/ROADMAP.md).
 - v0.3.0: Grade-Level Disambiguation, Linter & Approval Hash
 - v0.4.0: Duplex PDF Renderer & Fit Reporting
 - v0.5.0: Claude Code Plugin Skills Chain
+- v0.6.0: Starter Grade-Band Example Decks
 
 ### Planned
-- v0.6.0: Starter Grade-Band Example Decks
 - v1.0.0: Production Release & CI Integration
 
-v0.3.0 was released on 2026-12-31 and is tagged. v0.4.0's work is built and audited, but its CHANGELOG
-section is not yet dated and no tag exists: the tag waits on the owner's open text-budget question, not
-on paperwork. v0.5.0 is built and audited on the same terms — its section is undated and no tag is
-decided. The release commit dates each section.
+v0.4.0 and v0.5.0 were released on 2026-12-31 and are tagged. v0.6.0 is built and every slice is
+audited, but its CHANGELOG section is undated and no tag exists: dating the section and cutting the tag
+are the lead's. After v0.6.0 nothing ships until TJ says so — the roadmap below the release is TJ's to
+define, and v1.0.0 is not assumed to be next.
 
 ## 📚 References
 
