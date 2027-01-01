@@ -199,6 +199,25 @@ example floor refuses **260** of the 18,792 carrying an example (252 if the floo
 example. On the buildable base the rule costs **13–21×** that floor (k-2 21.0×, gre 13.3×), not the
 13–15× the draft printed against 73,204 (R-08).
 
+**How the three denominators are produced**, stated so a reader can re-run them rather than trust
+them (R-08). Read-only over `.cache/index.sqlite`, table `senses`
+(`SELECT id, word, pos, glosses_json, examples_json FROM senses ORDER BY id`; the read is
+`mode=ro` and writes nothing):
+
+- **all — 73,204.** Every sense row.
+- **valid — 37,687.** Those whose selected gloss (`glosses_json[0]`, with the row's `pos`) returns
+  `None` from `disambiguate.validity_reason(...)` — the ranker's own definition-validity test.
+- **buildable — 18,792.** Those whose `examples_json` decodes to a list carrying at least one
+  object whose `text` is a **string with at least one non-space character** — exactly the predicate
+  `propose_budget.py:read_senses` uses to choose a card's example, and the only senses that can
+  become a sealed card at all (an empty example is refused, ADR-0052).
+- **The 127 senses this excludes** — 73,204 − 54,285 − 18,792 — carry `examples_json = [{}]`: a list
+  of **empty objects with no `text` key** (129 entries across the 127 senses), so no example can be
+  read from them and they can never become a card with one. A base that counts them instead is
+  **18,919**, and on that base the four-word minimum refuses **484** rather than 483, because one of
+  the 127 (`jasmine`, *"A yellow color."*) has a three-word definition. The two bases give 2.57% and
+  2.56%, and the same conclusion: this SPEC quotes the 18,792 one, and quotes it with this sentence.
+
 **The definition minimum the open question offers**, measured the same way (whitespace words — the
 same count `example_floor` uses): a **two**-word minimum refuses 161 (0.22% of 73,204; 159 valid; 87
 buildable); **three** words 414 (0.57%; 401 valid; 234 buildable); **four** words — the smallest
@@ -346,7 +365,7 @@ finds all six:
 | R-05 | P1 | `tests/test_lint.py:64–81` builds k-2 on `2x2/large`; the measured k-2 pair is `2x2/extra-large`, so `budget_unmeasured` fires on three silence assertions | **Move the fixture** to `2x2 / extra-large` and re-run the suite; the slice's proof quotes the run. The compatibility note names the pair, not a claim |
 | R-06 | P1 | 20 of 25 legal pairs get no text gate; US2 and "the rule gates before print" are true on five pairs only | **`budget_unmeasured` is an error (exit 1)** naming the five measured pairs; A4 stays a warning because the number does apply there. US2 and the metric restated |
 | R-07 | P1 | The cited log prices a different rule (`DEFINITION_FLOOR_WORDS = 4`) | **Regenerate the evidence** with the shipped constant set, name the command and the parameter beside the table; the archived log stays as the older run |
-| R-08 | P1 | The cost is stated against a base where 74% of senses cannot be a card | **Three denominators** in §5.2, in the proof and in the owner question; 13–21×, not 13–15× |
+| R-08 | P1 | The cost is stated against a base where 74% of senses cannot be a card | **Three denominators** in §5.2, in the proof and in the owner question, each with its predicate in re-runnable terms — including the 127 senses that have an `[{}]` examples list and are not buildable; 13–21×, not 13–15× |
 | R-09 | P1 | "Fits at every definition length" is false: the minimum is attained with an empty example | **Soundness wording** (§5.3) plus the effective definition ceiling in §5.2. The metric names it |
 | R-10 | P1 | The standard remedy (a human edit) contradicts the licence reading used to refuse an agent draft | **Reading stated** (§5.6); the missing `definition_license` value is a carry-forward, not a schema change here |
 | R-11 | P2 | `split.floors` units, `split.applied` on an untabled layout, and the `ruamel` consequence | **Fixed contract** (§5.4): floors in the rule's units, `applied: true` always, dependency note plus a named import-failure message |

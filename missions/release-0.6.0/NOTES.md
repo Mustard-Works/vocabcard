@@ -13,6 +13,50 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 
 - 2027-01-01 - mission scaffolded.
 
+## What went wrong, in order — and how each one was caught
+
+This mission's record is written badly on purpose: three errors were made while it was being
+drafted and compiled, and the next reader should calibrate the rig on how they were caught, not on
+how few there were. All three were caught before a version shipped and before the owner's answer
+landed, and none of them survived into a constant.
+
+**1. An over-claimed sentence (2026-12-31, before the draft).** The advisor wrote that shape A —
+one shared per-band maximum with a floor under each field — "can never produce a three-word
+definition beside a two-hundred-character example". The shape's definition floor is only
+"non-empty", so the sentence was false when written. TJ chose shape A on the strength of it, which
+made a false sentence the basis of a product decision. The draft PRD half-noticed: its §5.3 admitted
+the pair while its §5.4 still sold the shape with the sentence.
+*Caught by:* the red team's R-01, by pricing the pair — a three-word definition (~20 characters)
+beside a 200-character example is 220 characters, under all six band maxima, so it is admitted
+everywhere.
+
+**2. A wrong instrument (2027-01-01 03:31Z, resolve).** Mediating R-01, this seat proposed the
+remedy as a 120-character **maximum** on the definition, measured it against three denominators
+(1,964 refused; 6.49–6.56% of the buildable base), and sent it to the lead, who put it to TJ. A
+maximum forbids definitions *longer* than 120 characters and cannot touch a three-word one: it
+would have cost 6.5% of the buildable senses and left the promised pair admitted — the worst of both
+outcomes, arrived at by measuring the cost of the wrong rule very carefully.
+*Caught by:* the advisor's arithmetic at 03:36Z. The correct instrument is a four-word **minimum**,
+the mirror of the example's existing floor; it forbids a three-word definition by construction, at
+483 of the 18,792 buildable senses, and takes the whole rule to 4.63–4.99% of that base. Recorded in
+§5.2 beside the withdrawn cap, and in ADR-0064, which corrects ADR-0062's remedy sentence.
+
+**3. A withdrawal that orphaned a live question (03:33–03:37Z, the lead).** The lead replaced its
+03:25Z owner row with a 03:33Z row carrying the corrected R-01 framing *and* the seed-list question,
+then withdrew that row at 03:36Z in order to correct R-01's instrument. The seed-list question —
+which TJ had by then been told twice they could answer, and which the withdrawal had no bearing on —
+went out with it. Both questions were re-posted separately, so no answer was lost; what a later
+reader sees is two queue rows closed as "superseded" and, unless this paragraph exists, no record of
+why.
+*Caught by:* the lead itself, in the same message that withdrew the row. The cost is a supersession
+chain the owner has to trust rather than follow.
+
+**What the sequence shows.** Each error was caught by a different check — a red team's measurement,
+an advisor's independent arithmetic, and the lead's own review of its question — and each was caught
+before it reached a shipped artifact. The pattern that produced them is one: an unchecked claim
+about a rule, then a carefully measured fix to the wrong part of it. The remedy each time was a
+number measured against a stated denominator, which is why §5.2 now names every predicate.
+
 ## Lore capture
 
 - replans: <filled by the lead at mission close>
