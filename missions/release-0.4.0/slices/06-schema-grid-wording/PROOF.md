@@ -175,6 +175,8 @@ slice 04's SPEC, PROOF and `04-qa.md` keep their own before/after quotes as the 
 
 ## Artifacts
 
+- proof/06-qa.md - qa PASS: Both schema strings now read "a 2xN value means 2 columns by N rows", matched by the renderer on all ten layouts (five grids x Letter/A4); each pin fails on a reverted wording; oracle 64 + 1 pass, suite 214 passed / 1 skipped.
+
 ## Residue / caveats
 
 - The pins assert the clause literally (`2 columns by N rows`, `N x 2`), so a future grid family

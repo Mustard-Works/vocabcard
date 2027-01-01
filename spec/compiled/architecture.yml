@@ -34,10 +34,9 @@ nodes:
     - vocabcard
 - id: deck_schema
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/schemas/**
-  - plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json
   description: >-
     The authoritative deck contract: JSON Schema 2020-12 for deck.yaml, inline (no
     $defs) so completeness can be compared literally. Declares the four cross-field
@@ -54,12 +53,12 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
-    summary: patched description, files
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
+    summary: patched files
 - id: deck_validator
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/validate.py
   - tests/test_schema.py
@@ -80,9 +79,9 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
-    summary: patched description
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
+    summary: reviewed; nothing patched
 - id: project_dependencies
   dimension: Module
   status: clean
@@ -249,7 +248,7 @@ nodes:
     - vocabcard
 - id: approval_hash
   dimension: Module
-  status: needs_review
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
   - tests/test_approval_hash.py
@@ -269,12 +268,12 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
 - id: deck_linter
   dimension: Module
-  status: needs_review
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/lint.py
   - tests/test_lint.py
@@ -303,8 +302,8 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
 - id: sense_ranker
   dimension: Module
@@ -351,7 +350,7 @@ nodes:
     summary: patched description
 - id: render_templates
   dimension: Module
-  status: needs_review
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/templates/card_sheet.html
   - plugins/vocabcard/skills/vocab-core/templates/styles.css
@@ -376,12 +375,12 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
 - id: duplex_renderer
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
   - tests/test_render_duplex.py
@@ -424,6 +423,6 @@ nodes:
   provenance:
     last_slice: OPR.0.4.0.6
   review:
-    reviewed_at: '2027-01-01T01:20:21+00:00'
-    reviewed_by: audit:OPR.0.4.0.4
+    reviewed_at: '2027-01-01T01:29:34+00:00'
+    reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
