@@ -298,8 +298,8 @@ card 3: stamped f25eded539833e3ec9de1b18e061b49d1358fd92097204c47158404b5e9af19d
                                                                 rc=0
 ```
 
-The first six lines are stdout — the state **before** writing, every card `null` — and the three
-`stamped` lines are stderr, the record of what changed (§7). The deck's third card now reads
+The three `null` lines are stdout — the state **before** writing — and the three `stamped` lines are
+stderr, the record of what changed (§7). The deck's third card now reads
 `example_sentence: The beaver built a dam across the stream.` and carries a hash; nothing else changed.
 
 ## 10. The refusals, pasted
