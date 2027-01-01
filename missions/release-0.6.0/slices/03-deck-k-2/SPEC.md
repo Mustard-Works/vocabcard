@@ -73,7 +73,7 @@ US7, US9
 
 - [x] `validate.py examples/k-2/deck.yaml` exit 0, pasted.
 - [x] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
-- [ ] ~~The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path.~~ **withdrawn for this slice** — the sign-off itself is in `PROOF.md`; the previews this item now also requires did not exist before the amendment; binding from slice 04.
+- [ ] ~~The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path.~~ **withdrawn for this slice** — the sign-off itself is in `PROOF.md`; the previews existed, rendered at `2026-12-31T20:26:21-0800` and before the `23:48:48` answer, and what the amendment added was the **requirement to attach them**; binding from slice 04.
 - [x] `approval_hash.py --write` output: 20 cards stamped, and the verify run showing 20 non-null hashes.
 - [x] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=369.
 - [x] `examples/k-2/README.md`, quoted, with its licence line and its "fits the cell, not k-2 language" sentence.
