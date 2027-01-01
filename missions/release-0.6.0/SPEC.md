@@ -368,15 +368,19 @@ pass the rule.
   `grade_signal: none`, so the gloss does not vary by band; the band-scoped part of the check is the
   budget (R-15). A word that fails is **replaced at list-authoring time, never silently dropped**;
   if a band cannot reach its count, the count is a decision for the lead, not the seat.
-- **Batch sign-off.** One paragraph in `vocab-draft`, scoped to starter decks: the deck is presented
-  as one batch **before the seal** — the cards as text, per-card previews (`render_duplex.py
+- **Batch sign-off, in the order the chain has.** One paragraph in `vocab-draft`, scoped to starter
+  decks. **Before the sign-off:** `lint.py --allow-draft` (so the batch is shown compliant, §5.5), and
+  the deck is presented as one batch — the cards as text, per-card previews (`render_duplex.py
   --preview N`, the only render an unsealed deck permits), and every card's nine provenance fields
   **reachable from the presentation** by pointing at the deck file and the artefact that prints
-  them — signed off once, then `validate.py` → `lint.py` → `approval_hash.py --write`, and only then
-  the sheet and its `fit_report.json`. **Reachable is not transcribed**: a presentation that names
-  no artefact has shown nothing, which is how slice 03's batch was signed off with no provenance
-  attached. The sheet cannot precede the seal; the renderer refuses an unapproved deck. Personal
-  decks keep the weekly rounds.
+  them. **After the seal:** `validate.py` exit 0 → `approval_hash.py --write` → a verify run, and only
+  then the sheet and its `fit_report.json`. **At G4:** `lint.py --strict` on the **sealed** deck, and
+  it must be silent. Plain `lint.py` is not a step in this sequence: on an unsealed deck it exits 1
+  with one `cards[N].approval_hash: not approved` line per card, so a sequence that lints between
+  `validate.py` and the seal stops at its second step. **Reachable is not transcribed**: a
+  presentation that names no artefact has shown nothing, which is how slice 03's batch was signed off
+  with no provenance attached. The sheet cannot precede the seal; the renderer refuses an unapproved
+  deck. Personal decks keep the weekly rounds.
 - **What the budget does not say.** It expresses "this text fits the cell", not "this is k-2
   language". A 200-character k-2 gloss in two sentences passes. The deck READMEs say so.
 
