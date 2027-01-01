@@ -10,7 +10,7 @@ intent: "Correct the two deck.schema.json print.grid description strings so the 
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_schema
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json]
@@ -44,11 +44,11 @@ none: this slice corrects a contract-of-record description; it delivers no user 
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Reword the top-level `description` grid clause to "C columns by R rows".
-- [ ] Reword the `print.grid` description to "RxC columns by rows, so capacity is C x R slots".
-- [ ] Confirm the JSON parses and the diff touches only the two strings.
-- [ ] Run `uv run pytest tests/test_schema.py` and paste the output.
-- [ ] Paste the before/after strings and the schema's capacity invariant still passing.
+- [x] Reword the top-level `description` grid clause to "C columns by R rows".
+- [x] Reword the `print.grid` description to "RxC columns by rows, so capacity is C x R slots".
+- [x] Confirm the JSON parses and the diff touches only the two strings.
+- [x] Run `uv run pytest tests/test_schema.py` and paste the output.
+- [x] Paste the before/after strings and the schema's capacity invariant still passing.
 
 ## 4. The Negative Space (Constraints)
 
@@ -60,10 +60,10 @@ none: this slice corrects a contract-of-record description; it delivers no user 
 
 ## Proof contract
 
-- [ ] The two `description` strings read "C columns by R rows" and "RxC columns by rows, so capacity is C x R slots"; both before and after pasted.
-- [ ] `git diff -- plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json` shows only those two string changes and no other key — pasted.
-- [ ] `uv run pytest tests/test_schema.py` exits 0, including the five-grid acceptance and the capacity invariant — output pasted.
-- [ ] The JSON parses (`python3 -m json.tool`) and the schema's `$id`, `required`, enums and invariants are unchanged — pasted.
+- [x] The two `description` strings read "C columns by R rows" and "RxC columns by rows, so capacity is C x R slots"; both before and after pasted.
+- [x] `git diff -- plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json` shows only those two string changes and no other key — pasted.
+- [x] `uv run pytest tests/test_schema.py` exits 0, including the five-grid acceptance and the capacity invariant — output pasted.
+- [x] The JSON parses (`python3 -m json.tool`) and the schema's `$id`, `required`, enums and invariants are unchanged — pasted.
 
 ## Source material
 
