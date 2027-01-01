@@ -6,7 +6,7 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.5.0]
+## [0.5.0] - 2026-12-31
 
 The seven-skill chain: one guided path from a word list to a printed duplex sheet. Each skill is a thin
 contract over the scripts the earlier versions shipped — it reads one artefact, calls named scripts,
