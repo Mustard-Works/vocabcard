@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
-- status: active
-- last event: 2027-01-01T11:22:40+00:00 executed
+- hacf_status: audited
+- status: done
+- last event: 2027-01-01T11:27:07+00:00 audited
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -29,3 +29,4 @@
 - 2027-01-01T11:19:09+00:00 audit_failed
 - 2027-01-01T11:20:44+00:00 executing - Start: 083e7fa (the audit close-out); the page division returns to the contract — 10 cards a page over 4 weeks
 - 2027-01-01T11:22:40+00:00 executed - Start: 083e7fa (the audit close-out); the page division returns to the contract — 10 cards a page over 4 weeks
+- 2027-01-01T11:27:07+00:00 audited

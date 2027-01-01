@@ -501,36 +501,36 @@ nodes:
     summary: patched description
 - id: starter_decks
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
   description: >-
-    The six starter decks of v0.6.0 and their inputs. wordlists/ holds the project-authored
-    196-word selection in six bands (20/24/32/32/40/48) and its licence reads. examples/
-    holds four of the six - k-2/, 3-5/, 6-8/, 9-12/ - each a deck.yaml and a README;
-    every card carries full provenance for its definition and example plus its own
-    approval hash. k-2/ is twenty cards on 2x2 at extra-large over five weeks; its
-    README carries the source list, the CC-BY-SA-4.0 licence, the 2027-01-01 sign-off
-    and the water and hat replacements. 3-5/ is twenty-four on 2x3 at large over four
-    weeks; five reselected on the owner's A, then ladder for thunder at 1049 on the
-    owner's D; its README gives both decisions and why ladder's index holds no complete
-    sentence. 6-8/ is thirty-two on 2x4 at standard over four weeks, sealed once (32
-    stamped, 32 unique); five fixed on the owner's 1. A, latitude left for alloy at
-    30618 on 2. alloy; its README gives both answers verbatim, the fixes with sense
-    ids and Printing figures. 9-12/ is thirty-two on 2x4 at standard over four weeks,
-    sealed once (32 stamped, 32 unique); the owner answered in words, not a letter,
-    "Fix the five, seal the four as they stand" (2027-01-01T10:44:17Z): five fixed
-    by selection (bias 6132, political register kept and disclosed as a choice under
-    a constraint, motive 3459, stimulus 37711, context 2185, resilient 73029 with
-    a Tatoeba CC0 example), four sealed with defects named (paradox, inherit, prevalent,
-    scarce); its README gives the answer verbatim, the fixes with sense ids, the defects
-    and the Printing figures. Slices 07-08 add the last two: college and gre. The
-    examples/ glob is coverage, not a claim of files. The list lists words, not cards:
-    gloss and example are chosen and gated by lint.py's text-budget rule at build
-    time - the list gates the vocabulary, the rule the text. No third-party list text
-    is committed; the four references the handoff names were read at their licence
-    statements only, none a source of words.
+    The v0.6.0 starter decks and inputs. wordlists/ holds the project-authored 196
+    words in six bands (20/24/32/32/40/48). examples/ holds five of the six - k-2/,
+    3-5/, 6-8/, 9-12/, college/ - each a deck and README; every card carries provenance
+    and its approval hash. k-2/: twenty on 2x2 extra-large, five weeks; option B re-sampled
+    water and hat. 3-5/: twenty-four on 2x3 large, four weeks; five reselected on
+    the owner's A, ladder for thunder (1049) on D. 6-8/: thirty-two on 2x4 standard,
+    four weeks, sealed once (32/32); five fixed on the owner's 1. A, latitude for
+    alloy (30618) on 2. alloy. 9-12/: thirty-two on 2x4 standard, four weeks, sealed
+    once (32/32); the owner answered in words, not a letter, "Fix the five, seal the
+    four as they stand" (2027-01-01T10:44:17Z): five fixed by selection, four sealed
+    with defects named. Each README records its licence, sign-off, its answers, fixes,
+    swaps, the word-list move and Printing from the shipped fit_report.json; each
+    deck state has a present_deck.py sha. college/: forty on 2x5 compact-medium, ten
+    a page over four weeks, four sheets / eight pages, sealed once (40 stamped, 40
+    unique); the division is the contract's, not a sealed field: no approval_hash
+    moved, text unchanged (eaf6c99e); the owner's "a" fixed five by selection (derivative
+    44145, pragmatic 13008, pedagogy 63609, validity 4047, taxonomy 31776), nine unfixable;
+    the owner's "A" swapped all nine and moved the word list in that commit (attribute
+    4372, deduction 3375, reliability 52058, theoretical 30350, coherence 6220, methodology
+    44346, assess 2073, qualitative 5927, analogy 28331); a pre-check proved exactly
+    those nine n values would move; --re-approve restamped only them (9 restamped,
+    31 untouched, 40 verify). Slice 08 adds gre. The examples/ glob is coverage, not
+    a file claim. The list lists words, not cards: lint.py's rule gates text, the
+    list the vocabulary. No third-party list text is committed; the four references
+    were licence-read only.
   inputs: []
   outputs: []
   edges:
@@ -545,6 +545,6 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.7
   review:
-    reviewed_at: '2027-01-01T10:48:48+00:00'
-    reviewed_by: audit:OPR.0.6.0.6
+    reviewed_at: '2027-01-01T11:27:00+00:00'
+    reviewed_by: audit:OPR.0.6.0.7
     summary: patched description
