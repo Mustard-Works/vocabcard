@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/02-qa.md - qa PASS: All twelve schema-required header values are asked or stated with a source row; the seven defaults are quoted back while license and dictionary_source are fixed by the source; the custom band is asked and required; no definition-length rule exists; and validate.py on the pasted header-only deck exits 1 with cards: [] should be non-empty. Suite 214 passed / 1 skipped.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
