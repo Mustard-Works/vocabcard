@@ -60,7 +60,7 @@ US8, US9, US10
 - [x] Run `fetch_word.py` + `disambiguate.py` + the rule over every word; replace failures and re-run.
 - [x] Paste the per-band pass summary into `PROOF.md`.
 - [x] Edit the six `SKILL.md` files' length sentences (nine edits, §5.8 of the mission).
-- [ ] Edit `vocab-restyle/SKILL.md:201` — the tenth §5.8 edit — and re-run the grep with both wordings.
+- [x] Edit `vocab-restyle/SKILL.md:201` — the tenth §5.8 edit — and re-run the grep with both wordings.
 - [x] Add the starter-deck batch sign-off paragraph and the human-edit licence reading to `vocab-draft`.
 - [x] Add the routing and G4-must-be-silent text to `vocab-review`.
 - [x] Add the `wordlists/**` block to `REUSE.toml` and run `uvx --with charset-normalizer reuse lint`.
@@ -82,8 +82,8 @@ US8, US9, US10
 - [x] The licence table: reference, what was read, date, verdict — and the sentence saying no third-party text was copied.
 - [x] `wordlists/vocabcard-example-decks.yaml` with 196 words in six bands; a count pasted from the file.
 - [x] The per-band resolution run: 20/24/32/32/40/48 passing words, pasted, after the replacements.
-- [ ] A grep over `plugins/vocabcard/skills/*/SKILL.md` for **all three** wordings — "unassigned", "no length rule" and "no length budget" — returning nothing the rule contradicts, pasted. The earlier run carried only the first two and passed while `vocab-restyle:201` still denied the rule.
-- [ ] The ten quoted edits, before and after, with file and line — including `vocab-restyle:201`.
+- [x] A grep over `plugins/vocabcard/skills/*/SKILL.md` for **all three** wordings — "unassigned", "no length rule" and "no length budget" — returning nothing the rule contradicts, pasted. The earlier run carried only the first two and passed while `vocab-restyle:201` still denied the rule.
+- [x] The ten quoted edits, before and after, with file and line — including `vocab-restyle:201`.
 - [x] The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it.
 - [x] `reuse lint` output showing the `wordlists/**` block and no finding.
 - [x] The `starter_decks` node creation command and its ledger output.

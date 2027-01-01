@@ -61,4 +61,4 @@ The three words the handoff names as cross-band overlaps are assigned once:
 |---|---|
 | `empirical` | `college` |
 | `corroborate` | `college` |
-| `cogent` | **not in the list** — the word is not in the staged index (`disambiguate.py` exits 1, "document carries found: false"), so it cannot become a complying card. It is named here rather than dropped silently. |
+| `cogent` | **not in the list, and not replaced.** The staged index does not carry the word at all: `disambiguate.py` exits 1 with "document carries `found: false`", and the measurement behind that is **0 rows in `senses` and 0 in `words`** for `cogent`. It cannot become a complying card, so it is dropped **once**, here and in the slice's proof, rather than silently replaced — choosing a substitute is a selection decision, not a paperwork one. |

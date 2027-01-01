@@ -198,10 +198,17 @@ at `page_size: letter` and `theme: color`, as the file's own `page_size`, `theme
 - **It is not a rule.** No value in it forbids a grid or a type scale, and none is enforced anywhere.
   Once a deck moves off its band's row, the row no longer describes that deck — say so, and let the
   preview and the fit report answer instead.
-- **There is no length budget and no per-field cap**, here or anywhere in the chain. The file's own
-  `isolated_maxima` key says the per-field character figures are a secondary measurement, are not a
-  budget and are never added (`../vocab-core/SKILL.md` §2). Do not invent one at a preview that
-  overflows, and do not read a card's length as a licence to change a grid.
+- **The length rule exists, and this file does not own it.** `lint.py` gates a card's text **before**
+  the renderer: at most two sentences, a non-empty definition, at least four words in it, at least
+  four in the example, and definition plus example within the band's `B`
+  (`../vocab-core/SKILL.md` §7). The fit gate stays the only **physical** gate. `capacity.json`'s
+  per-field figures remain a secondary measurement: its own `isolated_maxima` key says they are not a
+  budget and are never added, and the row's `exact_min_paired_total` is the evidence the shared
+  budget was chosen above, not the budget itself. **A restyle onto a `(grid, type_scale)` pair the
+  table never measured makes `lint.py` refuse the deck (`budget_unmeasured`)**, so cite a measured
+  pair or expect a refusal — either way the remedy is a measured layout, never a hand-shortened
+  card. Do not invent a length at a preview that overflows, and do not read a card's length as a
+  licence to change a grid.
 
 ## 9. What a restyle never does
 

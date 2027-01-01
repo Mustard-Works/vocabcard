@@ -12,7 +12,7 @@ from the process, the heavy runs through the host runner.
 
 Two things to read first. **The list exists and is gated**: 196 words in six bands, every one
 resolved through `fetch_word.py` and `disambiguate.py` and then put to `lint.py`'s own `split_rule`
-at its band's budget — 258 candidates tried, 196 kept, 62 replaced, and five of those replacements
+at its band's budget — 252 candidates tried, 196 kept, 56 replaced, and five of those replacements
 made by the rule itself on real index text. **And no third-party list is a source of any of it**:
 the four references the handoff names were read at their licence statements only, three carry a
 share-alike licence and one (Dolch) carries no usable statement at all, so the selection is
@@ -23,8 +23,8 @@ project-authored and no list text is committed.
 | The licence table — reference, what was read, date, verdict — and the sentence saying no third-party text was copied | `proof/02-qa.md` §2, `wordlists/README.md` |
 | `wordlists/vocabcard-example-decks.yaml` with 196 words in six bands; a count pasted from the file | §3: `{k-2: 20, 3-5: 24, 6-8: 32, 9-12: 32, college: 40, gre: 48} total 196`, 196 unique |
 | The per-band resolution run: 20/24/32/32/40/48 passing words, pasted, after the replacements | §4: the candidate/kept table, the failure causes, and the five rule refusals named |
-| A grep for "unassigned" and "no length rule" over the skills, returning nothing the rule contradicts | §5: the grep and its empty output |
-| The nine quoted edits, before and after, with file and line | §5's table: nine rows, `f21f638` line → working-tree line |
+| A grep over the skills for **all three** wordings — "unassigned", "no length rule", "no length budget" — returning nothing the rule contradicts | §5: the grep and its empty output, plus the same over the other phrasings |
+| The ten quoted edits, before and after, with file and line | §5's table: ten rows, `f21f638` line → working-tree line, including `vocab-restyle:201` |
 | The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it | §5, both quoted from `vocab-draft` §1 and §3 |
 | `reuse lint` output showing the `wordlists/**` block and no finding | §6: 549/549/549, both missing lists empty, both new files `CC-BY-SA-4.0`, only the two allow-listed unused licences |
 | The `starter_decks` node creation command and its ledger output | §9 |
@@ -36,7 +36,8 @@ successor sentence, and `vocab-review` §5.1.
 
 ## Artifacts
 
-- proof/02-qa.md - qa PASS: 196 words in six bands of register, 258 candidates resolved through fetch_word.py and disambiguate.py and gated by lint.split_rule, 196 kept with every replacement named; four licences read and recorded, none usable as a source, no third-party text committed; nine skill sentences replaced and the grep for the retired ones is empty.
+- proof/02-qa.md - qa PASS: 196 words in six bands of register, 252 candidates resolved through fetch_word.py and disambiguate.py and gated by lint.split_rule, 196 kept with every replacement named; four licences read and recorded, none usable as a source, no third-party text committed; ten skill sentences replaced and the grep for the retired ones is empty.
+- proof/02-qa-r2.md - qa PASS: Correction round: the run is 252 candidates / 196 kept / 56 replaced and the REUSE reading is 550/550/550 on the shipped tree; the tenth skill edit (vocab-restyle:201) is in and the three-wording grep is empty.
 
 ## Residue / caveats
 
@@ -57,3 +58,9 @@ successor sentence, and `vocab-review` §5.1.
   correction and its error record). They are not this slice's work and are outside its touches.
 - **The `executing` event was recorded after the first edits**, not before them; the state machine
   is intact and the detail file says so.
+- **Iteration 2 is a correction round.** The audit failed `a0222b3` on two figures in `proof/02-qa.md`
+  — the candidate counts (252, not 258) and the REUSE denominator (550, not 549) — and on a seventh
+  skill file denying the rule (`vocab-restyle:201`, requirement 15). Both figures are corrected in
+  the artifact in place, with an iteration-2 note at its head saying what changed and why; the tenth
+  edit is in, and `proof/02-qa-r2.md` freezes the corrected state under a new kept ref while the old
+  ref still resolves to what it captured.
