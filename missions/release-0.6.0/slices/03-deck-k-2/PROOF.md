@@ -34,6 +34,20 @@ the builder's hand-back rather than reachable from the presentation. That is req
 corrected in `proof/03-qa.md` §4 and in the deck README, and the requirement itself was amended at
 `30e3178` to say what a presentation must carry.
 
+## Withdrawn for this slice
+
+Mirrored from `SPEC.md:56` and `SPEC.md:76` (`b91fac8`) so the two documents can be checked against
+each other by eye: struck through, unticked, the same reason and the same tail, binding from slice 04.
+
+- [ ] ~~Render the per-card previews before the sign-off and attach them to the batch presentation;
+  render the sheet after the seal, and paste both where the proof looks.~~ **withdrawn for this
+  slice** — it was presented before the amendment; recorded in `examples/k-2/README.md` and
+  `proof/03-qa.md` §4; binding from slice 04.
+- [ ] ~~The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the
+  previews that preceded it, by path.~~ **withdrawn for this slice** — the sign-off itself is in
+  `PROOF.md`; the previews this item now also requires did not exist before the amendment; binding
+  from slice 04.
+
 ## Artifacts
 
 - proof/03-qa.md - qa PASS: TJ's Option B is quoted verbatim; water and hat take different Simple Wiktionary examples under the same senses, re-linted at 133/369 and 107/369; validate 0, twenty cards sealed with twenty unique hashes all matching, G4 silent, fit_report pass:true on a ten-page sheet with door widest at 201/369.
