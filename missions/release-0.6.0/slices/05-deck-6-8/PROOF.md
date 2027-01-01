@@ -25,14 +25,20 @@ blast radius.
 ## Artifacts
 
 - proof/05-qa.md - qa PASS: Thirty-two 6-8 cards through the chain, validate 0 and lint --allow-draft silent at B=309 with vaccine widest at 230, thirty-two previews rendered before the sign-off, provenance reachable by path with the definition's sense ids kept apart from the example's content match, five odd-reading cards flagged and the radius on starter_decks - nothing sealed.
+- proof/05-qa-r2.md - qa PASS: Four of the five flagged cards fixed by selection with their sense ids - orbit 10544, whisper 3401, compass 34690, habitat 35729 - each re-linted at 309; latitude escalated because the index has one ungrammatical sense and only a figurative fragment as an example. The A answer has no durable record, so nothing is sealed and no sheet is rendered.
 
 ## Residue / caveats
 
-- **Five cards read oddly and are flagged, not kept silently**: `orbit` picks the political sense,
-  `latitude`'s definition is ungrammatical and its example a figurative fragment, `compass`'s definition
-  lacks a full stop and its example is figurative, `whisper`'s example uses the verb against a noun
-  definition, and `habitat`'s example shifts to a space habitat. The rule is a fit claim; the sign-off is
-  where a replacement is chosen, as it was for slice 04.
+- **Five cards read oddly and were flagged; four are now fixed by selection** (`04-qa-r2.md`): `orbit`
+  takes the astronomical sense (10544), `whisper` the verb sense (3401), `compass` the instrument sense
+  with a directional example (34690), `habitat` the natural-habitat example (35729). **`latitude` is
+  escalated, not fixed**: one sense (28464) with an ungrammatical gloss and only a figurative fragment
+  as an example, so there is nothing to select — the options are a word swap or dropping the word.
+- **Nothing is sealed and no sheet is rendered in this round**, for two reasons that each suffice: the
+  "A" answer has no durable record (the owner's row is `blocked` with no answers), and A means fixing all
+  five while one cannot be fixed.
+- **`compass`'s definition still has no final full stop** — that is the source's own text and its other
+  sense shares the shape; adding one would be authoring.
 - **The sense ids recorded are the definitions'.** An example's sense is matched by content — the index's
   `examples` table is keyed by the word and has no sense column — and the artifact says so rather than
   implying a stored link.

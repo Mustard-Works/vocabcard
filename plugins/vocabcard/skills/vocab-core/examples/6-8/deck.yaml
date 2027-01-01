@@ -126,10 +126,10 @@ cards:
   week: 1
   word: glacier
 - approval_hash: null
-  definition: An orbit is the sphere of influence a powerful person, 
-    organization or country can have.
-  example_sentence: During the Cold War, almost all Eastern European countries 
-    were in the orbit of the USSR.
+  definition: An orbit is a circular path achieved by an object that goes around
+    another that is generally bigger.
+  example_sentence: The Earth's orbit around the sun is completed in nearly 
+    three hundred sixty-five days and a quarter of day.
   n: 8
   part_of_speech: noun
   provenance:
@@ -271,7 +271,8 @@ cards:
   word: horizon
 - approval_hash: null
   definition: A habitat is a natural place that a plant or an animal lives in.
-  example_sentence: I live in a space habitat.
+  example_sentence: Koala populations are declining, largely due to habitat loss
+    and fragmentation.
   n: 16
   part_of_speech: noun
   provenance:
@@ -279,7 +280,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/habitat
-    example_id: '11905404'
+    example_id: '10723428'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
@@ -359,18 +360,20 @@ cards:
   week: 3
   word: courage
 - approval_hash: null
-  definition: A whisper is an act of talking to someone very quietly.
-  example_sentence: Do the trees whisper your name?
+  definition: When you whisper to someone, you talk very quietly; to talk with 
+    breath but no voice, with a quiet sound like the wind, so only people very 
+    near can hear what you say.
+  example_sentence: Some people at the back of the room were whispering secrets.
   n: 21
-  part_of_speech: noun
+  part_of_speech: verb
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/whisper
-    example_id: '12770774'
-    example_license: CC0-1.0
-    example_source: tatoeba-cc0
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
@@ -464,7 +467,7 @@ cards:
 - approval_hash: null
   definition: A compass is an instrument that points out directions by using the
     Earth's magnetic poles
-  example_sentence: Wisdom is the compass of the soul.
+  example_sentence: She checked her compass for direction.
   n: 27
   part_of_speech: noun
   provenance:
@@ -472,7 +475,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/compass
-    example_id: '12766978'
+    example_id: '12775755'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
