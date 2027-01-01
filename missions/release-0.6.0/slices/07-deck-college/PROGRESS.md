@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
+- hacf_status: audit_failed
 - status: active
-- last event: 2027-01-01T11:05:07+00:00 executed
+- last event: 2027-01-01T11:08:20+00:00 audit_failed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -23,3 +23,4 @@
 - 2027-01-01T11:02:45+00:00 audit_failed
 - 2027-01-01T11:03:39+00:00 executing - Start: cb8b534 (the audit close-out); citation fix only — two sense ids and the presentation hashes
 - 2027-01-01T11:05:07+00:00 executed - Start: cb8b534 (the audit close-out); citation fix only — two sense ids and the presentation hashes
+- 2027-01-01T11:08:20+00:00 audit_failed
