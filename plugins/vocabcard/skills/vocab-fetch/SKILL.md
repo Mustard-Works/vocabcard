@@ -53,7 +53,9 @@ resolved or dropped (§7). For each word `W` the sequence is exactly two scripts
 (`--fetch fetch-W.json`): on a refusal there is no rank document, and the fetch document is the only
 artefact that still carries the candidate list §5 has to show the human.
 
-Three things `disambiguate.py` prints on stderr while succeeding — all exit **0**, none a refusal:
+Three things `disambiguate.py` prints on stderr while succeeding — all exit **0**, none a refusal.
+They come from separate runs, not one deck's transcript: the `k-2` walk's `apple`, for one, printed
+only the tie line. The three shapes, in order:
 
 ```text
 apple: edition mismatch (expected enwiktionary, got simple-enwiktionary); continuing
@@ -61,8 +63,9 @@ apple: top score 10 ties candidates 0, 1
 sex: content override allowed candidate 0 (content:sexual)
 ```
 
-The first is the index's edition differing from the band's expected edition; the second is a tie, in
-which the pick fell to document order; the third is an override the human chose in §5. A tie means
+The first is the index's edition differing from the band's expected edition — `6-8` upward expect
+`enwiktionary`, `k-2` and `3-5` expect `simple-enwiktionary`; the second is a tie, in which the pick
+fell to document order; the third is an override the human chose in §5. A tie means
 `selected` is a **proposal**: fetch writes it, and `vocab-draft` shows `selected.tie` and
 `selected.margin` at G3 so the human sees the proposal rather than a verdict. The deck carries neither
 value (§6).
@@ -282,10 +285,10 @@ them into one.
   ```
 
 - **`lint.py` never sees this deck in the chain.** It runs *after* the validator and does not repeat it,
-  so it only reads a deck the validator has already let through (`../vocab-core/SKILL.md` §1). Run by
-  hand on this deck it exits 1 for the absent seal and only *warns* about the agent-draft example; it
-  does not mention the empty `example_sentence` at all. It is not a second gate on the placeholder, and
-  fetch does not run it.
+  so it only reads a deck the validator has already let through (`../vocab-core/scripts/lint.py:21`,
+  the script's own docstring). Run by hand on this deck it exits 1 for the absent seal and only
+  *warns* about the agent-draft example; it does not mention the empty `example_sentence` at all. It is
+  not a second gate on the placeholder, and fetch does not run it.
 - **`render_duplex.py` refuses it at the card, before it ever reaches the seal.** Exit **1**, from
   `require_cards`:
 
