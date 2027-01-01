@@ -2,7 +2,7 @@
 id: OPR.0.5.0.3
 slice: 03-word-to-card
 mission: release-0.5.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Write the fetch skill: one card per resolved word by the nine-row mappi
 depends_on: [OPR.0.5.0.1, OPR.0.5.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-fetch/SKILL.md]

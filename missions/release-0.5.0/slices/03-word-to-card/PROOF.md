@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/03-qa.md - qa PASS: Every seam claim measured independently: validate.py exits 1 naming cards[2].example_sentence, plain lint.py exits 1 for the absent seal and never names the field, render_duplex.py refuses at require_cards (and at require_approved once the text is complete), approval_hash.py --write stamps the placeholder deck and exits 0, all five refusal branches carry a named route, and the suite is 214 passed / 1 skipped.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]

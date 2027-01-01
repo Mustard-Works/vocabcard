@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | OPR.0.5.0.1 | 01-core-reference | audited |  | 2027-01-01T01:53:59+00:00 audited |
 | OPR.0.5.0.2 | 02-intake | audited | OPR.0.5.0.1 | 2027-01-01T02:03:09+00:00 audited |
-| OPR.0.5.0.3 | 03-word-to-card | executed | OPR.0.5.0.1, OPR.0.5.0.2 | 2027-01-01T02:09:55+00:00 executed |
+| OPR.0.5.0.3 | 03-word-to-card | audited | OPR.0.5.0.1, OPR.0.5.0.2 | 2027-01-01T02:14:16+00:00 audited |
 | OPR.0.5.0.4 | 04-weekly-draft | compiled | OPR.0.5.0.3 | 2027-01-01T01:44:34+00:00 compiled |
 | OPR.0.5.0.5 | 05-review-routing | compiled | OPR.0.5.0.4 | 2027-01-01T01:44:49+00:00 compiled |
 | OPR.0.5.0.6 | 06-render-and-fit | compiled | OPR.0.5.0.5 | 2027-01-01T01:44:49+00:00 compiled |
