@@ -1,5 +1,6 @@
 cards:
-- approval_hash: null
+- approval_hash: 
+    0487515a9d022ba8a7458738e45866108da407f6183031d8aead5b5d590f60c1
   definition: Anything which avoids something which blocks a path, usually 
     water, by going over the top of it.
   example_sentence: The Golden Gate Bridge connects the two sides of California.
@@ -10,14 +11,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bridge
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: bridge
-- approval_hash: null
+- approval_hash: 
+    3cbba6cdb2320bfed579b82f7e6ee2e4d4beb15216b8c8ec677a7dee8263a00c
   definition: An island is a piece of ground that is completely surrounded by 
     water.
   example_sentence: The fisherman lived alone on a small island in James Bay.
@@ -28,14 +30,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/island
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: island
-- approval_hash: null
+- approval_hash: 
+    09ebddde8e510b75536ee77fecd0a554ae918852a9b28d37748d12de21dff539
   definition: A forest is an area covered with many trees, and sometimes by 
     bushes and other plants.
   example_sentence: Certain forests are so vast that people can easily be lost 
@@ -47,14 +50,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/forest
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: forest
-- approval_hash: null
+- approval_hash: 
+    b4b4c236a5793fcef80d781e96602e0157e2e01458db6dbb3e6ba103a766d90d
   definition: A natural rise of the Earth's surface having considerable mass
   example_sentence: We visited that mountain last year. The scenery was 
     beautiful.
@@ -65,14 +69,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/mountain
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: mountain
-- approval_hash: null
+- approval_hash: 
+    db4eef73ebba44e755087ea9d658d46664be2438969efff8b2bf1dd185dd2ea2
   definition: When someone is making a promise to a person, he is saying what he
     plans to do for that person.
   example_sentence: Jane was angry that John broke his promise to take her out 
@@ -84,14 +89,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/promise
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: promise
-- approval_hash: null
+- approval_hash: 
+    7242f1218d1146ff91a6c85119a4c76e16bfecc2155454e32fde0ff75c0523d6
   definition: Not loud; making no sound or making very little sound.
   example_sentence: This young person is very quiet now because she is reading a
     book.
@@ -102,14 +108,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/quiet
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: quiet
-- approval_hash: null
+- approval_hash: 
+    5e60f2a2450f6a9281ad73e9e0815691bbcc1413032582b110d41140acad0d89
   definition: If people or things gather, they come together.
   example_sentence: A crowd of several hundred gathered outside the police 
     station.
@@ -120,17 +127,18 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/gather
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: gather
-- approval_hash: null
+- approval_hash: 
+    8f279afbc1a4f788c90943f3394f7a66cc67161dd6307de3fd041b3b6c978dee
   definition: If someone is curious, they ask a lot of questions and want to 
     know new things.
-  example_sentence: Money is a curious thing.
+  example_sentence: He encourages others to be curious.
   n: 8
   part_of_speech: adj
   provenance:
@@ -138,14 +146,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/curious
-    example_id: '10051362'
+    example_id: '12776190'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 2
   word: curious
-- approval_hash: null
+- approval_hash: 
+    a2a5e0269e296d67571bd296d6187a2de26cd14b589e603fd06824370864d5f6
   definition: If you borrow something from someone, you use it and then you give
     it back to them.
   example_sentence: Governments need to make it easier for students to borrow 
@@ -157,31 +166,34 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/borrow
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: borrow
-- approval_hash: null
-  definition: The act of traveling.
-  example_sentence: Astronauts do space travel.
+- approval_hash: 
+    8b98425157f4e5cd8f3da7d938a8e328686c22e3c39416e25c6ef902d9265fae
+  definition: When you travel, you visit some place; you go on a journey or 
+    adventure.
+  example_sentence: I traveled to Mexico for a vacation and to visit my cousin.
   n: 10
-  part_of_speech: noun
+  part_of_speech: verb
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/travel
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: travel
-- approval_hash: null
+- approval_hash: 
+    4afcc9ffcc26336fbb155d0bd256f8968a6382123e3f7d2ba145be41dba21804
   definition: A kitchen is a room used for cooking food.
   example_sentence: My mother made the dinner in the kitchen.
   n: 11
@@ -191,18 +203,19 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/kitchen
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: kitchen
-- approval_hash: null
+- approval_hash: 
+    d612782e0754b6da4e1347f807269dc5284040db8d96ea786754ef59cd4fdaec
   definition: A ladder is something you walk up use to get to a higher (or 
     lower) position. There are two parallel sides and steps (rungs) between 
     them.
-  example_sentence: go up a ladder
+  example_sentence: he was halfway down the ladder when he fell
   n: 12
   part_of_speech: noun
   provenance:
@@ -210,14 +223,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ladder
-    example_id: 01973223-v:1
+    example_id: 00256895-r:0
     example_license: CC-BY-4.0
     example_source: oewn-2026
     modifications: ''
     modified: false
   week: 2
   word: ladder
-- approval_hash: null
+- approval_hash: 
+    dd55199605380e37c81c7d52ce17bcc0fdd41f1cff4f4f66f6ba0d36dc489c2d
   definition: A market is a place where many people come to buy and sell things.
   example_sentence: It's time to take the cows to the market.
   n: 13
@@ -227,14 +241,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/market
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: market
-- approval_hash: null
+- approval_hash: 
+    9e2c9c7beea2b1665dca853e4a52b8adc079c349f1ff9b72530b4e724935be22
   definition: A neighbour is someone who lives close to a person's home.
   example_sentence: My neighbour has an annoying cat.
   n: 14
@@ -244,14 +259,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/neighbour
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: neighbour
-- approval_hash: null
+- approval_hash: 
+    fff8ecd24515a3dedfa36bd2b670c9bfaee0fbb5a83549064dbe163c2bb0440d
   definition: The weather in a place is the air temperature, the number of 
     clouds, and the amount of wind and rain or snow.
   example_sentence: The weather conditions at the airport are bad. I don't think
@@ -263,14 +279,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/weather
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: weather
-- approval_hash: null
+- approval_hash: 
+    7c46201b77385a6821a28cc59329365bf5b6b9ddadb0234048b3ad4b39216c3f
   definition: A whistle is a sound like music. A person makes a whistling sound 
     by blowing air when the person's mouth is in a little circle.
   example_sentence: The whistle of the wind in trees was low and sad.
@@ -281,35 +298,37 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/whistle
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: whistle
-- approval_hash: null
-  definition: A shadow politician is someone who is the counterpart of minister 
-    or a ministry.
-  example_sentence: He moves like a shadow.
+- approval_hash: 
+    08d40c2b02b6d7deaa525e184a9caf0d1a542fa9a316654eceb8cdbc03a295a0
+  definition: A shadow is the dark area that is made when something blocks 
+    light, and that is shaped like the thing blocking the light.
+  example_sentence: I saw your shadow against the wall.
   n: 17
-  part_of_speech: adj
+  part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/shadow
-    example_id: '12769047'
-    example_license: CC0-1.0
-    example_source: tatoeba-cc0
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: shadow
-- approval_hash: null
+- approval_hash: 
+    da3b64d1d82dcf57b8a1957dbd05d75023092e1d13792270a261e19ff19db330
   definition: A bucket is a container used for carrying things like water or 
     sand.
-  example_sentence: Tom has just kicked the bucket.
+  example_sentence: Tom brought a bucket of fried chicken to the potluck.
   n: 18
   part_of_speech: noun
   provenance:
@@ -317,14 +336,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/bucket
-    example_id: '8581067'
+    example_id: '12381035'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 3
   word: bucket
-- approval_hash: null
+- approval_hash: 
+    582635c41f76d1539b02d6fdc6d7c31cb777e8d6aec0017d86f0c58a0ff95622
   definition: A village is a very small town.
   example_sentence: He lives in a village in the middle of nowhere.
   n: 19
@@ -334,14 +354,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/village
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: village
-- approval_hash: null
+- approval_hash: 
+    527ea36ac9fa9684390c6aa61de9d29e82880f449ca8351f47fc533f7851e87c
   definition: An ocean is a large area of salt water.
   example_sentence: My great grandfather came across the Atlantic ocean from 
     Scotland to Canada in 1882 on a sailing ship.
@@ -352,14 +373,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ocean
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: ocean
-- approval_hash: null
+- approval_hash: 
+    0a89ef0e5690cb42e96649695bd2ff4a71c1ad8298d8ee5e326e4ec8450082a1
   definition: A pencil is used for writing on paper. It is made of wood, and has
     a pencil "lead" that goes through the middle.
   example_sentence: That's a pen, not a pencil.
@@ -377,7 +399,8 @@ cards:
     modified: false
   week: 4
   word: pencil
-- approval_hash: null
+- approval_hash: 
+    c2d2072aa3e3494a3188dcec441f810065274e47935129274aa5042983e542ea
   definition: A harbour is some water in a curve of land where it's safe for 
     boats because there are no big waves.
   example_sentence: A ship in the harbour is safe -- but that is not what ships 
@@ -389,14 +412,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/harbour
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: harbour
-- approval_hash: null
+- approval_hash: 
+    9143fe023418958bbfe28c508fbfd8f5225ae91c7c414aee32a74a0399f4bba7
   definition: An open field or grassy area; meadows are often found near rivers.
   example_sentence: They found a meadow full of flowers on their walk by the 
     stream.
@@ -407,14 +431,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/meadow
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: meadow
-- approval_hash: null
+- approval_hash: 
+    cee015899d2265b53c2d2095072eeb9f43a5a680beb9b0b1f6374854a11831b3
   definition: A lantern is a light covered by glass that can be carried by a 
     handle.
   example_sentence: The flame danced in the lantern.

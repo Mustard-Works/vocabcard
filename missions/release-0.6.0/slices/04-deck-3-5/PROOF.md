@@ -6,21 +6,25 @@
 
 ## What this proves
 
-**Start `48c0ed0`.** This round is requirements 1–5: the 24-card 3-5 deck built through the chain,
-silent under the rule at B=281, presented as one batch with its per-card previews and its provenance
-reachable by path. **Nothing is sealed**, and every item that needs the owner's sign-off — the seal,
-the verify run, G4, the sheet and its `fit_report.json`, the README — is still open. `proof/04-qa.md`
-carries the deck, the rule run, the preview paths, the provenance pointers, five cards flagged for
-reading oddly, and the blast radius.
+**Start `48c0ed0`**, with the presented batch at `d9375b3` and TJ's sign-off — verbatim **"A"** on
+`qitem-20270101081147-7b58e00e7f68022c`, transition 4232 at `2027-01-01T09:26:09Z` — turning A into
+the five flagged cards fixed before the seal. `proof/04-qa.md` covers the build and the presentation;
+`proof/04-qa-r2.md` covers the five reselections, the seal, G4 and the sheet.
+
+The five were fixed by **selection**, never authored: two take a different source sense (`shadow` from
+the political adjective sense to noun sense 8810; `travel` from the circular "The act of traveling" to
+verb sense 7173), three take a different source example under the same sense (`bucket` 1898, `ladder`
+26228, `curious` 23411). Every string is byte-identical to the source row, so `modified` is `false` and
+no licence claim rests on text a seat wrote.
 
 | Proof contract item | State |
 |---|---|
-| `validate.py examples/3-5/deck.yaml` exit 0, pasted | **done** — §2, rc 0 with no output |
-| `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal, both pasted, the second silent | **half** — §2 has the `--allow-draft` run (silent); G4 needs the seal |
-| The owner's batch sign-off, quoted verbatim, with its reference — and the previews that preceded it, by path | **pending** — the previews exist (§3); the sign-off is TJ's |
-| `approval_hash.py --write` output: 20 cards stamped, and the verify run showing non-null hashes | **pending** — the seal follows the sign-off |
-| `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=281 | **pending** — after the seal; the widest card is `weather` at 200 of 281 |
-| `examples/3-5/README.md`, quoted, with its licence line and its "fits the cell, not 3-5 language" sentence | **pending** — requirement 9 |
+| `validate.py examples/3-5/deck.yaml` exit 0, pasted | **done** — `04-qa.md` §2 and `04-qa-r2.md` §1, rc 0 both times |
+| `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal, both pasted, the second silent | **done** — `04-qa-r2.md` §2: `--allow-draft` silent before, `--strict` silent at G4 after |
+| The owner's batch sign-off, quoted verbatim, with its reference — and the previews that preceded it, by path | **done** — "A", row `qitem-20270101081147-7b58e00e7f68022c`, transition 4232, `2027-01-01T09:26:09Z`; twenty-four previews at `~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.4/render-preview/` |
+| `approval_hash.py --write` output: the cards stamped, and the verify run showing non-null hashes | **done** — `04-qa-r2.md` §2: **24** cards stamped (the SPEC's "20" is the k-2 count carried into this slice's template), 24 unique hashes, 24 `match` |
+| `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=281 | **done** — `04-qa-r2.md` §3: `pass: true`, 8 pages, `max_overflow_px 0`; `weather` 200 of 281, margin 81 |
+| `examples/3-5/README.md`, quoted, with its licence line and its "fits the cell, not 3-5 language" sentence | **done** — `04-qa-r2.md` §4 and the file itself |
 
 The batch's provenance is reachable from the presentation by path, as requirement 5 asks: the deck at
 `plugins/vocabcard/skills/vocab-core/examples/3-5/deck.yaml`, and the hand-off file's
@@ -29,13 +33,16 @@ The batch's provenance is reachable from the presentation by path, as requiremen
 ## Artifacts
 
 - proof/04-qa.md - qa PASS: Twenty-four 3-5 cards built through the chain, validate 0 and lint --allow-draft silent at B=281 with weather widest at 200, twenty-four previews rendered before the sign-off, provenance reachable by path, five odd-reading cards flagged, and the radius flagged on starter_decks - nothing sealed.
+- proof/04-qa-r2.md - qa PASS: TJ's A is quoted verbatim; five flagged cards reselected from source rows - two different senses, three different examples - each re-linted at 281, then validate 0, twenty-four cards sealed with twenty-four unique hashes all matching, G4 silent, fit_report pass:true on eight pages with weather widest at 200/281.
 
 ## Residue / caveats
 
-- **Five cards read oddly and are flagged, not kept silently** (`shadow` picks a political adjective
-  sense, `bucket`'s example is the idiom "kicked the bucket", `ladder`'s example is not a sentence,
-  `curious`'s example illustrates "strange", `travel`'s definition is circular). The rule is a fit
-  claim; the sign-off is where a replacement is chosen, as it was for slice 03's `water` and `hat`.
+- **The five flagged cards were replaced, not accepted**: TJ chose A, which on this batch meant fixing
+  them, and each fix is a source selection recorded with its sense id in `04-qa-r2.md` and the deck
+  README. `ladder`'s new example is the source's own clause, lowercase without a final stop — quoted as
+  written rather than punctuated by hand.
+- **The SPEC's seal proof item says "20 cards stamped"** — that is the k-2 count carried into the
+  template; this deck has 24 and all 24 were stamped and verified.
 - **The previews are outside the repository** (`~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.4/`): a
   rendered card carries CC-BY-SA-4.0 Wiktionary text and `REUSE.toml` would annotate a `missions/**`
   file MIT.
