@@ -53,12 +53,12 @@ US7, US9
 
 - [x] Fetch and rank the 48 words; paste the per-band sense and example counts.
 - [x] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
-- [ ] Render the per-card previews **before** the sign-off and attach them to the batch presentation; render the sheet **after** the seal, and paste both where the proof looks.
-- [ ] Present the batch and record the owner's sign-off verbatim.
-- [ ] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
-- [ ] Run `lint.py --strict` at G4; paste the silent run.
-- [ ] Render at 100%; paste `fit_report.json`'s `pass` and the per-card margins.
-- [ ] Write `examples/gre/README.md`.
+- [x] Render the per-card previews **before** the sign-off and attach them to the batch presentation; render the sheet **after** the seal, and paste both where the proof looks.
+- [x] Present the batch and record the owner's sign-off verbatim.
+- [x] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
+- [x] Run `lint.py --strict` at G4; paste the silent run.
+- [x] Render at 100%; paste `fit_report.json`'s `pass` and the per-card margins.
+- [x] Write `examples/gre/README.md`.
 
 ## 4. The Negative Space (Constraints)
 
@@ -71,12 +71,12 @@ US7, US9
 
 ## Proof contract
 
-- [ ] `validate.py examples/gre/deck.yaml` exit 0, pasted.
-- [ ] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
-- [ ] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path, so a reader can see what the owner was shown.
-- [ ] `approval_hash.py --write` output: 48 cards stamped, and the verify run showing 48 non-null hashes.
-- [ ] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=278.
-- [ ] `examples/gre/README.md`, quoted, with its licence line and its "fits the cell, not gre language" sentence.
+- [x] `validate.py examples/gre/deck.yaml` exit 0, pasted.
+- [x] `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal — both pasted, the second silent.
+- [x] The owner's batch sign-off, quoted verbatim, with its queue or transcript reference — and the previews that preceded it, by path, so a reader can see what the owner was shown.
+- [x] `approval_hash.py --write` output: 48 cards stamped, and the verify run showing 48 non-null hashes.
+- [x] `fit_report.json` `pass: true` for the rendered sheet, with the widest card's character total beside B=278.
+- [x] `examples/gre/README.md`, quoted, with its licence line and its "fits the cell, not gre language" sentence.
 
 ## Source material
 

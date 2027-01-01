@@ -24,9 +24,17 @@ flagged cards and the radius.
 | `fit_report.json` `pass: true`, widest card beside B=278 | **pending** — the widest today is `decisive` at 181 of 278 |
 | `examples/gre/README.md` | **pending** |
 
+**Round 2 closes the build.** TJ answered `1. a` at Slack ts `1798826339.225309` on
+`qitem-20270101113313-e23e7351498fa0f6`, and `proof/08-qa-r2.md` carries the seven reselections with their
+sense ids, the seventeen named for a single residue list with run-through swap candidates, the first seal on
+48 cards with 48 of 48 matches, G4 silent, the print block re-checked against §5.7 (2x6 / 12 / 4), the sheet
+at **4 sheets / 8 pages** with `obfuscate` widest at 211 of 278, and the presentation regenerated —
+`9156cdfc…`, different from the pre-fix `c3df7cb0…` exactly because seven cards changed.
+
 ## Artifacts
 
 - proof/08-qa.md - qa PASS: Forty-eight GRE cards at B=278, validate 0 and lint --allow-draft silent with decisive widest at 181; print block 2x6/12 a page over 4 weeks matches section 5.7, the slice intent and the grid; the presentation is present_deck.py stdout, 48 lines, sha256 c3df7cb0; every example attributed to its surface (23 sense rows, 25 word-keyed, none unattributed); eighteen odd-reading cards flagged by shape; nothing sealed.
+- proof/08-qa-r2.md - qa PASS: TJ's '1. a' is quoted verbatim; seven cards fixed by selection with sense ids 34602/8794/35975/22799/30637/38086 and denounce at 49376, seventeen named for one residue list with run-through swap candidates, then a first seal stamping forty-eight cards, forty-eight matches, G4 silent, the print block still 2x6/12/4 and the sheet at four sheets and eight pages with obfuscate widest at 211/278.
 
 ## Residue / caveats
 
