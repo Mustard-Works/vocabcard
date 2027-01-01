@@ -42,6 +42,7 @@ The batch's provenance is reachable from the presentation by path, as requiremen
 - proof/04-qa.md - qa PASS: Twenty-four 3-5 cards built through the chain, validate 0 and lint --allow-draft silent at B=281 with weather widest at 200, twenty-four previews rendered before the sign-off, provenance reachable by path, five odd-reading cards flagged, and the radius flagged on starter_decks - nothing sealed.
 - proof/04-qa-r2.md - qa PASS: TJ's A is quoted verbatim; five flagged cards reselected from source rows - two different senses, three different examples - each re-linted at 281, then validate 0, twenty-four cards sealed with twenty-four unique hashes all matching, G4 silent, fit_report pass:true on eight pages with weather widest at 200/281.
 - proof/04-qa-r3.md - qa PASS: TJ's D is quoted verbatim; ladder leaves for thunder (sense 1049) through the chain at 72/281, the word list moves with it and the pool exchange is recorded both ways, then a re-approval stamping card 12, twenty-four of twenty-four hashes matching, G4 silent and a re-rendered sheet passing true with weather still widest at 200/281.
+- proof/05-qa.md - qa PASS: Auditor's close: the Printing figures read from the shipped fit_report (0.2448 / 0.2 / 8 pages / weather 200 of 281), the residue says ladder is history, executed landed at 09:56:11Z, REUSE 569/569/569, and starter_decks reconciled.
 
 ## Residue / caveats
 
