@@ -11,6 +11,7 @@
 ## Artifacts
 
 - proof/06-qa.md - qa PASS: Render classifies all five exit-1 causes by report existence and the stderr line, routes each refusal to the skill or operator that owns it, and refuses a dark deck rather than substituting a print theme.
+- proof/06-licence.md - qa PASS: Licence gate: 487/487 files carry both SPDX fields, no MISSING COPYRIGHT section, only the three allow-listed texts unused; exit 1 is the amended gate, read from the counts.
 
 ## Residue / caveats
 
