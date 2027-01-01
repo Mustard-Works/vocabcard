@@ -715,6 +715,7 @@ def test_template_band_top_edge_carries_one_dashed_stroke(browser: Browser, tmp_
 
 
 RENDERER = PLUGIN / "scripts" / "render_duplex.py"
+SCHEMA = PLUGIN / "schemas" / "deck.schema.json"
 PX_PER_MM = PX_PER_IN / 25.4
 LETTER_PT = (612.0, 792.0)
 A4_PT = (595.28, 841.89)
@@ -1830,3 +1831,28 @@ def test_the_capacity_table_is_six_paired_curves_labelled_evidence_not_a_rule() 
             for row in rows
         },
     )
+
+
+# --------------------------------------------------------------------------- #
+# Case 18: the grid reading is 2 columns by N rows, prose and parser alike (R-19)
+# --------------------------------------------------------------------------- #
+
+
+def test_grid_direction_prose_matches_parse_grid() -> None:
+    """Every enum grid parses to (2, N) and both schema strings state that same order.
+
+    ``parse_grid`` returns ``(columns, rows)`` with the column count fixed at 2, which is
+    what the renderer builds on every page size. The schema's prose states the same order
+    in numbers, so an edit to either artifact alone fails this case. No browser is
+    launched: only the pure parser and the schema file are read.
+    """
+    renderer = _renderer()
+    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    grid = schema["properties"]["print"]["properties"]["grid"]
+    strings = (schema["description"], grid["description"])
+    for value in grid["enum"]:
+        columns, rows = renderer.parse_grid(value)
+        assert (columns, rows) == (2, int(value.split("x", 1)[1])), value
+        for text in strings:
+            assert f"{columns} columns by N rows" in text, (value, text)
+            assert f"N x {columns}" in text, (value, text)

@@ -10,7 +10,7 @@ intent: "Correct the two deck.schema.json print.grid description strings so both
 depends_on: [OPR.0.4.0.4]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: deck_schema
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json, tests/test_schema.py, tests/test_render_duplex.py]
@@ -47,13 +47,13 @@ The correction is wording plus a pin. No field, enum value, `required` entry, `a
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Reword the top-level `description`'s grid clause to the numeric rule (item 1).
-- [ ] Reword `print.grid.description` to the same rule in the same order (item 2).
-- [ ] Confirm the JSON parses (`python3 -m json.tool`) and the diff touches only the two strings.
-- [ ] Add the schema-suite pin and run `uv run pytest tests/test_schema.py -q` (item 4).
-- [ ] Add the renderer-suite pin and run `uv run pytest tests/test_render_duplex.py -k grid_direction -q` (item 5).
-- [ ] Run `uv run pytest -q` and paste the full-suite result.
-- [ ] Paste both strings before and after, the whole `git diff`, and the structural comparison that shows `$id`, `required`, the grid enum and the four named invariants are byte-identical.
+- [x] Reword the top-level `description`'s grid clause to the numeric rule (item 1).
+- [x] Reword `print.grid.description` to the same rule in the same order (item 2).
+- [x] Confirm the JSON parses (`python3 -m json.tool`) and the diff touches only the two strings.
+- [x] Add the schema-suite pin and run `uv run pytest tests/test_schema.py -q` (item 4).
+- [x] Add the renderer-suite pin and run `uv run pytest tests/test_render_duplex.py -k grid_direction -q` (item 5).
+- [x] Run `uv run pytest -q` and paste the full-suite result.
+- [x] Paste both strings before and after, the whole `git diff`, and the structural comparison that shows `$id`, `required`, the grid enum and the four named invariants are byte-identical.
 
 ## 4. The Negative Space (Constraints)
 
@@ -66,13 +66,13 @@ The correction is wording plus a pin. No field, enum value, `required` entry, `a
 
 ## Proof contract
 
-- [ ] Both strings read exactly — top-level: "… grid is the physical capacity of the printed page - a 2xN value means 2 columns by N rows of card slots (2x6 = 12 slots; the first number is the column count, the second the row count) - and cards_per_page is the requested placement count, so cards_per_page must be less than or equal to N x 2. …"; `print.grid`: "Physical card grid on the page: a 2xN value means 2 columns by N rows (the first number is the column count, the second the row count), so capacity is N x 2 slots." — before and after pasted.
-- [ ] `git diff -- plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json` shows only those two string changes — pasted.
-- [ ] `uv run pytest tests/test_schema.py -q` exits 0 and includes the new prose pin — output pasted.
-- [ ] `uv run pytest tests/test_render_duplex.py -k grid_direction -q` exits 0 with no browser launched — output pasted.
-- [ ] `uv run pytest -q` exits 0 — output pasted.
-- [ ] The JSON parses and a structural comparison of the two revisions (parse both, replace only the two descriptions, compare) reports everything else deep-equal, including `$id`, `required`, the grid enum and the four invariants — pasted.
-- [ ] The two pins are shown to fail if the direction is flipped: the schema pin run against a copy of the schema with the old rows-first wording, and the renderer pin against a copy with `C columns by R rows` — the failing assertion pasted for each. (Do not leave a mutated schema in the tree.)
+- [x] Both strings read exactly — top-level: "… grid is the physical capacity of the printed page - a 2xN value means 2 columns by N rows of card slots (2x6 = 12 slots; the first number is the column count, the second the row count) - and cards_per_page is the requested placement count, so cards_per_page must be less than or equal to N x 2. …"; `print.grid`: "Physical card grid on the page: a 2xN value means 2 columns by N rows (the first number is the column count, the second the row count), so capacity is N x 2 slots." — before and after pasted.
+- [x] `git diff -- plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json` shows only those two string changes — pasted.
+- [x] `uv run pytest tests/test_schema.py -q` exits 0 and includes the new prose pin — output pasted.
+- [x] `uv run pytest tests/test_render_duplex.py -k grid_direction -q` exits 0 with no browser launched — output pasted.
+- [x] `uv run pytest -q` exits 0 — output pasted.
+- [x] The JSON parses and a structural comparison of the two revisions (parse both, replace only the two descriptions, compare) reports everything else deep-equal, including `$id`, `required`, the grid enum and the four invariants — pasted.
+- [x] The two pins are shown to fail if the direction is flipped: the schema pin run against a copy of the schema with the old rows-first wording, and the renderer pin against a copy with `C columns by R rows` — the failing assertion pasted for each. (Do not leave a mutated schema in the tree.)
 
 ## Source material
 

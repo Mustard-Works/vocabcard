@@ -604,3 +604,23 @@ def test_schema_matches_the_handoff_field_and_enum_lists() -> None:
     for enum_name, (node_name, property_name) in ENUM_LOCATIONS.items():
         actual = nodes[node_name]["properties"][property_name]["enum"]
         assert actual == HANDOFF_ENUMS[enum_name], enum_name
+
+
+GRID_DIRECTION_CLAUSE = "a 2xN value means 2 columns by N rows"
+
+# A letter standing for an axis is what produced two mutually contradictory strings in
+# slice 04: "RxC" binds R to the first number, so it reads 2x6 as 6 columns by 2 rows.
+ROWS_FIRST_FORMS = ("RxC", "R rows by C columns", "C columns by R rows", "rows by columns")
+
+
+def test_grid_direction_prose_is_columns_first() -> None:
+    """Both grid description strings state the numbers, columns first, and agree (R-19)."""
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    grid = schema["properties"]["print"]["properties"]["grid"]
+    for text in (schema["description"], grid["description"]):
+        assert GRID_DIRECTION_CLAUSE in text
+        assert "N x 2" in text
+        for wrong in ROWS_FIRST_FORMS:
+            assert wrong not in text, wrong
+    for value in grid["enum"]:
+        assert value.split("x", 1)[0] == "2", f"{value} has a column count other than 2"

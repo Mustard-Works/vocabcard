@@ -18,5 +18,5 @@
 | OPR.0.4.0.3 | 03-capacity-and-split-rule | audited | OPR.0.4.0.2 | 2027-01-01T01:08:25+00:00 audited |
 | OPR.0.4.0.4 | 04-schema-grid-prose | audited |  | 2027-01-01T01:20:32+00:00 audited |
 | OPR.0.4.0.5 | 05-colophon-clearance | audited | OPR.0.4.0.2 | 2027-01-01T00:57:56+00:00 audited |
-| OPR.0.4.0.6 | 06-schema-grid-wording | compiled | OPR.0.4.0.4 | 2027-01-01T01:22:35+00:00 compiled |
+| OPR.0.4.0.6 | 06-schema-grid-wording | executed | OPR.0.4.0.4 | 2027-01-01T01:26:11+00:00 executed |
 <!-- END HACF GENERATED: slice-table -->
