@@ -32,6 +32,7 @@ against the report's `0.2` floor, `cite` widest at 222 of 309.
 
 - proof/06-qa.md - qa PASS: Thirty-two 9-12 cards through the chain, validate 0 and lint --allow-draft silent at B=309 with context widest at 223, thirty-two previews before the sign-off, provenance reachable by path with definition sense ids kept apart from the example content match, and nine odd-reading cards flagged - stimulus a sense mismatch, paradox a dialogue, motive and bias heavy register, plus clumsy source grammar - nothing sealed.
 - proof/06-qa-r2.md - qa PASS: TJ's fourth-option answer is quoted verbatim; five cards reselected from source rows - stimulus at sense 37711, motive 3459, context 2185, resilient Tatoeba 9988290, bias 6132 with its political constraint recorded - then a first seal stamping thirty-two cards, thirty-two matches, G4 silent, and a sheet gating true on eight pages with cite widest at 222/309; four source defects are named as shipped.
+- proof/07-qa.md - qa PASS: Auditor's close: the five 9-12 fixes byte-identical to their sense rows (bias in 6132's own examples_json), the four defects named, a first seal of 32 unique hashes with none carried, G4 silent, the sheet 222/309 on eight pages, REUSE 580/580/580, and starter_decks clean with four decks.
 
 ## Residue / caveats
 
