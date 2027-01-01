@@ -26,7 +26,7 @@ project-authored and no list text is committed.
 | A grep over the skills for **all three** wordings — "unassigned", "no length rule", "no length budget" — returning nothing the rule contradicts | §5: the grep and its empty output, plus the same over the other phrasings |
 | The ten quoted edits, before and after, with file and line | §5's table: ten rows, `f21f638` line → working-tree line, including `vocab-restyle:201` |
 | The starter-deck batch sign-off paragraph, quoted, and the human-edit licence reading beside it | §5, both quoted from `vocab-draft` §1 and §3 |
-| `reuse lint` output showing the `wordlists/**` block and no finding | §6: 549/549/549, both missing lists empty, both new files `CC-BY-SA-4.0`, only the two allow-listed unused licences |
+| `reuse lint` output showing the `wordlists/**` block and no finding | §6: 551/551/551, read last over the shipped tree; both missing lists empty, both new files `CC-BY-SA-4.0`, only the two allow-listed unused licences |
 | The `starter_decks` node creation command and its ledger output | §9 |
 
 The rule is not restated in any skill as a gate: the six files cite `lint.py` and the numbers it
@@ -37,7 +37,7 @@ successor sentence, and `vocab-review` §5.1.
 ## Artifacts
 
 - proof/02-qa.md - qa PASS: 196 words in six bands of register, 252 candidates resolved through fetch_word.py and disambiguate.py and gated by lint.split_rule, 196 kept with every replacement named; four licences read and recorded, none usable as a source, no third-party text committed; ten skill sentences replaced and the grep for the retired ones is empty.
-- proof/02-qa-r2.md - qa PASS: Correction round: the run is 252 candidates / 196 kept / 56 replaced and the REUSE reading is 550/550/550 on the shipped tree; the tenth skill edit (vocab-restyle:201) is in and the three-wording grep is empty.
+- proof/02-qa-r2.md - qa PASS: Correction round: the run is 252 candidates / 196 kept / 56 replaced and the REUSE reading is 551/551/551, read last over the shipped tree; the tenth skill edit (vocab-restyle:201) is in and the three-wording grep is empty.
 
 ## Residue / caveats
 
@@ -56,11 +56,14 @@ successor sentence, and `vocab-review` §5.1.
   3–8; this slice locks the vocabulary and the licence record they are built from.
 - **Two docs commits landed on the branch after Start** (`d30e7ea`, `28dda69` — spec-resolve's §5.2
   correction and its error record). They are not this slice's work and are outside its touches.
-- **The `executing` event was recorded after the first edits**, not before them; the state machine
-  is intact and the detail file says so.
-- **Iteration 2 is a correction round.** The audit failed `a0222b3` on two figures in `proof/02-qa.md`
-  — the candidate counts (252, not 258) and the REUSE denominator (550, not 549) — and on a seventh
-  skill file denying the rule (`vocab-restyle:201`, requirement 15). Both figures are corrected in
-  the artifact in place, with an iteration-2 note at its head saying what changed and why; the tenth
-  edit is in, and `proof/02-qa-r2.md` freezes the corrected state under a new kept ref while the old
-  ref still resolves to what it captured.
+- **The `executing` event of iteration 1 was recorded after the first edits**, not before them; the
+  state machine is intact and the detail file says so. Iterations 2 and 3 record `executing` first.
+- **Iterations 2 and 3 are correction rounds, each in its own commit.** The audit failed `a0222b3`
+  on two figures in `proof/02-qa.md` — the candidate counts (258 was one per band too high; 252) and
+  the REUSE denominator — and on a seventh skill file denying the rule (`vocab-restyle:201`,
+  requirement 15). The counts, the tenth edit and `cogent`'s measurement are in from iteration 2; the
+  denominator took a third round because each reading was taken before the artifact that quotes it
+  existed, so the order is now fixed: **the licence gate runs last, over the tree that ships**, and
+  **551/551/551** is what it says (§6). The artifact is corrected in place with a note per round, and
+  `proof/02-qa-r2.md` freezes the corrected state under a new kept ref while the old ref still
+  resolves to what it captured.
