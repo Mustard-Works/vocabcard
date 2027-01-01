@@ -158,32 +158,32 @@ bands:
     type_scale: compact
     words:
     - abstruse
-    - laconic
+    - subtle
     - ephemeral
-    - ubiquitous
+    - inevitable
     - taciturn
-    - magnanimous
-    - pernicious
+    - impartial
+    - ominous
     - recalcitrant
-    - banal
+    - mundane
     - capricious
     - gregarious
     - hackneyed
-    - impassive
+    - solemn
     - juxtapose
-    - lucid
-    - malleable
-    - ostentatious
+    - transparent
+    - versatile
+    - elaborate
     - quell
     - wary
     - abate
     - dilute
-    - fervent
-    - assiduous
+    - spontaneous
+    - meticulous
     - belligerent
-    - fastidious
+    - scrutinize
     - hiatus
-    - ignominious
+    - ruthless
     - obfuscate
     - abundant
     - adhere
@@ -193,17 +193,17 @@ bands:
     - apathy
     - articulate
     - authentic
-    - benign
+    - tentative
     - cautious
-    - complacent
+    - stagnant
     - conjecture
-    - conspicuous
+    - unique
     - conventional
     - cynical
     - decisive
     - deliberate
     - denounce
-    - depict
+    - embody
     - deprive
   k-2:
     budget_chars: 369

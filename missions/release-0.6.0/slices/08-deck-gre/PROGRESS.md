@@ -8,7 +8,7 @@
 <!-- BEGIN HACF GENERATED: current-state -->
 - hacf_status: executed
 - status: active
-- last event: 2027-01-01T18:01:28+00:00 executed
+- last event: 2027-01-01T18:10:18+00:00 executed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -18,3 +18,5 @@
 - 2027-01-01T11:29:47+00:00 executed
 - 2027-01-01T17:59:53+00:00 executing - Start: 25be33e (the presented batch); TJ answered "1. a" at Slack ts 1798826339.225309 on qitem-20270101113313-e23e7351498fa0f6: fix the 24, one residue list escape_tracking: v1 Round: requirements 6-9 — 24 fixed by selection, one residue list, then the first seal, G4, the sheet and the README. The college deck is untouched.
 - 2027-01-01T18:01:28+00:00 executed - Start: 25be33e (the presented batch); TJ answered "1. a" at Slack ts 1798826339.225309 on qitem-20270101113313-e23e7351498fa0f6: fix the 24, one residue list escape_tracking: v1 Round: requirements 6-9 — 24 fixed by selection, one residue list, then the first seal, G4, the sheet and the README. The college deck is untouched.
+- 2027-01-01T18:08:56+00:00 executing - Start: 7ec69be (sealed, seven fixed); TJ answered "A" at 2027-01-01T18:08Z on qitem-20270101180247: swap the seventeen, list in the same commit
+- 2027-01-01T18:10:18+00:00 executed - Start: 7ec69be (sealed, seven fixed); TJ answered "A" at 2027-01-01T18:08Z on qitem-20270101180247: swap the seventeen, list in the same commit

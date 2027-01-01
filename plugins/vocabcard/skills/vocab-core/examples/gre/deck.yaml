@@ -18,24 +18,23 @@ cards:
   week: 1
   word: abstruse
 - approval_hash: 
-    d0a92bcdf850ff9bde2d972520ffad88ba25eee846be9bc06bf447be6845fe5c
-  definition: If someone or something is laconic, they only speak with a few 
-    words.
-  example_sentence: His answer was laconic.
+    f82ee70b7dc9f9e793abda7de6f86b6e7bf1ae0d15abf09b7315cabc60d7cd65
+  definition: Subtle means small, slight, not easily noticed, understated.
+  example_sentence: The smile on the Mona Lisa is a subtle smile.
   n: 2
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/laconic
-    example_id: '9962783'
-    example_license: CC0-1.0
-    example_source: tatoeba-cc0
+    definition_url: https://en.wiktionary.org/wiki/subtle
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
-  word: laconic
+  word: subtle
 - approval_hash: 
     4ff2b8a84acfdf20c9af72d84da147f6121e813ee96f63ed0cbb76e231891458
   definition: Something that is ephemeral is only temporary, it does not last 
@@ -57,23 +56,23 @@ cards:
   week: 1
   word: ephemeral
 - approval_hash: 
-    8642d7f1e6d87debe376cced2d99a287d76ea99b0bac0baeb4dc2029ee3b8e2f
-  definition: If something is ubiquitous, it can be found everywhere.
-  example_sentence: Health problems are ubiquitous.
+    2a95d8f49b548d634e08cd3f555b1944a369cb6b430f5063e5683f5cbf01fb57
+  definition: When something is inevitable, you cannot avoid or prevent it.
+  example_sentence: Progress is not inevitable.
   n: 4
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/ubiquitous
-    example_id: '9956543'
+    definition_url: https://en.wiktionary.org/wiki/inevitable
+    example_id: '11478114'
     example_license: CC0-1.0
     example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 1
-  word: ubiquitous
+  word: inevitable
 - approval_hash: 
     ffda7905de110e4244f58d88abff75f9cc364ba0f19cfea98767a5b03d4c3a33
   definition: If someone is taciturn, they do not like to speak very much.
@@ -93,42 +92,41 @@ cards:
   week: 1
   word: taciturn
 - approval_hash: 
-    2b56fed0889b6cf234c7aad48e77fec7adeae4f6e5874c3104d104ff47f82bc5
-  definition: A magnanimous person is generous or forgiving.
-  example_sentence: magnanimous toward his enemies
+    e710bbda1cce020fdb4519602dcc8e5617b55bd5fa8f15c6d177dcbcf6834b9e
+  definition: Treating all others equally.
+  example_sentence: A good teacher must be impartial.
   n: 6
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/magnanimous
-    example_id: 01118400-s:4
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/impartial
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
-  word: magnanimous
+  word: impartial
 - approval_hash: 
-    c0e3cee6b5b4578792435850d4d362fabd124addc57318a6842f2109879ba293
-  definition: If something is pernicious, it causes a lot of harm in a subtle 
-    manner.
-  example_sentence: lack of intrinsic factor can result in pernicious anemia
+    24a54ec40baa18348a00bb4327bcb9cbc89f556704002bb0fe820859eaffc0c7
+  definition: If something is ominous, it relates to omens; it is significant.
+  example_sentence: His words were ominous.
   n: 7
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/pernicious
-    example_id: 15048287-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/ominous
+    example_id: '9722830'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 1
-  word: pernicious
+  word: ominous
 - approval_hash: 
     06f735cedb1d73e54abcb31cba10cb69e910a0c2619c725f943a5a0d5835dec8
   definition: A recalcitrant person is someone who is stubborn and unwilling to 
@@ -149,23 +147,24 @@ cards:
   week: 1
   word: recalcitrant
 - approval_hash: 
-    92156c4d47da58137d49948127d973ec6e9f3b335d6787d52635a85f8f36933e
-  definition: If something is banal, it is very common and boring.
-  example_sentence: the characters were well drawn but the plot was banal
+    c995ef24fda63e0081766e854e863c0d4d19c341e756675ec2528611e2b7a4a6
+  definition: Boring; something that happens a lot.
+  example_sentence: I reflect on the beauty that surrounds us, even in the 
+    mundane.
   n: 9
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/banal
-    example_id: 06384937-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/mundane
+    example_id: '12768669'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 1
-  word: banal
+  word: mundane
 - approval_hash: 
     38968766ac848c8b32463c2b7ff9ed2fb606fa4eeaf459fadee6be79dcfb41b4
   definition: If something is capricious, it is unpredictable.
@@ -222,23 +221,23 @@ cards:
   week: 1
   word: hackneyed
 - approval_hash: 
-    f98d195539622e7d68153f7dd93e3d39b073d524fd7118ed6c039957b8d86b62
-  definition: If you are impassive, you do not have or show any emotions.
-  example_sentence: a large dull impassive man
+    8629e96c3fe663be9a78648423f6ed88d6fa8a610cf2fd11c5734e469a984dcf
+  definition: When an event is solemn, it is very serious and dignified.
+  example_sentence: The king addressed the court with solemn authority.
   n: 13
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/impassive
-    example_id: 00810082-a:2
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/solemn
+    example_id: '12775845'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 2
-  word: impassive
+  word: solemn
 - approval_hash: 
     a8c5e528bf7e2e979663af7a3c2d1d06e5b10625e8aa0a7cbbbd501d368085cd
   definition: To put (things) side by side.
@@ -259,61 +258,63 @@ cards:
   week: 2
   word: juxtapose
 - approval_hash: 
-    256bf861e85caae341088dc53079d4c6b33b5057b1823d2839a9f7d015311c99
-  definition: If something is lucid, it is clear and can be understood easily.
-  example_sentence: his transparently lucid prose
+    da4e433fe606320b38f71104685bd3523cfc5326dd389a7505ec586275f1e294
+  definition: Something that can be seen through is transparent.
+  example_sentence: The transparent window let much sun in.
   n: 15
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/lucid
-    example_id: 00482882-r:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/transparent
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: lucid
+  word: transparent
 - approval_hash: 
-    3e6a544a6df574662a8081400e7726b3d32acfce08a9040005f05d65e4245e14
-  definition: When something is malleable, it can be easily made into thin 
-    sheets and can be made into other shapes easily.
-  example_sentence: malleable metals such as gold
+    3d0c80b3aef439614801d7a6e6a595230fe8881b9550bf774504b22c652709f0
+  definition: Something that is versatile is able to change easily and do 
+    different things.
+  example_sentence: The writer is versatile because he can write romance 
+    stories, science fiction stories, and action stories.
   n: 16
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/malleable
-    example_id: 02151851-s:1
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/versatile
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: malleable
+  word: versatile
 - approval_hash: 
-    2c00d1520f1f8bbc22be4b9bb87a6eec9fa21edd65c0ad49f95a45b53f593026
-  definition: If something is ostentatious it tries to impress or attract 
-    notice.
-  example_sentence: an ostentatious sable coat
+    8d9d521b3b5c2e4cf3141dcfdd0c9f7da2e155cf3a4b13dbe4556f79914572a0
+  definition: When something is supposed to be elaborated, it is needed to be 
+    expanded or add details to.
+  example_sentence: Just saying the cat is tall does not show enough details 
+    about the cat, please elaborate about it.
   n: 17
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/ostentatious
-    example_id: 01854283-a:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/elaborate
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: ostentatious
+  word: elaborate
 - approval_hash: 
     49a7f301a800ba2239b9dda4fab5339c580463469fcf18e6ed709b882d02852c
   definition: If you quell a rebellion, you subdue, silence, or put an end to 
@@ -390,42 +391,45 @@ cards:
   week: 2
   word: dilute
 - approval_hash: 
-    7df4084ffa96de5d0516dd9c3bba1843017dea26256666c75fad7e468d9ac3d5
-  definition: A fervent person is someone who is vert enthusiastic about 
-    something.
-  example_sentence: a fervent desire to change society
+    4682e8566cdc2ab2f7ea816a23a603c45b6fdef4c89e4afdbb26732caf8e10fd
+  definition: If something is spontaneous, it happens without any outside cause;
+    nothing else makes it happen.
+  example_sentence: He made a spontaneous offer to help the old lady cross the 
+    street.
   n: 22
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/fervent
-    example_id: 01730449-s:2
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/spontaneous
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: fervent
+  word: spontaneous
 - approval_hash: 
-    844309fbd59c0064f7ae4fc7cca0d9562469bc83530cea05e5fc9a1989469f50
-  definition: An assiduous person is someone who is diligent or meticulous.
-  example_sentence: her assiduous attempts to learn French
+    eb8c7eb04df7f7b6666897b239a6b29dfdb87059b87d1af157a49393272fe545
+  definition: When someone is meticulous, they pay careful attention to the 
+    details.
+  example_sentence: He devoted many hours of meticulous preparation for his 
+    project.
   n: 23
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/assiduous
-    example_id: 00757914-s:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/meticulous
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
-  word: assiduous
+  word: meticulous
 - approval_hash: 
     e23a3adbbb9d97273a30c2af0e950a66582aa11832a02b682b41cc6f815cf75e
   definition: To be belligerent means to be very eager to fight; aggressive.
@@ -446,25 +450,23 @@ cards:
   week: 2
   word: belligerent
 - approval_hash: 
-    67640c63e01ca77be9df4c6d102006227475e00babcd68bef273a8f613089336
-  definition: Fastidious means to be very particular about one thing or another;
-    "picky"
-  example_sentence: He is so fastidious about personal cleanliness that he 
-    bathes three times a day.
+    281c8ac0534dd9994847c90eaeaa79cf4d2f5c7801c0519e386cfe61dff79961
+  definition: If you scrutinize something, you look into it very carefully.
+  example_sentence: The group scrutinizes the government's actions.
   n: 25
-  part_of_speech: adj
+  part_of_speech: verb
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/fastidious
+    definition_url: https://en.wiktionary.org/wiki/scrutinize
     example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
-  word: fastidious
+  word: scrutinize
 - approval_hash: 
     a75293e8e1e0c9a292a91fb7bfd9952e73c961d6ed082222a7e9e04f27fffc81
   definition: A hiatus is a break or pause.
@@ -484,24 +486,24 @@ cards:
   week: 3
   word: hiatus
 - approval_hash: 
-    730e84b89a808af467fd20a324be45b97de066a0bb7509fa79b521e8b4395f0a
-  definition: An ignominious event is one that causes shame or disgrace
-  example_sentence: The governor was no longer respected after he entered an 
-    ignominious duel.
+    aa84032b5e988b879fce5dc1d801b3a4355ea4331d17b7ee2e8a0000434a66b7
+  definition: A ruthless person tries to achieve their goals despite knowing 
+    that it will cause pain or damage.
+  example_sentence: Tom is a ruthless gangster.
   n: 27
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/ignominious
-    example_id:
-    example_license: CC-BY-SA-4.0
-    example_source: wiktionary
+    definition_url: https://en.wiktionary.org/wiki/ruthless
+    example_id: '11006443'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 3
-  word: ignominious
+  word: ruthless
 - approval_hash: 
     d90b7b55364134df70f9a1c4ede6411d47dc74ae1f206dfa478d7273163f6ddb
   definition: If you obfuscate a situation or comment, you deliberately make it 
@@ -675,23 +677,23 @@ cards:
   week: 3
   word: authentic
 - approval_hash: 
-    75b48f6969cbf2deb5458d94d8c89a186564fb4a1e28e7690cce7a6b9e36df1b
-  definition: If someone or something is benign, they do not cause harm.
-  example_sentence: the benign ruler of millions
+    332e8e541d96dcabc30cad1cfc72b47a1701f99d861c1b329e2a4cb2a8711fe0
+  definition: If someone is tentative, he is hesitant or uncertain.
+  example_sentence: The child was tentative about crossing the road.
   n: 37
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/benign
-    example_id: 01375700-s:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/tentative
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
-  word: benign
+  word: tentative
 - approval_hash: 
     d756989a758fb3ecfca9842f0ecd6997faa63e3432a2493c6c72097f8af2b2aa
   definition: Someone who is cautious is careful, uses or exercises caution, and
@@ -713,24 +715,23 @@ cards:
   week: 4
   word: cautious
 - approval_hash: 
-    60a41d6022e783198cf9bfa50654281233a42c21cb90dc19650c286f6ca7f573
-  definition: A complacent person is someone who is overly confident or 
-    satisfied with their achievements.
-  example_sentence: he had become complacent after years of success
+    482863b8d1f4e082d2fcba2858052d57e189994a0041ac24bcff2734ae7fe2dd
+  definition: If something is stagnant, it is not moving.
+  example_sentence: Eventually, the genre became stagnant.
   n: 39
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/complacent
-    example_id: 00591760-s:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/stagnant
+    example_id: '11505178'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 4
-  word: complacent
+  word: stagnant
 - approval_hash: 
     d39d67f6a665f895e14adb00cad693ef2a9aa6a32968fe620de4b012e3022ff5
   definition: A conjecture is a statement or an idea which has not be proven.
@@ -750,23 +751,24 @@ cards:
   week: 4
   word: conjecture
 - approval_hash: 
-    2051429c5ece3c3e3a892bcf20e650f1576bdeafac9a3c7c342ee1bcb159250a
-  definition: If something is conspicuous, it is easy to notice.
-  example_sentence: a tower conspicuous at a great distance
+    0b420331bd44c8eee555ae382a31348520211c64cbf0dc602b3941226c97cdfe
+  definition: If something is unique, it is one of a kind; it is unmatched.
+  example_sentence: When the school for the deaf opened, it was unique in 
+    Europe.
   n: 41
   part_of_speech: adj
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/conspicuous
-    example_id: 00581435-a:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/unique
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
-  word: conspicuous
+  word: unique
 - approval_hash: 
     5a4925afd795aeeeaf446ab182f7b71d6fa1ebf2210722bb55210e85feb39991
   definition: Something that is conventional is what is generally done, 
@@ -863,24 +865,23 @@ cards:
   week: 4
   word: denounce
 - approval_hash: 
-    8bea589e83a7858cdee830506973bf27b916c87bc8266253e130e7d02318f1c2
-  definition: To depict is to show, illustrate, or represent someone or 
-    something.
-  example_sentence: Smoking is depicted as harmful to your health
+    2c72adc16a0b8795f01082f42e919393ff7f0e5d630c42cd021a8cdfd4563bd4
+  definition: If A embodies B, it represents B in a physical or visible form.
+  example_sentence: You embody grace, even in the face of adversity.
   n: 47
   part_of_speech: verb
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/depict
-    example_id:
-    example_license: CC-BY-SA-4.0
-    example_source: wiktionary
+    definition_url: https://en.wiktionary.org/wiki/embody
+    example_id: '12768624'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
     modifications: ''
     modified: false
   week: 4
-  word: depict
+  word: embody
 - approval_hash: 
     f0c8bc1e33b2dfa881f068049afe86e7822df3c65a24f940de783dac2639e5dc
   definition: To deprive is to keep something from someone.

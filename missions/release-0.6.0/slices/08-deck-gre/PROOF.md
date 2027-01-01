@@ -31,10 +31,20 @@ sense ids, the seventeen named for a single residue list with run-through swap c
 at **4 sheets / 8 pages** with `obfuscate` widest at 211 of 278, and the presentation regenerated —
 `9156cdfc…`, different from the pre-fix `c3df7cb0…` exactly because seven cards changed.
 
+**Round 3 closes the deck.** TJ answered `A` at `2027-01-01T18:08` on `qitem-20270101180247`, and
+`proof/08-qa-r3.md` carries the seventeen swaps verified independently (sense ids matching the index, pairs
+inside 278, no duplicates), the word list moved in place, **a pre-check that proved only the seventeen hashes
+would move** before `--re-approve` ran (17 stamped, 31 untouched, 48 verify), G4 silent, the print block
+re-checked (2x6 / 12 / 4) with the sheet at **4 sheets / 8 pages** and `obfuscate` widest at 211 of 278, and
+the presentation regenerated — `49d5a431…`, different from `9156cdfc…` because seventeen cards changed. A
+variant that would have kept two cards by punctuating their source was declined, so **no card carries
+`modified: true`** and all 196 remain untouched source text.
+
 ## Artifacts
 
 - proof/08-qa.md - qa PASS: Forty-eight GRE cards at B=278, validate 0 and lint --allow-draft silent with decisive widest at 181; print block 2x6/12 a page over 4 weeks matches section 5.7, the slice intent and the grid; the presentation is present_deck.py stdout, 48 lines, sha256 c3df7cb0; every example attributed to its surface (23 sense rows, 25 word-keyed, none unattributed); eighteen odd-reading cards flagged by shape; nothing sealed.
 - proof/08-qa-r2.md - qa PASS: TJ's '1. a' is quoted verbatim; seven cards fixed by selection with sense ids 34602/8794/35975/22799/30637/38086 and denounce at 49376, seventeen named for one residue list with run-through swap candidates, then a first seal stamping forty-eight cards, forty-eight matches, G4 silent, the print block still 2x6/12/4 and the sheet at four sheets and eight pages with obfuscate widest at 211/278.
+- proof/08-qa-r3.md - qa PASS: TJ's A is quoted verbatim and the punctuation variant was declined; seventeen swaps verified independently with matching sense ids, the list moved in place, a pre-check proved exactly the seventeen hashes would move before --re-approve ran (17 stamped, 31 untouched, 48 verify), G4 silent, the print block still 2x6/12/4 and the sheet at four sheets and eight pages, and the presentation regenerated at 49d5a431.
 
 ## Residue / caveats
 

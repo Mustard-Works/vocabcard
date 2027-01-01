@@ -84,6 +84,20 @@ reason they left is what they are, not where they sat. Two pool words were passe
 `correlate` (a noun gloss over a verb example) and `statistical` (a fragment), and `hypothesis` because it is
 already a 9-12 card.
 
+**The GRE band has moved seventeen words, by the owner's choice, and the deck moved with it.** At
+`2027-01-01T18:08` TJ answered **`A`**, verbatim, on `qitem-20270101180247`: swap the seventeen the dictionary
+cannot fix, word list and deck in one commit. `pernicious` → `ominous`, `magnanimous` → `impartial`, `banal` →
+`mundane`, `impassive` → `solemn`, `lucid` → `transparent`, `malleable` → `versatile`, `ostentatious` →
+`elaborate`, `assiduous` → `meticulous`, `benign` → `tentative`, `complacent` → `stagnant`, `conspicuous` →
+`unique`, `depict` → `embody`, `ignominious` → `ruthless`, `fastidious` → `scrutinize`, `fervent` →
+`spontaneous`, `laconic` → `subtle`, `ubiquitous` → `inevitable`.
+
+**Why a swap and not a repair:** a variant that would have kept `ignominious` and `fastidious` by adding
+punctuation to their source definitions was put to the owner with its reasoning and declined. Every definition
+in all six decks therefore stays untouched source text, and the uniform `modified: false` holds across all 196
+cards. The seventeen left because their entries offer a fragment where a sentence is needed, or a gloss that is
+the source's own broken text.
+
 **One word has since moved, by the owner's choice.** On 2027-01-01T09:51:40Z TJ chose **D** on
 `qitem-20270101095147-cef82eaebe028875` — swap `ladder` for another 3-5 pool word, `thunder` ranked
 first — recorded verbatim as **"D"** in the operator terminal. The 3-5 band now carries **`thunder`** in

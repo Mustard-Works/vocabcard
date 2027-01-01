@@ -46,7 +46,8 @@ already executed at `31f91d1`; the college deck was not touched.)
 
 **The presentation is generated, not composed**: the stdout of
 `~/.hacf/vocabcard-hacf/bin/present_deck.py` over this deck — forty-eight card lines, card count 48, sha256
-**`9156cdfc95d9947b5be6e7088e67af1decde28570f72a0b5382146913a55541a`**.
+**`49d5a4313c073cd4e1eaf3071358f94558c8077b2c20233f3c0f11b71d3a361f`** for the deck as it now
+stands.
 
 ### Seven cards fixed by selection
 
@@ -62,33 +63,41 @@ already executed at `31f91d1`; the college deck was not touched.)
 
 Every string is byte-identical to its source row and `modified` is `false`.
 
-### Seventeen cards the dictionary cannot fix — one list is with the owner
+### Seventeen cards the dictionary could not fix — swapped, by the owner
 
-These ship as the source gives them. Each is unfixable by **selection**: the index holds one sense with one
-example, or a gloss that is the source's own text, and the only repair would be writing a sentence.
+One list carried these seventeen with their defects and with swap candidates run through the chain. **TJ
+answered `A`**, verbatim, in the operator terminal at **`2027-01-01T18:08` on `qitem-20270101180247`**: swap
+all seventeen. **A variant that would have kept `ignominious` and `fastidious` by punctuating their source
+definitions was shown with its reasoning and declined** — so every definition in this deck remains untouched
+source text, and **no card anywhere in the 196 carries `modified: true`**.
 
-| word | the defect, as shipped | why no source fixes it |
-|---|---|---|
-| `pernicious` | the example is a lowercase fragment in the medical sense — "lack of intrinsic factor can result in pernicious anemia" | one sense, one example, and the sense is the medicine |
-| `magnanimous` | example is "magnanimous toward his enemies" | one sense, one example, and it is a fragment |
-| `banal` | example is "the characters were well drawn but the plot was banal" | one sense, one fragment |
-| `impassive` | both example rows are fragments | no complete sentence for the word |
-| `lucid` | all three example rows are fragments | no complete sentence for the word |
-| `malleable` | the example is "malleable metals such as gold"; the other sense carries no example at all | no complete sentence anywhere |
-| `ostentatious` | both example rows are fragments | no complete sentence for the word |
-| `assiduous` | example is "her assiduous attempts to learn French" | one sense, one fragment |
-| `benign` | both example rows are fragments | no complete sentence for the word |
-| `complacent` | example is "he had become complacent after years of success" | one sense, one fragment |
-| `conspicuous` | both example rows are fragments | no complete sentence for the word |
-| `depict` | the example has no final full stop | one sense, one example |
-| `ignominious` | the definition has no final full stop — the source's own gloss | one sense; adding a stop would be authoring |
-| `fastidious` | the definition ends `; "picky"`, without a final stop | one sense: the gloss is the source's text |
-| `fervent` | the definition carries the source's typo, "vert enthusiastic" | one sense: the typo is the source's |
-| `laconic` | "His answer was laconic." — a complete sentence that says little; the other row is a fragment | no better sentence for the word |
-| `ubiquitous` | "Health problems are ubiquitous." — the same | one example, and it is that |
+| out (defect) | in | sense | pair | example surface |
+|---|---|---|---|---|
+| `pernicious` (medical sense over a fragment) | **`ominous`** | 25222 | 87/278 | word-keyed |
+| `magnanimous` (one fragment) | **`impartial`** | 4138 | 61/278 | sense row |
+| `banal` (one fragment) | **`mundane`** | 8479 | 100/278 | word-keyed |
+| `impassive` (every row a fragment) | **`solemn`** | 33075 | 109/278 | word-keyed |
+| `lucid` (every row a fragment) | **`transparent`** | 4723 | 89/278 | sense row |
+| `malleable` (no sentence example) | **`versatile`** | 39830 | 183/278 | sense row |
+| `ostentatious` (every row a fragment) | **`elaborate`** | 33292 | 189/278 | sense row |
+| `assiduous` (one fragment) | **`meticulous`** | 48419 | 134/278 | sense row |
+| `benign` (every row a fragment) | **`tentative`** | 27439 | 101/278 | sense row |
+| `complacent` (one fragment) | **`stagnant`** | 28105 | 81/278 | word-keyed |
+| `conspicuous` (every row a fragment) | **`unique`** | 3353 | 122/278 | sense row |
+| `depict` (example without a final stop) | **`embody`** | 55050 | 111/278 | word-keyed |
+| `ignominious` (definition without a final stop) | **`ruthless`** | 39849 | 124/278 | word-keyed |
+| `fastidious` (definition ends in a quoted gloss) | **`scrutinize`** | 39816 | 108/278 | sense row |
+| `fervent` (the source typo "vert") | **`spontaneous`** | 25257 | 162/278 | sense row |
+| `laconic` (a sentence that says little) | **`subtle`** | 29308 | 105/278 | sense row |
+| `ubiquitous` (the same) | **`inevitable`** | 7343 | 88/278 | word-keyed |
 
-The follow-up list put to the owner carries, for each, two or three swap candidates from the GRE pool run
-through the chain, so the choice is between real cards.
+Each new card keeps the outgoing word's `n` and `week`, so the order and the sheets do not shuffle, and
+`wordlists/vocabcard-example-decks.yaml` carries the same seventeen in the same slots. Three pool words were
+read and passed over — `lenient` (its gloss has no final stop), `stern` (its example is a proper name),
+`evoke` (a typo in its gloss) — and `hypothesis` is already a 9-12 card.
+
+**The seven earlier fixes are untouched**, and the re-approval restamped exactly the seventeen swapped cards:
+the other thirty-one hashes are the ones the first seal wrote.
 
 ## What the budget means, and what it does not
 
@@ -108,7 +117,7 @@ shipped `fit_report.json`** at `~/.hacf/vocabcard-hacf/data/proof/OPR.0.6.0.8/re
 | `sheets` | `4` |
 | `pages` | `8` |
 | `max_overflow_px` | `0` |
-| `colophon_clearance_in` | `0.2422` |
+| `colophon_clearance_in` | `0.2448` |
 | `colophon_clearance_floor_in` | `0.2` |
 
 No card has a `split_violations` entry. The widest card is `obfuscate` (n=28) at 112 + 99 = **211 of 278**
