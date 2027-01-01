@@ -2,7 +2,7 @@
 id: OPR.0.4.0.1
 slice: 01-sheet-templates
 mission: release-0.4.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Build the sheet DOM and stylesheet: page and cell geometry, N-row cut l
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: render_templates
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/templates/card_sheet.html, plugins/vocabcard/skills/vocab-core/templates/styles.css, tests/test_render_duplex.py]

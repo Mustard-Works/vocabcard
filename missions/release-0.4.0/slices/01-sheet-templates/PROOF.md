@@ -10,6 +10,8 @@
 
 ## Artifacts
 
+- proof/01-qa.md - qa PASS: Worst-case colophon measured on Letter and A4: band overflow 0, the identification 315/315px intact and unclipped on one nowrap line, the longest credit set wrapping to two 6pt lines, and pdftotext printing the title, Weeks 1–2, the full https:// URL and every credit.
+
 ## Residue / caveats
 
 [What is not covered, and where it is tracked]
