@@ -18,10 +18,12 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 
 ## What went wrong, in order — and how each one was caught
 
-This mission's record is written badly on purpose: three errors were made while it was being
-drafted and compiled, and the next reader should calibrate the rig on how they were caught, not on
-how few there were. All three were caught before a version shipped and before the owner's answer
-landed, and none of them survived into a constant.
+This mission's record is written badly on purpose: four errors were made while it was being
+drafted, compiled and corrected, and the next reader should calibrate the rig on how they were
+caught, not on how few there were. The first three were caught before the owner's answer landed and
+none of them survived into a constant. The fourth was caught after the owner had answered, by
+reading the corrected document against itself, and it did survive into two places in the text until
+then — which is the more useful of the two facts.
 
 **1. An over-claimed sentence (2026-12-31, before the draft).** The advisor wrote that shape A —
 one shared per-band maximum with a floor under each field — "can never produce a three-word
@@ -41,7 +43,7 @@ would have cost 6.5% of the buildable senses and left the promised pair admitted
 outcomes, arrived at by measuring the cost of the wrong rule very carefully.
 *Caught by:* advisor-lead@kernel's arithmetic at 03:36Z. The correct instrument is a four-word **minimum**,
 the mirror of the example's existing floor; it forbids a three-word definition by construction, at
-483 of the 18,792 buildable senses, and takes the whole rule to 4.63–4.99% of that base. Recorded in
+483 of the 18,792 buildable senses, and takes the whole rule to 4.64–4.99% of that base. Recorded in
 §5.2 beside the withdrawn cap, and in ADR-0064, which corrects ADR-0062's remedy sentence.
 
 **3. A withdrawal that orphaned a live question (03:33–03:37Z, orch-lead@vocabcard-hacf).** orch-lead@vocabcard-hacf replaced its
@@ -53,11 +55,32 @@ reader sees is two queue rows closed as "superseded" and, unless this paragraph 
 why.
 *Caught by:* advisor-lead@kernel at 03:37Z, by reading the replacement row rather than the message that replaced it — the successor was an update with no questions attached, so the seed-list question had no live row. The catch is the row's, not the announcement's, and that is the better lesson of the two. The cost is a supersession chain the owner has to trust rather than follow.
 
+**4. A stale range left by the sweep (2027-01-01 04:04Z, resolve).** Recording the owner's answer,
+this seat updated §5.2's prose — the sentence that prices the rule with the minimum — and left the
+band table above it pricing the rule without one. The commit that corrected the table then left the
+range the table's own rows produce, 4.63–4.99% and 871–938, in two further places: the summary of
+the owner's answer in §1, and the minimum paragraph three lines under the table it contradicted.
+The honest subject is not "a table priced a rule the document no longer ships". It is that the same
+commit updated the prose and the table and still left the range that both produce, twice — one
+paragraph and one table is not a sweep.
+*Caught by:* re-reading the previous commit against its own table, after the lead named the
+discrepancy — not by a gate. Nothing in this mission fails closed on this class of error:
+`hyper_spec.py lint` checks headings, frontmatter, dot-IDs and confidence scores, and it passed
+both times; no check compares a figure in prose with the row that produces it. The discipline that
+finds it is a grep for the old number after changing it, and the first pass swept the table without
+sweeping the four sentences that quote it. The corrected figures are 4.64–4.99% and 872–938, and
+they were re-derived from the index rather than adjusted by hand.
+
 **What the sequence shows.** Each error was caught by a different check — spec-red-team@vocabcard-hacf's measurement,
-advisor-lead@kernel's independent arithmetic, and advisor-lead@kernel's review of a row that
-orch-lead@vocabcard-hacf had just posted — and each was caught before it reached a shipped artifact. The pattern that produced them is one: an unchecked claim
+advisor-lead@kernel's independent arithmetic, advisor-lead@kernel's review of a row that
+orch-lead@vocabcard-hacf had just posted, and this seat's own re-read of its commit against its own
+table. The first three were caught before a shipped artifact; the fourth was not, and it is the one
+that teaches the most, because it is the only one nothing would have caught automatically. The
+pattern that produced them is one: an unchecked claim
 about a rule, then a carefully measured fix to the wrong part of it. The remedy each time was a
-number measured against a stated denominator, which is why §5.2 now names every predicate.
+number measured against a stated denominator, which is why §5.2 now names every predicate — and the
+last time, a sweep of every place that number appears, which is the half of the remedy that had been
+missing.
 
 ## The branch the mission was committed on
 

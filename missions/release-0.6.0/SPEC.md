@@ -56,7 +56,7 @@ decision for every one of them** — §5.9. Two of those decisions change what t
   **four-word minimum on the definition**, mirroring the example's existing four-word floor,
   alongside the shared per-band maximum. The promise therefore holds by construction. Measured cost
   in §5.2: 483 of the 18,792 buildable senses refused by the minimum alone, the whole rule at
-  4.63–4.99% of that base.
+  4.64–4.99% of that base.
 - **The seed words.** Asked who authors the 196 starter words — the file the handoff cites does not
   exist — TJ chose **A** (`qitem-20270101033702-683a998223e7d293`, answer `seed-lists: "a"`): this
   version authors them, as project-authored selections per band, no third-party list text copied,
@@ -259,7 +259,7 @@ valid; 87 buildable); **three** words 414 (0.57%; 401 valid; 234 buildable); **f
 smallest minimum that forbids a three-word definition at all, and therefore the smallest that
 delivers the shape-A promise — **836 (1.14%; 817 valid; 483 of the 18,792 buildable, 2.57%)**;
 **five** words 2,056 (2.81%; 1,341 valid; 777 buildable). With the four-word minimum on top of the
-shared budget the whole rule refuses **4.63–4.99%** of the buildable base (871–938 senses), against
+shared budget the whole rule refuses **4.64–4.99%** of the buildable base (872–938 senses), against
 2.12–2.49% without it.
 
 **Withdrawn, and recorded because it was briefly put to the owner.** The first pass of this document
