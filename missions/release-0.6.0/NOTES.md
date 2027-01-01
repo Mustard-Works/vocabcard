@@ -20,7 +20,9 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 > not assumed to be next**, and the parked v1.0.0 debts (the provenance gate
 > `qitem-20270101035611-f1596fc91a2f6932` and its neighbours) stay parked until a version exists to carry
 > them. A seat restoring this mission reads this line before its slice order. Row:
-> `qitem-20270101110632-c9fc4943540ffa95`.
+> `qitem-20270101110632-c9fc4943540ffa95`, **corrected at `qitem-20270101180025-ee72c6ea8f0147d5`**: that row's
+> aside about pushing `main` needing TJ's word is false — pushes are authorised provided each is reported, so
+> the v0.6.0 release pushes `main` as part of the authorised release and reports it with the tag.
 
 - 2027-01-01 - mission scaffolded.
 - 2027-01-01 [field-note] (agent:hyper-execute, slice OPR.0.6.0.1) The mission's §5.2 sentence count (218/202) came from the draft's terminator-run counter, which loses the last sentence of any definition not ending in a terminator; §5.1's segment rule refuses 221/205, so k-2's buildable cell is 872 not 871. The linter follows §5.1; the mission table is not this slice's document to edit. anchors: none
