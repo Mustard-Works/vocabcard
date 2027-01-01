@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
+- hacf_status: audit_failed
 - status: active
-- last event: 2027-01-01T11:00:02+00:00 executed
+- last event: 2027-01-01T11:02:45+00:00 audit_failed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -20,3 +20,4 @@
 - 2027-01-01T10:54:43+00:00 executed - Start: c87cf0a (the presented batch); TJ answered "a" at 2027-01-01T10:52Z on qitem-20270101105259-19efbd0f5fed3a91 escape_tracking: v1 Round: requirements 6-9 — fix the fourteen by selection, one follow-up list, then seal/G4/sheet/README.
 - 2027-01-01T10:58:30+00:00 executing - Start: 21943b5 (sealed, five fixed, nine defects in); TJ answered "A" at 2027-01-01T10:58Z on qitem-20270101105816-d4a766fc3670df69: swap all nine, list in the same commit escape_tracking: v1 Round: the nine swaps, re-approve only the nine, re-seal check, G4, sheet, README and the generated presentation.
 - 2027-01-01T11:00:02+00:00 executed - Start: 21943b5 (sealed, five fixed, nine defects in); TJ answered "A" at 2027-01-01T10:58Z on qitem-20270101105816-d4a766fc3670df69: swap all nine, list in the same commit escape_tracking: v1 Round: the nine swaps, re-approve only the nine, re-seal check, G4, sheet, README and the generated presentation.
+- 2027-01-01T11:02:45+00:00 audit_failed
