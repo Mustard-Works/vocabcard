@@ -6,7 +6,7 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.4.0]
+## [0.4.0] - 2026-12-31
 
 The duplex renderer: one approved deck becomes a print-ready sheet, a self-contained HTML and a fit
 report that decides whether the run is printable. Every slice is audited PASS; the lead dates this
