@@ -2,7 +2,7 @@
 id: OPR.0.6.0.3
 slice: 03-deck-k-2
 mission: release-0.6.0
-status: active
+status: done
 stage: wip
 verified: "2027-01-01 against scaffold (hyper_scope slice create)"
 created: "2027-01-01"
@@ -10,7 +10,7 @@ intent: "Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 ca
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/k-2/**"]

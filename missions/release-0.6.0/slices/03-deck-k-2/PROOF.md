@@ -53,6 +53,7 @@ each other by eye: struck through, unticked, the same reason and the same tail, 
 - proof/03-qa.md - qa PASS: TJ's Option B is quoted verbatim; water and hat take different Simple Wiktionary examples under the same senses, re-linted at 133/369 and 107/369; validate 0, twenty cards sealed with twenty unique hashes all matching, G4 silent, fit_report pass:true on a ten-page sheet with door widest at 201/369.
 - proof/03-qa-r2.md - qa PASS: Iteration 2 corrects two sentences that described a presentation that did not happen: the batch was text only, the provenance was not reachable from it, and the twenty previews were rendered but never attached and came from the pre-replacement deck.
 - proof/03-qa-r3.md - qa PASS: Iteration 3 fixes three checked facts: the interval is three and a half hours with both stamps, the provenance citation moves to the batch checkpoint row b03aff74 and the hand-off file, and the withdrawn box's reason matches SPEC.md:76 word for word.
+- proof/04-qa.md - qa PASS: Auditor's close: requirement 5 judged against the pre-amendment text, the three corrected facts and four refs checked with --full and git cat-file, REUSE 561/561/561 read last, and the ledger reconciled at starter_decks.
 
 ## Residue / caveats
 

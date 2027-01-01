@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
-- status: active
-- last event: 2027-01-01T08:01:47+00:00 executed
+- hacf_status: audited
+- status: done
+- last event: 2027-01-01T08:04:12+00:00 audited
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -24,3 +24,4 @@
 - 2027-01-01T08:00:33+00:00 executed
 - 2027-01-01T08:01:47+00:00 executing - Start: 8a70726 (the commit that first carried proof/03-qa-r3.md) escape_tracking: v1 Round: mint the ref that holds the r3 artifact, and correct the sentence that called a candidate snapshot a draft. Note: recorded after the edits of this round.
 - 2027-01-01T08:01:47+00:00 executed
+- 2027-01-01T08:04:12+00:00 audited

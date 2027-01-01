@@ -500,22 +500,27 @@ nodes:
     summary: patched description
 - id: starter_decks
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
   description: >-
     The six starter example decks of v0.6.0 and the inputs they are built from. wordlists/
     holds the project-authored 196-word selection in six bands (20/24/32/32/40/48)
-    with the licence reads that preceded it; examples/ is empty today and will hold
-    one deck per band in slices 3-8, built from those words by the same fetch and
-    rank path a personal deck uses, so the glob is their coverage and not a claim
-    of files that exist. The list is a list of words, not of cards: the gloss and
-    example are chosen again at build time and are gated by lint.py's text-budget
-    rule at that band's measured layout, so the list gates the vocabulary and the
-    rule gates the text. No third-party list text is committed; the four references
-    the handoff names were read at their licence statements only and none is a source
-    of words.
+    with the licence reads that preceded it. examples/ holds the first of the six:
+    k-2/ with deck.yaml (twenty cards, one word each, on 2x2 at extra-large, four
+    cards a page over five weeks, every card carrying the source, dump date, URL and
+    licence for its definition and the source, id and licence for its example, each
+    sealed with its own approval hash) and k-2/README.md (the list the words came
+    from, the CC-BY-SA-4.0 annotation the whole directory inherits, the owner's 2027-01-01
+    batch sign-off, and the two examples replaced before the seal, water and hat).
+    Slices 04-08 add the other five bands, 3-5, 6-8, 9-12, college and gre. The examples/
+    glob is their coverage, not a claim of files that exist: only k-2/ is on disk
+    today. The list is a list of words, not of cards: the gloss and example are chosen
+    again at build time and are gated by lint.py's text-budget rule at that band's
+    measured layout, so the list gates the vocabulary and the rule gates the text.
+    No third-party list text is committed; the four references the handoff names were
+    read at their licence statements only and none is a source of words.
   inputs: []
   outputs: []
   edges:
@@ -530,6 +535,6 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.3
   review:
-    reviewed_at: '2027-01-01T04:24:57+00:00'
-    reviewed_by: audit:OPR.0.6.0.2
+    reviewed_at: '2027-01-01T08:04:02+00:00'
+    reviewed_by: audit:OPR.0.6.0.3
     summary: patched description
