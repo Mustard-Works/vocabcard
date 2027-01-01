@@ -6,9 +6,9 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: executed
+- hacf_status: audit_failed
 - status: active
-- last event: 2027-01-01T11:10:44+00:00 executed
+- last event: 2027-01-01T11:19:09+00:00 audit_failed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
@@ -26,3 +26,4 @@
 - 2027-01-01T11:08:20+00:00 audit_failed
 - 2027-01-01T11:08:59+00:00 executing - Start: d3d050a (the audit close-out); one generated line, re-derived from its corrected source
 - 2027-01-01T11:10:44+00:00 executed - Start: d3d050a (the audit close-out); one generated line, re-derived from its corrected source
+- 2027-01-01T11:19:09+00:00 audit_failed
