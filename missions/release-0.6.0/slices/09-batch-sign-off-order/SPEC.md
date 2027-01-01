@@ -10,7 +10,7 @@ intent: "Rewrite vocab-draft's starter-deck batch sign-off paragraph to the orde
 depends_on: [OPR.0.6.0.2, OPR.0.6.0.3]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-draft/SKILL.md]
@@ -40,8 +40,8 @@ US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Read the shipped paragraph (`vocab-draft/SKILL.md:48–53`) and the amended requirement 5 of slices 03–08, then rewrite the paragraph to that order.
-- [ ] Quote the before and after in `PROOF.md`, with the renderer's refusal line as the reason the old order was impossible.
+- [x] Read the shipped paragraph (`vocab-draft/SKILL.md:48–53`) and the amended requirement 5 of slices 03–08, then rewrite the paragraph to that order.
+- [x] Quote the before and after in `PROOF.md`, with the renderer's refusal line as the reason the old order was impossible.
 
 ## 4. The Negative Space (Constraints)
 
@@ -52,7 +52,7 @@ US9
 
 ## Proof contract
 
-- [ ] The paragraph before and after, with file and line, and the renderer's `card 1 is not approved … use --preview 1` line quoted as the reason the paragraph's old order could not be carried out.
+- [x] The paragraph before and after, with file and line, and the renderer's `card 1 is not approved … use --preview 1` line quoted as the reason the paragraph's old order could not be carried out.
 
 ## Source material
 

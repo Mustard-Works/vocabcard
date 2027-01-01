@@ -6,11 +6,13 @@
 ## Current state
 
 <!-- BEGIN HACF GENERATED: current-state -->
-- hacf_status: compiled
+- hacf_status: executed
 - status: active
-- last event: 2027-01-01T07:55:12+00:00 compiled
+- last event: 2027-01-01T08:05:07+00:00 executed
 <!-- END HACF GENERATED: current-state -->
 
 ## Outcomes
 
 - 2027-01-01T07:55:12+00:00 compiled - created by hyper_scope.py slice create
+- 2027-01-01T08:04:45+00:00 executing - Start: a32f67d (slice 03 audited PASS) escape_tracking: v1 Round: OPR.0.6.0.9 — rewrite vocab-draft's batch sign-off paragraph to the order the chain has.
+- 2027-01-01T08:05:07+00:00 executed

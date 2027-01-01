@@ -46,9 +46,17 @@ hand (§3) — it is the reason a card goes back for a different word, another g
 edit. Never run `--strict` here; that is G4's (`../vocab-review/SKILL.md` §5).
 
 **Starter decks are signed off as one batch.** For a starter deck built from
-`../vocab-core/wordlists/` — and only for one — the round is the whole deck rather than a week: present
-every card with its nine provenance fields and the rendered sheet once, take **one** sign-off for the
-batch, then `validate.py` exit 0 → `lint.py` → `approval_hash.py --write`. A personal deck keeps the
+`../vocab-core/wordlists/` — and only for one — the round is the whole deck rather than a week.
+**Before** the sign-off the batch carries the cards **as text** and **as per-card previews**
+(`render_duplex.py --preview N`, the only render an unsealed deck permits), and every card's nine
+provenance fields must be **reachable from the presentation**: name the deck file and whatever prints
+the fields — the deck itself, the fetch document, or a hand-off that quotes them — rather than
+transcribing all nine inline. **Reachable is not transcribed**: a presentation that names no artefact
+has shown nothing, and a batch has been signed off that way with the provenance existing in the deck
+and out of the owner's reach. Take **one** sign-off for the batch. **After** it: `validate.py` exit 0
+→ `approval_hash.py --write`, and only then the rendered sheet with its `fit_report.json`, and the deck
+README. **The sheet cannot precede the seal**, because the renderer refuses an unapproved deck — `card
+1 is not approved (approval_hash is null); use --preview 1 to render it`. A personal deck keeps the
 weekly rounds above: its cards are the person's own reading, and a week is the unit they review. An
 edit inside a batch reopens the batch for that card, exactly as an edit reopens a week.
 

@@ -21,5 +21,5 @@
 | OPR.0.6.0.6 | 06-deck-9-12 | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:37+00:00 compiled |
 | OPR.0.6.0.7 | 07-deck-college | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:37+00:00 compiled |
 | OPR.0.6.0.8 | 08-deck-gre | compiled | OPR.0.6.0.2 | 2027-01-01T03:33:38+00:00 compiled |
-| OPR.0.6.0.9 | 09-batch-sign-off-order | compiled | OPR.0.6.0.2, OPR.0.6.0.3 | 2027-01-01T07:55:12+00:00 compiled |
+| OPR.0.6.0.9 | 09-batch-sign-off-order | executed | OPR.0.6.0.2, OPR.0.6.0.3 | 2027-01-01T08:05:07+00:00 executed |
 <!-- END HACF GENERATED: slice-table -->
