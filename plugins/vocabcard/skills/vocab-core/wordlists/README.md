@@ -51,6 +51,23 @@ layout and `budget_chars` per band beside the words.
 
 ## What the lock means
 
+**A second word has moved, on the 6-8 band.** At `2027-01-01T10:24:22Z` TJ answered two questions in the
+operator terminal, recorded verbatim on `qitem-20270101102428-30a7edce3e920715` — *"1. A"* and
+*"2. alloy"*. The 6-8 band now carries **`alloy`** in `latitude`'s slot (staged-index sense id **30618**:
+"An alloy is made by mixing one metal with another metal or a metalloid."), and the deck at
+`../../examples/6-8/deck.yaml` carries the same word.
+
+**Why `latitude` left** — a property of the source, not a preference: the index has **one** sense for it,
+id **28464**, whose gloss is ungrammatical (*"Latitude refers to the angular from the equator to the north
+or south pole of the earth"*); its `examples_json` is empty; and the word's only example row is the
+figurative fragment *"allowed his children considerable latitude in how they spent their money"*. There was
+nothing to select.
+
+**The pool, both ways.** `alloy` **leaves** the unused 6-8 candidates (it is a card now); `latitude`
+**rejoins** them as an unused candidate — not deleted, and a swap back is another owner decision.
+`monsoon` stays out even though its sense 39190 would comply: the ranker selects 39189, whose only example
+is the fragment "Count on the monsoon", and overriding the ranker is a behaviour change no slice has made.
+
 **One word has since moved, by the owner's choice.** On 2027-01-01T09:51:40Z TJ chose **D** on
 `qitem-20270101095147-cef82eaebe028875` — swap `ladder` for another 3-5 pool word, `thunder` ranked
 first — recorded verbatim as **"D"** in the operator terminal. The 3-5 band now carries **`thunder`** in

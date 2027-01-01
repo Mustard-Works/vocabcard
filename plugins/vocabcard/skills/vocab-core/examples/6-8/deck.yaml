@@ -1,5 +1,6 @@
 cards:
-- approval_hash: null
+- approval_hash: 
+    57748c0fd8961e27cd4769db4104d69c0af9103d72a0ed806e4239a448aeb17c
   definition: If you observe something, you see or notice it.
   example_sentence: No problem behavior was observed among these students.
   n: 1
@@ -9,14 +10,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/observe
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: observe
-- approval_hash: null
+- approval_hash: 
+    4048a42dbc68f9cac14e508191531bc7a85ebb8eb6823d0b628de4bb1986b339
   definition: If you compare two things, you look at, talk about, or think about
     how they are the same and how they are different.
   example_sentence: I compared all different kinds of computers before buying 
@@ -28,14 +30,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/compare
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: compare
-- approval_hash: null
+- approval_hash: 
+    65b5f105ad9da401cb15f84b99d314801a4579d974dd006491c644edf00852f0
   definition: If you predict something, you say that it will happen before 
     anyone observes it.
   example_sentence: It is still difficult to accurately predict the weather more
@@ -47,14 +50,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/predict
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: predict
-- approval_hash: null
+- approval_hash: 
+    a484ddb3feee2291449875d62b9beead165341692dbfd2b3bc353c3ef33dfe24
   definition: Very old, usually hundreds or thousands or millions of years old.
   example_sentence: He studied the ancient world.
   n: 4
@@ -64,14 +68,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ancient
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: ancient
-- approval_hash: null
+- approval_hash: 
+    503514c312a12b8c3834619b04471d725fb5e066e3a2d99bc0084451b0b85c3a
   definition: If something is fragile then it is delicate and it will break 
     easily.
   example_sentence: Trust is fragile but powerful.
@@ -89,7 +94,8 @@ cards:
     modified: false
   week: 1
   word: fragile
-- approval_hash: null
+- approval_hash: 
+    4f8aabe4c7f59e2a98baf6d65efa9456ecde0f95b265efcec7edac13ac55013a
   definition: If you migrate, you move from one place to another. Usually for 
     something better.
   example_sentence: Some birds migrate to roost during specific seasons.
@@ -107,7 +113,8 @@ cards:
     modified: false
   week: 1
   word: migrate
-- approval_hash: null
+- approval_hash: 
+    82dea5012a27ad18b0e14274dda7add4cd6795af3fe33f2b91ef50759e9788ce
   definition: A glacier is similar to a mountain or river made of ice.
   example_sentence: The glacier descends from the summit into the White River 
     Valley.
@@ -125,7 +132,8 @@ cards:
     modified: false
   week: 1
   word: glacier
-- approval_hash: null
+- approval_hash: 
+    9aa80a17beba443d90faae828f55eb3a9a2d1a1ffdc0d46b1019256157db47cf
   definition: An orbit is a circular path achieved by an object that goes around
     another that is generally bigger.
   example_sentence: The Earth's orbit around the sun is completed in nearly 
@@ -137,14 +145,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/orbit
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 1
   word: orbit
-- approval_hash: null
+- approval_hash: 
+    0c6b8a605ecdfac2f7ae8368808616e472764891359fb66fd783901fc2477650
   definition: A diagram is a drawing, or sketch, to show how something, such as 
     a machine, works.
   example_sentence: You can see from this diagram that the electric switch is 
@@ -156,14 +165,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/diagram
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: diagram
-- approval_hash: null
+- approval_hash: 
+    825219debd829793a3ec5e58002bae92bf906f0e961ce0f4126c0bf74e219d1c
   definition: A century is a period of 100 years.
   example_sentence: My great grandfather came to Canada over a century ago.
   n: 10
@@ -173,14 +183,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/century
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: century
-- approval_hash: null
+- approval_hash: 
+    8bc1e9ab5545c24be3978eb9cdb094f92feccefee3e0863b4b9583b9be63ef52
   definition: If you persuade somebody to do something, you make them do it, 
     usually by telling them why it's a good thing to do.
   example_sentence: She tried to persuade her mother to leave Greensburg.
@@ -191,14 +202,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/persuade
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: persuade
-- approval_hash: null
+- approval_hash: 
+    d4feacfa227a8039a54582fd25047d4fdc96ad0898ec36115ddc5785f38afb69
   definition: A generous person is one who gives time or money to help others.
   example_sentence: Erasmus Darwin was a generous man who helped many people.
   n: 12
@@ -208,14 +220,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/generous
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: generous
-- approval_hash: null
+- approval_hash: 
+    4d591e2d764545a70f4a8996aaa52d77f44e5b170ab84cf1a95726647757d6fb
   definition: If you are reluctant to do something, you do not want to do it.
   example_sentence: My son was reluctant to go to school today because he has a 
     test.
@@ -226,14 +239,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/reluctant
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: reluctant
-- approval_hash: null
+- approval_hash: 
+    490bda5cc41a7bde52d8614a3dcc7d6d2ed96df85dcf77e57c49bbd8748d26fb
   definition: A tremble is the act of slightly shaking.
   example_sentence: He felt a tremble in his body as he turned into the dark 
     street.
@@ -244,14 +258,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/tremble
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 2
   word: tremble
-- approval_hash: null
+- approval_hash: 
+    ca8906df9197c02c5cc31eda7efd6344d5c59fc0bd214851c7b8b512283189d4
   definition: The horizon is the line where the earth or sea seem to meet the 
     sky.
   example_sentence: Neptune is on the horizon.
@@ -269,7 +284,8 @@ cards:
     modified: false
   week: 2
   word: horizon
-- approval_hash: null
+- approval_hash: 
+    9b7392734d5fadc2c7f523dce9efac88925deaaca7cc2ad2f0341c62fe270749
   definition: A habitat is a natural place that a plant or an animal lives in.
   example_sentence: Koala populations are declining, largely due to habitat loss
     and fragmentation.
@@ -287,7 +303,8 @@ cards:
     modified: false
   week: 2
   word: habitat
-- approval_hash: null
+- approval_hash: 
+    d55a0b32e4c97752538fefc1195aec6ed8438ed3807245e53c13589d1915f7e3
   definition: A molecule is the smallest part of a substance.
   example_sentence: A water molecule is made of two hydrogen atoms and one 
     oxygen atom.
@@ -298,14 +315,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/molecule
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: molecule
-- approval_hash: null
+- approval_hash: 
+    fec769e9e7bc01e81648251c74648ec9ba3a0414f87cbe8a93d6bacb7eba0b9b
   definition: An ancestor is a person from whom one is descended. A very similar
     word is forebear.
   example_sentence: We get our customs from our ancestors.
@@ -316,14 +334,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/ancestor
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: ancestor
-- approval_hash: null
+- approval_hash: 
+    79973f32e617f428acb80b1bbf29120e5bc8dc7df6a7f2f6cbed871194c81284
   definition: A festival is an organized event that contains a number of 
     performances and usually happens every year.
   example_sentence: Many actors are in town for the Toronto international film 
@@ -335,14 +354,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/festival
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: festival
-- approval_hash: null
+- approval_hash: 
+    09ea8ab77e37eb19dfc4dff4d35df874e25f1d1abae7dce836b1b63df1846df3
   definition: Courage is the quality of not being afraid easily.
   example_sentence: The warrior had great courage.
   n: 20
@@ -352,14 +372,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/courage
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: courage
-- approval_hash: null
+- approval_hash: 
+    3d745b2e45544adf59ec5c42bf03268bf8c01f22337fa27d5da2eafc3e407d62
   definition: When you whisper to someone, you talk very quietly; to talk with 
     breath but no voice, with a quiet sound like the wind, so only people very 
     near can hear what you say.
@@ -371,14 +392,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/whisper
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: whisper
-- approval_hash: null
+- approval_hash: 
+    4752521d392b3aefa2da7712f82528a05377201092e8daacdc75747858df65e5
   definition: If something is sturdy, it is solid, strong or firm.
   example_sentence: It was a sturdy building, able to withstand strong winds and
     cold weather.
@@ -389,14 +411,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/sturdy
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: sturdy
-- approval_hash: null
+- approval_hash: 
+    1d62d246e5306de3c384331ad047efe98351c401b7149adc9c1597e756ed255c
   definition: If you vanish, you disappear suddenly.
   example_sentence: Our enemies will vanish like dew in the sun.
   n: 23
@@ -413,7 +436,8 @@ cards:
     modified: false
   week: 3
   word: vanish
-- approval_hash: null
+- approval_hash: 
+    d87c05098e14ecb730481be9b7b82cba382964f7d977d20b783bb84e05102aef
   definition: The weather conditions of a place.
   example_sentence: The desert is a very hot climate to be in.
   n: 24
@@ -423,14 +447,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/climate
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 3
   word: climate
-- approval_hash: null
+- approval_hash: 
+    97aace5fabd232a239a234cb98a3b723517de94ad0b044437fcea545875413ee
   definition: A voyage is a trip involving significant travel; a long trip.
   example_sentence: The intergalactic voyage was full of unexpected challenges.
   n: 25
@@ -447,7 +472,8 @@ cards:
     modified: false
   week: 4
   word: voyage
-- approval_hash: null
+- approval_hash: 
+    12cec190e4e6cfec04b1ddc9fbc925a6fcfe1fd726e9bad6b5dc4e88b70cb8f5
   definition: A pebble is a small round stone.
   example_sentence: Hold on. I've got a pebble in my shoe.
   n: 26
@@ -464,7 +490,8 @@ cards:
     modified: false
   week: 4
   word: pebble
-- approval_hash: null
+- approval_hash: 
+    a2c635f3d0ae04deb628e4cb9b741158d14b3276962f222550630049bf4f3484
   definition: A compass is an instrument that points out directions by using the
     Earth's magnetic poles
   example_sentence: She checked her compass for direction.
@@ -482,7 +509,8 @@ cards:
     modified: false
   week: 4
   word: compass
-- approval_hash: null
+- approval_hash: 
+    cb3a0cd875a76990f0257785bb79b3e332cad89c0f56da45359189c1a9a34eb0
   definition: A mosaic is a picture or design made with small coloured pieces.
   example_sentence: The Romans used mosaics to decorate the floors of their 
     houses.
@@ -493,14 +521,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/mosaic
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: mosaic
-- approval_hash: null
+- approval_hash: 
+    15d6fd1a68822f8729600a2db8beeb3e508637fa54d7073ef1c23d0cf2c3f833
   definition: Sediment is something that settles at the bottom of a liquid.
   example_sentence: The Nile delta is composed of sediment that was washed down 
     and deposited at the mouth of the river.
@@ -511,33 +540,34 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/sediment
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: sediment
-- approval_hash: null
-  definition: Latitude refers to the angular from the equator to the north or 
-    south pole of the earth
-  example_sentence: allowed his children considerable latitude in how they spent
-    their money
+- approval_hash: 
+    09d30502dcf4b9a317199259d8efbf6eaf6f4cdb23223e85b10b5ebf99d01851
+  definition: An alloy is made by mixing one metal with another metal or a 
+    metalloid.
+  example_sentence: Steel is an alloy made by mixing iron and carbon together.
   n: 30
   part_of_speech: noun
   provenance:
     definition_dump_date: '2026-12-31'
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
-    definition_url: https://en.wiktionary.org/wiki/latitude
-    example_id: 14018633-n:0
-    example_license: CC-BY-4.0
-    example_source: oewn-2026
+    definition_url: https://en.wiktionary.org/wiki/alloy
+    example_id:
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
-  word: latitude
-- approval_hash: null
+  word: alloy
+- approval_hash: 
+    89ccfb18654f4118e04ffeb4b93faff798f0ab73ccb026bab1088e8fac6deeed
   definition: A predator is an animal that goes after other animals for food, or
     energy.
   example_sentence: The deer watched for predators as they approached the water.
@@ -548,14 +578,15 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/predator
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''
     modified: false
   week: 4
   word: predator
-- approval_hash: null
+- approval_hash: 
+    2f393f48c6a91e306f9f396adf6d38002e7b70e83ece7407ac25ee0024c61555
   definition: A vaccine is a liquid substance that is given to a person so that 
     they don't get a certain disease or illness, usually through an injection or
     through the mouth.
@@ -568,7 +599,7 @@ cards:
     definition_license: CC-BY-SA-4.0
     definition_source: kaikki.org Wiktextract (simple-enwiktionary)
     definition_url: https://en.wiktionary.org/wiki/vaccine
-    example_id: null
+    example_id:
     example_license: CC-BY-SA-4.0
     example_source: wiktionary
     modifications: ''

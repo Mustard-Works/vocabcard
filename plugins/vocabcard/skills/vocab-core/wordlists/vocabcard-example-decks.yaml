@@ -64,7 +64,7 @@ bands:
     - compass
     - mosaic
     - sediment
-    - latitude
+    - alloy
     - predator
     - vaccine
   9-12:
