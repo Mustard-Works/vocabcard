@@ -1,0 +1,741 @@
+cards:
+- approval_hash: null
+  definition: If something is empirical, it is based on or can be checked by 
+    observation or experience.
+  example_sentence: Simply because there is no empirical evidence to support 
+    this does not mean it's wrong. It simply means we haven't looked hard 
+    enough.
+  n: 1
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/empirical
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 1
+  word: empirical
+- approval_hash: null
+  definition: If you corroborate a story or idea, you confirm, support or 
+    provide evidence for it.
+  example_sentence: Who could corroborate existence of a supernatural god?
+  n: 2
+  part_of_speech: verb
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/corroborate
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 1
+  word: corroborate
+- approval_hash: null
+  definition: A system of beliefs, ideas, values, and habits that is a way of 
+    thinking about the real world.
+  example_sentence: At the time, this way of thinking was the dominant paradigm 
+    for social scientists.
+  n: 3
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/paradigm
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 1
+  word: paradigm
+- approval_hash: null
+  definition: A synthesis is the combination of simpler components to form 
+    something more complex.
+  example_sentence: Our chemistry teacher explained us the ammonia synthesis 
+    today.
+  n: 4
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/synthesis
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 1
+  word: synthesis
+- approval_hash: null
+  definition: "Autonomy can be independence or freedom, as of the will or one's actions:
+    the autonomy of the individual."
+  example_sentence: Bodily autonomy is a human right.
+  n: 5
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/autonomy
+    example_id: '11024109'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 1
+  word: autonomy
+- approval_hash: null
+  definition: If the occurrence of something is contingent, it is possible that 
+    it might happen.
+  example_sentence: they had to plan for contingent expenses
+  n: 6
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/contingent
+    example_id: 01827915-s:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 1
+  word: contingent
+- approval_hash: null
+  definition: If something is derivative, it is obtained from something else.
+  example_sentence: What is the derivative of eˣ?
+  n: 7
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/derivative
+    example_id: '8072220'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 1
+  word: derivative
+- approval_hash: null
+  definition: If X facilitates Y, X makes Y easier.
+  example_sentence: The aim was to facilitate the development of such schools.
+  n: 8
+  part_of_speech: verb
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/facilitate
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 1
+  word: facilitate
+- approval_hash: null
+  definition: A meaning that is implicit is understood or given but not 
+    directly.
+  example_sentence: There is an implicit assumption that women should be acting 
+    more like men.
+  n: 9
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/implicit
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 2
+  word: implicit
+- approval_hash: null
+  definition: Pedagogy is the profession of teaching.
+  example_sentence: I know nothing about pedagogy.
+  n: 10
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/pedagogy
+    example_id: '10352332'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 2
+  word: pedagogy
+- approval_hash: null
+  definition: If you are pragmatic, you think about the value of rules and break
+    them when they cause problems.
+  example_sentence: Your ways of solving the problem is very pragmatic but might
+    anger some voters.
+  n: 11
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/pragmatic
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 2
+  word: pragmatic
+- approval_hash: null
+  definition: When something is a reciprocal of another, they both are the same 
+    in some regard.
+  example_sentence: risk is the reciprocal of safety
+  n: 12
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/reciprocal
+    example_id: 13865800-n:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 2
+  word: reciprocal
+- approval_hash: null
+  definition: If something is robust, it is physically strong.
+  example_sentence: Compared to humans, apes have robust skeletons.
+  n: 13
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/robust
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 2
+  word: robust
+- approval_hash: null
+  definition: If x is subsequent to y, x happens after y.
+  example_sentence: The government called a press conference subsequent to the 
+    agreement.
+  n: 14
+  part_of_speech: prep
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/subsequent
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 2
+  word: subsequent
+- approval_hash: null
+  definition: A threshold is the bottom part of a door that a person crosses to 
+    enter.
+  example_sentence: on the threshold of manhood
+  n: 15
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/threshold
+    example_id: 15293950-n:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 2
+  word: threshold
+- approval_hash: null
+  definition: An underlying cause, problem, or assumption, is important but hard
+    to notice.
+  example_sentence: You need to take care of the underlying problem before I can
+    help.
+  n: 16
+  part_of_speech: verb
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/underlying
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 2
+  word: underlying
+- approval_hash: null
+  definition: If something is variable, it changes often.
+  example_sentence: The temperature in the area is highly variable.
+  n: 17
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/variable
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: variable
+- approval_hash: null
+  definition: An abstraction is a general idea rather than one relating to a 
+    particular object, person, or situation.
+  example_sentence: Is it worth fighting a big war, in the name of an 
+    abstraction like sovereignty?
+  n: 18
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/abstraction
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: abstraction
+- approval_hash: null
+  definition: If there is consensus among people, they generally agree on 
+    something.
+  example_sentence: There was broad consensus that the first project had failed.
+  n: 19
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/consensus
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: consensus
+- approval_hash: null
+  definition: A criterion is a principle that you use to judge something or 
+    decide about something.
+  example_sentence: The only criterion used for measuring success was school 
+    grades.
+  n: 20
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/criterion
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: criterion
+- approval_hash: null
+  definition: If something is explicit, it is clearly said or shown, not hidden 
+    or just suggested.
+  example_sentence: It is very important that the company write an explicit 
+    statement of workers' responsibilities.
+  n: 21
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/explicit
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: explicit
+- approval_hash: null
+  definition: When something is feasible, it is something that can be done, 
+    something that is possible to be done.
+  example_sentence: The government did a study of this area and found that it is
+    feasible to build a new building here.
+  n: 22
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/feasible
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: feasible
+- approval_hash: null
+  definition: An incentive is something that makes you feel like you want to do 
+    something.
+  example_sentence: Companies should give their workers financial incentives to 
+    take the bus to work.
+  n: 23
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/incentive
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 3
+  word: incentive
+- approval_hash: null
+  definition: The act of inducting something.
+  example_sentence: the induction of an anesthetic state
+  n: 24
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/induction
+    example_id: 00239394-n:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 3
+  word: induction
+- approval_hash: null
+  definition: A proposition is a statement or a suggestion.
+  example_sentence: The boss's proposition that everybody work for free on 
+    Sundays made his workers very unhappy.
+  n: 25
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/proposition
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 4
+  word: proposition
+- approval_hash: null
+  definition: Quantitative information, research, or analysis deals with amounts
+    or numbers, and can be measured or shown in numbers.
+  example_sentence: The study used quantitative data from 500 students.
+  n: 26
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/quantitative
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 4
+  word: quantitative
+- approval_hash: null
+  definition: Replication is the process of copying or reproducing something.
+  example_sentence: scientists will not believe an experimental result until 
+    they have seen at least one replication
+  n: 27
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/replication
+    example_id: 01251607-n:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 4
+  word: replication
+- approval_hash: null
+  definition: If you substantiate, you verify something by providing evidence.
+  example_sentence: The president's trip will substantiate good relations with 
+    the former enemy country
+  n: 28
+  part_of_speech: verb
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/substantiate
+    example_id: 00221839-v:0
+    example_license: CC-BY-4.0
+    example_source: oewn-2026
+    modifications: ''
+    modified: false
+  week: 4
+  word: substantiate
+- approval_hash: null
+  definition: Taxonomy is the classification of living things into groups.
+  example_sentence: Taxonomy is always changing.
+  n: 29
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/taxonomy
+    example_id: '10478495'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 4
+  word: taxonomy
+- approval_hash: null
+  definition: The validity of a licence, ticket, document, etc. depends on 
+    whether it is official and acceptable.
+  example_sentence: The validity of a passport depends on who carries it.
+  n: 30
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/validity
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 4
+  word: validity
+- approval_hash: null
+  definition: The aggregate is the number or amount when everything is put 
+    together.
+  example_sentence: Although demand was up in certain areas, aggregate demand 
+    was down.
+  n: 31
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/aggregate
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 4
+  word: aggregate
+- approval_hash: null
+  definition: A caveat is a warning or a formal objection.
+  example_sentence: There are several caveats that concerns the validity of the 
+    assessment results.
+  n: 32
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/caveat
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 4
+  word: caveat
+- approval_hash: null
+  definition: x is intrinsic to y if x is an important part of y. y must always 
+    have x as a part.
+  example_sentence: Being able to think is intrinsic to being human.
+  n: 33
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/intrinsic
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: intrinsic
+- approval_hash: null
+  definition: If something is marginal, it is not very large, important or 
+    central.
+  example_sentence: But this discussion is marginal to the real issue.
+  n: 34
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/marginal
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: marginal
+- approval_hash: null
+  definition: The nominal price, rate, or wage is the one before adjustments to 
+    reflect the true value.
+  example_sentence: GDP grew at a nominal rate of 3.4%, or 1.4% after adjusting 
+    for inflation.
+  n: 35
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/nominal
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: nominal
+- approval_hash: null
+  definition: Ontology is a part of philosophy under the branch of metaphysics 
+    which studies the nature of being, becoming, existence and reality.
+  example_sentence: What's the difference between taxonomy and ontology?
+  n: 36
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/ontology
+    example_id: '10485501'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 5
+  word: ontology
+- approval_hash: null
+  definition: If something is abstract, you cannot touch it, and it is difficult
+    to imagine or think about.
+  example_sentence: A lot of abstract painting uses harsh shapes and most people
+    do not like it.
+  n: 37
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/abstract
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: abstract
+- approval_hash: null
+  definition: Accuracy is the state of being accurate.
+  example_sentence: The accuracy of his predictions was startling.
+  n: 38
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/accuracy
+    example_id: '11383940'
+    example_license: CC0-1.0
+    example_source: tatoeba-cc0
+    modifications: ''
+    modified: false
+  week: 5
+  word: accuracy
+- approval_hash: null
+  definition: If x has adjacent y, there is no other thing between x and y.
+  example_sentence: The house has an adjacent garage.
+  n: 39
+  part_of_speech: adj
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/adjacent
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: adjacent
+- approval_hash: null
+  definition: An advocate is someone who recommends something.
+  example_sentence: She is a strong advocate for children's right to education.
+  n: 40
+  part_of_speech: noun
+  provenance:
+    definition_dump_date: '2026-12-31'
+    definition_license: CC-BY-SA-4.0
+    definition_source: kaikki.org Wiktextract (simple-enwiktionary)
+    definition_url: https://en.wiktionary.org/wiki/advocate
+    example_id: null
+    example_license: CC-BY-SA-4.0
+    example_source: wiktionary
+    modifications: ''
+    modified: false
+  week: 5
+  word: advocate
+description: Forty academic words, one card per word on a 2x5 sheet.
+grade_band: college
+print:
+  cards_per_page: 8
+  grid: 2x5
+  page_size: letter
+  theme: color
+  type_scale: compact-medium
+source_policy:
+  allow_agent_draft_examples: false
+  dictionary_source: kaikki.org
+  license: CC-BY-SA-4.0
+  primary_wordlist: VocabCard starter list 
+    (wordlists/vocabcard-example-decks.yaml), project-authored
+title: 'Academic English: A College Starter Deck'

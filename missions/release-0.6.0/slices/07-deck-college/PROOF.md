@@ -6,10 +6,36 @@
 
 ## What this proves
 
-[Each Proof contract item, mapped to the artifact that demonstrates it]
+**Start `188ba54`.** Requirements 1–5: the 40-card college deck built through the chain, silent under the
+rule at B=293, presented as one batch with its per-card previews and its provenance reachable by path — and
+with **every example attributed to the surface it came from** (28 from the definition's own sense row, 12
+from the word-keyed table). **Nothing is sealed**; the seal, verify, G4, sheet and README wait on the owner.
+`proof/07-qa.md` carries the pair table, the rule run, the preview paths, the surface attribution, fourteen
+flagged cards and the blast radius.
+
+| Proof contract item | State |
+|---|---|
+| `validate.py examples/college/deck.yaml` exit 0, pasted | **done** — §2, rc 0 with no output |
+| `lint.py --allow-draft` before the sign-off and `lint.py --strict` after the seal, both pasted, the second silent | **half** — the `--allow-draft` run is silent; G4 needs the seal |
+| The owner's batch sign-off, quoted verbatim, with its reference — and the previews that preceded it, by path | **pending** — the previews exist (§3); the sign-off is TJ's |
+| `approval_hash.py --write` output, and the verify run showing non-null hashes | **pending** |
+| `fit_report.json` `pass: true`, with the widest card's character total beside B=293 | **pending** — the widest today is `empirical` at 223 of 293 |
+| `examples/college/README.md`, quoted, with its licence line and its "fits the cell, not college language" sentence | **pending** |
 
 ## Artifacts
 
+- proof/07-qa.md - qa PASS: Forty college cards through the chain, validate 0 and lint --allow-draft silent at B=293 with empirical widest at 223, forty previews before the sign-off, and every example attributed to its surface - 28 from senses.examples_json, 12 from the word-keyed table, none unattributed. Fourteen odd-reading cards are flagged by shape, from derivative's sense mismatch to induction's circular gloss and four source-grammar defects; nothing sealed.
+
 ## Residue / caveats
 
-[What is not covered, and where it is tracked]
+- **Fourteen of the forty cards pass the rule and read oddly**, grouped by shape in `07-qa.md` §5: a wrong
+  sense (`derivative`), a figurative fragment (`threshold`), a circular gloss and fragment (`induction`), four
+  fragment examples, four source-grammar or punctuation defects (`caveat`, `substantiate`, `synthesis`,
+  `pragmatic`), two loose glosses (`pedagogy`, `validity`), a mis-tagged part of speech (`underlying`) and a
+  four-word example (`taxonomy`). The sign-off is where fixes are chosen; a few may need a word swap, which
+  is the owner's call.
+- **Every example is attributed to its surface** — sense row or word-keyed table — because the two are
+  different provenance and the dispatch asked for them separately.
+- **The previews are outside the repository**; the sheet cannot precede the seal.
+- **The ref minted by `hyper_spec.py proof` does not hold the artifact** (it snapshots first); the ref at
+  this slice's commit does.
