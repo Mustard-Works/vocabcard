@@ -199,20 +199,40 @@ teacher feels and the draft never stated (R-09 improvement).
 
 | band | layout | B | effective definition ceiling (≈ B−20) | budget alone | whole rule / 73,204 | whole rule / 37,687 | whole rule / 18,792 buildable |
 |---|---|---|---|---|---|---|---|
-| k-2 | 2x2 `extra-large` | **369** | ≈349 | 17 | 484 (0.66%) | 457 (1.21%) | 399 (2.12%) |
-| 3-5 | 2x3 `large` | **281** | ≈261 | 117 | 551 (0.75%) | 516 (1.37%) | 458 (2.44%) |
-| 6-8 | 2x4 `standard` | **309** | ≈289 | 62 | 512 (0.70%) | 481 (1.28%) | 425 (2.26%) |
-| 9-12 | 2x4 `standard` | **309** | ≈289 | 62 | 512 (0.70%) | 481 (1.28%) | 425 (2.26%) |
-| college | 2x5 `compact-medium` | **293** | ≈273 | 90 | 529 (0.72%) | 498 (1.32%) | 440 (2.34%) |
-| gre | 2x6 `compact` | **278** | ≈258 | 131 | 560 (0.76%) | 524 (1.39%) | 467 (2.49%) |
+| k-2 | 2x2 `extra-large` | **369** | ≈349 | 17 | 1312 (1.79%) | 1266 (3.36%) | 872 (4.64%) |
+| 3-5 | 2x3 `large` | **281** | ≈261 | 117 | 1377 (1.88%) | 1323 (3.51%) | 929 (4.94%) |
+| 6-8 | 2x4 `standard` | **309** | ≈289 | 62 | 1339 (1.83%) | 1289 (3.42%) | 897 (4.77%) |
+| 9-12 | 2x4 `standard` | **309** | ≈289 | 62 | 1339 (1.83%) | 1289 (3.42%) | 897 (4.77%) |
+| college | 2x5 `compact-medium` | **293** | ≈273 | 90 | 1355 (1.85%) | 1305 (3.46%) | 911 (4.85%) |
+| gre | 2x6 `compact` | **278** | ≈258 | 131 | 1386 (1.89%) | 1331 (3.53%) | 938 (4.99%) |
 
-Band-independent components: the two-sentence maximum refuses 218 (202 of the valid 37,687); the
-example floor refuses **260** of the 18,792 carrying an example (252 if the floor counted
-`disambiguate.tokenize`, which is why R-04 had to be decided); the definition floor refuses none.
+The table prices **the rule this mission ships**: the two-sentence maximum, the owner's four-word
+definition minimum, the four-word example floor and the shared budget. Without the definition
+minimum the same rule refuses 0.66–0.76% of 73,204, 1.21–1.39% of the valid, and 2.12–2.49% of the
+buildable — the figures the draft carried; the owner chose the minimum and these are what it costs.
+
+Band-independent components: the two-sentence maximum refuses **221** (205 of the valid 37,687);
+the example floor refuses **260** of the 18,792 carrying an example (252 if the floor counted
+`disambiguate.tokenize`, which is why R-04 had to be decided); the definition minimum refuses 836
+(817 valid, 483 buildable).
+
+**How the 221 is counted**, because the draft's 218 was not the same rule (the audit's finding).
+Predicate: take `glosses_json[0]`, split it on runs of `.` `!` `?` `…` that are followed by
+whitespace or the end of the text — `re.split(r"[.!?\u2026]+(?=\s|$)", gloss)` — drop every segment
+that is empty after `strip()`, and count what is left, or 1 when nothing was found. More than two
+is a violation. That is §5.1's own wording, executed. The draft's evidence script
+(`propose_budget.py:sentences`) instead counted **terminator runs** —
+`len(re.findall(...))`, floored at 1 — which is the number of boundaries, not of sentences. The two
+counters give a different answer on **102** senses (a gloss whose last sentence carries no
+terminator is under-counted by one; a run followed by nothing but whitespace is over-counted), of
+which **five** cross the two-sentence threshold — four up, one down — so the draft's 218 becomes
+**221**. The linter implements §5.1 and always did; it is the number that was wrong, not the rule.
+This is R-07's failure in a second place: an evidence script pricing a rule the SPEC does not state.
 
 **Against the physical floor.** 19/28/28/28/28/35 senses per band cannot fit at any budget with an
-example. On the buildable base the rule costs **13–21×** that floor (k-2 21.0×, gre 13.3×), not the
-13–15× the draft printed against 73,204 (R-08).
+example. On the buildable base the shipped rule costs **27–46×** that floor (k-2 45.9×, gre 26.8×).
+The earlier 13–21× priced the rule without the owner's definition minimum; the minimum roughly
+doubles the cost, which is the price of the guarantee and was put to the owner as such.
 
 **How the three denominators are produced**, stated so a reader can re-run them rather than trust
 them (R-08). Read-only over `.cache/index.sqlite`, table `senses`
@@ -386,7 +406,7 @@ finds all six:
 | R-05 | P1 | `tests/test_lint.py:64–81` builds k-2 on `2x2/large`; the measured k-2 pair is `2x2/extra-large`, so `budget_unmeasured` fires on three silence assertions | **Move the fixture** to `2x2 / extra-large` and re-run the suite; the slice's proof quotes the run. The compatibility note names the pair, not a claim |
 | R-06 | P1 | 20 of 25 legal pairs get no text gate; US2 and "the rule gates before print" are true on five pairs only | **`budget_unmeasured` is an error (exit 1)** naming the five measured pairs; A4 stays a warning because the number does apply there. US2 and the metric restated |
 | R-07 | P1 | The cited log prices a different rule (`DEFINITION_FLOOR_WORDS = 4`) | **Regenerate the evidence** with the shipped constant set, name the command and the parameter beside the table; the archived log stays as the older run |
-| R-08 | P1 | The cost is stated against a base where 74% of senses cannot be a card | **Three denominators** in §5.2, in the proof and in the owner question, each with its predicate in re-runnable terms — including the 127 senses that have an `[{}]` examples list and are not buildable; 13–21×, not 13–15× |
+| R-08 | P1 | The cost is stated against a base where 74% of senses cannot be a card | **Three denominators** in §5.2, in the proof and in the owner question, each with its predicate in re-runnable terms — including the 127 senses that have an `[{}]` examples list and are not buildable; 27–46× the physical floor for the shipped rule, not the draft's 13–15× |
 | R-09 | P1 | "Fits at every definition length" is false: the minimum is attained with an empty example | **Soundness wording** (§5.3) plus the effective definition ceiling in §5.2. The metric names it |
 | R-10 | P1 | The standard remedy (a human edit) contradicts the licence reading used to refuse an agent draft | **Reading stated** (§5.6); the missing `definition_license` value is a carry-forward, not a schema change here |
 | R-11 | P2 | `split.floors` units, `split.applied` on an untabled layout, and the `ruamel` consequence | **Fixed contract** (§5.4): floors in the rule's units, `applied: true` always, dependency note plus a named import-failure message |
@@ -411,7 +431,9 @@ finds all six:
 ### 5.11 Test plan
 
 `tests/test_lint.py`: a three-sentence definition fails; two pass; a trailing full stop passes; the
-abbreviation and closing-quote cases pin the named limits; a two-word definition passes; a
+abbreviation and closing-quote cases pin the named limits; a **three-word** definition fails
+`definition_min_words` and a four-word one passes, with `"A language."` pinned as passing
+`definition_floor` and failing `definition_min_words`; a
 whitespace-only definition fails `definition_floor`; a three-word example fails and a four-word one
 passes; the **tokenizer-parity table** proves the floor's count equals the 4–18 window's count on
 hyphen, apostrophe and punctuation cases; a pair at `B` passes and one character over fails naming
@@ -426,8 +448,25 @@ units; case 16 (the split rule, gated in v0.4.0) is written; the never-truncate 
 stays green; an unimportable rule module yields a named message.
 
 Proof runs (not unit tests): the densified curves and the refusal table reproduced on all three
-denominators; a **one-card re-seal of a 48-card deck** built for the purpose; one rendered deck per
-band with `fit_report.json` `pass: true`.
+denominators with §5.1's own sentence counter; a **one-card re-seal of a 48-card deck** built for
+the purpose; one rendered deck per band with `fit_report.json` `pass: true`.
+
+### 5.12 Owed paperwork and carry-forwards
+
+- **`split.floors` does not disclose the owner's four-word definition minimum.** Slice 1 pins the
+  report to `{"definition_chars": 1, "example_words": 4}`, so a reader of `fit_report.json` sees a
+  one-character definition floor while the rule enforces four words — a contract gap the audit
+  found and this mission does **not** fix. It is owed to a later slice: either the key set grows a
+  `definition_words` entry beside `example_words`, or `split.floors` is replaced by the rule's own
+  constant names. Named here so a reader of a report is not misled in the meantime.
+- **The seal does not enforce the rule.** The audit measured `approval_hash.py --write` on a deck of
+  four cards with two-word definitions and it **sealed all four, exit 0** — so the R-02 ordering is
+  a discipline of the chain, not a property of the seal at the code level. This is the debt already
+  carried by `qitem-20270101014346-49c08c983d3a8c94` (the seal does not validate before sealing);
+  the measurement is now on that row. **Not fixed in this mission** — it is v1.0.0's line.
+- **`definition_license` has no value that records a human-authored definition** (R-10). §5.6 states
+  the reading this version adopts; the schema gap is carried forward in a `qitem` opened by slice 1,
+  not closed here.
 
 ## 6. Negative Constraints
 
