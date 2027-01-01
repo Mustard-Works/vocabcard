@@ -151,6 +151,7 @@ records.
 ## Artifacts
 
 - None written by this build beyond this `PROOF.md`; the audit's `proof/04-qa.md` is added at audit.
+- proof/04-qa.md - qa PASS: The renderer measured columns-first on all ten layouts (five grids x Letter/A4), while the two schema strings still disagree and one still says rows-first — R-07 needs a replan, not a builder fix; oracle 63 and 212 tests pass.
 
 ## Residue / caveats
 

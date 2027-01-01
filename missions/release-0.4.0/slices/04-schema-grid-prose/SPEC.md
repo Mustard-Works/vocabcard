@@ -2,7 +2,7 @@
 id: OPR.0.4.0.4
 slice: 04-schema-grid-prose
 mission: release-0.4.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against scaffold (hyper_scope slice create)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Correct the two deck.schema.json print.grid description strings so the 
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: deck_schema
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/schemas/deck.schema.json]
