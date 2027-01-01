@@ -10,7 +10,7 @@ intent: "Author the six-band 196-word starter list the handoff cites but which d
 depends_on: [OPR.0.6.0.1]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audit_failed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/wordlists/**", plugins/vocabcard/skills/vocab-core/SKILL.md, plugins/vocabcard/skills/vocab-draft/SKILL.md, plugins/vocabcard/skills/vocab-fetch/SKILL.md, plugins/vocabcard/skills/vocab-new/SKILL.md, plugins/vocabcard/skills/vocab-render/SKILL.md, plugins/vocabcard/skills/vocab-review/SKILL.md, REUSE.toml]
