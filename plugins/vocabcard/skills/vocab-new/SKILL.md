@@ -43,8 +43,11 @@ named.
 **Question 5 and 7, the band rows.** Read the band's row out of `data/capacity.json` (its `grid` and
 `type_scale` fields) and offer those two values as that band's defaults; the table's own rows are `k-2`
 `2x2` / `extra-large`, `3-5` `2x3` / `large`, `6-8` and `9-12` `2x4` / `standard`, `college` `2x5` /
-`compact-medium`, `gre` `2x6` / `compact`. The band `custom` has no row in that file, so there is no band
-default for it: ask for the grid and the type scale and require an answer. The measurements in
+`compact-medium`, `gre` `2x6` / `compact`. The band `custom` is not one of those rows, so there is nothing
+to default to: say **"`custom` has no measured row, so you choose the grid and type scale; nothing is
+defaulted because nothing was measured for it"**, and require both answers. A value the product never
+measured is a value the user supplies — the same discipline as §9. If a `custom` deck ever needs its own
+capacity, that is a measurement in a future version, not a fallback here. The measurements in
 `data/capacity.json` were taken at page size `letter`; choosing `a4` changes the paper, not those
 measurements (`../vocab-core/SKILL.md` §2).
 
@@ -149,10 +152,14 @@ with the source of its value so none of them is invisible:
 
 Offer to change any of the seven, and re-state the deck if one changes.
 
-Two further header values are stated rather than defaulted, because they follow from what the deck
-republishes and not from a preference: `source_policy.license: CC-BY-SA-4.0` (Wiktionary text, so the
+**A default is a choice the product makes for the user, and the user may override it.** Those seven are
+defaults, which is why they are quoted back with an offer to change them.
+
+**A constant is not a choice at all.** Two further header values follow from the source the deck is built
+on and are fixed by it: `source_policy.license: CC-BY-SA-4.0` (the deck republishes Wiktionary text, so the
 share-alike travels with it) and `source_policy.dictionary_source: Wiktionary (kaikki.org Wiktextract)`.
-Say both out loud as well, and say why they are fixed.
+Say both out loud as well, and say why they are fixed — a reader who cannot tell a default from a constant
+will think the licence is negotiable, and it is not: it changes only if what the deck republishes changes.
 
 ## 6. A dark deck does not print
 
