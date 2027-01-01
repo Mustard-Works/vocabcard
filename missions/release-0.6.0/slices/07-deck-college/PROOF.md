@@ -22,9 +22,18 @@ flagged cards and the blast radius.
 | `fit_report.json` `pass: true`, with the widest card's character total beside B=293 | **pending** — the widest today is `empirical` at 223 of 293 |
 | `examples/college/README.md`, quoted, with its licence line and its "fits the cell, not college language" sentence | **pending** |
 
+**Round 2 closes the slice.** TJ answered `a` at `2027-01-01T10:52Z` on
+`qitem-20270101105259-19efbd0f5fed3a91`, and `proof/07-qa-r2.md` carries the five reselections with their
+sense ids, the nine named as unfixable by any source row (one follow-up question, not nine), the first seal
+on 40 cards with 40 of 40 matches, G4 silent, and the sheet's own figures: `pass: true`, `pages: 10`,
+`colophon_clearance_in: 0.2422` against the report's `0.2` floor, `empirical` widest at 223 of 293. The batch
+is `present_deck.py`'s stdout — 40 lines, sha256 `46629bd2…` — and supersedes a hand-typed presentation that
+carried 41 lines for 40 cards.
+
 ## Artifacts
 
 - proof/07-qa.md - qa PASS: Forty college cards through the chain, validate 0 and lint --allow-draft silent at B=293 with empirical widest at 223, forty previews before the sign-off, and every example attributed to its surface - 28 from senses.examples_json, 12 from the word-keyed table, none unattributed. Fourteen odd-reading cards are flagged by shape, from derivative's sense mismatch to induction's circular gloss and four source-grammar defects; nothing sealed.
+- proof/07-qa-r2.md - qa PASS: TJ's 'a' is quoted verbatim; five cards fixed by selection with sense ids 44145/13008/27420/4047/47050, nine named as unfixable by any source row for one follow-up question, a first seal stamping forty cards, forty matches, G4 silent, and a sheet gating true on ten pages with empirical widest at 223/293. The batch is present_deck.py stdout, 40 lines, sha256 46629bd2.
 
 ## Residue / caveats
 
