@@ -32,7 +32,7 @@ US4
 
 ## 1. The Confidence Mandate
 
-**Score: 9/10.** The seal's two invocations and the gate's fail-closed wording are settled in SuperPRD §5.4 and §5.11 (R-01, R-02), and every measurement they rest on — `--write` failing after an edit, `--re-approve` re-stamping, the seal accepting an empty `example_sentence` — was taken on this branch. The withheld point is that the gate is prose: `approval_hash.py` does not validate, so the proof must paste the refusal rather than assert it, and the script fix that would make it structural is recorded as debt against v0.3.0.
+**Score: 9/10.** The seal's two invocations and the gate's fail-closed wording are settled in SuperPRD §5.4 and §5.11 (R-01, R-02), and every measurement they rest on — `--write` failing after an edit, `--re-approve` re-stamping, the seal accepting an empty `example_sentence` — was taken on this branch. The withheld point is that the gate is prose: `approval_hash.py` does not validate, so the proof must paste the refusal rather than assert it, and the script fix that would make it structural is a change to a v0.3.0-owned script that cannot be made in place — owed, not done, and carried by queue row `qitem-20270101014346-49c08c983d3a8c94` (SuperPRD §5.6).
 
 ## Mini-requirements
 
