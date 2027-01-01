@@ -20,6 +20,6 @@
 | OPR.0.6.0.5 | 05-deck-6-8 | audited | OPR.0.6.0.2 | 2027-01-01T10:28:27+00:00 audited |
 | OPR.0.6.0.6 | 06-deck-9-12 | audited | OPR.0.6.0.2 | 2027-01-01T10:48:51+00:00 audited |
 | OPR.0.6.0.7 | 07-deck-college | audited | OPR.0.6.0.2 | 2027-01-01T11:27:07+00:00 audited |
-| OPR.0.6.0.8 | 08-deck-gre | executed | OPR.0.6.0.2 | 2027-01-01T18:10:18+00:00 executed |
+| OPR.0.6.0.8 | 08-deck-gre | audited | OPR.0.6.0.2 | 2027-01-01T18:15:07+00:00 audited |
 | OPR.0.6.0.9 | 09-batch-sign-off-order | audited | OPR.0.6.0.2, OPR.0.6.0.3 | 2027-01-01T08:09:07+00:00 audited |
 <!-- END HACF GENERATED: slice-table -->

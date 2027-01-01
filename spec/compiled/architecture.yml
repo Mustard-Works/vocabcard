@@ -501,36 +501,36 @@ nodes:
     summary: patched description
 - id: starter_decks
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/wordlists/**
   - plugins/vocabcard/skills/vocab-core/examples/**
   description: >-
-    The v0.6.0 starter decks and inputs. wordlists/ holds the project-authored 196
-    words in six bands (20/24/32/32/40/48). examples/ holds five of the six - k-2/,
-    3-5/, 6-8/, 9-12/, college/ - each a deck and README; every card carries provenance
-    and its approval hash. k-2/: twenty on 2x2 extra-large, five weeks; option B re-sampled
-    water and hat. 3-5/: twenty-four on 2x3 large, four weeks; five reselected on
-    the owner's A, ladder for thunder (1049) on D. 6-8/: thirty-two on 2x4 standard,
-    four weeks, sealed once (32/32); five fixed on the owner's 1. A, latitude for
-    alloy (30618) on 2. alloy. 9-12/: thirty-two on 2x4 standard, four weeks, sealed
-    once (32/32); the owner answered in words, not a letter, "Fix the five, seal the
-    four as they stand" (2027-01-01T10:44:17Z): five fixed by selection, four sealed
-    with defects named. Each README records its licence, sign-off, its answers, fixes,
-    swaps, the word-list move and Printing from the shipped fit_report.json; each
-    deck state has a present_deck.py sha. college/: forty on 2x5 compact-medium, ten
-    a page over four weeks, four sheets / eight pages, sealed once (40 stamped, 40
-    unique); the division is the contract's, not a sealed field: no approval_hash
-    moved, text unchanged (eaf6c99e); the owner's "a" fixed five by selection (derivative
-    44145, pragmatic 13008, pedagogy 63609, validity 4047, taxonomy 31776), nine unfixable;
-    the owner's "A" swapped all nine and moved the word list in that commit (attribute
-    4372, deduction 3375, reliability 52058, theoretical 30350, coherence 6220, methodology
-    44346, assess 2073, qualitative 5927, analogy 28331); a pre-check proved exactly
-    those nine n values would move; --re-approve restamped only them (9 restamped,
-    31 untouched, 40 verify). Slice 08 adds gre. The examples/ glob is coverage, not
-    a file claim. The list lists words, not cards: lint.py's rule gates text, the
-    list the vocabulary. No third-party list text is committed; the four references
-    were licence-read only.
+    The v0.6.0 starter decks and inputs. wordlists/: 196 project-authored words in
+    six bands (20/24/32/32/40/48). examples/: all six decks and READMEs - k-2/, 3-5/,
+    6-8/, 9-12/, college/, gre/; every card carries provenance and its approval hash;
+    each README its licence, answers, word-list move and Printing; each deck a present_deck.py
+    sha. k-2/: twenty, 2x2 extra-large, five weeks; option B re-sampled water and
+    hat. 3-5/: twenty-four, 2x3 large, four weeks; five reselected on the owner's
+    A, ladder for thunder (1049) on D. 6-8/: thirty-two, 2x4 standard, four weeks,
+    sealed once (32/32); five fixed on the owner's 1. A, alloy (30618) on 2. alloy.
+    9-12/: thirty-two, 2x4 standard, four weeks, sealed once (32/32); the owner answered
+    in words, "Fix the five, seal the four as they stand" (2027-01-01T10:44:17Z):
+    five fixed by selection, four sealed with defects named. college/: forty, 2x5
+    compact-medium, ten a page over four weeks, sealed once (40 stamped, 40 unique);
+    the division is the contract's, not a sealed field: no approval_hash moved, text
+    unchanged (eaf6c99e); the owner's "a" fixed five by selection, the owner's "A"
+    swapped the nine unfixable, moving the word list; --re-approve restamped only
+    those nine (9 restamped, 31 untouched, 40 verify). gre/: forty-eight, 2x6 compact,
+    twelve a page over four weeks, sealed once (48 stamped, 48 unique); the owner's
+    "1. a" fixed the seven the dictionary could fix and put the seventeen it could
+    not on one residue list, and the owner's plain "A" swapped all seventeen for source
+    words with complete-sentence examples, moving the gre band's slots and the word
+    list; a punctuation variant keeping ignominious and fastidious was declined, so
+    modified: false holds on all 196; --re-approve restamped only those seventeen
+    (17 restamped, 31 untouched, 48 verify). The examples/ glob is coverage. The list
+    lists words, not cards: lint.py gates text, the list vocabulary. No third-party
+    list text is committed; four references were licence-read only.
   inputs: []
   outputs: []
   edges:
@@ -545,6 +545,6 @@ nodes:
   provenance:
     last_slice: OPR.0.6.0.8
   review:
-    reviewed_at: '2027-01-01T11:27:00+00:00'
-    reviewed_by: audit:OPR.0.6.0.7
+    reviewed_at: '2027-01-01T18:15:01+00:00'
+    reviewed_by: audit:OPR.0.6.0.8
     summary: patched description
