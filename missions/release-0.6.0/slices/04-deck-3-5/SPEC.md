@@ -10,7 +10,7 @@ intent: "Build the 3-5 starter deck: 24 words on a 2x3 grid at large, 6 cards a 
 depends_on: [OPR.0.6.0.2]
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: starter_decks
 parent: vocabcard
 hacf_touches: ["plugins/vocabcard/skills/vocab-core/examples/3-5/**"]
@@ -50,8 +50,8 @@ US7, US9
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Fetch and rank the 24 words; paste the per-band sense and example counts.
-- [ ] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
+- [x] Fetch and rank the 24 words; paste the per-band sense and example counts.
+- [x] Run `lint.py --allow-draft`; route every refused card; re-run until silent.
 - [ ] Render the per-card previews **before** the sign-off and attach them to the batch presentation; render the sheet **after** the seal, and paste both where the proof looks.
 - [ ] Present the batch and record the owner's sign-off verbatim.
 - [ ] `validate.py` → `approval_hash.py --write` → verify; paste all three outputs.
