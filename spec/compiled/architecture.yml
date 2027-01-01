@@ -426,3 +426,30 @@ nodes:
     reviewed_at: '2027-01-01T01:29:34+00:00'
     reviewed_by: audit:OPR.0.4.0.6
     summary: reviewed; nothing patched
+- id: skill_chain
+  dimension: Module
+  status: dirty
+  files:
+  - plugins/vocabcard/skills/vocab-core/SKILL.md
+  - plugins/vocabcard/skills/vocab-new/SKILL.md
+  - plugins/vocabcard/skills/vocab-fetch/SKILL.md
+  - plugins/vocabcard/skills/vocab-draft/SKILL.md
+  - plugins/vocabcard/skills/vocab-review/SKILL.md
+  - plugins/vocabcard/skills/vocab-render/SKILL.md
+  - plugins/vocabcard/skills/vocab-restyle/SKILL.md
+  description: ''
+  inputs: []
+  outputs: []
+  edges:
+    depends_on:
+    - deck_schema
+    - deck_validator
+    - sense_ranker
+    - deck_linter
+    - approval_hash
+    - duplex_renderer
+    implements: []
+    member_of:
+    - vocabcard
+  provenance:
+    last_slice: OPR.0.5.0.1

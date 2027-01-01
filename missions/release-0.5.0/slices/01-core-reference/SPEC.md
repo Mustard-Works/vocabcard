@@ -10,7 +10,7 @@ intent: "Write the reference skill every step skill points at \u2014 scripts, ex
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: compiled
+hacf_status: executed
 node_id: skill_chain
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/SKILL.md]
@@ -49,14 +49,14 @@ none: it is the reference the six step skills cite, and it delivers no user stor
 
 ## 3. Implementation Plan (Task List)
 
-- [ ] Run `ensure-node` with the seven file globs and the six `depends_on` edges; paste `hyper_ledger.py show`.
-- [ ] Write the frontmatter and the "this is not a step" statement.
-- [ ] Transcribe the script table; check every flag against `--help`.
-- [ ] Transcribe the paths table and the index section, with R-13's sentence.
-- [ ] Transcribe the nine-row mapping table.
-- [ ] Read `render_duplex.py`'s `require_approved`, `read_layout`, `resolve_browser`, `check_fonts` and `main`, and quote the five exit-1 lines with their `file:line`.
-- [ ] Write the refusal list.
-- [ ] Run the mission's check 1, 2 and 3 against this file and paste the output.
+- [x] Run `ensure-node` with the seven file globs and the six `depends_on` edges; paste `hyper_ledger.py show`.
+- [x] Write the frontmatter and the "this is not a step" statement.
+- [x] Transcribe the script table; check every flag against `--help`.
+- [x] Transcribe the paths table and the index section, with R-13's sentence.
+- [x] Transcribe the nine-row mapping table.
+- [x] Read `render_duplex.py`'s `require_approved`, `read_layout`, `resolve_browser`, `check_fonts` and `main`, and quote the five exit-1 lines with their `file:line`.
+- [x] Write the refusal list.
+- [x] Run the mission's check 1, 2 and 3 against this file and paste the output.
 
 ## 4. The Negative Space (Constraints)
 
@@ -69,12 +69,12 @@ none: it is the reference the six step skills cite, and it delivers no user stor
 
 ## Proof contract
 
-- [ ] `hyper_ledger.py show` lists `skill_chain` as a Module with `member_of: vocabcard` and the six dependencies, pasted.
-- [ ] The frontmatter parses as YAML, `name` is `vocab-core` and matches the directory, and `description` is non-empty — pasted.
-- [ ] Every script and every flag the file cites appears in that script's `--help`; the comparison is pasted (mission check 3).
-- [ ] The five `render_duplex.py` exit-1 stderr lines are quoted with `file:line`, and a run of the mission's check 4 shows the exit codes cited match §5.1 — pasted.
-- [ ] The nine-row mapping table in the file matches SuperPRD §5.6 row for row — pasted side by side.
-- [ ] The file contains the sentence that it is not a step and names no successor, and `hyper_stories.py` output shows it listed with its `none:` reason — pasted.
+- [x] `hyper_ledger.py show` lists `skill_chain` as a Module with `member_of: vocabcard` and the six dependencies, pasted.
+- [x] The frontmatter parses as YAML, `name` is `vocab-core` and matches the directory, and `description` is non-empty — pasted.
+- [x] Every script and every flag the file cites appears in that script's `--help`; the comparison is pasted (mission check 3).
+- [x] The five `render_duplex.py` exit-1 stderr lines are quoted with `file:line`, and a run of the mission's check 4 shows the exit codes cited match §5.1 — pasted.
+- [x] The nine-row mapping table in the file matches SuperPRD §5.6 row for row — pasted side by side.
+- [x] The file contains the sentence that it is not a step and names no successor, and `hyper_stories.py` output shows it listed with its `none:` reason — pasted.
 
 ## Source material
 
