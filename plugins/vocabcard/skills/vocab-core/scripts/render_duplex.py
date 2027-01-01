@@ -21,9 +21,9 @@ What this module refuses, one stderr line each and nothing written (§5.8, R-11)
 
 A ``theme: dark`` print run exits 2 with the §5.5 line and writes only ``<deck>.html``;
 ``--preview`` renders a dark card at page geometry. Exit codes: 0 printed and ``pass``
-true, 1 a deck, browser, font, fit or colophon failure, 2 usage including the dark
-refusal. The report is written even when ``pass`` is false, so the failing sheet can be
-looked at.
+true, 1 a deck, browser, font, fit, colophon or clearance failure, 2 usage including the
+dark refusal. The report is written even when ``pass`` is false, so the failing sheet can
+be looked at.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import html
 import importlib.util
+import io
 import json
 import os
 import re
@@ -59,8 +60,19 @@ DARK_REFUSAL = (
     "use --preview <n> for a dark card"
 )
 
-# §5.5: nothing wrapped in the credit zone may run into a printer's unprintable margin.
-UNPRINTABLE_MARGIN_IN = 0.25
+# R-18: the colophon's painted ink must clear a printer's unprintable bottom margin.
+# 0.20in (5.08mm) sits 0.03in above the widest manufacturer-documented hardware margin
+# (Brother HL-5470DW and HL-1650/1670N: 0.16-0.17in) and 0.0422in below the measured
+# worst case (0.2422in), so the gate refuses a colophon a common laser would clip without
+# refusing the sheet the design actually makes. 0.25in is a driver clip default, not the floor.
+COLOPHON_CLEARANCE_FLOOR_IN = 0.20
+# R-18: a pixel counts as ink when its luma differs from the theme's paper by more than
+# this many levels. On the colour theme (paper luma 252.9, muted ink luma 101.4) 8.0 is
+# ~5% ink coverage; the OPR.0.4.0.2 audit's |ΔRGB| sum > 24 is the same 5.25% edge, so
+# the two readings of one glyph agree.
+CLEARANCE_LUMA_THRESHOLD = 8.0
+# R-18: the band strip is rasterised at this many device pixels per CSS pixel.
+CLEARANCE_SCALE = 4
 PX_PER_IN = 96.0
 
 # The four faces the sheet uses, in the order the report names their digests (§5.6, R-01).
@@ -748,6 +760,71 @@ def measure_colophon(page: Any) -> int:
     return max(page.eval_on_selector_all(".colophon", OVERFLOW_JS) or [0])
 
 
+PAPER_JS = """
+() => getComputedStyle(document.body).backgroundColor
+"""
+
+
+def _parse_rgb(value: str) -> tuple[int, int, int]:
+    """Parse a computed ``rgb(r, g, b)`` paper colour into three ints (R-18)."""
+    match = re.fullmatch(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*[\d.]+)?\s*\)", value)
+    if match is None:
+        raise Refusal(f"cannot measure colophon clearance: unclear paper colour {value!r}")
+    return int(match.group(1)), int(match.group(2)), int(match.group(3))
+
+
+def _luma(rgb: Sequence[int]) -> float:
+    """Return the Rec. 601 luma of an sRGB triple, on a 0-255 scale (R-18)."""
+    red, green, blue = rgb
+    return 0.299 * red + 0.587 * green + 0.114 * blue
+
+
+def measure_colophon_clearance(page: Any) -> float:
+    """Return the lowest painted colophon ink's distance to the page edge, in inches.
+
+    R-18: the band's *fit* is ``measure_colophon``; this is its *distance from the
+    edge*. Every page is rasterised at device scale 4, its bottom band strip scanned
+    bottom-up, and the first row holding ink — a pixel whose luma differs from the
+    theme's paper by more than ``CLEARANCE_LUMA_THRESHOLD`` — is the reading. The
+    element's box, ``scrollHeight`` and the last line box are not the measurement: the
+    glyph descent reaches below the box slice 01 asserts. The worst page is reported,
+    because a run's clearance is only as safe as its lowest ink.
+    """
+    try:
+        from PIL import Image
+    except ImportError as error:  # a missing measurement dependency fails loudly (R-18)
+        raise Refusal(
+            f"cannot measure colophon clearance: Pillow is not importable ({error})"
+        ) from error
+    paper = _luma(_parse_rgb(page.evaluate(PAPER_JS)))
+    band = page.eval_on_selector(".colophon", "el => el.getBoundingClientRect().height")
+    strip_rows = round(float(band) * CLEARANCE_SCALE)
+    sheets = page.locator(".sheet")
+    worst: float | None = None
+    for index in range(sheets.count()):
+        with Image.open(io.BytesIO(sheets.nth(index).screenshot())) as opened:
+            raster = opened.convert("RGB")
+        width, height = raster.size
+        pixels = raster.load()
+        if pixels is None:  # pragma: no cover - a loaded image always exposes its pixels
+            raise Refusal("cannot measure colophon clearance: the page raster is unreadable")
+        lowest = None
+        for y in range(height - 1, height - strip_rows - 1, -1):
+            for x in range(width):
+                if abs(_luma(pixels[x, y]) - paper) > CLEARANCE_LUMA_THRESHOLD:
+                    lowest = y
+                    break
+            if lowest is not None:
+                break
+        if lowest is None:
+            raise Refusal("cannot measure colophon clearance: no painted ink in the colophon band")
+        clearance = (height - lowest - 1) / CLEARANCE_SCALE / PX_PER_IN
+        worst = clearance if worst is None else min(worst, clearance)
+    if worst is None:  # pragma: no cover - a printed deck always has a sheet
+        raise Refusal("cannot measure colophon clearance: the document has no page")
+    return round(worst, 4)
+
+
 def open_document(page: Any, path: Path) -> None:
     """Load the written HTML from ``file://`` at print media with its faces settled."""
     page.goto(path.as_uri(), wait_until="load")
@@ -798,6 +875,7 @@ def build_report(
     build: int | None,
     entries: Sequence[dict[str, Any]],
     colophon_overflow: int,
+    colophon_clearance: float,
 ) -> dict[str, Any]:
     """Build the fit report: deterministic, sorted, and carrying no timestamp (R-09)."""
     pages = sheets * 2
@@ -806,6 +884,7 @@ def build_report(
     passed = (
         all(entry["overflow_px"] == 0 for entry in entries)
         and colophon_overflow == 0
+        and colophon_clearance >= COLOPHON_CLEARANCE_FLOOR_IN
         and pages % 2 == 0
         and every_card_once
         and all(not entry["split_violations"] for entry in entries)
@@ -831,6 +910,8 @@ def build_report(
         "cards": list(entries),
         "max_overflow_px": max((entry["overflow_px"] for entry in entries), default=0),
         "colophon_overflow_px": colophon_overflow,
+        "colophon_clearance_in": colophon_clearance,
+        "colophon_clearance_floor_in": COLOPHON_CLEARANCE_FLOOR_IN,
         "pass": passed,
     }
 
@@ -875,11 +956,21 @@ def run_print(
     with manager as playwright:
         browser = playwright.chromium.launch(executable_path=str(executable))
         try:
-            page = browser.new_page()
+            # R-18: the clearance reading needs a device-scale-4 raster, so the print
+            # page is opened at that scale; the PDF is vector and unaffected by it.
+            context = browser.new_context(
+                device_scale_factor=CLEARANCE_SCALE,
+                viewport={
+                    "width": round(layout.page.width_px),
+                    "height": round(layout.page.height_px),
+                },
+            )
+            page = context.new_page()
             open_document(page, html_path)
             check_fonts(page)
             measured = measure_back_cells(page)
             colophon_overflow = measure_colophon(page)
+            colophon_clearance = measure_colophon_clearance(page)
             pdf_path = out_dir / f"{deck_path.stem}.pdf"
             page.pdf(
                 path=str(pdf_path),
@@ -901,14 +992,22 @@ def run_print(
         build=build,
         entries=entries,
         colophon_overflow=colophon_overflow,
+        colophon_clearance=colophon_clearance,
     )
     write_report(out_dir / "fit_report.json", report)
     print(
         f"{PROG}: wrote {pdf_path.name}, {html_path.name}, fit_report.json; "
         f"pass={str(report['pass']).lower()} "
         f"max_overflow_px={report['max_overflow_px']} "
-        f"colophon_overflow_px={report['colophon_overflow_px']}"
+        f"colophon_overflow_px={report['colophon_overflow_px']} "
+        f"colophon_clearance_in={report['colophon_clearance_in']}"
     )
+    if report["colophon_clearance_in"] < COLOPHON_CLEARANCE_FLOOR_IN:
+        print(
+            f"{PROG}: colophon clearance {report['colophon_clearance_in']:.4f}in is below "
+            f"the {COLOPHON_CLEARANCE_FLOOR_IN:.2f}in floor (painted ink)",
+            file=sys.stderr,
+        )
     return 0 if report["pass"] else 1
 
 

@@ -1215,7 +1215,113 @@ def test_an_overlong_colophon_fails_the_run(tmp_path: Path) -> None:
     report = _report(out)
     assert report["colophon_overflow_px"] > 0
     assert report["pass"] is False
+    assert report["colophon_clearance_in"] >= report["colophon_clearance_floor_in"], (
+        "the band overflows while its ink still clears: fit and clearance are independent"
+    )
     print("colophon overflow:", report["colophon_overflow_px"])
+
+
+# --------------------------------------------------------------------------- #
+# Case 18: the colophon's painted-ink clearance (R-18)
+# --------------------------------------------------------------------------- #
+
+
+def test_the_worst_case_colophon_records_its_painted_ink_clearance(tmp_path: Path) -> None:
+    """The report carries the ink reading and the floor it is judged against (R-18).
+
+    The worst-case credit set is a long title, the full CC BY-SA 4.0 URL and the whole
+    derived credit set wrapping to two 6pt lines. On build 1223 the lowest painted ink
+    sits at 0.2422in, inside the 0.25in driver default and above the 0.20in floor; the
+    run passes and prints the reading rather than failing the sheet the design makes.
+    """
+    executable = _browser_or_fail()
+    cards = [
+        _card(1, "plant"),
+        _card(2, "river", source="oewn-2026"),
+        _card(3, "garden", source="tatoeba-cc0"),
+        _card(4, "friend"),
+    ]
+    deck = _write(tmp_path, _deck(cards, title=LONG_TITLE), name="worst")
+    readings: list[float] = []
+    for name in ("first", "second"):
+        out = tmp_path / name
+        result = _run(deck, out, browser=executable)
+        assert result.returncode == 0, result.stderr
+        report = _report(out)
+        assert report["colophon_clearance_floor_in"] == 0.20, "the floor the code reads"
+        assert report["colophon_overflow_px"] == 0
+        assert report["pass"] is True
+        reading = report["colophon_clearance_in"]
+        assert 0.23 <= reading < 0.25, (
+            f"painted ink at {reading}in is not where the audit measured it, and the "
+            "driver's 0.25in is not the floor"
+        )
+        readings.append(reading)
+        print(f"clearance run {name}: {reading}in at {report['browser_version']}")
+    assert readings[0] == readings[1], "two runs of one deck record the same clearance"
+
+
+def test_a_three_line_colophon_fits_its_band_and_fails_clearance(tmp_path: Path) -> None:
+    """Fit and clearance are independent: three 6pt lines fit the band but sit too low.
+
+    A verbatim licence long enough to wrap the credit zone to three lines overflows
+    nothing — ``colophon_overflow_px`` is 0 — while the lowest ink falls below the
+    0.20in floor. The run fails with one stderr line naming the reading and the floor.
+    """
+    executable = _browser_or_fail()
+    licence = (
+        "Custom licence: attribution to the deck's author is required for every "
+        "redistributed copy in any medium, and no derivative may remove this notice"
+    )
+    cards = [
+        _card(1, "plant", source="oewn-2026"),
+        _card(2, "river", source="tatoeba-cc0"),
+        _card(3, "garden", source="oewn-2026"),
+        _card(4, "friend", source="tatoeba-cc0"),
+    ]
+    deck = _write(tmp_path, _deck(cards, licence=licence, title=LONG_TITLE), name="three-line")
+    out = tmp_path / "out"
+    result = _run(deck, out, browser=executable)
+    assert result.returncode == 1, "a clearance below the floor exits 1"
+    report = _report(out)
+    assert report["colophon_overflow_px"] == 0, "three 6pt lines still fit the 0.44in band"
+    assert report["max_overflow_px"] == 0
+    reading = report["colophon_clearance_in"]
+    assert 0.15 <= reading < report["colophon_clearance_floor_in"], (
+        f"{reading}in is not three lines' worth of clearance below the floor"
+    )
+    assert report["pass"] is False
+    line = _one_line(result)
+    assert f"{reading:.4f}in" in line and "0.20in floor" in line and "colophon" in line
+    assert (out / "three-line.pdf").is_file() and (out / "fit_report.json").is_file()
+    print("three-line clearance:", line)
+
+
+def test_the_colophon_clearance_floor_is_the_constant_the_gate_reads() -> None:
+    """R-18's structural half: one constant, read by the gate and written to the report."""
+    source = RENDERER.read_text(encoding="utf-8")
+    assert "UNPRINTABLE_MARGIN_IN" not in source, "the unread 0.25in constant must not survive"
+    assert "colophon clearance" in source and "floor (painted ink)" in source, (
+        "the exit-1 message names the colophon, the reading and the floor"
+    )
+    assert _renderer().COLOPHON_CLEARANCE_FLOOR_IN == 0.20
+    tree = ast.parse(source)
+    build = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "build_report"
+    )
+    names = {node.id for node in ast.walk(build) if isinstance(node, ast.Name)}
+    assert "COLOPHON_CLEARANCE_FLOOR_IN" in names, "the pass gate must read the floor"
+    keys = {
+        key.value
+        for node in ast.walk(build)
+        if isinstance(node, ast.Dict)
+        for key in node.keys
+        if isinstance(key, ast.Constant)
+    }
+    assert {"colophon_clearance_in", "colophon_clearance_floor_in"} <= keys
+    print("structural: floor 0.20 read by build_report; dead constant gone")
 
 
 # --------------------------------------------------------------------------- #
