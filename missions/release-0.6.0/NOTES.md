@@ -20,7 +20,20 @@ Context and observations that help the mission but do not change its `SPEC.md` c
 > not assumed to be next**, and the parked v1.0.0 debts (the provenance gate
 > `qitem-20270101035611-f1596fc91a2f6932` and its neighbours) stay parked until a version exists to carry
 > them. A seat restoring this mission reads this line before its slice order. Row:
-> `qitem-20270101110632-c9fc4943540ffa95`, **corrected at `qitem-20270101180025-ee72c6ea8f0147d5`**: that row's
+>
+> **Narrowed 2027-01-01T19:11Z by TJ's answer on the manifest versions.** The clause *"no version bump in any
+> manifest"* now has exactly one exception: **a manifest may be bumped to a version that has actually shipped.**
+> TJ: *"Each of these versions could have been tagged with their respective numbers, and I want to do so moving
+> forward. So bump this to 0.6.0 and bump each future subversion and point version accordingly."* So from here
+> **every release bumps `plugin.json` and `pyproject.toml` to the version it releases**, sub-version and point
+> version alike. Everything else in the hold stands: nothing ships after v0.6.0 until TJ plans the versions
+> between v0.6.0 and v1.0.0, and no manifest is bumped to a version that does not exist.
+>
+> **Two consequences recorded, not rewritten.** The `v0.6.0` tag was cut before the bump, so **its tree still
+> reads `0.1.0`**; and the `v0.3.0`–`v0.5.0` tags also carry `0.1.0` in their trees. Published tags are
+> immutable — moving one is history rewriting and needs the person's explicit word, which has not been given.
+>
+> > `qitem-20270101110632-c9fc4943540ffa95`, **corrected at `qitem-20270101180025-ee72c6ea8f0147d5`**: that row's
 > aside about pushing `main` needing TJ's word is false — pushes are authorised provided each is reported, so
 > the v0.6.0 release pushes `main` as part of the authorised release and reports it with the tag.
 
