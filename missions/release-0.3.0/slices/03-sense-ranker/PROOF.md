@@ -422,6 +422,7 @@ correct for a full-edition index and costs five lines.
 
 None yet. The C1 artifact under `proof/` is written by `/hyper-audit` with `hyper_spec.py proof`;
 this file carries the builder's transcripts, which are not C1 artifacts.
+- proof/03-qa.md - qa PASS: 17 slice tests and the 174-test suite pass; the real plant, abide, abbot, aahs, johnson, balls and bob runs reproduce the contract, and every measured population figure reproduces except three slice-prose counts (F1-F3) routed to a replan
 
 ## Residue / caveats
 

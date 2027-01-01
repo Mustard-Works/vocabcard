@@ -2,7 +2,7 @@
 id: OPR.0.3.0.3
 slice: 03-sense-ranker
 mission: release-0.3.0
-status: active
+status: done
 stage: wip
 verified: "2026-12-31 against the pass-2 findings (P2-01…P2-08) and the owner's content-gate answer A (R-33)"
 created: "2026-12-31"
@@ -10,7 +10,7 @@ intent: "Select one candidate sense per word by edition routing, band tag exclus
 depends_on: []
 hacf_schema: 1
 hacf_type: MiniPRD
-hacf_status: executed
+hacf_status: audited
 node_id: sense_ranker
 parent: vocabcard
 hacf_touches: [plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py, plugins/vocabcard/skills/vocab-core/data/content_flags.txt, tests/test_disambiguate.py]

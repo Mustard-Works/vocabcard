@@ -107,7 +107,7 @@ nodes:
     summary: patched description
 - id: reuse_licensing
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - LICENSE
   - LICENSES/**
@@ -116,18 +116,25 @@ nodes:
   description: >-
     The FSFE REUSE licence layer and data attribution: MIT for code and docs, MIT
     for the installed HACF toolchain, Apache-2.0 for the OpenRig-derived schemas,
-    and the CC-BY-SA-4.0 derived-data block for the v0.2.0 index. DATA_ATTRIBUTION.md
-    records the Wiktionary, OEWN, Tatoeba and kaikki.org obligations with the check
-    behind each; the kaikki.org entry is the repository owner's recorded by-provenance
-    decision on queue row qitem-20261231070722-e98b036d505d83f7, not a read of kaikki.org.
-    Its 'Norm tables (considered and not adopted)' section (OPR.0.3.0.4) records the
-    owner's standing decision 2 of 2026-12-31: Brysbaert 2014 concreteness and SUBTLEX-US
-    dominance are dropped from the roadmap and out of the accepted signal set because
-    their licence could not be established, and the file states plainly that no licence
-    statement was read for either; Kuperman 2012 AoA stays the single opt-in, unbuilt,
-    unread signal and no table file is committed. The section cites mission SPEC §1
-    standing decision 2 and §5.6 rather than the slice's '§5.12 D2' pointer, because
-    D2 is R-08's trade-off group and records nothing about norm tables.
+    the CC-BY-SA-4.0 derived-data block for the v0.2.0 index, and SIL OFL 1.1 for
+    the two bundled typefaces. LICENSES/ holds the canonical licence bodies (including
+    OFL-1.1.txt); REUSE.toml annotates the Atkinson Hyperlegible and Source Serif
+    4 families as OFL-1.1 under their own copyright holders, each narrower than the
+    plugins/** MIT block. DATA_ATTRIBUTION.md records the Wiktionary, OEWN, Tatoeba
+    and kaikki.org obligations with the check behind each; the kaikki.org entry is
+    the repository owner's recorded by-provenance decision on queue row qitem-20261231070722-e98b036d505d83f7,
+    not a read of kaikki.org. Its 'Fonts (bundled)' section records each family's
+    source URL, version read from the binary name table, byte length and sha256, and
+    that both are redistributed unmodified so the OFL reserved-name clause restricts
+    nothing here. Its 'Norm tables (considered and not adopted)' section (OPR.0.3.0.4)
+    records the owner's standing decision 2 of 2026-12-31: Brysbaert 2014 concreteness
+    and SUBTLEX-US dominance are dropped from the roadmap and out of the accepted
+    signal set because their licence could not be established, and the file states
+    plainly that no licence statement was read for either; Kuperman 2012 AoA stays
+    the single opt-in, unbuilt, unread signal and no table file is committed. The
+    section cites mission SPEC 1 standing decision 2 and 5.6 rather than the slice's
+    '5.12 D2' pointer, because D2 is R-08's trade-off group and records nothing about
+    norm tables.
   inputs: []
   outputs: []
   edges:
@@ -138,8 +145,8 @@ nodes:
   provenance:
     last_slice: OPR.0.3.0.3
   review:
-    reviewed_at: '2026-12-31T18:24:25+00:00'
-    reviewed_by: audit:OPR.0.3.0.4
+    reviewed_at: '2026-12-31T23:57:30+00:00'
+    reviewed_by: audit:OPR.0.3.0.3
     summary: patched description
 - id: lexical_index
   dimension: Module
@@ -296,12 +303,33 @@ nodes:
     summary: patched description, edges.depends_on, edges.implements, edges.member_of
 - id: sense_ranker
   dimension: Module
-  status: dirty
+  status: clean
   files:
   - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
   - plugins/vocabcard/skills/vocab-core/data/content_flags.txt
   - tests/test_disambiguate.py
-  description: ''
+  description: >-
+    The v0.3.0 sense ranker, its content list and its contract tests. disambiguate.py
+    reads one saved vocabcard.fetch/v1 document (path or stdin, bytes in, strict UTF-8)
+    and prints one vocabcard.rank/v1 document for a band: edition routing as a precondition
+    (k-2/3-5 expect simple-enwiktionary, 6-8/9-12/college/gre enwiktionary; --strict-edition
+    exits 1); tag exclusion for the school bands with its deliberate fallback; a band-independent
+    definition-validity filter (form_of, stub, proper_noun) with exactly one reason
+    per candidate by the precedence proper_noun > form_of > stub and a refusal rather
+    than a fallback; the owner's band-scoped content floor loaded from data/content_flags.txt
+    (vocabcard.content-flags/v1, 63 sorted casefolded single-token entries with SPDX
+    MIT header lines, sha256 in every document), a whole-token match on the first
+    gloss, no fallback, and a recorded --allow-flagged override whose misuse exits
+    2; and one integer card-readiness term (example, weight 10) over a clean 4-18-token
+    example that contains the headword exactly or as a pos-gated regular inflection,
+    with example_match recorded even when the window or cleanliness fails. The pick
+    is a proposal: selected.margin/tie and the tied-index stderr line record the tie-break,
+    which is the input order pos asc, etymology_number asc, sense_index asc; no grade
+    signal is claimed. All list orders are pinned, output is sort_keys with one trailing
+    newline, and the module imports no clock, randomness, network or environment reader.
+    tests/test_disambiguate.py covers mission 5.8's seventeen cases inline (no fixtures),
+    including the AST determinism walk over all three scripts and the tokeniser equivalence
+    against index_kaikki.
   inputs: []
   outputs: []
   edges:
@@ -312,3 +340,7 @@ nodes:
     - vocabcard
   provenance:
     last_slice: OPR.0.3.0.3
+  review:
+    reviewed_at: '2026-12-31T23:57:30+00:00'
+    reviewed_by: audit:OPR.0.3.0.3
+    summary: patched description

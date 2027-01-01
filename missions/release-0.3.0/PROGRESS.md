@@ -15,6 +15,6 @@
 |---|---|---|---|---|
 | OPR.0.3.0.1 | 01-approval-hash | audited |  | 2026-12-31T18:04:39+00:00 audited |
 | OPR.0.3.0.2 | 02-deck-linter | audited | OPR.0.3.0.1 | 2026-12-31T18:19:54+00:00 audited |
-| OPR.0.3.0.3 | 03-sense-ranker | executed |  | 2026-12-31T23:52:02+00:00 executed |
+| OPR.0.3.0.3 | 03-sense-ranker | audited |  | 2027-01-01T00:00:03+00:00 audited |
 | OPR.0.3.0.4 | 04-attribution-norm-table-scope | audited |  | 2026-12-31T18:24:54+00:00 audited |
 <!-- END HACF GENERATED: slice-table -->
