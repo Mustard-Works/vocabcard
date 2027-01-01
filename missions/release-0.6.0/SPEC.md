@@ -1,0 +1,450 @@
+---
+id: OPR.0.6.0
+mission: release-0.6.0
+stage: wip
+verified: "2027-01-01 against scaffold (hyper_scope mission create)"
+created: "2027-01-01"
+intent: "v0.6.0 gives VocabCard its six starter grade-band decks and the text-budget rule that keeps their card text concise and printable: one shared per-band maximum in characters, a floor under each field, and the two-sentence definition maximum, all gated in lint.py."
+depends_on: []
+hacf_schema: 1
+hacf_type: SuperPRD
+hacf_status: compiled
+node_id: null
+lore_refs: [ADR-0011, ADR-0013, ADR-0035, ADR-0039, ADR-0041, ADR-0050, ADR-0051, ADR-0052, STORY-0011]
+hacf_source: {draft: spec/active/Draft_PRD.md}
+---
+
+# SuperPRD: v0.6.0 — the six starter decks and the text-budget rule
+
+## Intent
+
+Give VocabCard its six starter grade-band decks and the text-budget rule that keeps their card
+text concise and printable: one shared per-band maximum in characters, a floor under each field,
+and the two-sentence definition maximum, gated in `lint.py` **before** the seal, not after it.
+
+## 1. Introduction & Goals
+
+**Problem.** A k-2 mockup printed a `friend` definition of 513 characters / 95 words and it ran into
+the colophon; the renderer refuses overflow but there is no rule about how long a card's text may
+be. The handoff also promises six starter decks (196 words) from a word list that **does not
+exist** in the repository or on this host. v0.6.0 supplies both, and it must supply them in the
+right order: the rule first, so no deck is approved under a rule that did not exist.
+
+**Solution.** Three tests in `lint.py`, run before a card is signed off:
+
+1. the definition carries at most **two sentences**;
+2. a **floor under each field** — the definition is non-empty after `strip()`, the example carries
+   at least **four whitespace words**;
+3. one **shared per-band maximum in characters including spaces** on `definition + example`
+   together, the exact minimum of the band's measured capacity curve.
+
+Plus six starter decks (`examples/<band>/deck.yaml`), their word list, and the six-skill inventory
+edit that stops the chain telling a human that no length rule exists.
+
+**This mission is compiled from a red team report of 17 findings (2 P0, 8 P1, 7 P2) and records a
+decision for every one of them** — §5.9. Two of those decisions change what the draft proposed:
+
+- **the rule gates before the seal** (R-02), so the owner approves compliant text once;
+- **an unmeasured layout is refused, not warned** (R-06), so the rule cannot silently not apply.
+
+**One question is open and it is the owner's** (R-01): the shape A they approved was described by a
+guarantee that shape A does not deliver — *"it can never produce a three-word definition beside a
+two-hundred-character example"*. Shape A admits that pair in every band. The question offers the
+definition-only bound that would deliver it, with its measured cost, against dropping the promise.
+It is posted through `orch-lead`; until it is answered the constants are **proposed**, and slice 1
+records the answer before it writes a number into `lint.py`.
+
+**Deliberate absence.** No schema change (deck schema stays `0.1.0`), no new text category, no
+agent-authored definition, no truncation, no type scaling, no A4 measurement, and no edit to the
+closed missions `release-0.4.0` / `release-0.5.0`.
+
+## 2. Confidence Mandate
+
+**Settled by measurement (this pass, read-only over `.cache/index.sqlite`, 73,204 senses):** the six
+exact minima; the refusal cost of the rule on three named denominators; the cost of the
+definition-only cap the open question offers; the fact that the example floor's own count is
+`len(text.split())`, not `disambiguate.tokenize` (R-04), which moves the example-floor refusals from
+252 to 260 of 18,792.
+
+**Settled by this resolution:** the per-deck order (R-02), the severity of an unmeasured layout
+(R-06), the counting units (R-04), the fixture pair (R-05), the evidence run (R-07), the
+denominators (R-08), the guarantee's wording (R-09), the human-edit licence reading (R-10), the
+report contract (R-11), and the inventory (R-03). Each is in §5.9 with its reason.
+
+**Still open, and it blocks the constants, not the compile:** the owner's answer to the R-01 shape
+question, and the answer to the number question already on the queue. Slice 1's first task is to
+record both; a slice that writes a constant before they land is out of contract.
+
+**Named limits, not gaps to be fixed here:** the guarantee holds for text whose wrapping behaves
+like the measured filler (the fit gate is the only absolute gate); the sentence counter misses a
+terminator that a closing quote follows (R-16); the minimum is attained at an *empty* example, so
+the guarantee is soundness, not completeness (R-09); and three of the cited lore nodes are `stale:
+true` with no node in the graph CANON, so nothing in §5.9 is binding lore (R-17).
+
+## 3. Scope
+
+### In scope
+
+| Path | Change |
+|---|---|
+| `plugins/vocabcard/skills/vocab-core/scripts/lint.py` | The three tests (and the fourth, only if the owner chooses it), the per-band table keyed by `(print.grid, print.type_scale)`, the documented counting rules |
+| `plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py` | The `split` block applies the one rule function; `split_violations` is populated; the pass-gate term can fail |
+| `plugins/vocabcard/skills/vocab-core/data/capacity.json` | Five curves densified to every integer definition length; each row carries its exact minimum paired total as evidence |
+| `tests/test_lint.py`, `tests/test_render_duplex.py` | The rule's cases, the counting limits, the tokenizer-parity table, the unmeasured refusal, the fixture-pair move, object-identity of the rule |
+| `plugins/vocabcard/skills/vocab-core/wordlists/vocabcard-example-decks.yaml` | The 196-word six-band starter list, project-authored, with a provenance header |
+| `plugins/vocabcard/skills/vocab-core/wordlists/README.md` | The selection method, the licence reads, the cross-band dedupe |
+| `plugins/vocabcard/skills/vocab-core/examples/<band>/deck.yaml` (six) | The six starter decks |
+| `plugins/vocabcard/skills/vocab-core/examples/<band>/README.md` (six) | Per-deck source notes and remaining warnings |
+| six `SKILL.md` files | The complete inventory in §5.8: the rule replaces every "no length rule exists" sentence, and the per-deck order in `vocab-draft` / `vocab-review` |
+| `REUSE.toml` | `wordlists/**` annotated `CC-BY-SA-4.0` (`examples/**` already is) |
+| `spec/compiled/architecture.yml` | Written by `hyper_ledger.py` only: node `starter_decks`, and the marks its impact run makes |
+
+### Out of scope
+
+- Any schema change, any new text category, any agent-authored definition.
+- Truncation, type scaling, dropping an example, a fixed split or separate per-field caps **unless
+  the owner's R-01 answer adds a definition-only cap**.
+- A4 capacity rows (the number applies; the guarantee is Letter-only; the fit gate governs).
+- v1.0.0 items (CI, README, CHANGELOG, tag, physical print verification).
+- Any edit to `missions/release-0.4.0/` or `missions/release-0.5.0/`.
+
+## 4. User Stories (Atomic)
+
+- **US1 — the number is ours, and it reproduces.** As the owner, I want the maximum to be a number
+  we derived from the measurement, so I can approve a cost I can see. Acceptance: one maximum per
+  measured layout, each the exact minimum of its paired curve; each printed with the refusals it
+  causes on all 73,204 senses, on the 37,687 the ranker accepts, and on the 18,792 that can carry an
+  example; the table reproduces from a named command with a named constant set.
+- **US2 — an over-long card is refused before print, on every layout.** As a deck author, I want an
+  over-long card refused before anything is printed. Acceptance: `lint.py` exits 1 naming the card,
+  the field and the rule (`definition_sentences`, `definition_floor`, `example_floor`,
+  `shared_budget`, `budget_unmeasured`); a deck on a layout with no measured number fails
+  `budget_unmeasured` rather than passing ungated; a sealed deck that fails cannot be printed.
+- **US3 — short definitions pass, collapsed fields do not.** As a teacher, I want a concise
+  definition allowed and a collapsed field refused. Acceptance: "A language." passes the definition
+  floor; an empty or whitespace-only definition fails `definition_floor`; an example under four
+  words fails `example_floor`; no definition-only cap applies unless the owner chose one, so a
+  definition may spend up to `B − (four words)` characters.
+- **US4 — a failure shortens text, never type.** As a user, I want a failure to change the text.
+  Acceptance: the refusal routes to a shorter gloss of the same sense, a human edit, or a different
+  word, and the proof quotes a run of each; no code path changes `type_scale`, truncates a string,
+  or empties a field.
+- **US5 — the renderer's split check can fail.** As a maintainer, I want the split term to be real.
+  Acceptance: `render_duplex.py` fills `split_violations` from the same function object `lint.py`
+  exports (`render.split_rule is lint.split_rule`), sets `split.applied: true`, and a test proves a
+  violating deck makes the pass gate false.
+- **US6 — compatibility is stated honestly.** As an existing deck author, I want to know what
+  changes. Acceptance: the note names the five new error classes, states that no committed deck
+  exists, names the fixture's pair and the change it needs (R-05), and describes the per-card
+  re-seal path.
+- **US7 — six decks print immediately.** As a self-study learner, I want six starter decks.
+  Acceptance: `examples/<band>/deck.yaml` with 20/24/32/32/40/48 cards on the handoff's grids and
+  weeks, each `validate.py` exit 0 and `lint.py` exit 0, every card carrying full provenance and a
+  non-null `approval_hash`.
+- **US8 — the list is committed and licence-clean.** As a maintainer, I want a list we own.
+  Acceptance: `wordlists/vocabcard-example-decks.yaml` holds exactly 196 words in six bands;
+  `wordlists/README.md` records the selection method, the licence read for each named third-party
+  reference (source, date, verdict) and the dedupe; no third-party list text is copied.
+- **US9 — starter decks are approved per deck.** As the owner, I want to approve a deck, not 196
+  cards. Acceptance: the per-deck sign-off paragraph is in `vocab-draft` once; each deck's proof
+  quotes the owner's approval of that deck and the `approval_hash.py --write` record that followed a
+  `validate.py` exit 0 and a silent `lint.py`.
+- **US10 — a rule failure routes by evidence.** As a reviewer, I want the routing to be by class.
+  Acceptance: `vocab-review` classifies each of the five rule lines as card text and names
+  `vocab-draft` as the owner, quotes the routing table in its proof, and states that a rule line at
+  G4 on a sealed deck is a defect, not the expected path.
+
+## 5. Technical Specifications
+
+### 5.1 The rule, in units a test can pin
+
+| Test | Rule name | Counts | Threshold |
+|---|---|---|---|
+| 1 | `definition_sentences` | runs of `.` `!` `?` `…` followed by whitespace or end of text | ≤ 2 |
+| 2a | `definition_floor` | `definition.strip()` — at least one non-space character | ≥ 1 |
+| 2b | `example_floor` | `len(example.strip().split())` — **whitespace words**, the same count `disambiguate.py:494` uses for the 4–18 window (R-04) | ≥ 4 |
+| 3 | `shared_budget` | `len(definition) + len(example_sentence)` — Unicode code points, spaces included | ≤ B for the deck's `(grid, type_scale)` |
+| 4 (only if the owner chooses it) | `definition_cap` | `len(definition)` or `len(definition.split())` | the owner's constant |
+| — | `budget_unmeasured` | the deck's `(grid, type_scale)` is not one of the five measured pairs | **error, exit 1** (R-06) |
+| — | `budget_page_unmeasured` | `page_size` is not the measured Letter | warning (exit 3 under `--strict`) |
+
+Every error is one `<json-path>: <message>` line naming the card, the field and the rule, exiting
+1. Named limitations, each pinned by a test: an abbreviation followed by whitespace ("e.g. a tool")
+splits; a terminator followed by a closing quote (`He said "go." Then he left.`) does **not** split
+(R-16); `1 2 3 4` satisfies `example_floor` while being no sentence.
+
+### 5.2 The constants, and the effective ceiling
+
+`B` is keyed by `(print.grid, print.type_scale)`, the physical pair the table measured — not by
+`grade_band`. The effective definition ceiling is `B − (a four-word example)`, which is the number a
+teacher feels and the draft never stated (R-09 improvement).
+
+| band | layout | B | effective definition ceiling (≈ B−20) | budget alone | whole rule / 73,204 | whole rule / 37,687 | whole rule / 18,792 buildable |
+|---|---|---|---|---|---|---|---|
+| k-2 | 2x2 `extra-large` | **369** | ≈349 | 17 | 484 (0.66%) | 457 (1.21%) | 399 (2.12%) |
+| 3-5 | 2x3 `large` | **281** | ≈261 | 117 | 551 (0.75%) | 516 (1.37%) | 458 (2.44%) |
+| 6-8 | 2x4 `standard` | **309** | ≈289 | 62 | 512 (0.70%) | 481 (1.28%) | 425 (2.26%) |
+| 9-12 | 2x4 `standard` | **309** | ≈289 | 62 | 512 (0.70%) | 481 (1.28%) | 425 (2.26%) |
+| college | 2x5 `compact-medium` | **293** | ≈273 | 90 | 529 (0.72%) | 498 (1.32%) | 440 (2.34%) |
+| gre | 2x6 `compact` | **278** | ≈258 | 131 | 560 (0.76%) | 524 (1.39%) | 467 (2.49%) |
+
+Band-independent components: the two-sentence maximum refuses 218 (202 of the valid 37,687); the
+example floor refuses **260** of the 18,792 carrying an example (252 if the floor counted
+`disambiguate.tokenize`, which is why R-04 had to be decided); the definition floor refuses none.
+
+**Against the physical floor.** 19/28/28/28/28/35 senses per band cannot fit at any budget with an
+example. On the buildable base the rule costs **13–21×** that floor (k-2 21.0×, gre 13.3×), not the
+13–15× the draft printed against 73,204 (R-08).
+
+**The definition-only cap the open question offers**, measured the same way: 120 characters refuses
+1,964 (2.68% of 73,204; 1,852 valid; **945 of the 18,792 buildable, 5.03%**); 20 words refuses 2,744
+(3.75%; 2,623 valid; **1,398 buildable, 7.44%**). With the cap on top of the shared budget the whole
+rule refuses **6.49–6.56%** of the buildable base at 120 characters, **8.83–8.90%** at 20 words.
+
+### 5.3 The guarantee, stated soundly
+
+`min over d of (d + ex(d))` is **the largest total the band is guaranteed to carry at every
+definition length** — soundness, not completeness. In all six bands the minimum is attained at the
+first definition length where the example is empty (`ex = 0`), a card Test 2 refuses and ADR-0052
+forbids sealing; so the shared budget does **not** promise that a real pair fits everywhere (R-09).
+On Letter, for text whose wrapping behaves like the measured filler, a pair within `B` fits; the fit
+gate remains the only absolute physical gate. `capacity.json` is evidence and carries no rule; the
+constants are a stated choice in `lint.py`, cited beside the curve.
+
+### 5.4 Where the rule lives, and the report contract
+
+`lint.py` is the only deterministic home: it exports one function object and one constant table.
+`render_duplex.py` imports `lint.py` by path (the pattern it already uses for `validate.py`), fills
+`split_violations` from that object, and sets:
+
+- `split.applied: true` on every deck it renders — with R-06 an error, a rendered deck always has a
+  number, so the vacuous `applied: false` case no longer exists (R-11);
+- `split.budget_chars: B` and `split.floors` in the rule's own units:
+  `{"definition_chars": 1, "example_words": 4}` (not `definition_words`, which named a unit the rule
+  does not use);
+- `split.rule: "text_budget_v1"` so a report reader can tell which rule produced it.
+
+The one-implementation test asserts **object identity** — `render.split_rule is lint.split_rule` —
+not equality of constants, so a change inside the function cannot pass the test while changing the
+gate. Importing `lint.py` registers `approval_hash`, which imports `ruamel.yaml` at module level;
+that dependency is already the chain's (the seal runs in `.venv`), so it is accepted and recorded in
+the slice's dependency note, with a test that an unimportable rule module produces a named message
+rather than a traceback.
+
+### 5.5 The order: the rule gates before the seal (R-02)
+
+The draft sealed at step 3 and linted at step 4, so a rule failure arrived after the owner had
+signed — a fresh sign-off and `--write --re-approve` per refused card, on 196 starter cards. The
+per-deck order is now fixed everywhere a deck slice appears:
+
+1. `vocab-fetch` → `disambiguate.py` → cards;
+2. **`lint.py --allow-draft`** (unsealed deck) — run by **`vocab-draft`**, which today "never lints";
+3. **sign-off (G3)** — the human sees only text that already passes the rule;
+4. `validate.py` exit 0 → `approval_hash.py --write` (the seal);
+5. **`vocab-review`** runs `validate.py` then `lint.py --strict` (G4); on a sealed deck it **must be
+   silent**, and a rule line there is a defect.
+
+- **Which skill runs it:** `vocab-draft` runs `lint.py --allow-draft` before each sign-off and never
+  `--strict`; `vocab-review` keeps `--strict` as the G4 re-run. `vocab-draft`'s own negative
+  constraint ("Draft never lints, renders or restyles", `SKILL.md:19`) is amended to "never renders
+  or restyles; it lints before the seal, because the owner must not approve text the rule refuses".
+- **Where the re-seal path sits:** a rule failure at G4 routes to `vocab-draft` for that card, which
+  shows the new text (a new G3), then `validate.py` and `approval_hash.py --write --re-approve`,
+  which re-stamps only the cards whose text changed (`approval_hash.py:292–293`, `:362–367`).
+- **What a failure routes to:** a shorter gloss of the same sense (92 senses carry two), a human
+  edit, or a different word — never smaller type, never truncation.
+- **The loop the red team found:** a future re-measurement that moves a constant re-gates sealed
+  decks at G4 without touching a seal. Under this order that surfaces at G4 as a defect on text that
+  passed the old number, and its remedy is a new version and a new approval — named in §7.
+
+### 5.6 On failure: text, never type
+
+A failing card is **refused, not adjusted**. Routes in cost order: **a different word** (the only
+route usually available, and the one the starter lists are chosen to make unnecessary); **another
+gloss of the same sense** (92 of 73,204 — rare); **the human's own edit**, taken verbatim by
+`vocab-draft` after the new text is shown.
+
+**The human-edit licence reading (R-10).** The chain takes a human's rewritten definition verbatim
+and keeps `definition_license: CC-BY-SA-4.0`. That is the same licence value a *Wiktionary-derived*
+gloss carries, so the file cannot tell the two apart. **The reading this version adopts:** the
+licence field records the source of the definition text, a human edit of a Wiktionary-derived gloss
+is an edit of that text under the same licence and is carried by the seal over the new string — and
+an **agent-authored** definition is refused not for its licence string but because the chain has no
+category that produces definition text at all (v0.5.0 §5.6). The gap — no value that says
+"human-authored" — is a schema change and is carried forward as `qitem` debt in slice 1's proof, not
+closed here.
+
+### 5.7 The six starter decks and the word list that does not exist
+
+| deck | words | grid | `cards_per_page` | weeks | type scale |
+|---|---|---|---|---|---|
+| k-2 | 20 | 2x2 | 4 | 5 | extra-large |
+| 3-5 | 24 | 2x3 | 6 | 4 | large |
+| 6-8 | 32 | 2x4 | 8 | 4 | standard |
+| 9-12 | 32 | 2x4 | 8 | 4 | standard |
+| college | 40 | 2x5 | 10 | 4 | compact-medium |
+| gre | 48 | 2x6 | 12 | 4 | compact |
+| **total** | **196** | | | | |
+
+- **The list is project-authored** — six named bands, one word per entry, a provenance header. The
+  handoff's references (Dolch; NGSL/NAWL/Octanove "aligned") inform the band's register only. **A
+  licence is read before any of them is used**, from the project's landing page or licence
+  statement, recorded in `wordlists/README.md` with its date and verdict; a share-alike,
+  non-commercial or unidentified list is not committed and not used as a source of text (R-14).
+- **A word must resolve and comply at its band's layout.** `disambiguate.py` emits
+  `grade_signal: none`, so the gloss does not vary by band; the band-scoped part of the check is the
+  budget (R-15). A word that fails is **replaced at list-authoring time, never silently dropped**;
+  if a band cannot reach its count, the count is a decision for the lead, not the seat.
+- **Batch sign-off.** One paragraph in `vocab-draft`, scoped to starter decks: the deck is presented
+  as one batch (every card with its nine provenance fields, and the rendered sheet), signed off
+  once, then `validate.py` → `lint.py` → `approval_hash.py --write`. Personal decks keep the weekly
+  rounds.
+- **What the budget does not say.** It expresses "this text fits the cell", not "this is k-2
+  language". A 200-character k-2 gloss in two sentences passes. The deck READMEs say so.
+
+### 5.8 The complete inventory (R-03)
+
+The draft listed three skill files. Six assert that no length rule exists; a grep for the sentence
+finds all six:
+
+| File | Line | Change |
+|---|---|---|
+| `vocab-core/SKILL.md` | `:180–183` ("The definition length is open, and the text budget is unassigned") | Replaced by the rule: the three tests, the constants table's home, `budget_unmeasured` as an error, and the exit codes |
+| `vocab-core/SKILL.md` | §2 (`capacity.json` field-by-field) | The new per-row evidence key (`exact_min_paired_total`) documented beside the curve |
+| `vocab-draft/SKILL.md` | `:19` ("Draft never lints, renders or restyles") | Amended to "never renders or restyles; it runs `lint.py --allow-draft` before each sign-off" |
+| `vocab-draft/SKILL.md` | `:108–112` ("do not shorten a definition that looks long: no length rule exists") | Replaced: the rule exists; shorten the text, never the type; the routes of §5.6 |
+| `vocab-draft/SKILL.md` | `:440` ("Never asks for a definition or example length. That budget is unassigned") | Replaced: it never asks, and quotes the linter's number |
+| `vocab-fetch/SKILL.md` | `:334` | The same replacement — fetch does not ask, and never discards a word for its gloss length |
+| `vocab-new/SKILL.md` | `:205` | The same replacement |
+| `vocab-render/SKILL.md` | `:282–284` ("There is no length rule and no budget here") | Replaced: the rule gates before the renderer; the fit gate remains the physical gate; a card over the budget never arrives |
+| `vocab-review/SKILL.md` | §G4 routing | The five rule classes routed as card text to `vocab-draft`; "a rule line at G4 on a sealed deck is a defect" |
+
+`REUSE.toml` needs **one** new block (`wordlists/**`); `examples/**` is already annotated
+`CC-BY-SA-4.0`.
+
+### 5.9 Trade-off log — every finding, and its resolution
+
+| # | Sev | Finding (abridged) | Resolution |
+|---|---|---|---|
+| R-01 | P0 | Shape A does not deliver the guarantee the owner approved; the remedy was buried | **Owner question, through the lead.** One lettered ask: (A) add the definition-only bound so the guarantee holds — 120 chars or 20 words, cost §5.2 — or (B) accept shape A and drop the promise in the product's own words. Slice 1 records the answer; no constant is written before it |
+| R-02 | P0 | The rule fires after the seal (§5.9 of the draft), so it cannot gate what the owner approves | **Reordered** (§5.5): `lint --allow-draft` by `vocab-draft` before sign-off, seal after, `lint --strict` at G4 must be silent. Fixed in every deck slice and in both skill edits |
+| R-03 | P1 | The inventory misses three files and half of a fourth | **Complete inventory** in §5.8 (six skills, nine edits, plus the `capacity.json` key) |
+| R-04 | P1 | "Four tokens under `disambiguate.tokenize`" vs the window's `len(text.split())` | **Whitespace words** — the window's own count; the floor is not a new rule. Cost stated (260, not 252). Pinned by a parity test on a fixed table |
+| R-05 | P1 | `tests/test_lint.py:64–81` builds k-2 on `2x2/large`; the measured k-2 pair is `2x2/extra-large`, so `budget_unmeasured` fires on three silence assertions | **Move the fixture** to `2x2 / extra-large` and re-run the suite; the slice's proof quotes the run. The compatibility note names the pair, not a claim |
+| R-06 | P1 | 20 of 25 legal pairs get no text gate; US2 and "the rule gates before print" are true on five pairs only | **`budget_unmeasured` is an error (exit 1)** naming the five measured pairs; A4 stays a warning because the number does apply there. US2 and the metric restated |
+| R-07 | P1 | The cited log prices a different rule (`DEFINITION_FLOOR_WORDS = 4`) | **Regenerate the evidence** with the shipped constant set, name the command and the parameter beside the table; the archived log stays as the older run |
+| R-08 | P1 | The cost is stated against a base where 74% of senses cannot be a card | **Three denominators** in §5.2, in the proof and in the owner question; 13–21×, not 13–15× |
+| R-09 | P1 | "Fits at every definition length" is false: the minimum is attained with an empty example | **Soundness wording** (§5.3) plus the effective definition ceiling in §5.2. The metric names it |
+| R-10 | P1 | The standard remedy (a human edit) contradicts the licence reading used to refuse an agent draft | **Reading stated** (§5.6); the missing `definition_license` value is a carry-forward, not a schema change here |
+| R-11 | P2 | `split.floors` units, `split.applied` on an untabled layout, and the `ruamel` consequence | **Fixed contract** (§5.4): floors in the rule's units, `applied: true` always, dependency note plus a named import-failure message |
+| R-12 | P2 | The shape row still carries the retracted retraction | **Queue note** appended to `qitem-20261231235447` recording that the retraction was itself retracted. No lore verb |
+| R-13 | P2 | ADR-0050's *purpose* clause is falsified, not merely its cap clause | **One PROPOSED lore decision** naming the purpose clause, offered by resolve, approved by the person only |
+| R-14 | P2 | The word list's licence lineage is named but never read | **Licence read first** for Dolch/NGSL/NAWL/Octanove from their licence statements, recorded in `wordlists/README.md`; no share-alike text committed |
+| R-15 | P2 | "at its band" is a no-op — the gloss is band-independent | **Restated** (§5.7): resolve and comply at the band's measured layout; the band-scoped part is the budget |
+| R-16 | P2 | The sentence counter misses a terminator before a closing quote | **Named limitation**, pinned by a test; the regex is not tightened, which would refuse legitimate text |
+| R-17 | P2 | Three cited lore nodes are stale; ADR-0051/0052 are not in `lore_refs`; nothing is CANON | **`lore_refs` gains ADR-0052**; the staleness is stated in §2 and in the lore decision. Nothing here is binding lore |
+
+### 5.10 Blast radius and execution checklist
+
+- `hyper_ledger.py impact` over the edited paths → `[deck_linter, duplex_renderer, skill_chain]`;
+  the wordlist and examples are `unmapped` and join the new `starter_decks` node, created by slice 2.
+- Order: owner answers → slice 1 (rule) → slice 2 (list + skills) → slices 3–8 in band order, one at
+  a time → `/hyper-audit` per slice.
+- Every slice records its `hacf_touches` and pastes its `hacf_oracle` run before audit.
+- **The inputs are archived.** `spec/archive/20261231_193405_release_0_6_0/` holds this mission's
+  `Draft_PRD.md` and `RedTeam_Report_v0.6.0.md`; the `hacf_source` pointer above still names the
+  pre-archive path. Build from this SPEC, not from the draft.
+
+### 5.11 Test plan
+
+`tests/test_lint.py`: a three-sentence definition fails; two pass; a trailing full stop passes; the
+abbreviation and closing-quote cases pin the named limits; a two-word definition passes; a
+whitespace-only definition fails `definition_floor`; a three-word example fails and a four-word one
+passes; the **tokenizer-parity table** proves the floor's count equals the 4–18 window's count on
+hyphen, apostrophe and punctuation cases; a pair at `B` passes and one character over fails naming
+the band's maximum; the same pair under another layout is judged by that layout's number; a
+**custom band on a measured pair** gets the number; a deck on an unmeasured pair fails exactly one
+`budget_unmeasured` error and nothing else; an A4 deck gets `budget_page_unmeasured` as a warning;
+the **fixture deck** on `2x2 / extra-large` lints clean.
+
+`tests/test_render_duplex.py`: a card over the maximum makes `pass` false with the rule named;
+`render.split_rule is lint.split_rule`; `split.floors` and `split.budget_chars` carry the rule's
+units; case 16 (the split rule, gated in v0.4.0) is written; the never-truncate assertion at `:430`
+stays green; an unimportable rule module yields a named message.
+
+Proof runs (not unit tests): the densified curves and the refusal table reproduced on all three
+denominators; a **one-card re-seal of a 48-card deck** built for the purpose; one rendered deck per
+band with `fit_report.json` `pass: true`.
+
+## 6. Negative Constraints
+
+- **DO NOT** truncate, shorten, elide or silently drop a card's definition or example in any code
+  path. A card that does not fit is refused.
+- **DO NOT** change `print.type_scale`, the theme, the grid or the page size in response to a rule
+  failure. The type is not the lever; the text is.
+- **DO NOT** add a per-field character cap to `deck.schema.json`, or to the renderer and linter, for
+  the built shape. A definition-only cap exists only if the owner's R-01 answer adds one, and then
+  it is a linter test with the owner's constant.
+- **DO NOT** derive the constants from `capacity.json` at run time, or present the measured curve as
+  the rule.
+- **DO NOT** present `budget_unmeasured` as a pass, or let a deck with no measured number print
+  under a claim that the rule gated it.
+- **DO NOT** run `lint.py --strict` anywhere but G4, or seal a card the rule refuses.
+- **DO NOT** duplicate the constants: one table, in `lint.py`, imported by the renderer; the test
+  asserts object identity.
+- **DO NOT** let the renderer's `split` report state a floor in a unit the rule does not use.
+- **DO NOT** change the deck schema version, add a text category, or let an agent author a
+  definition in this version.
+- **DO NOT** copy a third-party word list into the repository, or assert a licence that was not
+  read; if a list's licence cannot be established, it is not used.
+- **DO NOT** edit `missions/release-0.4.0/` or `missions/release-0.5.0/`, or any tagged release.
+- **DO NOT** ask the owner what the number should be. The rule defines it and asks for approval of a
+  shape whose cost is printed — which is what the R-01 question does.
+
+## 7. Risks & Mitigation
+
+| Risk | Mitigation |
+|---|---|
+| Shape A admits the pair the owner was told it prevents | The R-01 question is open and blocks the constants; both answers are implementable in slice 1 |
+| 20 of 25 layouts cannot be linted at all | Deliberate (R-06): the error names the five measured pairs; the alternative is a rule that silently does not apply |
+| The filler-based guarantee does not hold for unusual word shapes | Stated as a soundness bound (§5.3); the fit gate is unchanged and absolute; one real deck per band is rendered |
+| The two-sentence counter refuses a legitimate gloss with abbreviations | The counting rule is specified, tested and pinned; both named limits are in the test suite |
+| A starter word refuses at fetch, shrinking a deck | The list is locked only when all 196 resolve and comply; a refusal replaces the word, never silently; a short band is the lead's decision |
+| The word list's provenance is contested | Project-authored selections; each named reference's licence read and recorded before use; no third-party text copied |
+| A constant changes after approval and re-gates sealed decks | The rule now runs before the seal, so the defect surfaces at G4 with a named remedy (`--write --re-approve`); a re-measurement is a new version and a new approval |
+| The renderer→linter import couples two modules | The pattern is the existing one; object identity is tested; the dependency and its failure message are recorded |
+| Starter-deck batch approval weakens G3 | Scoped to starter decks, one added paragraph, the same validate and lint gates, and the proof quotes the owner's approval of the rendered sheet |
+
+## 8. Success Metrics
+
+| Metric | Target |
+|---|---|
+| The rule ships with an owner-approved shape | The R-01 and number answers are on their queue rows; `lint.py` carries the approved constants and, if chosen, the definition cap |
+| The rule gates before print | A 3-sentence definition, a whitespace-only definition, a 3-word example, an over-`B` pair and an unmeasured layout each exit 1 from `lint.py` naming the rule |
+| The rule gates before the seal | The deck slices' order is `lint --allow-draft` → sign-off → `validate` → seal → `lint --strict` silent; `vocab-draft`'s constraint amended |
+| The renderer's split term can fail | A violating deck makes `fit_report.json` `pass: false`, with a test; `split.floors` is in the rule's units |
+| No admitted card overflows on Letter | One rendered deck per band, `fit_report.json` `pass: true`, no card above its band's maximum |
+| The maximum's cost is visible | The §5.2 table reproduced by the proof on all three denominators, from a named command and constant set |
+| Six decks exist and are clean | 20/24/32/32/40/48 = 196 cards; `validate.py` exit 0 and `lint.py` exit 0 on each; every card sealed |
+| The word list is committed and clean | 196 words in six bands; README states method, licence reads and dedupe; REUSE annotation present |
+| Compatibility is honest | No schema change; the fixture's pair moved and the suite green; the five new error classes and the re-seal path documented and tested |
+| The inventory is complete | A grep for "unassigned"/"no length rule" over `plugins/vocabcard/skills/*/SKILL.md` returns no sentence that the rule contradicts |
+
+## Slices
+
+<!-- BEGIN HACF GENERATED: slices -->
+| id | slice | intent |
+|---|---|---|
+| OPR.0.6.0.1 | slices/01-text-budget-rule | Put the text-budget rule in lint.py — the three tests, the per-band constants keyed by (grid, type_scale) and the counting rules — make the renderer's split term fail from the same function object, and record the densified capacity evidence and the evidence run. |
+| OPR.0.6.0.2 | slices/02-starter-deck-inputs | Author the six-band 196-word starter list the handoff cites but which does not exist, with every named reference's licence read and recorded before use, and close the six skill files that still tell a human no length rule exists — including the order that puts the rule before the seal. |
+| OPR.0.6.0.3 | slices/03-deck-k-2 | Build the k-2 starter deck: 20 words on a 2x2 grid at extra-large, 4 cards a page over 5 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.4 | slices/04-deck-3-5 | Build the 3-5 starter deck: 24 words on a 2x3 grid at large, 6 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.5 | slices/05-deck-6-8 | Build the 6-8 starter deck: 32 words on a 2x4 grid at standard, 8 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.6 | slices/06-deck-9-12 | Build the 9-12 starter deck: 32 words on a 2x4 grid at standard, 8 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.7 | slices/07-deck-college | Build the college starter deck: 40 words on a 2x5 grid at compact-medium, 10 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+| OPR.0.6.0.8 | slices/08-deck-gre | Build the gre starter deck: 48 words on a 2x6 grid at compact, 12 cards a page over 4 weeks, each card fetched and ranked, the deck shown for one batch sign-off, sealed, and silent under the text-budget rule. |
+<!-- END HACF GENERATED: slices -->
+
+## Status
+
+- compiled

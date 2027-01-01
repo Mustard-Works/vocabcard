@@ -1,6 +1,6 @@
 schema: hacf.lore/v1
 id_counters:
-  ADR: 57
+  ADR: 63
   STORY: 14
   CANON: 0
 nodes:
@@ -2817,3 +2817,261 @@ nodes:
     by: agent
     warrant: null
     ref: OPR.0.5.0.3
+- id: ADR-0058
+  type: decision
+  title: The text rule gates before the seal, and G4 must be silent
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0058-the-text-rule-gates-before-the-seal-and-g4-must-be-silent.md
+  content_sha256: 75080dca61b73211aa4112bf8721d43c00cd1bb72f81380743c4139b40de6375
+  anchors:
+    components:
+    - deck_linter
+    - approval_hash
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    symbols: []
+  planned:
+    components: []
+    files:
+    - plugins/vocabcard/skills/vocab-draft/SKILL.md
+    - plugins/vocabcard/skills/vocab-review/SKILL.md
+  relates_to: []
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:52+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:52+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0059
+  type: decision
+  title: An unmeasured layout is refused, not warned
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0059-an-unmeasured-layout-is-refused-not-warned.md
+  content_sha256: 6d4583935df9e93efd13cc4cbf9b56fad45cf6745eaa9c5c569eb03297af8d6c
+  anchors:
+    components:
+    - deck_linter
+    - duplex_renderer
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - plugins/vocabcard/skills/vocab-core/data/capacity.json
+    symbols: []
+  planned:
+    components: []
+    files:
+    - tests/test_lint.py
+    - plugins/vocabcard/skills/vocab-core/SKILL.md
+  relates_to:
+  - ADR-0050
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:53+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:53+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0060
+  type: decision
+  title: The example floor counts whitespace words, the 4-18 window's own count
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0060-the-example-floor-counts-whitespace-words-the-4-18-window-s.md
+  content_sha256: a1df1a6d2971f89c231345fd7c6ae1c83f5032a77d7caab84fc0e316c0f907fa
+  anchors:
+    components:
+    - deck_linter
+    - sense_ranker
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/disambiguate.py
+    symbols: []
+  planned:
+    components: []
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    - tests/test_lint.py
+  relates_to:
+  - ADR-0059
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:54+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:54+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0061
+  type: decision
+  title: The shared maximum is a soundness bound, and the definition ceiling is stated
+    beside it
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0061-the-shared-maximum-is-a-soundness-bound-and-the-definition-c.md
+  content_sha256: acd2714efb1623c6ce23adb446de598c8e6e0246a2dea8f4dbe3a2b95823ac68
+  anchors:
+    components:
+    - duplex_renderer
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/data/capacity.json
+    - plugins/vocabcard/skills/vocab-core/scripts/render_duplex.py
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0050
+  - ADR-0059
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:56+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:56+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0062
+  type: decision
+  title: Shape A does not stop a three-word definition beside a long example, and
+    ADR-0050's purpose clause is corrected
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0062-shape-a-does-not-stop-a-three-word-definition-beside-a-long.md
+  content_sha256: 14cc4414bf0945aa38b75b376d38f2cff57319c25936b774b3a900a2240e63c2
+  anchors:
+    components:
+    - vocabcard
+    - deck_linter
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    symbols: []
+  planned:
+    components: []
+    files: []
+  relates_to:
+  - ADR-0050
+  - ADR-0061
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:57+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:57+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0
+- id: ADR-0063
+  type: decision
+  title: A human edit of a gloss is carried by the seal under the same licence, not
+    a new authorship claim
+  status: PROPOSED
+  origin: agent
+  context: null
+  pointer:
+    path: lore/ADRs/ADR-0063-a-human-edit-of-a-gloss-is-carried-by-the-seal-under-the-sam.md
+  content_sha256: 7b0bd2c087e497877023a8dfbab464dcded1c64df1efb5055a2f430d867a73d9
+  anchors:
+    components:
+    - approval_hash
+    - deck_linter
+    - skill_chain
+    files:
+    - plugins/vocabcard/skills/vocab-core/scripts/approval_hash.py
+    - plugins/vocabcard/skills/vocab-core/scripts/lint.py
+    symbols: []
+  planned:
+    components: []
+    files:
+    - plugins/vocabcard/skills/vocab-draft/SKILL.md
+  relates_to:
+  - ADR-0051
+  - ADR-0056
+  supersedes: []
+  superseded_by: null
+  stale: false
+  stale_reason: null
+  legacy: null
+  provenance:
+    created_by: agent
+    created_at: '2027-01-01T03:33:58+00:00'
+    source: OPR.0.6.0
+    session_id: null
+    run_id: null
+  approval: null
+  history:
+  - at: '2027-01-01T03:33:58+00:00'
+    from: null
+    to: PROPOSED
+    by: agent
+    warrant: null
+    ref: OPR.0.6.0

@@ -3,7 +3,7 @@ intent: "v0.6.0 gives VocabCard its six starter grade-band decks and the text-bu
 hacf_schema: 1
 hacf_type: SuperPRD
 hacf_status: draft
-lore_refs: [ADR-0011, ADR-0013, ADR-0035, ADR-0039, ADR-0041, ADR-0050, ADR-0051, STORY-0011]
+lore_refs: [ADR-0011, ADR-0013, ADR-0035, ADR-0039, ADR-0041, ADR-0050, ADR-0051, ADR-0052, STORY-0011]
 ---
 
 # SuperPRD: v0.6.0 — the starter decks and the text-budget rule
