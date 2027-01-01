@@ -6,11 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.3.0]
+## [0.3.0] - 2026-12-31
 
 The sense ranker, the deck linter and the approval seal, with the data attribution for the norm
-tables this version does not read. The version is built and every slice is audited PASS; this
-heading is deliberately undated because dating the release and tagging it are the lead's step.
+tables this version does not read. The version is built, every slice is audited PASS, and the release is
+dated and tagged by the lead.
 
 ### Added
 
